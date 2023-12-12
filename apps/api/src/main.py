@@ -10,7 +10,7 @@ from database import engine, Base
 # application imports
 # from src.auth.router import user_router
 from auth.router import user_router
-# from store.router import store_router
+from store.router import store_router
 # from bargain.router import bargain_router
 # from rule.router import bargain_rule_router
 # from src.organization.org_router import org_router
@@ -25,7 +25,7 @@ app = FastAPI()
 load_dotenv()
 
 # CORS Middleware
-origins: List = []
+origins: List = ['*']
 
 
 app.add_middleware(
@@ -39,7 +39,7 @@ app.add_middleware(
 
 # Routers from the application
 app.include_router(user_router)
-# app.include_router(store_router)
+app.include_router(store_router)
 # app.include_router(bargain_router)
 # app.include_router(bargain_rule_router)
 
