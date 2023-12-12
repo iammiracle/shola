@@ -1,0 +1,50 @@
+# python imports
+from typing import List
+
+# fastapi  imports
+from fastapi import Depends, FastAPI, status
+from fastapi.middleware.cors import CORSMiddleware
+from dotenv import load_dotenv
+from database import engine, Base
+
+# application imports
+# from src.auth.router import user_router
+from auth.router import user_router
+# from store.router import store_router
+# from bargain.router import bargain_router
+# from rule.router import bargain_rule_router
+# from src.organization.org_router import org_router
+
+Base.metadata.create_all(bind=engine)
+
+# fastapi initialization
+app = FastAPI()
+
+# m
+
+load_dotenv()
+
+# CORS Middleware
+origins: List = []
+
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+# Routers from the application
+app.include_router(user_router)
+# app.include_router(store_router)
+# app.include_router(bargain_router)
+# app.include_router(bargain_rule_router)
+
+
+# root of the server
+@app.get("/", status_code=status.HTTP_200_OK)
+def root() -> dict:
+    return {"message": "Welcome to FastAPI SAAS Template", "docs": "/docs"}
