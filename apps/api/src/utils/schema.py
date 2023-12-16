@@ -1,7 +1,7 @@
 from enum import Enum
 
 from pydantic import BaseModel, EmailStr
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 
@@ -24,8 +24,10 @@ class AbstractSettings(BaseSettings):
         BaseModel (_type_): Inherits from Pydantic and specifies Config
     """
 
-    class Config:
-        env_file = ".env"
+    # class Config:
+        # env_file = ".env"
+    
+    model_config = SettingsConfigDict(env_file=".env")
 
 
 class ResponseModel(AbstractModel):

@@ -3,12 +3,10 @@ from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 
 # application import config.
-# from config import db_settings
+from config import db_settings
 
 # DB URL for connection
-# SQLALCHEMY_DATABASE_URL = f"postgresql://{db_settings.username}:{db_settings.password}@{db_settings.hostname}:{db_settings.port}/{db_settings.name}"
-
-SQLALCHEMY_DATABASE_URL = "postgresql://USER:PASSWORD@HOST/DBNAME"
+SQLALCHEMY_DATABASE_URL = f"postgresql://{db_settings.db_username}:{db_settings.db_password}@{db_settings.db_hostname}/{db_settings.db_username}"
 
 # Creating DB engine
 engine = create_engine(SQLALCHEMY_DATABASE_URL)

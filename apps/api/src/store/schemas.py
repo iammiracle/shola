@@ -7,6 +7,16 @@ from pydantic import EmailStr
 # application imports
 from utils.schema import AbstractModel, ResponseModel, RoleOptions, User
 
+
+class ShopifyStoreConnect(AbstractModel):
+    url: str
+    
+class ShopifyStoreConnectResponse(ShopifyStoreConnect):
+    auth_url: str
+    
+class MessageShopifyStoreConnectResponse(ResponseModel):
+    auth_url: str
+
 # Store Create DTO
 class StoreCreate(AbstractModel):
     name: str

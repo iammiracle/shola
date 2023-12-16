@@ -1,4 +1,5 @@
 # python imports
+import os
 from typing import List
 
 # fastapi  imports
@@ -11,6 +12,7 @@ from database import engine, Base
 # from src.auth.router import user_router
 from auth.router import user_router
 from store.router import store_router
+from store.shopify_router import shopify_router
 # from bargain.router import bargain_router
 # from rule.router import bargain_rule_router
 # from src.organization.org_router import org_router
@@ -21,8 +23,6 @@ Base.metadata.create_all(bind=engine)
 app = FastAPI()
 
 # m
-
-load_dotenv()
 
 # CORS Middleware
 origins: List = ['*']
@@ -40,6 +40,7 @@ app.add_middleware(
 # Routers from the application
 app.include_router(user_router)
 app.include_router(store_router)
+app.include_router(shopify_router)
 # app.include_router(bargain_router)
 # app.include_router(bargain_rule_router)
 
