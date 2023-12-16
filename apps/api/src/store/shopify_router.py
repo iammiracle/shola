@@ -13,6 +13,8 @@ from store import access_right
 from utils.db_utils import get_db
 from sqlalchemy.orm import Session
 
+load_dotenv()
+
 
 # Store router
 shopify_router = APIRouter(prefix="/api/v1/store/shopify", tags=["Shopify Store"])
@@ -32,7 +34,7 @@ def connect_shopify_store(
         
         # shop_url = "example-store.myshopify.com"
         state = binascii.b2a_hex(os.urandom(15)).decode("utf-8")
-        redirect_uri = "http://127.0.0.1:8000/api/v1/store/shopify/callback"
+        redirect_uri = f"{os.getenv('APP_URL', 'http://127.0.0.1:8000')}/api/v1/store/shopify/callback" 
         scopes = ['read_products', 'read_orders']
 
         session = _shopify_session(shopify_store_url.url)
