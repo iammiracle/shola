@@ -1,40 +1,151 @@
-import { create } from 'zustand';
-import Cookies from 'js-cookie';
-import axios from 'axios';
+import { create } from "zustand";
+import Cookies from "js-cookie";
+import axios from "axios";
+import { request } from "http";
 
 export const useAuthStore = create((set) => ({
-    user_data: null,
+  user_data: null,
 
-    authenticateUser: async(login_data) => {
-        Cookies.set('login_data', JSON.stringify(login_data)); // Store in cookies
+  authenticateUser: async (login_data) => {
+    try {
+      Cookies.set("login_data", JSON.stringify(login_data)); // Store in cookies
+      const res = await axios.postForm(
+        `${process.env.NEXT_PUBLIC_API}auth/login/`,
+        {
+          username: login_data["email"],
+          password: login_data["password"],
+        }
+      );
 
-        await axios.postForm('http://127.0.0.1:8000/api/v1/auth/login', {
-            username: login_data['email'],
-            password: login_data['password']
-        }).then(response => {
-            // Handle success
-            const { data, access_token} = response.data
-            console.log('Data posted successfully:', access_token);
-            console.log('Data posted successfully:', data);
-          })
-          .catch(error => {
-            // Handle error
-            console.error('Error posting data:', error);
-          });
+      if (res?.data) {
+        console.log(res?.data);
         set((state) => {
-            return  { user_data: login_data }
+          return { user_data: res?.data };
         });
-    },
 
-    registerUser: (user_data) => {
-        set((state) => {
-            return  { user_data: user_data }
-        });
-    },
+        return {
+          success: true,
+          data: res?.data,
+        };
+      }
+    } catch (error) {
+      console.log(error?.response?.status);
+      throw new Error("Invalid credentials");
+    }
+  },
 
-    logoutUser: (user_data) => {
-        set((state) => {
-            return  { user_data: null }
-        });
-    },
-}))
+  registerUser: async (user_data) => {
+    try {
+      // endpoint: /api/auth/register
+      // fields: email, password, first_name, last_name
+      const res = await axios.post(
+        `${process.env.NEXT_PUBLIC_API}auth/register/`,
+        {
+          email: user_data["email"],
+          password: user_data["password"],
+          first_name: user_data["first_name"],
+          last_name: user_data["last_name"],
+        }
+      );
+      if (res?.data) {
+        return {
+          success: true,
+          data: res?.data?.data,
+        };
+      }
+    } catch (error) {
+      console.log(error?.response || error);
+      throw new Error(error?.response?.data?.detail ?? error?.message);
+    }
+  },
+
+  activateAccount: async (token) => {
+    try {
+      // endpoint: /api/auth/account-verification/token
+      const res = await axios.post(
+        `${process.env.NEXT_PUBLIC_API}auth/account-verification/${token}/`
+      );
+      if (res?.data) {
+        return {
+          success: true,
+          data: res?.data,
+        };
+      }
+    } catch (error) {
+      console.log(error?.response || error);
+      throw new Error(error?.response?.data?.detail ?? error?.message);
+    }
+  },
+
+  resendActivationEmail: async (email) => {
+    try {
+      // endpoint: /api/auth/resend-account-verification
+      // fields: email
+      const res = await axios.post(
+        `${process.env.NEXT_PUBLIC_API}auth/resend-account-verification/`,
+        {
+          email: email,
+        }
+      );
+      if (res?.data) {
+        return {
+          success: true,
+          data: res?.data,
+        };
+      }
+    } catch (error) {
+      console.log(error?.response || error);
+      throw new Error(error?.response?.data?.detail ?? error?.message);
+    }
+  },
+
+  requestPasswordReset: async (email) => {
+    try {
+      // endpoint: /api/auth/reset-password
+      // fields: email
+      const res = await axios.post(
+        `${process.env.NEXT_PUBLIC_API}auth/reset-password/`,
+        {
+          email: email,
+        }
+      );
+      console.log(res?.status);
+      if (res?.status === 200) {
+        return {
+          success: true,
+        };
+      }
+    } catch (error) {
+      console.log(error?.response || error);
+      throw new Error(error?.response?.data?.detail ?? error?.message);
+    }
+  },
+
+  completeResetPassword: async (token, new_password) => {
+    try {
+      // endpoint: /api/auth/password-reset/complete/token
+      // fields: password
+      const res = await axios.post(
+        `${process.env.NEXT_PUBLIC_API}auth/password-reset/complete/${token}/`,
+        {
+          password: new_password,
+        }
+      );
+      if (res?.data) {
+        return {
+          success: true,
+          data: res?.data,
+        };
+      }
+    } catch (error) {
+      console.log(error?.response || error);
+      throw new Error(error?.response?.data?.detail ?? error?.message);
+    }
+  },
+
+  logoutUser: (user_data) => {
+    set((state) => {
+      return { user_data: null };
+    });
+  },
+}));
