@@ -10,7 +10,7 @@ import ActiveBargainChatActions from './components/active.bargain.chat.actions';
 const Bargains = () => {
     return (
         <Frame>
-            <div className="flex flex-1 bg-white h-screen">                
+            <div className="flex flex-1 bg-white h-full">
                 <BargainSessions/>
 
                 <div className="flex flex-col flex-1">
@@ -22,7 +22,7 @@ const Bargains = () => {
                         <BargainChats/>
                         <div className="w-px bg-gray-200" />
                         <BargainDetails/>
-                        
+
                     </main>
 
                 </div>
