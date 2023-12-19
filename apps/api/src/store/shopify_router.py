@@ -78,8 +78,8 @@ def connect_shopify_store_callback(
         
         shopify_store_vals ={
             'name': shop.name,
-            'choice': 'shopify',
-            'connected_store_id': shop.name,
+            'type': 'shopify',
+            'store_id': shop.name,
             'url': shop.domain,
             'access_token': access_token
         }
