@@ -2,10 +2,14 @@
 import shopify
 import binascii
 import os
+import uuid
 from fastapi import APIRouter, Depends, status, Request, HTTPException
 
 # application imports
 from auth.models import User
+import hmac
+import hashlib
+from urllib.parse import urlencode, quote
 from auth.oauth import get_current_user
 from store import schemas
 from dotenv import load_dotenv
@@ -13,6 +17,7 @@ from store.service import store_service
 from store import access_right
 from utils.db_utils import get_db
 from sqlalchemy.orm import Session
+from utils.token import auth_retrieve_token, auth_settings, auth_token
 
 load_dotenv()
 
@@ -30,11 +35,10 @@ def connect_shopify_store(
     current_user: User = Depends(get_current_user), db:Session = Depends(get_db)
 ):
     try:
-        print(shopify_store_url.url)
         shopify.Session.setup(api_key='REMOVED', secret='REMOVED')
         
         # shop_url = "example-store.myshopify.com"
-        state = binascii.b2a_hex(os.urandom(15)).decode("utf-8")
+        state = f"{binascii.b2a_hex(os.urandom(15)).decode('utf-8')}:{current_user.email}"
         redirect_uri = f"{os.getenv('APP_URL', 'http://127.0.0.1:8000')}/api/v1/store/shopify/callback" 
         scopes = ['read_products', 'read_orders']
 
@@ -55,43 +59,50 @@ def connect_shopify_store(
         
     return resp
 
+def generate_hmac(params, secret):
+    sorted_params = sorted(params.items())
+    encoded_params = urlencode(sorted_params, quote_via=quote)
+    return hmac.new(
+        secret.encode('utf-8'),
+        encoded_params.encode('utf-8'),
+        hashlib.sha256
+    ).hexdigest()
 
-@shopify_router.get(
-    "/callback/",
-    status_code=status.HTTP_201_CREATED,
-)
+@shopify_router.get("/callback/", status_code=status.HTTP_200_OK)
 def connect_shopify_store_callback(
-    shop, request: Request,
-    # current_user: User = Depends(get_current_user),
-    db:Session = Depends(get_db)
-):        
+    shop: str, code: str, hmac: str, state: str, timestamp: str, request: Request, db: Session = Depends(get_db)
+):
     params = request.query_params
     
+    current_user_id = db.query(User).filter(User.email == state.split(':')[-1]).first()
+            
+    if not current_user_id:
+        raise HTTPException(
+            detail="This User does not have an account",
+            status_code=status.HTTP_400_BAD_REQUEST,
+        )
+        
     try:
         session = _shopify_session(shop)    
         access_token = session.request_token(params)
-        
+
         shopify.ShopifyResource.activate_session(session)
         shop = shopify.Shop.current()
-        
-        print(shop.name, shop.domain)
-        
-        shopify_store_vals ={
-            'name': shop.name,
-            'type': 'shopify',
-            'store_id': shop.name,
-            'url': shop.domain,
-            'access_token': access_token
-        }
-        
-        resp = store_service(db).create_store(get_current_user.id, shopify_store_vals)
-    
-    except Exception:
+    except Exception as e:
         return {
-            "message": "Something went wrong, ensure you have the correct shop url",
+            "message": "Something went wrong, make this request again",
             "status": status.HTTP_500_INTERNAL_SERVER_ERROR,
         }
         
+    shopify_store_vals = {
+        'name': f"{shop.name}-{str(uuid.uuid4())[:8]}",
+        'type': 'SHOPIFY',
+        'store_id': shop.name,
+        'url': shop.domain,
+        'access_token': access_token
+    }
+    
+    resp = store_service(db).create_shopify_store(current_user_id.id, shopify_store_vals)        
     
     return resp
 
@@ -99,13 +110,3 @@ def _shopify_session(shop_url, access_token=None):
     api_version = '2023-01'
     session = shopify.Session(shop_url, api_version, access_token)
     return session
-
-
-    # session = shopify.Session(shop_url, api_version, access_token)
-    # shopify.ShopifyResource.activate_session(session)
-    
-    # shop = shopify.Shop.current()
-    
-    # print("======", shop)
-    
-    # print("======", dir(shop))
