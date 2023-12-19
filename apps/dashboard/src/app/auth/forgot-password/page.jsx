@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import React, { useState } from "react";
 import { useAuthStore } from "@/store/auth.store";
 import notification from "@/app/[storeid]/components/notification";
@@ -19,6 +19,7 @@ const ResetPassword = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
+  const router = useRouter();
   const requestReset = (ev) => {
     ev.preventDefault();
     requestPasswordReset(email)
@@ -29,6 +30,7 @@ const ResetPassword = () => {
             message: "Password reset link sent successfully.",
             status: "success",
           });
+          router.push("/auth/login-email");
         } else {
           notification({
             message: res?.data ?? "Error requesting link. Please try again.",
@@ -112,7 +114,7 @@ const ResetPassword = () => {
                         minLength={8}
                         placeholder="New Password (min. 8 characters)"
                         value={password}
-                        className="border block w-full px-4 py-3 placeholder-gray-500 border-gray-300 rounded-lg focus:ring-indigo-600 focus:border-indigo-600 sm:text-sm caret-indigo-600"
+                        className="border block w-full px-4 text-gray-900 py-3 placeholder-gray-500 border-gray-300 rounded-lg focus:ring-indigo-600 focus:border-indigo-600 sm:text-sm caret-indigo-600"
                       />
                     </div>
                   </div>
@@ -146,7 +148,7 @@ const ResetPassword = () => {
                         id="email"
                         placeholder="Email address"
                         value={email}
-                        className="border block w-full px-4 py-3 placeholder-gray-500 border-gray-300 rounded-lg focus:ring-indigo-600 focus:border-indigo-600 sm:text-sm caret-indigo-600"
+                        className="border block w-full px-4 text-gray-900 py-3 placeholder-gray-500 border-gray-300 rounded-lg focus:ring-indigo-600 focus:border-indigo-600 sm:text-sm caret-indigo-600"
                       />
                     </div>
                   </div>

@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import Cookies from "js-cookie";
 import axios from "axios";
-import { request } from "http";
+import { useStoreStore } from "./store.store";
 
 export const useAuthStore = create((set) => ({
   user_data: null,
@@ -23,13 +23,22 @@ export const useAuthStore = create((set) => ({
           return { user_data: res?.data };
         });
 
+        const storeRes = await useStoreStore.getState().getStore();
+        console.log(storeRes?.data);
+
         return {
           success: true,
           data: res?.data,
         };
       }
     } catch (error) {
-      console.log(error?.response?.status);
+      console.log(error?.response?.status ?? error?.message);
+      if (error?.message === "Store not found") {
+        return {
+          success: true,
+          data: null,
+        };
+      }
       throw new Error("Invalid credentials");
     }
   },
