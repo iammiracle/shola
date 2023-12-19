@@ -15,9 +15,8 @@ const Login = () => {
 
     const authenticate = async(ev) => {
         ev.preventDefault();
-        console.log("/lllll")
         authenticateUser({email, password}); //  Replace with your login logic
-        // router.push('/1/');
+        router.push('/1/');
     }
 
     return (
