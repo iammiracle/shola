@@ -2,6 +2,7 @@
 import shopify
 import binascii
 import os
+import uuid
 from fastapi import APIRouter, Depends, status, Request, HTTPException
 
 # application imports
@@ -94,7 +95,7 @@ def connect_shopify_store_callback(
         }
         
     shopify_store_vals = {
-        'name': shop.name,
+        'name': f"{shop.name}-{str(uuid.uuid4())[:8]}",
         'type': 'SHOPIFY',
         'store_id': shop.name,
         'url': shop.domain,
@@ -102,7 +103,7 @@ def connect_shopify_store_callback(
     }
     
     resp = store_service(db).create_shopify_store(current_user_id.id, shopify_store_vals)        
-
+    
     return resp
 
 def _shopify_session(shop_url, access_token=None):
