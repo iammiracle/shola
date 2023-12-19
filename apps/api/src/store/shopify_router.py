@@ -16,6 +16,7 @@ from store.service import store_service
 from store import access_right
 from utils.db_utils import get_db
 from sqlalchemy.orm import Session
+from utils.token import auth_retrieve_token, auth_settings, auth_token
 
 load_dotenv()
 
@@ -101,8 +102,21 @@ def connect_shopify_store_callback(
     }
     
     resp = store_service(db).create_store(current_user_id.id, shopify_store_vals)
-
-    return resp
+    
+    
+    if resp.get('status') in [200, 201]:
+        return {
+            "message": resp.get('message'),
+            "auth_url": f"{auth_settings.frontend_url}/welcome?store-created=success",
+            "status": status.HTTP_201_CREATED,
+        }
+    else:
+        return {
+            "message": resp.get('detail'),
+            "auth_url": f"{auth_settings.frontend_url}/welcome?store-created=fail",
+            "status": status.HTTP_409_CONFLICT,
+        }
+        
 
 def _shopify_session(shop_url, access_token=None):
     api_version = '2023-01'
