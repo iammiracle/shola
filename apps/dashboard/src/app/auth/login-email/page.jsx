@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { useAuthStore } from "@/store/auth.store";
 import notification from "@/app/[storeid]/components/notification";
@@ -16,17 +16,24 @@ const Login = () => {
   const [password, setPassword] = useState("");
 
   const [rememberMe, setRememberMe] = useState(false);
+  const router = useRouter();
 
   const authenticate = (ev) => {
     ev.preventDefault();
     authenticateUser({ email, password })
       .then((res) => {
         if (res?.success) {
-          console.log(res);
           notification({
             message: "Logged in successfully.",
             status: "success",
           });
+          console.log(res);
+          if (!res?.data) {
+            // no store - go to /welcome
+            router.push("/welcome");
+            return;
+          }
+          router.push(`/${res?.data}`);
         } else {
           notification({
             message: res?.data ?? "Error logging in. Please try again.",
@@ -43,7 +50,6 @@ const Login = () => {
         });
       });
   };
-
 
   const activate = () => {
     activateAccount(token)
@@ -135,7 +141,7 @@ const Login = () => {
                       id="email"
                       placeholder="Email address"
                       value={email}
-                      className="border block w-full px-4 py-3 placeholder-gray-500 border-gray-300 rounded-lg focus:ring-indigo-600 focus:border-indigo-600 sm:text-sm caret-indigo-600"
+                      className="border block w-full px-4 py-3 text-gray-900 placeholder-gray-500 border-gray-300 rounded-lg focus:ring-indigo-600 focus:border-indigo-600 sm:text-sm caret-indigo-600"
                     />
                   </div>
                 </div>
@@ -165,7 +171,7 @@ const Login = () => {
                       minLength={8}
                       placeholder="Password (min. 8 character)"
                       value={password}
-                      className="border block w-full px-4 py-3 placeholder-gray-500 border-gray-300 rounded-lg focus:ring-indigo-600 focus:border-indigo-600 sm:text-sm caret-indigo-600"
+                      className="border block w-full px-4 py-3 text-gray-900 placeholder-gray-500 border-gray-300 rounded-lg focus:ring-indigo-600 focus:border-indigo-600 sm:text-sm caret-indigo-600"
                     />
                   </div>
                 </div>

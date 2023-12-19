@@ -1,151 +1,169 @@
 import { create } from "zustand";
 import Cookies from "js-cookie";
 import axios from "axios";
-import { request } from "http";
+import { useStoreStore } from "./store.store";
+import { persist, createJSONStorage } from "zustand/middleware";
 
-export const useAuthStore = create((set) => ({
-  user_data: null,
+export const useAuthStore = create(
+  persist(
+    (set) => ({
+      user_data: null,
 
-  authenticateUser: async (login_data) => {
-    try {
-      Cookies.set("login_data", JSON.stringify(login_data)); // Store in cookies
-      const res = await axios.postForm(
-        `${process.env.NEXT_PUBLIC_API}auth/login/`,
-        {
-          username: login_data["email"],
-          password: login_data["password"],
+      authenticateUser: async (login_data) => {
+        try {
+          Cookies.set("login_data", JSON.stringify(login_data)); // Store in cookies
+          const res = await axios.postForm(
+            `${process.env.NEXT_PUBLIC_API}auth/login/`,
+            {
+              username: login_data["email"],
+              password: login_data["password"],
+            }
+          );
+
+          if (res?.data) {
+            console.log(res?.data);
+            set((state) => {
+              return { user_data: res?.data };
+            });
+
+            const storeRes = await useStoreStore.getState().getStore();
+            console.log(storeRes?.data);
+
+            return {
+              success: true,
+              data: storeRes?.data[0]?.slug,
+            };
+          }
+        } catch (error) {
+          console.log(error?.response?.status ?? error?.message);
+          if (error?.message === "Store not found") {
+            return {
+              success: true,
+              data: null,
+            };
+          }
+          throw new Error("Invalid credentials");
         }
-      );
+      },
 
-      if (res?.data) {
-        console.log(res?.data);
+      registerUser: async (user_data) => {
+        try {
+          // endpoint: /api/auth/register
+          // fields: email, password, first_name, last_name
+          const res = await axios.post(
+            `${process.env.NEXT_PUBLIC_API}auth/register/`,
+            {
+              email: user_data["email"],
+              password: user_data["password"],
+              first_name: user_data["first_name"],
+              last_name: user_data["last_name"],
+            }
+          );
+          if (res?.data) {
+            return {
+              success: true,
+              data: res?.data?.data,
+            };
+          }
+        } catch (error) {
+          console.log(error?.response || error);
+          throw new Error(error?.response?.data?.detail ?? error?.message);
+        }
+      },
+
+      activateAccount: async (token) => {
+        try {
+          // endpoint: /api/auth/account-verification/token
+          const res = await axios.post(
+            `${process.env.NEXT_PUBLIC_API}auth/account-verification/${token}/`
+          );
+          if (res?.data) {
+            return {
+              success: true,
+              data: res?.data,
+            };
+          }
+        } catch (error) {
+          console.log(error?.response || error);
+          throw new Error(error?.response?.data?.detail ?? error?.message);
+        }
+      },
+
+      resendActivationEmail: async (email) => {
+        try {
+          // endpoint: /api/auth/resend-account-verification
+          // fields: email
+          const res = await axios.post(
+            `${process.env.NEXT_PUBLIC_API}auth/resend-account-verification/`,
+            {
+              email: email,
+            }
+          );
+          if (res?.data) {
+            return {
+              success: true,
+              data: res?.data,
+            };
+          }
+        } catch (error) {
+          console.log(error?.response || error);
+          throw new Error(error?.response?.data?.detail ?? error?.message);
+        }
+      },
+
+      requestPasswordReset: async (email) => {
+        try {
+          // endpoint: /api/auth/reset-password
+          // fields: email
+          const res = await axios.post(
+            `${process.env.NEXT_PUBLIC_API}auth/reset-password/`,
+            {
+              email: email,
+            }
+          );
+          console.log(res?.status);
+          if (res?.status === 200) {
+            return {
+              success: true,
+            };
+          }
+        } catch (error) {
+          console.log(error?.response || error);
+          throw new Error(error?.response?.data?.detail ?? error?.message);
+        }
+      },
+
+      completeResetPassword: async (token, new_password) => {
+        try {
+          // endpoint: /api/auth/password-reset/complete/token
+          // fields: password
+          const res = await axios.post(
+            `${process.env.NEXT_PUBLIC_API}auth/password-reset/complete/${token}/`,
+            {
+              password: new_password,
+            }
+          );
+          if (res?.data) {
+            return {
+              success: true,
+              data: res?.data,
+            };
+          }
+        } catch (error) {
+          console.log(error?.response || error);
+          throw new Error(error?.response?.data?.detail ?? error?.message);
+        }
+      },
+
+      logoutUser: (user_data) => {
         set((state) => {
-          return { user_data: res?.data };
+          return { user_data: null };
         });
-
-        return {
-          success: true,
-          data: res?.data,
-        };
-      }
-    } catch (error) {
-      console.log(error?.response?.status);
-      throw new Error("Invalid credentials");
+      },
+    }),
+    {
+      name: "auth",
+      storage: createJSONStorage(() => sessionStorage),
     }
-  },
-
-  registerUser: async (user_data) => {
-    try {
-      // endpoint: /api/auth/register
-      // fields: email, password, first_name, last_name
-      const res = await axios.post(
-        `${process.env.NEXT_PUBLIC_API}auth/register/`,
-        {
-          email: user_data["email"],
-          password: user_data["password"],
-          first_name: user_data["first_name"],
-          last_name: user_data["last_name"],
-        }
-      );
-      if (res?.data) {
-        return {
-          success: true,
-          data: res?.data?.data,
-        };
-      }
-    } catch (error) {
-      console.log(error?.response || error);
-      throw new Error(error?.response?.data?.detail ?? error?.message);
-    }
-  },
-
-  activateAccount: async (token) => {
-    try {
-      // endpoint: /api/auth/account-verification/token
-      const res = await axios.post(
-        `${process.env.NEXT_PUBLIC_API}auth/account-verification/${token}/`
-      );
-      if (res?.data) {
-        return {
-          success: true,
-          data: res?.data,
-        };
-      }
-    } catch (error) {
-      console.log(error?.response || error);
-      throw new Error(error?.response?.data?.detail ?? error?.message);
-    }
-  },
-
-  resendActivationEmail: async (email) => {
-    try {
-      // endpoint: /api/auth/resend-account-verification
-      // fields: email
-      const res = await axios.post(
-        `${process.env.NEXT_PUBLIC_API}auth/resend-account-verification/`,
-        {
-          email: email,
-        }
-      );
-      if (res?.data) {
-        return {
-          success: true,
-          data: res?.data,
-        };
-      }
-    } catch (error) {
-      console.log(error?.response || error);
-      throw new Error(error?.response?.data?.detail ?? error?.message);
-    }
-  },
-
-  requestPasswordReset: async (email) => {
-    try {
-      // endpoint: /api/auth/reset-password
-      // fields: email
-      const res = await axios.post(
-        `${process.env.NEXT_PUBLIC_API}auth/reset-password/`,
-        {
-          email: email,
-        }
-      );
-      console.log(res?.status);
-      if (res?.status === 200) {
-        return {
-          success: true,
-        };
-      }
-    } catch (error) {
-      console.log(error?.response || error);
-      throw new Error(error?.response?.data?.detail ?? error?.message);
-    }
-  },
-
-  completeResetPassword: async (token, new_password) => {
-    try {
-      // endpoint: /api/auth/password-reset/complete/token
-      // fields: password
-      const res = await axios.post(
-        `${process.env.NEXT_PUBLIC_API}auth/password-reset/complete/${token}/`,
-        {
-          password: new_password,
-        }
-      );
-      if (res?.data) {
-        return {
-          success: true,
-          data: res?.data,
-        };
-      }
-    } catch (error) {
-      console.log(error?.response || error);
-      throw new Error(error?.response?.data?.detail ?? error?.message);
-    }
-  },
-
-  logoutUser: (user_data) => {
-    set((state) => {
-      return { user_data: null };
-    });
-  },
-}));
+  )
+);
