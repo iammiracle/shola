@@ -136,7 +136,6 @@ class StoreService:
         # }
 
         url = f"{auth_settings.frontend_url}/welcome?store-created=success"
-        print(url)
         return RedirectResponse(url=url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
 
     def get_store(self, slug: str) -> schemas.MessageStoreResp:
