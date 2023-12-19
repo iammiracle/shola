@@ -50,7 +50,7 @@ const Signup = () => {
     <React.Fragment>
       <section className="py-8 sm:py-10 lg:py-12 bg-white">
         <div className="px-4 mx-auto sm:px-6 lg:px-8 max-w-4xl">
-          <div className="max-w-sm mx-auto">
+          <div className="max-w-md mx-auto">
             <div className="text-center">
               <img
                 className="w-auto h-12 mx-auto"
