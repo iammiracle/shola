@@ -5,7 +5,7 @@ from fastapi.security.oauth2 import OAuth2PasswordRequestForm
 
 # application imports
 from utils.db_utils import hash_password, verify_password
-# from utils.mailer_util import send_mail
+from utils.mailer_util import send_mail
 from utils.token import auth_retrieve_token, auth_settings, auth_token
 from auth import schemas
 from auth.actions import token_action, user_action
@@ -40,17 +40,17 @@ class UserService:
         new_user = self.user_repo.create(user)
         # create new access token
         token = auth_token(new_user.email)
-        print(token)
+        # print(token)
         # mail data inserted in to the  template
-        # mail_data = {
-        #     "first_name": new_user.first_name,
-        #     "url": f"{auth_settings.frontend_url}auth/verification/{token}/",
-        # }
-        # # mail title
-        # mail_title = "Verify your Account"
-        # template_pointer = "user/verification.html"
-        # # send mail
-        # await send_mail([new_user.email], mail_title, mail_data, template_pointer)
+        mail_data = {
+            "first_name": new_user.first_name,
+            "url": f"{auth_settings.frontend_url}/auth/account-verification/{token}/",
+        }
+        # mail title
+        mail_title = "Verify your Account"
+        template_pointer = "user/verification.html"
+        # send mail
+        await send_mail([new_user.email], mail_title, mail_data, template_pointer)
 
         return new_user
 
@@ -127,31 +127,31 @@ class UserService:
         # create Timed Token
         token = auth_token(user.email)
         
-        # # mail data
-        # mail_data = {
-        #     "first_name": user.first_name,
-        #     "url": f"{auth_settings.frontend_url}/auth/verification/{token}/",
-        # }
-        # # mail subject
-        # mail_title = "Reset your Password"
-        # template_pointer = "/user/verification.html"
-        # # send mail
-        # mail_status = await send_mail(
-        #     [user.email], mail_title, mail_data, template_pointer
-        # )
-        # # response based on the success or failure of sending mail
-        # if mail_status:
-        #     return {
-        #         "message": "Reset Mail sent successfully",
-        #         "status": status.HTTP_200_OK,
-        #         "mail_status": mail_status,
-        #     }
-        # else:
-        #     return {
-        #         "message": "Reset Mail was not sent",
-        #         "status": status.HTTP_400_BAD_REQUEST,
-        #         "mail_status": mail_status,
-        #     }
+        # mail data
+        mail_data = {
+            "first_name": user.first_name,
+            "url": f"{auth_settings.frontend_url}/auth/password-reset/{token}/",
+        }
+        # mail subject
+        mail_title = "Reset your Password"
+        template_pointer = "/user/reset-password.html"
+        # send mail
+        mail_status = await send_mail(
+            [user.email], mail_title, mail_data, template_pointer
+        )
+        # response based on the success or failure of sending mail
+        if mail_status:
+            return {
+                "message": "Reset Mail sent successfully",
+                "status": status.HTTP_200_OK,
+                "mail_status": mail_status,
+            }
+        else:
+            return {
+                "message": "Reset Mail was not sent",
+                "status": status.HTTP_400_BAD_REQUEST,
+                "mail_status": mail_status,
+            }
 
     def password_reset_complete(self, token: str, password_data: schemas.PasswordData):
         # extract data from timed token
@@ -206,34 +206,40 @@ class UserService:
             raise HTTPException(
                 detail="User does not exist", status_code=status.HTTP_404_NOT_FOUND
             )
+            
+        if user.is_verified:
+            raise HTTPException(
+                detail="Your account is already verified",
+                status_code=status.HTTP_200_OK,
+            )
         # create timed token
         token = auth_token(user.email)
-        print("token", token)
+
         # mail data for the template
-        # mail_data = {
-        #     "first_name": user.first_name,
-        #     "url": f"{auth_settings.frontend_url}/auth/verification/{token}/",
-        # }
-        # # mail subject
-        # mail_title = "Verify your Account"
-        # template_pointer = "/user/verification.html"
-        # # send email
-        # mail_status = await send_mail(
-        #     [user.email], mail_title, mail_data, template_pointer
-        # )
-        # # if mail sent send this else
-        # if mail_status:
-        #     return {
-        #         "message": "Account Verification Mail sent successfully",
-        #         "status": status.HTTP_200_OK,
-        #         "mail_status": mail_status,
-        #     }
-        # else:
-        #     return {
-        #         "message": "Account Verification Mail was not sent",
-        #         "status": status.HTTP_400_BAD_REQUEST,
-        #         "mail_status": mail_status,
-        #     }
+        mail_data = {
+            "first_name": user.first_name,
+            "url": f"{auth_settings.frontend_url}/auth/account-verification/{token}/",
+        }
+        # mail subject
+        mail_title = "Verify your Account"
+        template_pointer = "/user/verification.html"
+        # send email
+        mail_status = await send_mail(
+            [user.email], mail_title, mail_data, template_pointer
+        )
+        # if mail sent send this else
+        if mail_status:
+            return {
+                "message": "Account Verification Mail sent successfully",
+                "status": status.HTTP_200_OK,
+                "mail_status": mail_status,
+            }
+        else:
+            return {
+                "message": "Account Verification Mail was not sent",
+                "status": status.HTTP_400_BAD_REQUEST,
+                "mail_status": mail_status,
+            }
 
     def account_verification_complete(self, token: str):
         # validate token

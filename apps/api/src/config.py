@@ -36,27 +36,26 @@ class AuthSettings(AbstractSettings):
     frontend_url: str = os.getenv('FRONTEND_URL')
 
 
-# class MailSettings(AbstractSettings):
-#     """Mail Settings
+class MailSettings(AbstractSettings):
+    """Mail Settings
 
-#     Args:
-#         AbstractSettings (_type_): inherits Core settings.
-#     """
+    Args:
+        AbstractSettings (_type_): inherits Core settings.
+    """
 
-#     mail_username: str
-#     mail_password: str
-#     mail_from: EmailStr
-#     mail_port: int
-#     mail_server: str
-#     mail_from_name: str
+    mail_username: str = os.getenv('MAIL_USERNAME')
+    mail_password: str = os.getenv('MAIL_PASSWORD')
+    mail_from: EmailStr
+    mail_port: int = os.getenv('MAIL_PORT')
+    mail_server: str = os.getenv('MAIL_SERVER')
+    mail_from_name: str = os.getenv('MAIL_FROM_NAME')
 
 
-# class TestSettings(AbstractSettings):
-#     should_test: Optional[bool]
+class TestSettings(AbstractSettings):
+    should_test: Optional[bool]
 
 
 db_settings = DBSettings()
-# print(db_settings)
 auth_settings = AuthSettings()
-# mail_settings = MailSettings()
+mail_settings = MailSettings()
 # test_status = TestSettings()

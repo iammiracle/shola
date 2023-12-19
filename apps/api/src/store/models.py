@@ -7,7 +7,7 @@ import enum
 from utils.model_utils import AbstractModel
 from auth.models import User
 
-class StoreChoice(enum.Enum):
+class StoreType(enum.Enum):
     SHOPIFY = "shopify"
     WORDPRESS = "wordpress"
     MANGENTO = "magento"
@@ -16,21 +16,22 @@ class Store(AbstractModel):
     __tablename__ = "store"
     
     name = Column(String, nullable=False)
-    choice = Column(Enum(StoreChoice))
+    
+    type = Column(Enum(StoreType))
     url = Column(String)
-    connected_store_id = Column(String)
+    store_id = Column(String)
+    access_token = Column(String)
+    
     slug = Column(String, nullable=False)
+    revoke_link = Column(Boolean, server_default=text("false"))
+    
     created_by = Column(
         Integer, ForeignKey("users.id", ondelete="SET NULL"), nullable=True
     )
-    revoke_link = Column(Boolean, server_default=text("false"))
     creator = relationship("User")
     store_member = relationship(
         "StoreMember", back_populates="store", cascade="all, delete-orphan"
     )
-    access_token = Column(String)
-
-    
     
 # Store Member Table.
 class StoreMember(AbstractModel):
