@@ -5,6 +5,7 @@ from fastapi.encoders import jsonable_encoder
 # application imports
 from config import auth_settings
 from utils.schema import RoleOptions
+from fastapi.responses import RedirectResponse
 from utils.slugger import slug_gen
 from utils.token import gen_token, retrieve_token
 from auth.actions import user_action
@@ -89,11 +90,13 @@ class StoreService:
             store_check = self.store_action.check_store(store_create.name)
             
         if store_check:
-            return {
-                "message": "Store exist",
-                "redirect_uri": f"{auth_settings.frontend_url}/welcome?store-created=fail",
-                "status": status.HTTP_409_CONFLICT,
-            }
+            url = f"{auth_settings.frontend_url}/welcome?store-created=fail"
+            return RedirectResponse(url=url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
+            # return {
+            #     "message": "Store exist",
+            #     "redirect_uri": f"{auth_settings.frontend_url}/welcome?store-created=fail",
+            #     "status": status.HTTP_409_CONFLICT,
+            # }
             # raise HTTPException(
             #     detail="Store exist", status_code=status.HTTP_409_CONFLICT
             # )
@@ -106,7 +109,7 @@ class StoreService:
         store_dict["slug"] = slug_gen()[:14]
         store_dict["created_by"] = user_id
         
-        print("store_dict", store_dict)
+        # print("store_dict", store_dict)
 
         # create store
         store = self.store_action.create_store(store_dict)
@@ -126,13 +129,14 @@ class StoreService:
         #     "data": store,
         #     "status": status.HTTP_201_CREATED,
         # }
-        resp =  {
-            "message": "Store Created Successfully",
-            "redirect_uri": f"{auth_settings.frontend_url}/welcome?store-created=success",
-            "status": status.HTTP_201_CREATED,
-        }
+        # resp =  {
+        #     "message": "Store Created Successfully",
+        #     "redirect_uri": f"{auth_settings.frontend_url}/welcome?store-created=success",
+        #     "status": status.HTTP_201_CREATED,
+        # }
 
-        return resp
+        url = f"{auth_settings.frontend_url}/welcome?store-created=success"
+        return RedirectResponse(url=url, status_code=status.HTTP_200_OK)
 
     def get_store(self, slug: str) -> schemas.MessageStoreResp:
         # chek for store
