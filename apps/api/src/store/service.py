@@ -47,6 +47,8 @@ class StoreService:
         store_dict = store_create.dict()
         store_dict["slug"] = slug_gen()[:14]
         store_dict["created_by"] = user_id
+        
+        print("store_dict", store_dict)
 
         # create store
         store = self.store_action.create_store(store_dict)
@@ -56,6 +58,8 @@ class StoreService:
             "member_id": user_id,
             "role": RoleOptions.admin.value,
         }
+        
+        print(sto)
         # create store member
         self.store_member_action.create_store_member(store_member_dict)
         # store orm member
