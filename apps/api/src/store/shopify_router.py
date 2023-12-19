@@ -101,22 +101,9 @@ def connect_shopify_store_callback(
         'access_token': access_token
     }
     
-    resp = store_service(db).create_store(current_user_id.id, shopify_store_vals)
-    
-    
-    if resp.get('status') in [200, 201]:
-        return {
-            "message": resp.get('message'),
-            "auth_url": f"{auth_settings.frontend_url}/welcome?store-created=success",
-            "status": status.HTTP_201_CREATED,
-        }
-    else:
-        return {
-            "message": resp.get('detail'),
-            "auth_url": f"{auth_settings.frontend_url}/welcome?store-created=fail",
-            "status": status.HTTP_409_CONFLICT,
-        }
-        
+    resp = store_service(db).create_shopify_store(current_user_id.id, shopify_store_vals)        
+
+    return resp
 
 def _shopify_session(shop_url, access_token=None):
     api_version = '2023-01'

@@ -78,6 +78,61 @@ class StoreService:
         }
 
         return resp
+    
+    def create_shopify_store(
+        self, user_id: int, store_create: schemas.StoreCreate
+    ) -> schemas.MessageStoreResp:
+        # check store
+        if isinstance(store_create, dict):
+            store_check = self.store_action.check_store(store_create.get('name'))
+        else:
+            store_check = self.store_action.check_store(store_create.name)
+            
+        if store_check:
+            return {
+                "message": "Store exist",
+                "redirect_uri": f"{auth_settings.frontend_url}/welcome?store-created=fail",
+                "status": status.HTTP_409_CONFLICT,
+            }
+            # raise HTTPException(
+            #     detail="Store exist", status_code=status.HTTP_409_CONFLICT
+            # )
+        # data mapping
+        if isinstance(store_create, dict):
+            store_dict = store_create
+        else:
+            store_dict = store_create.dict()
+            
+        store_dict["slug"] = slug_gen()[:14]
+        store_dict["created_by"] = user_id
+        
+        print("store_dict", store_dict)
+
+        # create store
+        store = self.store_action.create_store(store_dict)
+        # store member data mapping
+        store_member_dict = {
+            "store_id": store.id,
+            "member_id": user_id,
+            "role": RoleOptions.admin.value,
+        }
+        # create store member
+        self.store_member_action.create_store_member(store_member_dict)
+        # store orm member
+        store = self.orm_call(store)
+        
+        # resp = {
+        #     "message": "Store Created Successfully",
+        #     "data": store,
+        #     "status": status.HTTP_201_CREATED,
+        # }
+        resp =  {
+            "message": "Store Created Successfully",
+            "redirect_uri": f"{auth_settings.frontend_url}/welcome?store-created=success",
+            "status": status.HTTP_201_CREATED,
+        }
+
+        return resp
 
     def get_store(self, slug: str) -> schemas.MessageStoreResp:
         # chek for store
