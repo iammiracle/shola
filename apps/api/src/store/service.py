@@ -47,6 +47,8 @@ class StoreService:
         store_dict = store_create.dict()
         store_dict["slug"] = slug_gen()[:14]
         store_dict["created_by"] = user_id
+        
+        print("store_dict", store_dict)
 
         # create store
         store = self.store_action.create_store(store_dict)

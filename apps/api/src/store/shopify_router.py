@@ -6,6 +6,9 @@ from fastapi import APIRouter, Depends, status, Request, HTTPException
 
 # application imports
 from auth.models import User
+import hmac
+import hashlib
+from urllib.parse import urlencode, quote
 from auth.oauth import get_current_user
 from store import schemas
 from dotenv import load_dotenv
@@ -55,19 +58,33 @@ def connect_shopify_store(
         
     return resp
 
+def generate_hmac(params, secret):
+    sorted_params = sorted(params.items())
+    encoded_params = urlencode(sorted_params, quote_via=quote)
+    return hmac.new(
+        secret.encode('utf-8'),
+        encoded_params.encode('utf-8'),
+        hashlib.sha256
+    ).hexdigest()
 
 @shopify_router.get(
     "/callback/",
     status_code=status.HTTP_201_CREATED,
 )
 def connect_shopify_store_callback(
-    shop, request: Request,
-    # current_user: User = Depends(get_current_user),
+    shop, code, hmac, state, timestamp, request: Request,
+    current_user: User = Depends(get_current_user),
     db:Session = Depends(get_db)
 ):        
     params = request.query_params
     
     try:
+        # params = {
+        #     'code': code,
+        #     'shop': shop,
+        #     # Add other parameters Shopify would send
+        # }
+        
         session = _shopify_session(shop)    
         access_token = session.request_token(params)
         
@@ -76,7 +93,7 @@ def connect_shopify_store_callback(
         
         print(shop.name, shop.domain)
         
-        shopify_store_vals ={
+        shopify_store_vals = {
             'name': shop.name,
             'type': 'shopify',
             'store_id': shop.name,
@@ -86,7 +103,8 @@ def connect_shopify_store_callback(
         
         resp = store_service(db).create_store(get_current_user.id, shopify_store_vals)
     
-    except Exception:
+    except Exception as e:
+        print(e)
         return {
             "message": "Something went wrong, ensure you have the correct shop url",
             "status": status.HTTP_500_INTERNAL_SERVER_ERROR,
