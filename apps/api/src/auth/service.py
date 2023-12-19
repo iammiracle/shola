@@ -44,7 +44,8 @@ class UserService:
         # mail data inserted in to the  template
         mail_data = {
             "first_name": new_user.first_name,
-            "url": f"{auth_settings.frontend_url}/auth/account-verification/{token}/",
+            # "url": f"{auth_settings.frontend_url}/auth/account-verification?token={token}/",
+            "url": f"{auth_settings.frontend_url}/auth/login-email?token={token}/",
         }
         # mail title
         mail_title = "Verify your Account"
@@ -130,7 +131,7 @@ class UserService:
         # mail data
         mail_data = {
             "first_name": user.first_name,
-            "url": f"{auth_settings.frontend_url}/auth/password-reset/{token}/",
+            "url": f"{auth_settings.frontend_url}/auth/forgot-password?token={token}/",
         }
         # mail subject
         mail_title = "Reset your Password"
@@ -218,7 +219,7 @@ class UserService:
         # mail data for the template
         mail_data = {
             "first_name": user.first_name,
-            "url": f"{auth_settings.frontend_url}/auth/account-verification/{token}/",
+            "url": f"{auth_settings.frontend_url}/auth/login-email?token={token}/",
         }
         # mail subject
         mail_title = "Verify your Account"
