@@ -26,7 +26,7 @@ export const useStoreStore = create(
 
             return {
               success: true,
-              data: res?.data,
+              data: res?.data?.data,
             };
           }
         } catch (error) {

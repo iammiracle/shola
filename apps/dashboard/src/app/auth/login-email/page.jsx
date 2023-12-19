@@ -33,6 +33,7 @@ const Login = () => {
             router.push("/welcome");
             return;
           }
+          router.push(`/${res?.data}`);
         } else {
           notification({
             message: res?.data ?? "Error logging in. Please try again.",

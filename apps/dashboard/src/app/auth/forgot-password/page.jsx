@@ -58,6 +58,7 @@ const ResetPassword = () => {
             message: "Password reset successfully.",
             status: "success",
           });
+          router.push("/auth/login-email");
         } else {
           notification({
             message: res?.data ?? "Error resetting password. Please try again.",

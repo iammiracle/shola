@@ -31,7 +31,7 @@ export const useAuthStore = create(
 
             return {
               success: true,
-              data: res?.data,
+              data: storeRes?.data[0]?.slug,
             };
           }
         } catch (error) {
