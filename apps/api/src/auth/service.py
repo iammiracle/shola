@@ -135,7 +135,7 @@ class UserService:
         }
         # mail subject
         mail_title = "Reset your Password"
-        template_pointer = "/user/reset-password.html"
+        template_pointer = "/user/verification.html"
         # send mail
         mail_status = await send_mail(
             [user.email], mail_title, mail_data, template_pointer
