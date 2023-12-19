@@ -38,13 +38,21 @@ class StoreService:
         self, user_id: int, store_create: schemas.StoreCreate
     ) -> schemas.MessageStoreResp:
         # check store
-        store_check = self.store_action.check_store(store_create.name)
+        if isinstance(store_create, dict):
+            store_check = self.store_action.check_store(store_create.get('name'))
+        else:
+            store_check = self.store_action.check_store(store_create.name)
+            
         if store_check:
             raise HTTPException(
                 detail="Store exist", status_code=status.HTTP_409_CONFLICT
             )
         # data mapping
-        store_dict = store_create.dict()
+        if isinstance(store_create, dict):
+            store_dict = store_create
+        else:
+            store_dict = store_create.dict()
+            
         store_dict["slug"] = slug_gen()[:14]
         store_dict["created_by"] = user_id
         
@@ -62,6 +70,7 @@ class StoreService:
         self.store_member_action.create_store_member(store_member_dict)
         # store orm member
         store = self.orm_call(store)
+        
         resp = {
             "message": "Store Created Successfully",
             "data": store,
