@@ -1,13 +1,17 @@
 import React, { useState } from "react";
 import notification from "../../components/notification";
 import { useRulesStore } from "@/store/rules.store";
+import { useParams, useRouter } from "next/navigation";
 
 const QuickCreateModal = (props) => {
   const [name, setName] = useState("");
   const [scope, setScope] = useState("SINGLE_PRODUCT");
-  const [threshold, setThreshold] = useState(75);
+  const [threshold, setThreshold] = useState(10);
 
   const createRule = useRulesStore((state) => state.createRule);
+  const { storeid } = useParams();
+
+  const router = useRouter();
 
   const create = (e) => {
     e.preventDefault();
@@ -25,7 +29,7 @@ const QuickCreateModal = (props) => {
           message: "Rule created successfully.",
           status: "success",
         });
-        props.handleQuickCreateModal();
+        router.push(`/${storeid}/rules/${res?.data?.id}`);
       })
       .catch((error) => {
         notification({
