@@ -1,0 +1,343 @@
+/* eslint-disable @next/next/no-img-element */
+"use client";
+import React from "react";
+import Frame from "../../components/frame";
+
+const MoreOnRule = (props) => {
+
+    return (
+        <Frame>
+            <section class="py-12 bg-white">
+                <div class="px-4 mx-auto sm:px-6 lg:px-8 max-w-7xl">
+                    <div class="max-w-6xl mx-auto">    
+                        <div class="grid grid-cols-1 mt-8 lg:grid-cols-5 lg:items-start xl:grid-cols-6 gap-y-10 lg:gap-x-12 xl:gap-x-16">
+                            <div class="lg:sticky lg:order-2 lg:top-6 lg:col-span-2">
+                                <div class="overflow-hidden rounded bg-gray-50">
+                                    <div class="px-4 py-6 sm:p-6 lg:p-8">
+                                        <h3 class="text-xl font-bold text-gray-900">Order details</h3>
+
+                                        <div class="flow-root mt-8">
+                                            <ul class="divide-y divide-gray-200 -my-7">
+                                                <li class="flex items-stretch justify-between space-x-5 py-7">
+                                                    <div class="flex-shrink-0">
+                                                        <img class="object-cover w-16 h-16 rounded-lg" src="https://cdn.rareblocks.xyz/collection/clarity-ecommerce/images/checkout/1/product-1.png" alt="" />
+                                                    </div>
+
+                                                    <div class="flex flex-col justify-between flex-1 ml-5">
+                                                        <div class="flex-1">
+                                                            <p class="text-base font-bold text-gray-900">Apple Watch Series 7</p>
+                                                            <p class="mt-1 text-sm font-medium text-gray-500">Golden</p>
+                                                        </div>
+                                                        <p class="mt-2 text-sm font-bold text-gray-900">$359</p>
+                                                    </div>
+
+                                                    <div class="ml-auto">
+                                                        <button type="button" class="inline-flex p-2 -m-2 text-gray-400 transition-all duration-200 rounded focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 hover:text-gray-900">
+                                                            <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                                            </svg>
+                                                        </button>
+                                                    </div>
+                                                </li>
+
+                                                <li class="flex items-stretch justify-between space-x-5 py-7">
+                                                    <div class="flex-shrink-0">
+                                                        <img class="object-cover w-16 h-16 rounded-lg" src="https://cdn.rareblocks.xyz/collection/clarity-ecommerce/images/checkout/1/product-2.png" alt="" />
+                                                    </div>
+
+                                                    <div class="flex flex-col justify-between flex-1 ml-5">
+                                                        <div class="flex-1">
+                                                            <p class="text-base font-bold text-gray-900">Beylob 90 Speaker</p>
+                                                            <p class="mt-1 text-sm font-medium text-gray-500">Space Gray</p>
+                                                        </div>
+                                                        <p class="mt-2 text-sm font-bold text-gray-900">$49</p>
+                                                    </div>
+
+                                                    <div class="ml-auto">
+                                                        <button type="button" class="inline-flex p-2 -m-2 text-gray-400 transition-all duration-200 rounded focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 hover:text-gray-900">
+                                                            <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                                            </svg>
+                                                        </button>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </div>
+
+                                        <hr class="mt-6 border-gray-200" />
+
+                                        <div class="flow-root mt-5">
+                                            <div class="-my-5 divide-y divide-gray-200">
+                                                <div class="flex items-center justify-between py-5">
+                                                    <p class="text-sm font-medium text-gray-600">Subtotal</p>
+                                                    <p class="text-sm font-medium text-right text-gray-600">$589</p>
+                                                </div>
+
+                                                <div class="flex items-center justify-between py-5">
+                                                    <p class="text-sm font-medium text-gray-600">Tax</p>
+                                                    <p class="text-sm font-medium text-right text-gray-600">$0</p>
+                                                </div>
+
+                                                <div class="flex items-center justify-between py-5">
+                                                    <p class="text-sm font-medium text-gray-600">Shipping</p>
+                                                    <p class="text-sm font-medium text-right text-gray-600">$10</p>
+                                                </div>
+
+                                                <div class="flex items-center justify-between py-5">
+                                                    <p class="text-sm font-bold text-gray-900">Total</p>
+                                                    <p class="text-sm font-bold text-right text-gray-900">$599</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="mt-6">
+                                            <button
+                                                type="button"
+                                                class="inline-flex items-center justify-center w-full px-6 py-4 text-sm font-bold text-white transition-all duration-200 bg-gray-900 border border-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 hover:bg-gray-700"
+                                            >
+                                                Confirm payment
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="border-gray-200 lg:order-1 lg:col-span-3 xl:col-span-4">
+                                <div class="flow-root">
+
+                                    <div class="divide-y divide-gray-200 -my-7">
+                                        <div class="py-7">
+                                            {/* <h2 class="text-base font-bold text-gray-900">Payment</h2> */}
+
+                                            <div class="mt-6 space-y-4">
+                                                <div class="bg-white border-2 border-gray-900 rounded-md">
+                                                    <div class="px-4 py-5 sm:p-6">
+                                                        <div class="flex items-center">
+                                                            <div>
+                                                                <span class="hidden">
+                                                                    <svg class="w-6 h-6 text-gray-300" viewBox="0 0 22 22" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                                                        <circle cx="11" cy="11" r="10.25" stroke-width="1.5" />
+                                                                    </svg>
+                                                                </span>
+
+                                                                <span>
+                                                                    <svg class="w-6 h-6" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                                        <circle cx="11" cy="11" r="11" fill="#18181B" />
+                                                                        <path d="M6.91699 11.5833L9.25033 13.9166L15.0837 8.08331" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                                                    </svg>
+                                                                </span>
+                                                            </div>
+
+                                                            <div class="ml-4">
+                                                                <p class="text-base font-bold text-gray-900">Credit Card</p>
+                                                                <p class="mt-1 text-sm font-medium text-gray-500">Visa, Mastercard, American Amex</p>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="grid grid-cols-2 mt-5 sm:grid-cols-4 gap-x-6 gap-y-5">
+                                                            <div class="col-span-2 sm:col-span-4">
+                                                                <label for="" class="text-sm font-medium text-gray-600"> The Rule Name </label>
+                                                                <div class="mt-2">
+                                                                    <input
+                                                                        type="text"
+                                                                        name=""
+                                                                        id=""
+                                                                        placeholder="XXXX XXXX XXXX XXXX"
+                                                                        class="block w-full px-4 py-3 text-sm font-normal text-gray-900 placeholder-gray-500 bg-white border border-gray-300 rounded-md caret-gray-900 focus:ring-gray-900 focus:border-gray-900"
+                                                                    />
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="col-span-2">
+                                                                <label for="" class="text-sm font-medium text-gray-600"> What shall we Bargain on? </label>
+                                                                <div class="mt-2">
+                                                                    <input
+                                                                        type="text"
+                                                                        name=""
+                                                                        id=""
+                                                                        placeholder="ex: John Doe"
+                                                                        class="block w-full px-4 py-3 text-sm font-normal text-gray-900 placeholder-gray-500 bg-white border border-gray-300 rounded-md caret-gray-900 focus:ring-gray-900 focus:border-gray-900"
+                                                                    />
+                                                                </div>
+                                                            </div>
+
+                                                            <div>
+                                                                <label for="" class="text-sm font-medium text-gray-600"> Expiry date </label>
+                                                                <div class="mt-2">
+                                                                    <input type="text" name="" id="" placeholder="MM/YYYY" class="block w-full px-4 py-3 text-sm font-normal text-gray-900 placeholder-gray-500 bg-white border border-gray-300 rounded-md caret-gray-900 focus:ring-gray-900 focus:border-gray-900" />
+                                                                </div>
+                                                            </div>
+
+                                                            <div>
+                                                                <label for="" class="text-sm font-medium text-gray-600"> CSV </label>
+                                                                <div class="mt-2">
+                                                                    <input type="text" name="" id="" placeholder="XXX" class="block w-full px-4 py-3 text-sm font-normal text-gray-900 placeholder-gray-500 bg-white border border-gray-300 rounded-md caret-gray-900 focus:ring-gray-900 focus:border-gray-900" />
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="py-7">
+                                            {/* <h2 class="text-base font-bold text-gray-900">Payment</h2> */}
+
+                                            <div class="mt-1 space-y-4">
+                                                <div class="bg-white border-2 border-gray-900 rounded-md">
+                                                    <div class="px-4 py-5 sm:p-6">
+                                                        <div class="flex items-center">
+                                                            <div>
+                                                                <span class="hidden">
+                                                                    <svg class="w-6 h-6 text-gray-300" viewBox="0 0 22 22" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                                                        <circle cx="11" cy="11" r="10.25" stroke-width="1.5" />
+                                                                    </svg>
+                                                                </span>
+
+                                                                <span>
+                                                                    <svg class="w-6 h-6" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                                        <circle cx="11" cy="11" r="11" fill="#18181B" />
+                                                                        <path d="M6.91699 11.5833L9.25033 13.9166L15.0837 8.08331" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                                                    </svg>
+                                                                </span>
+                                                            </div>
+
+                                                            <div class="ml-4">
+                                                                <p class="text-base font-bold text-gray-900">Objectives</p>
+                                                                <p class="mt-1 text-sm font-medium text-gray-500">Visa, Mastercard, American Amex</p>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="grid grid-cols-2 mt-5 sm:grid-cols-4 gap-x-6 gap-y-5">
+                                                            <div class="col-span-2 sm:col-span-4">
+                                                                <label for="" class="text-sm font-medium text-gray-600"> What is your Discount Threshold?</label>
+                                                                <div class="mt-2">
+                                                                    <input
+                                                                        type="text"
+                                                                        name=""
+                                                                        id=""
+                                                                        placeholder="XXXX XXXX XXXX XXXX"
+                                                                        class="block w-full px-4 py-3 text-sm font-normal text-gray-900 placeholder-gray-500 bg-white border border-gray-300 rounded-md caret-gray-900 focus:ring-gray-900 focus:border-gray-900"
+                                                                    />
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="col-span-2">
+                                                                <label for="" class="text-sm font-medium text-gray-600"> What is your Primary Objective? </label>
+                                                                <div class="mt-2">
+                                                                    <input
+                                                                        type="text"
+                                                                        name=""
+                                                                        id=""
+                                                                        placeholder="ex: John Doe"
+                                                                        class="block w-full px-4 py-3 text-sm font-normal text-gray-900 placeholder-gray-500 bg-white border border-gray-300 rounded-md caret-gray-900 focus:ring-gray-900 focus:border-gray-900"
+                                                                    />
+                                                                </div>
+                                                            </div>
+
+                                                            <div>
+                                                                <label for="" class="text-sm font-medium text-gray-600"> Expiry date </label>
+                                                                <div class="mt-2">
+                                                                    <input type="text" name="" id="" placeholder="MM/YYYY" class="block w-full px-4 py-3 text-sm font-normal text-gray-900 placeholder-gray-500 bg-white border border-gray-300 rounded-md caret-gray-900 focus:ring-gray-900 focus:border-gray-900" />
+                                                                </div>
+                                                            </div>
+
+                                                            <div>
+                                                                <label for="" class="text-sm font-medium text-gray-600"> CSV </label>
+                                                                <div class="mt-2">
+                                                                    <input type="text" name="" id="" placeholder="XXX" class="block w-full px-4 py-3 text-sm font-normal text-gray-900 placeholder-gray-500 bg-white border border-gray-300 rounded-md caret-gray-900 focus:ring-gray-900 focus:border-gray-900" />
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="py-7">
+                                            {/* <h2 class="text-base font-bold text-gray-900">Payment</h2> */}
+
+                                            <div class="mt-1 space-y-4">
+                                                <div class="bg-white border-2 border-gray-900 rounded-md">
+                                                    <div class="px-4 py-5 sm:p-6">
+                                                        <div class="flex items-center">
+                                                            <div>
+                                                                <span class="hidden">
+                                                                    <svg class="w-6 h-6 text-gray-300" viewBox="0 0 22 22" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                                                        <circle cx="11" cy="11" r="10.25" stroke-width="1.5" />
+                                                                    </svg>
+                                                                </span>
+
+                                                                <span>
+                                                                    <svg class="w-6 h-6" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                                        <circle cx="11" cy="11" r="11" fill="#18181B" />
+                                                                        <path d="M6.91699 11.5833L9.25033 13.9166L15.0837 8.08331" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                                                    </svg>
+                                                                </span>
+                                                            </div>
+
+                                                            <div class="ml-4">
+                                                                <p class="text-base font-bold text-gray-900">Credit Cards</p>
+                                                                <p class="mt-1 text-sm font-medium text-gray-500">Visa, Mastercard, American Amex</p>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="grid grid-cols-2 mt-5 sm:grid-cols-4 gap-x-6 gap-y-5">
+                                                            <div class="col-span-2 sm:col-span-4">
+                                                                <label for="" class="text-sm font-medium text-gray-600"> The Rule Name </label>
+                                                                <div class="mt-2">
+                                                                    <input
+                                                                        type="text"
+                                                                        name=""
+                                                                        id=""
+                                                                        placeholder="XXXX XXXX XXXX XXXX"
+                                                                        class="block w-full px-4 py-3 text-sm font-normal text-gray-900 placeholder-gray-500 bg-white border border-gray-300 rounded-md caret-gray-900 focus:ring-gray-900 focus:border-gray-900"
+                                                                    />
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="col-span-2">
+                                                                <label for="" class="text-sm font-medium text-gray-600"> Name on the card </label>
+                                                                <div class="mt-2">
+                                                                    <input
+                                                                        type="text"
+                                                                        name=""
+                                                                        id=""
+                                                                        placeholder="ex: John Doe"
+                                                                        class="block w-full px-4 py-3 text-sm font-normal text-gray-900 placeholder-gray-500 bg-white border border-gray-300 rounded-md caret-gray-900 focus:ring-gray-900 focus:border-gray-900"
+                                                                    />
+                                                                </div>
+                                                            </div>
+
+                                                            <div>
+                                                                <label for="" class="text-sm font-medium text-gray-600"> Expiry date </label>
+                                                                <div class="mt-2">
+                                                                    <input type="text" name="" id="" placeholder="MM/YYYY" class="block w-full px-4 py-3 text-sm font-normal text-gray-900 placeholder-gray-500 bg-white border border-gray-300 rounded-md caret-gray-900 focus:ring-gray-900 focus:border-gray-900" />
+                                                                </div>
+                                                            </div>
+
+                                                            <div>
+                                                                <label for="" class="text-sm font-medium text-gray-600"> CSV </label>
+                                                                <div class="mt-2">
+                                                                    <input type="text" name="" id="" placeholder="XXX" class="block w-full px-4 py-3 text-sm font-normal text-gray-900 placeholder-gray-500 bg-white border border-gray-300 rounded-md caret-gray-900 focus:ring-gray-900 focus:border-gray-900" />
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </Frame>
+    );
+};
+
+export default MoreOnRule;
