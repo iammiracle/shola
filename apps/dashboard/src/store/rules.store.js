@@ -103,6 +103,11 @@ export const useRulesStore = create(
           throw new Error("Error getting store rule");
         }
       },
+      resetRules: () => {
+        set((state) => {
+          return { storeRules: [] };
+        });
+      },
     }),
     {
       name: "rules",

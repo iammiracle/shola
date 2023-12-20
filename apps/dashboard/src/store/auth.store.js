@@ -155,7 +155,7 @@ export const useAuthStore = create(
         }
       },
 
-      logoutUser: (user_data) => {
+      resetAuth: () => {
         set((state) => {
           return { user_data: null };
         });

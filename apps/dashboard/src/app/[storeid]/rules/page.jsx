@@ -108,7 +108,12 @@ const Rules = (props) => {
       </section>
 
       {showQuickCreateModal && (
-        <QuickCreateModal handleQuickCreateModal={handleQuickCreateModal} />
+        <QuickCreateModal
+          handleQuickCreateModal={() => {
+            fetchRules();
+            handleQuickCreateModal();
+          }}
+        />
       )}
     </Frame>
   );

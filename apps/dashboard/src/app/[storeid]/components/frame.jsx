@@ -3,11 +3,19 @@ import Image from "next/image";
 import React, { useState } from "react";
 import { useParams, usePathname } from "next/navigation";
 import Link from "next/link";
+import { useAuthStore } from "@/store/auth.store";
+import DropDown from "./dropdown";
 
 const Frame = (props) => {
   const { storeid } = useParams();
 
   const pathname = usePathname();
+
+  const user_data = useAuthStore((state) => state.user_data);
+
+  console.log(user_data);
+
+  const [showDropdown, setShowDropdown] = useState(false);
 
   return (
     <React.Fragment>
@@ -73,6 +81,7 @@ const Frame = (props) => {
 
                 <button
                   type="button"
+                  onClick={() => setShowDropdown(!showDropdown)}
                   className="flex items-center max-w-xs rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-600"
                 >
                   <img
@@ -81,8 +90,8 @@ const Frame = (props) => {
                     alt=""
                   />
                   <span className="hidden ml-2 text-sm font-medium text-gray-900 md:block">
-                    {" "}
-                    Jacob Jones{" "}
+                    {user_data?.data?.data?.first_name ?? ""}{" "}
+                    {user_data?.data?.data?.last_name ?? ""}
                   </span>
                   <svg
                     className="w-4 h-4 ml-3 text-gray-500"
@@ -297,6 +306,8 @@ const Frame = (props) => {
           </div>
         </div>
       </div>
+
+      {showDropdown && <DropDown closeModal={() => setShowDropdown(false)} />}
     </React.Fragment>
   );
 };

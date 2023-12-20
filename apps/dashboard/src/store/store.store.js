@@ -66,6 +66,12 @@ export const useStoreStore = create(
           throw new Error("Error getting store details");
         }
       },
+
+      resetStore: () => {
+        set((state) => {
+          return { storeDetails: null };
+        });
+      },
     }),
     {
       name: "store",
