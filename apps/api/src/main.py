@@ -14,6 +14,7 @@ from store.router import store_router
 from store.shopify_router import shopify_router
 # from bargain.router import bargain_router
 from rule.router import bargain_rule_router
+from session.router import session_router
 # from src.organization.org_router import org_router
 
 Base.metadata.create_all(bind=engine)
@@ -40,7 +41,7 @@ app.add_middleware(
 app.include_router(user_router)
 app.include_router(store_router)
 app.include_router(shopify_router)
-# app.include_router(bargain_router)
+app.include_router(session_router)
 app.include_router(bargain_rule_router)
 
 

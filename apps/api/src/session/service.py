@@ -1,0 +1,140 @@
+# Fastapi imports
+from fastapi import HTTPException, status
+from fastapi.encoders import jsonable_encoder
+
+# application imports
+from config import auth_settings
+from utils.slugger import slug_gen
+from utils.schema import RoleOptions
+from utils.token import gen_token, retrieve_token
+from auth.actions import user_action
+from session import schemas
+from store.models import Store, StoreMember
+from session.models import BargainSession
+from session.actions import session_action
+from store.actions import store_action, store_member_action
+
+
+class SessionService:
+    def __init__(self,db):
+        # intializing repository
+        self.db = db
+        self.session_action = session_action(self.db)
+        self.store_action = store_action(self.db)
+        
+    def orm_call(self, session: BargainSession):
+        _session = session.__dict__
+        # _session["creator"] = session.creator
+        _session["store"] = session.store
+        return _session
+
+    def create_session(
+        self, store_slug: str, user_id: int, session_create: schemas.SessionCreate
+    ) -> schemas.MessageSessionResp:
+        # check store
+        store_check = self.store_action.get_store(store_slug)
+        if not store_check:
+            raise HTTPException(
+                detail="Store does not exist", status_code=status.HTTP_409_CONFLICT
+            )
+        # data mapping
+
+        session_dict = session_create.model_dump()
+        session_dict["slug"] = slug_gen()[:14]
+        session_dict["truce"] = 0
+        session_dict["store_id"] = store_check.id
+
+        # create store
+        session = self.session_action.create_session(session_dict)
+        
+        resp = {
+            "message": "Session Created Successfully",
+            "data": session,
+            "status": status.HTTP_201_CREATED,
+        }
+
+        return resp
+    
+    def update_session(
+        self, slug: str, session_id: int, update_session: schemas.SessionUpdate
+    ) -> schemas.MessageSessionResp:
+        # check store
+        store = self.store_action.get_store(slug)
+        if not store:
+            raise HTTPException(
+                detail="Store does not exists",
+                status_code=status.HTTP_404_NOT_FOUND,
+            )
+            
+        session = self.session_action.get_session(session_id, store.id)
+        if not session:
+            raise HTTPException(
+                detail="Session does not exists",
+                status_code=status.HTTP_404_NOT_FOUND,
+            )
+            
+        # update session
+        session_update_ = update_session.dict(exclude_unset=True)
+        # update store
+        for key, value in session_update_.items():
+            setattr(session, key, value)
+
+        session = self.session_action.update_session(session)
+        # orm call
+        _session = self.orm_call(session)
+        resp = {
+            "message": "Session Updated Successfully",
+            "data": _session,
+            "status": status.HTTP_200_OK,
+        }
+        return resp
+    
+    def get_sessions(self, user_id: int, store_slug: str) -> schemas.MessageListSessionResp:
+        
+        store_check = self.store_action.get_store(store_slug)
+        if not store_check:
+            raise HTTPException(
+                detail="Store does not exist", status_code=status.HTTP_409_CONFLICT
+            )
+            
+        # all stores a user belongs too
+        store_sessions, _ = self.session_action.store_session_count_data(user_id, store_check.id)
+        
+        # ORM call
+        sessions = []
+        for store_session in store_sessions:
+            sessions.append(self.orm_call(store_session))
+
+        resp = {
+            "message": "Store Sessions Retrieved Successfully",
+            "data": sessions,
+            "status": status.HTTP_200_OK,
+        }
+        return resp
+    
+    def get_session(self, slug: str, session_id: int) -> schemas.MessageSessionResp:
+        # chek for store
+        store = self.store_action.get_store(slug)
+        if not store:
+            raise HTTPException(
+                detail="Store does not exists",
+                status_code=status.HTTP_404_NOT_FOUND,
+            )
+            
+        session = self.session_action.get_session(session_id, store.id)
+        if not session:
+            raise HTTPException(
+                detail="Session does not exists",
+                status_code=status.HTTP_404_NOT_FOUND,
+            )
+
+        # orm call
+        _session = self.orm_call(session)
+        resp = {
+            "message": "Session Returned",
+            "data": _session,
+            "status": status.HTTP_200_OK,
+        }
+        return resp
+    
+session_service = SessionService

@@ -37,12 +37,12 @@ class BargainRuleService:
                 detail="Store does not exist", status_code=status.HTTP_409_CONFLICT
             )
         # data mapping
-        store_dict = rule_create.model_dump()
-        store_dict["created_by"] = user_id
-        store_dict["store_id"] = store_check.id
+        rule_dict = rule_create.model_dump()
+        rule_dict["created_by"] = user_id
+        rule_dict["store_id"] = store_check.id
 
         # create store
-        rule = self.bargain_rule_action.create_bargain_rule(store_dict)
+        rule = self.bargain_rule_action.create_bargain_rule(rule_dict)
         
         resp = {
             "message": "Rule Created Successfully",
@@ -70,7 +70,6 @@ class BargainRuleService:
                 status_code=status.HTTP_404_NOT_FOUND,
             )
             
-        print(store.id, rule.id)
         # update rule
         rule_update_ = update_rule.dict(exclude_unset=True)
         # update store
@@ -88,21 +87,14 @@ class BargainRuleService:
         return resp
     
     def get_store_rules(self, user_id: int, store_slug: str) -> schemas.MessageListBargainRuleResp:
-        
         store_check = self.store_action.get_store(store_slug)
         if not store_check:
             raise HTTPException(
                 detail="Store does not exist", status_code=status.HTTP_409_CONFLICT
             )
             
-        # all stores a user belongs too
+        # all rules that belong to a store
         store_rules, _ = self.bargain_rule_action.store_rule_count_data(user_id, store_check.id)
-        # if not ORg raise HTTPException
-        # if not store_rules:
-        #     raise HTTPException(
-        #         detail="Store does not have rules",
-        #         status_code=status.HTTP_404_NOT_FOUND,
-        #     )
 
         # ORM call
         rules = []
