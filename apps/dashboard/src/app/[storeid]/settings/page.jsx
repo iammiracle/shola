@@ -6,6 +6,7 @@ import Frame from "../components/frame";
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { useStoreStore } from "@/store/store.store";
+import { useAuthStore } from "@/store/auth.store";
 
 const Settings = (props) => {
   const params = useSearchParams();
@@ -14,6 +15,8 @@ const Settings = (props) => {
   const storeDetails = useStoreStore((state) => state.storeDetails);
   const { storeid } = useParams();
   const router = useRouter();
+
+  const user_data = useAuthStore((state) => state.user_data);
 
   useEffect(() => {
     if (storeDetails && storeid) {
@@ -135,7 +138,7 @@ const Settings = (props) => {
 
                   <div className="sm:grid sm:grid-cols-3 sm:gap-5 sm:items-start">
                     <label
-                      htmlFor=""
+                      htmlFor="first_name"
                       className="block text-sm font-bold text-gray-900 sm:mt-px sm:pt-2"
                     >
                       First & Last Name
@@ -145,10 +148,9 @@ const Settings = (props) => {
                         <div>
                           <input
                             type="text"
-                            name=""
-                            id=""
-                            placeholder=""
-                            value="Martin"
+                            name="first_name"
+                            id="first_name"
+                            value={user_data?.data?.data?.first_name}
                             className="border block w-full px-4 py-3 placeholder-gray-500 border-gray-300 rounded-lg focus:ring-indigo-600 focus:border-indigo-600 sm:text-sm caret-indigo-600"
                           />
                         </div>
@@ -156,10 +158,9 @@ const Settings = (props) => {
                         <div>
                           <input
                             type="text"
-                            name=""
-                            id=""
-                            placeholder=""
-                            value="Janiter"
+                            name="last_name"
+                            id="last_name"
+                            value={user_data?.data?.data?.last_name}
                             className="border block w-full px-4 py-3 placeholder-gray-500 border-gray-300 rounded-lg focus:ring-indigo-600 focus:border-indigo-600 sm:text-sm caret-indigo-600"
                           />
                         </div>
@@ -169,7 +170,7 @@ const Settings = (props) => {
 
                   <div className="sm:grid sm:grid-cols-3 sm:gap-5 sm:items-start">
                     <label
-                      htmlFor=""
+                      htmlFor="email"
                       className="block text-sm font-bold text-gray-900 sm:mt-px sm:pt-2"
                     >
                       Email Address
@@ -177,10 +178,9 @@ const Settings = (props) => {
                     <div className="mt-2 sm:mt-0 sm:col-span-2">
                       <input
                         type="email"
-                        name=""
-                        id=""
-                        placeholder=""
-                        value="jane@example.com"
+                        name="email"
+                        id="email"
+                        value={user_data?.data?.data?.email}
                         className="border block w-full px-4 py-3 placeholder-gray-500 border-gray-300 rounded-lg focus:ring-indigo-600 focus:border-indigo-600 sm:text-sm caret-indigo-600"
                       />
                     </div>
@@ -188,7 +188,7 @@ const Settings = (props) => {
 
                   <div className="sm:grid sm:grid-cols-3 sm:gap-5 sm:items-start">
                     <label
-                      htmlFor=""
+                      htmlFor="website"
                       className="block text-sm font-bold text-gray-900 sm:mt-px sm:pt-2"
                     >
                       Website
@@ -201,9 +201,8 @@ const Settings = (props) => {
 
                         <input
                           type="url"
-                          name=""
-                          id=""
-                          placeholder=""
+                          name="website"
+                          id="website"
                           value="postcrafts.co"
                           className="border flex-1 block w-full min-w-0 px-4 py-3 placeholder-gray-500 border-gray-300 rounded-none rounded-r-lg focus:ring-indigo-600 focus:border-indigo-600 sm:text-sm caret-indigo-600"
                         />
@@ -224,7 +223,52 @@ const Settings = (props) => {
             </>
           )}
           {activeTab === "password" && <div></div>}
-          {activeTab === "store" && <div></div>}
+          {activeTab === "store" && (
+            <>
+              <div className="mt-6">
+                <p className="text-base font-bold text-gray-900">Store</p>
+                <p className="mt-1 text-sm font-medium text-gray-500">
+                  Lorem ipsum dolor sit amet, consectetur adipis.
+                </p>
+              </div>
+              <form action="#" method="POST" className="max-w-3xl mt-12">
+                <div className="space-y-8">
+                  <div className="sm:grid sm:grid-cols-3 sm:gap-5 sm:items-start">
+                    <label
+                      htmlFor="website"
+                      className="block text-sm font-bold text-gray-900 sm:mt-px sm:pt-2"
+                    >
+                      Website
+                    </label>
+                    <div className="mt-2 sm:mt-0 sm:col-span-2">
+                      <div className="relative flex">
+                        <div className="inline-flex items-center px-3 text-gray-900 border border-r-0 border-gray-300 rounded-l-lg bg-gray-50 sm:text-sm">
+                          https://
+                        </div>
+
+                        <input
+                          type="url"
+                          name="website"
+                          id="website"
+                          value="postcrafts.co"
+                          className="border flex-1 block w-full min-w-0 px-4 py-3 placeholder-gray-500 border-gray-300 rounded-none rounded-r-lg focus:ring-indigo-600 focus:border-indigo-600 sm:text-sm caret-indigo-600"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-6 sm:mt-12">
+                  <button
+                    type="submit"
+                    className="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold leading-5 text-white transition-all duration-200 bg-indigo-600 border border-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-600 hover:bg-indigo-500"
+                  >
+                    Update
+                  </button>
+                </div>
+              </form>
+            </>
+          )}
           {activeTab === "team" && <div></div>}
           {activeTab === "plan" && <div></div>}
         </div>
