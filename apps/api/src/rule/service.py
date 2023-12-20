@@ -1,0 +1,84 @@
+# Fastapi imports
+from fastapi import HTTPException, status
+from fastapi.encoders import jsonable_encoder
+
+# application imports
+from config import auth_settings
+from utils.schema import RoleOptions
+from utils.token import gen_token, retrieve_token
+from auth.actions import user_action
+from rule import schemas
+from store.models import Store, StoreMember
+from rule.models import BargainRule
+from rule.actions import bargain_rule_action
+from store.actions import store_action, store_member_action
+
+
+class BargainRuleService:
+    def __init__(self,db):
+        # intializing repository
+        self.db = db
+        self.bargain_rule_action = bargain_rule_action(self.db)
+        self.store_action = store_action(self.db)
+        
+    def orm_call(self, rule: BargainRule):
+        rule_ = rule.__dict__
+        rule_["creator"] = rule.creator
+        rule_["store"] = rule.store
+        return rule_
+
+    def create_rule(
+        self, store_slug: str, user_id: int, rule_create: schemas.BargainRuleCreate
+    ) -> schemas.MessageBargainRuleResp:
+        # check store
+        store_check = self.store_action.get_store(store_slug)
+        if not store_check:
+            raise HTTPException(
+                detail="Store does not exist", status_code=status.HTTP_409_CONFLICT
+            )
+        # data mapping
+        store_dict = rule_create.model_dump()
+        store_dict["created_by"] = user_id
+        store_dict["store_id"] = store_check.id
+
+        # create store
+        rule = self.bargain_rule_action.create_bargain_rule(store_dict)
+        
+        resp = {
+            "message": "Rule Created Successfully",
+            "data": rule,
+            "status": status.HTTP_201_CREATED,
+        }
+
+        return resp
+    
+    def get_store_rules(self, user_id: int, store_slug: str) -> schemas.MessageListBargainRuleResp:
+        
+        store_check = self.store_action.get_store(store_slug)
+        if not store_check:
+            raise HTTPException(
+                detail="Store does not exist", status_code=status.HTTP_409_CONFLICT
+            )
+            
+        # all stores a user belongs too
+        store_rules, _ = self.bargain_rule_action.store_rule_count_data(user_id, store_check.id)
+        # if not ORg raise HTTPException
+        if not store_rules:
+            raise HTTPException(
+                detail="Store does not have rules",
+                status_code=status.HTTP_404_NOT_FOUND,
+            )
+
+        # ORM call
+        rules = []
+        for store_rule in store_rules:
+            rules.append(self.orm_call(store_rule))
+
+        resp = {
+            "message": "Store Rules Retrieved Successfully",
+            "data": rules,
+            "status": status.HTTP_200_OK,
+        }
+        return resp
+    
+bargain_rule_service = BargainRuleService
