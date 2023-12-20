@@ -1,14 +1,36 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
-import React from "react";
+import React, { useEffect } from "react";
 import Frame from "./components/frame";
 import withAuth from "../utils/withAuth";
 import { useAuthStore } from "@/store/auth.store";
+import { useStoreStore } from "@/store/store.store";
+import { useParams, useRouter } from "next/navigation";
 
 const Home = (props) => {
   const user_data = useAuthStore((state) => state.user_data);
+  const storeDetails = useStoreStore((state) => state.storeDetails);
 
-  console.log("hey man", user_data);
+  const { storeid } = useParams();
+
+  const router = useRouter();
+
+  useEffect(() => {
+    if (storeDetails && storeid) {
+      // compare storeid with storeDetails[0].slug. if not equal, we redirect to /storeDetails[0].slug
+      if (storeid !== storeDetails[0].slug) {
+        router.replace(`/${storeDetails[0].slug}`);
+      }
+    }
+  }, [storeid, storeDetails]);
+
+  const [isReady, setIsReady] = React.useState(false);
+
+  useEffect(() => {
+    setIsReady(true);
+  }, []);
+
+  if (!isReady) return null;
 
   return (
     <Frame>

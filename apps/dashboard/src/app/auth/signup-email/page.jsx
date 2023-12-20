@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 import Link from "next/link";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useAuthStore } from "@/store/auth.store";
 import notification from "@/app/[storeid]/components/notification";
 
@@ -45,6 +45,14 @@ const Signup = () => {
         });
       });
   };
+
+  const [isReady, setIsReady] = React.useState(false);
+
+  useEffect(() => {
+    setIsReady(true);
+  }, []);
+
+  if (!isReady) return null;
 
   return (
     <React.Fragment>

@@ -83,6 +83,14 @@ const Login = () => {
     }
   }, [token]);
 
+  const [isReady, setIsReady] = React.useState(false);
+
+  useEffect(() => {
+    setIsReady(true);
+  }, []);
+
+  if (!isReady) return null;
+
   return (
     <React.Fragment>
       <section className="py-8 sm:py-10 lg:py-12 bg-white">

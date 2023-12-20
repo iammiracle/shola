@@ -1,14 +1,29 @@
 "use client";
 import Image from "next/image";
-import React from "react";
+import React, { useEffect } from "react";
 import Frame from "../components/frame";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
+import { useStoreStore } from "@/store/store.store";
 
 const Settings = (props) => {
   const params = useSearchParams();
   const activeTab = params.get("tab");
+
+  const storeDetails = useStoreStore((state) => state.storeDetails);
+  const { storeid } = useParams();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (storeDetails && storeid) {
+      // compare storeid with storeDetails[0].slug. if not equal, we redirect to /storeDetails[0].slug
+      if (storeid !== storeDetails[0].slug) {
+        router.replace(`/${storeDetails[0].slug}`);
+      }
+    }
+  }, [storeid, storeDetails]);
+
   return (
     <Frame>
       <div className="py-6">
