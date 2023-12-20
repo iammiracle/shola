@@ -34,7 +34,6 @@ class MessageListBargainRuleResp(ResponseModel):
 
 # Bargain Rule Update
 class BargainRuleUpdate(AbstractModel):
-    scope: Optional[str]
-    discount_threshold: Optional[float]
-    
+    name: Optional[str]
+
     

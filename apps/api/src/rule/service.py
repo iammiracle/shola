@@ -52,6 +52,41 @@ class BargainRuleService:
 
         return resp
     
+    def update_rule(
+        self, slug: str, rule_id: int, update_rule: schemas.BargainRuleUpdate
+    ) -> schemas.MessageBargainRuleResp:
+        # check store
+        store = self.store_action.get_store(slug)
+        if not store:
+            raise HTTPException(
+                detail="Store does not exists",
+                status_code=status.HTTP_404_NOT_FOUND,
+            )
+            
+        rule = self.bargain_rule_action.get_bargain_rule(rule_id, store.id)
+        if not rule:
+            raise HTTPException(
+                detail="Rule does not exists",
+                status_code=status.HTTP_404_NOT_FOUND,
+            )
+            
+        print(store.id, rule.id)
+        # update rule
+        rule_update_ = update_rule.dict(exclude_unset=True)
+        # update store
+        for key, value in rule_update_.items():
+            setattr(rule, key, value)
+
+        rule = self.bargain_rule_action.update_bargain_rule(rule)
+        # orm call
+        rule_ = self.orm_call(rule)
+        resp = {
+            "message": "Rule Updated Successfully",
+            "data": rule_,
+            "status": status.HTTP_200_OK,
+        }
+        return resp
+    
     def get_store_rules(self, user_id: int, store_slug: str) -> schemas.MessageListBargainRuleResp:
         
         store_check = self.store_action.get_store(store_slug)
@@ -77,6 +112,31 @@ class BargainRuleService:
         resp = {
             "message": "Store Rules Retrieved Successfully",
             "data": rules,
+            "status": status.HTTP_200_OK,
+        }
+        return resp
+    
+    def get_rule(self, slug: str, rule_id: int) -> schemas.MessageBargainRuleResp:
+        # chek for store
+        store = self.store_action.get_store(slug)
+        if not store:
+            raise HTTPException(
+                detail="Store does not exists",
+                status_code=status.HTTP_404_NOT_FOUND,
+            )
+            
+        rule = self.bargain_rule_action.get_bargain_rule(rule_id, store.id)
+        if not rule:
+            raise HTTPException(
+                detail="Rule does not exists",
+                status_code=status.HTTP_404_NOT_FOUND,
+            )
+
+        # orm call
+        rule_ = self.orm_call(rule)
+        resp = {
+            "message": "Rule Returned",
+            "data": rule_,
             "status": status.HTTP_200_OK,
         }
         return resp

@@ -53,3 +53,43 @@ def get_bargain_rules(
     resp = bargain_rule_service(db).get_store_rules(current_user.id, store_slug)
 
     return resp
+
+@bargain_rule_router.get(
+    "/{rule_id}/",
+    status_code=status.HTTP_200_OK,
+    response_model=schemas.MessageBargainRuleResp,
+)
+def get_rule(
+    store_slug: str,
+    rule_id: int,
+    current_user: User = Depends(access_right.member_of_store),
+    db: Session = Depends(get_db)
+):
+    """Get Store
+
+    Args:
+        store_slug (str): slug
+        current_user (User, optional): _description_. Defaults to Depends(access_right.member_of_store): Logged in Store Member
+
+    Returns:
+        _type_: resp
+    """
+    resp = bargain_rule_service(db).get_rule(store_slug, rule_id)
+
+    return resp
+
+@bargain_rule_router.patch(
+    "/{rule_id}/update/",
+    status_code=status.HTTP_200_OK,
+    response_model=schemas.MessageBargainRuleResp,
+)
+def update_bargain_rule(
+    store_slug: str,
+    rule_id: int,
+    update_rule: schemas.BargainRuleUpdate,
+    current_user: User = Depends(access_right.member_of_store),
+    db: Session = Depends(get_db)
+):
+    resp = bargain_rule_service(db).update_rule(store_slug, rule_id, update_rule)
+
+    return resp

@@ -42,6 +42,11 @@ class BargainRuleAction():
         self.db.refresh(new_rule)
         return new_rule
     
+    def update_bargain_rule(self, rule_update: BargainRule):
+        self.db.commit()
+        self.db.refresh(rule_update)
+        return rule_update
+    
     def store_rule_count_data(self, user_id: int, store_id: int):
         store_rule = self.base_query().filter(BargainRule.store_id == store_id).all()
         
