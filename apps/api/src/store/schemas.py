@@ -31,6 +31,8 @@ class StoreMember(AbstractModel):
 class StoreResponse(StoreCreate):
     id: int
     slug: str
+    type: str
+    url: str
     revoke_link: Optional[bool]
     creator: User
     members: Union[List[StoreMember], None]
