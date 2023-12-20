@@ -21,10 +21,17 @@ const Rules = (props) => {
   console.log(storeRules);
   const getRules = useRulesStore((state) => state.getRules);
 
+  const [hasNoRules, setHasNoRules] = useState(false);
+
   const fetchRules = () => {
     getRules()
       .then((res) => {
         console.log(res);
+        if (res?.data?.length === 0) {
+          setHasNoRules(true);
+        } else {
+          setHasNoRules(false);
+        }
       })
       .catch((error) => {
         console.log(error);
@@ -102,6 +109,13 @@ const Rules = (props) => {
               {storeRules?.map((rule) => (
                 <OneRule key={rule.id} {...rule} />
               ))}
+              {storeRules?.length === 0 && hasNoRules && (
+                <div className="flex items-center justify-center mt-32">
+                  <p className="text-base font-bold text-gray-600">
+                    No rules yet. Click Quick Create to get started.
+                  </p>
+                </div>
+              )}
             </ul>
           </div>
         </div>
