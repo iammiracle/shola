@@ -149,7 +149,7 @@ export default function DropDown({ closeModal }) {
             <span className="block cursor-pointer py-3 text-sm">Rules</span>
           </li>
 
-          <div className="hr-color mt-2 mb-2 h-[1px] min-h-[1px] w-full"></div>
+          <div className="bg-gray-200 mt-2 mb-2 h-[1px] min-h-[1px] w-full"></div>
           <li
             onClick={() => {
               resetAuth();

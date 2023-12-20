@@ -6,10 +6,10 @@ import React, {useState} from "react";
 const BargainSessions = () => {
     return (
         <React.Fragment>
-            <div className="hidden bg-gray-50 md:flex md:w-84 md:flex-col">
+            <div className="hidden bg-gray-50 md:flex md:w-84 md:flex-col pl-8">
                     <div className="flex flex-col pt-5 overflow-y-auto">
                         <h1 className="px-2 text-2xl font-semibold text-gray-900">Bargains</h1>
-                       
+
                         <div className="flex flex-col justify-between flex-1 h-full mt-6">
                             <div className="space-y-4">
 
@@ -27,7 +27,7 @@ const BargainSessions = () => {
                                 </div>
 
                                 <nav className="flex-1 space-y-2">
-                                    
+
                                     <div className="mt-2 space-y-6 px-4 py-3 text-sm font-medium text-indigo-600 transition-all duration-200 bg-indigo-50 group">
                                         <div className="flex items-center justify-between space-x-5">
                                             <div className="flex items-center flex-1 min-w-0">
@@ -86,7 +86,7 @@ const BargainSessions = () => {
                                                 <span className="mt-2 text-xs font-semibold text-indigo-600 bg-indigo-50 border border-indigo-300 rounded-full inline-flex items-center px-1.5 py-1"> 18 </span>
                                             </div>
                                         </div>
-                                    </div>                                    
+                                    </div>
                                 </nav>
                             </div>
 

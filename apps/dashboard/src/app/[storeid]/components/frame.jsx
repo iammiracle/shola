@@ -1,5 +1,5 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
-import Image from "next/image";
 import React, { useState } from "react";
 import { useParams, usePathname } from "next/navigation";
 import Link from "next/link";
@@ -13,14 +13,12 @@ const Frame = (props) => {
 
   const user_data = useAuthStore((state) => state.user_data);
 
-  console.log(user_data);
-
   const [showDropdown, setShowDropdown] = useState(false);
 
   return (
     <React.Fragment>
-      <div className="flex flex-col flex-1 bg-white min-h-screen">
-        <header className="bg-white border-b border-gray-200">
+      <div className="flex flex-col flex-1 bg-white min-h-screen pt-[40px]">
+        <header className="bg-white z-[100] fixed top-0 inset-x-0 border-b border-gray-200">
           <div className="px-4 mx-auto">
             <div className="flex items-center justify-between h-16">
               <div className="flex items-center -m-2 lg:hidden">
@@ -61,24 +59,6 @@ const Frame = (props) => {
               </div>
 
               <div className="flex items-center justify-end space-x-6 sm:ml-5">
-                {/* <div className="relative">
-                                <button type="button" className="p-1 text-gray-700 transition-all duration-200 bg-white rounded-full hover:text-gray-900 focus:outline-none hover:bg-gray-100">
-                                    <svg className="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                                        <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                                    </svg>
-                                </button>
-                                <span className="inline-flex items-center px-1.5 absolute -top-px -right-1 py-0.5 rounded-full text-xs font-semibold bg-indigo-600 text-white"> 2 </span>
-                            </div>
-
-                            <div className="relative">
-                                <button type="button" className="p-1 text-gray-700 transition-all duration-200 bg-white rounded-full hover:text-gray-900 focus:outline-none hover:bg-gray-100">
-                                    <svg className="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                                        <path strokeLinecap="round" strokeLinejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
-                                    </svg>
-                                </button>
-                                <span className="inline-flex items-center px-1.5 absolute -top-px -right-1 py-0.5 rounded-full text-xs font-semibold bg-indigo-600 text-white"> 6 </span>
-                            </div> */}
-
                 <button
                   type="button"
                   onClick={() => setShowDropdown(!showDropdown)}
@@ -113,8 +93,8 @@ const Frame = (props) => {
           </div>
         </header>
 
-        <div className="flex flex-1 ">
-          <div className="hidden border-r border-gray-200 md:flex md:w-64 md:flex-col">
+        <div className="flex flex-1">
+          <div className="hidden border-r fixed z-[100] left-0 top-0 pt-[13px] bottom-0 h-auto border-gray-200 md:flex md:w-64 md:flex-col">
             <div className="flex flex-col pt-5 overflow-y-auto">
               <div className="flex flex-col justify-between flex-1 h-full px mt-8">
                 <div className="space-y-4">
@@ -252,7 +232,6 @@ const Frame = (props) => {
                     {/* <hr className="border-gray-200" /> */}
                   </nav>
                 </div>
-                {/* pb-4 mt-12 w fixed bottom-0 left-0 */}
 
                 <div className="pb-4 mt-12 bottom-0 left-0">
                   <nav className="flex-1 space-y-1">
@@ -291,14 +270,8 @@ const Frame = (props) => {
             </div>
           </div>
 
-          <div className="flex flex-col flex-1">
+          <div className="flex flex-col flex-1 ml-64 mt-6">
             <main>
-              {/* <div className="py-6">
-                            <div className="px-4 mx-auto max-w-7xl sm:px-6 md:px-8">
-                                {props.children}
-                            </div>
-                        </div> */}
-
               <div className="py-0">
                 <div className="px-0">{props.children}</div>
               </div>
