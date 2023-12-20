@@ -98,11 +98,11 @@ class BargainRuleService:
         # all stores a user belongs too
         store_rules, _ = self.bargain_rule_action.store_rule_count_data(user_id, store_check.id)
         # if not ORg raise HTTPException
-        if not store_rules:
-            raise HTTPException(
-                detail="Store does not have rules",
-                status_code=status.HTTP_404_NOT_FOUND,
-            )
+        # if not store_rules:
+        #     raise HTTPException(
+        #         detail="Store does not have rules",
+        #         status_code=status.HTTP_404_NOT_FOUND,
+        #     )
 
         # ORM call
         rules = []
