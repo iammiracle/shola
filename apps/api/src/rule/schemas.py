@@ -4,7 +4,7 @@ from utils.schema import AbstractModel, ResponseModel, RoleOptions, User
 
 class BargainRuleCreate(AbstractModel):
     name: str
-    objective: str
+    objective: Optional[str]
     scope: str
     threshold: float
     items: Optional[List]
