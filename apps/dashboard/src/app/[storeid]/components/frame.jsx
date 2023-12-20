@@ -205,7 +205,7 @@ const Frame = (props) => {
                                     </a> */}
 
                     <Link
-                      href={`/${storeid}/analytics`}
+                      href={`/${storeid}/#`}
                       className={`flex items-center px-4 py-3 text-sm font-medium transition-all duration-200  hover:bg-gray-200 group ${
                         pathname === `/${storeid}/analytics`
                           ? "text-indigo-600 bg-indigo-50"
