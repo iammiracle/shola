@@ -32,7 +32,7 @@ class SessionService:
         return _session
 
     def create_session(
-        self, store_slug: str, user_id: int, session_create: schemas.SessionCreate
+        self, store_slug: str, session_create: schemas.SessionCreate
     ) -> schemas.MessageSessionResp:
         # check store
         store_check = self.store_action.get_store(store_slug)
@@ -106,7 +106,7 @@ class SessionService:
         }
         return resp
     
-    def get_sessions(self, user_id: int, store_slug: str) -> schemas.MessageListSessionResp:
+    def get_sessions(self, store_slug: str) -> schemas.MessageListSessionResp:
         
         store_check = self.store_action.get_store(store_slug)
         if not store_check:
@@ -115,7 +115,7 @@ class SessionService:
             )
             
         # all stores a user belongs too
-        store_sessions, _ = self.session_action.store_session_count_data(user_id, store_check.id)
+        store_sessions, _ = self.session_action.store_session_count_data(store_check.id)
         
         # ORM call
         sessions = []

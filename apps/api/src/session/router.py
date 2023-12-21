@@ -30,10 +30,9 @@ session_router = APIRouter(prefix="/api/v1/bargain/{store_slug}/session", tags=[
 def create_session(
     store_slug: str,
     create_session: schemas.SessionCreate,
-    current_user: User = Depends(access_right.member_of_store),
     db: Session = Depends(get_db)
 ):
-    resp = session_service(db).create_session(store_slug, current_user.id, create_session)
+    resp = session_service(db).create_session(store_slug, create_session)
     
     return resp
 
@@ -56,7 +55,7 @@ def get_sessions(
     Returns:
         _type_: resp
     """
-    resp = session_service(db).get_sessions(current_user.id, store_slug)
+    resp = session_service(db).get_sessions(store_slug)
 
     return resp
 
@@ -68,7 +67,6 @@ def get_sessions(
 def get_session(
     store_slug: str,
     session_id: int,
-    current_user: User = Depends(access_right.member_of_store),
     db: Session = Depends(get_db)
 ):
     """Get Store
@@ -93,7 +91,6 @@ def update_session(
     store_slug: str,
     session_id: int,
     update_session: schemas.SessionUpdate,
-    current_user: User = Depends(access_right.member_of_store),
     db: Session = Depends(get_db)
 ):
     resp = session_service(db).update_session(store_slug, session_id, update_session)

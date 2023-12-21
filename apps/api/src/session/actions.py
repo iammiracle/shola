@@ -47,7 +47,7 @@ class SessionAction():
         self.db.refresh(session_update)
         return session_update
     
-    def store_session_count_data(self, user_id: int, store_id: int):
+    def store_session_count_data(self, store_id: int):
         store_session = self.base_query().filter(BargainSession.store_id == store_id).all()
         
         session_count = self.base_query().filter(BargainSession.store_id == store_id).count()
