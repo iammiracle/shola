@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Frame from "../../components/frame";
 import { useParams } from "next/navigation";
 import { useRulesStore } from "@/store/rules.store";
+import CodeSnippet from "../component/codeSnippet";
 
 const MoreOnRule = (props) => {
   const { ruleId } = useParams();
@@ -42,11 +43,31 @@ const MoreOnRule = (props) => {
     }
   }, [rule]);
 
+  const getCopyText = () => {
+    return `<div id="bargain-widget">
+        <script>
+            (function (w, d, s, o, f, js, fjs) {
+                w[o] = w[o] || function () { (w[o].q = w[o].q || []).push(arguments) };
+                js = d.createElement(s), fjs = d.getElementsByTagName(s)[0];
+                js.id = o; js.src = f; js.async = 1; fjs.parentNode.insertBefore(js, fjs);
+            }(window, document, 'script', '_bargainInit', 'https://bargain-widget-d6a7fad478ab.herokuapp.com/bargain-widget.js'));
+            _bargainInit('init', { widgetCode: "xxxxxxxxx", element: document.getElementById('bargain-widget') });
+        </script>
+    </div>`;
+  };
+
+  const [hasCopied, setHasCopied] = useState(false);
+
+  const copySnippet = () => {
+    navigator.clipboard.writeText(getCopyText());
+    setHasCopied(true);
+  };
+
   return (
     <Frame>
       <section class="py-12 bg-white">
         <div class="px-4 mx-auto sm:px-6 lg:px-8 max-w-7xl">
-          <div class="max-w-6xl mx-auto">
+          <div class="max-w-7xl mx-auto">
             <div class="grid grid-cols-1 mt-8 lg:grid-cols-5 lg:items-start xl:grid-cols-6 gap-y-10 lg:gap-x-12 xl:gap-x-16">
               <div class="lg:sticky lg:order-2 lg:top-6 lg:col-span-2">
                 <div class="overflow-hidden rounded bg-gray-50">
@@ -198,6 +219,70 @@ const MoreOnRule = (props) => {
                       </button>
                     </div>
                   </div>
+                </div>
+                <div className="flex flex-col mt-8">
+                  <h3 class="text-xl font-bold text-gray-900">Copy Snippet</h3>
+                  <p className="text-gray-400 text-sm font-medium">
+                    Copy and paste below snippet where to render the Bargain
+                    button
+                  </p>
+                  <code className="relative w-full mt-2 rounded-xl p-0 font-mono text-white">
+                    <CodeSnippet language="javascript" code={getCopyText()} />
+                    <span
+                      onClick={() => copySnippet()}
+                      className="absolute top-4 right-4 flex w-max cursor-pointer gap-2 self-end rounded bg-gray-400 px-4 py-2 text-base font-semibold text-white transition-all duration-200 ease-in"
+                    >
+                      {hasCopied ? (
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="lucide lucide-copy-check text-white"
+                        >
+                          <path d="m12 15 2 2 4-4" />
+                          <rect
+                            width="14"
+                            height="14"
+                            x="8"
+                            y="8"
+                            rx="2"
+                            ry="2"
+                          />
+                          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                        </svg>
+                      ) : (
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="lucide lucide-copy text-white"
+                        >
+                          <rect
+                            width="14"
+                            height="14"
+                            x="8"
+                            y="8"
+                            rx="2"
+                            ry="2"
+                          />
+                          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                        </svg>
+                      )}
+                      {hasCopied ? "Copied!" : "Copy"}
+                    </span>
+                  </code>
                 </div>
               </div>
 

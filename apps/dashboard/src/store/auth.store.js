@@ -155,6 +155,48 @@ export const useAuthStore = create(
         }
       },
 
+      editProfile: async (user_data) => {
+        try {
+          // endpoint: /api/auth/profile
+          // fields: first_name, last_name, email
+          const res = await axios.patch(
+            `${process.env.NEXT_PUBLIC_API}auth/update/`,
+            {
+              first_name: user_data["first_name"],
+              last_name: user_data["last_name"],
+              email: user_data["email"],
+            },
+            {
+              headers: {
+                Authorization: `Bearer ${
+                  useAuthStore.getState().user_data?.access_token
+                }`,
+              },
+            }
+          );
+          if (res?.data) {
+            // update user_data.data.data to res?.data?.data
+            const new_user_data = {
+              ...useAuthStore.getState().user_data,
+              data: {
+                ...useAuthStore.getState().user_data?.data,
+                data: res?.data?.data,
+              },
+            };
+            set((state) => {
+              return { user_data: new_user_data };
+            });
+            return {
+              success: true,
+              data: res?.data,
+            };
+          }
+        } catch (error) {
+          console.log(error?.response || error);
+          throw new Error(error?.response?.data?.detail ?? error?.message);
+        }
+      },
+
       resetAuth: () => {
         set((state) => {
           return { user_data: null };

@@ -1,12 +1,13 @@
 "use client";
 import Image from "next/image";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Frame from "../components/frame";
 
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { useStoreStore } from "@/store/store.store";
 import { useAuthStore } from "@/store/auth.store";
+import notification from "../components/notification";
 
 const Settings = (props) => {
   const params = useSearchParams();
@@ -17,6 +18,7 @@ const Settings = (props) => {
   const router = useRouter();
 
   const user_data = useAuthStore((state) => state.user_data);
+  const editProfile = useAuthStore((state) => state.editProfile);
 
   useEffect(() => {
     if (storeDetails && storeid) {
@@ -26,6 +28,44 @@ const Settings = (props) => {
       }
     }
   }, [storeid, storeDetails]);
+
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [emailAddress, setEmailAddress] = useState("");
+
+  useEffect(() => {
+    if (user_data) {
+      setFirstName(user_data?.data?.data?.first_name);
+      setLastName(user_data?.data?.data?.last_name);
+      setEmailAddress(user_data?.data?.data?.email);
+    }
+  }, [user_data]);
+
+  const updateProfile = (e) => {
+    e.preventDefault();
+    const body = {
+      first_name: firstName,
+      last_name: lastName,
+      email: emailAddress,
+    };
+
+    editProfile(body)
+      .then((res) => {
+        console.log(res);
+        notification({
+          message: "Profile updated successfully.",
+          status: "success",
+        });
+      })
+      .catch((error) => {
+        console.log(error);
+        notification({
+          message:
+            error?.message ?? "Error updating profile. Please try again.",
+          status: "error",
+        });
+      });
+  };
 
   return (
     <Frame>
@@ -150,7 +190,8 @@ const Settings = (props) => {
                             type="text"
                             name="first_name"
                             id="first_name"
-                            value={user_data?.data?.data?.first_name}
+                            value={firstName}
+                            onChange={(e) => setFirstName(e.target.value)}
                             className="border block w-full px-4 py-3 placeholder-gray-500 border-gray-300 rounded-lg focus:ring-indigo-600 focus:border-indigo-600 sm:text-sm caret-indigo-600"
                           />
                         </div>
@@ -160,7 +201,8 @@ const Settings = (props) => {
                             type="text"
                             name="last_name"
                             id="last_name"
-                            value={user_data?.data?.data?.last_name}
+                            value={lastName}
+                            onChange={(e) => setLastName(e.target.value)}
                             className="border block w-full px-4 py-3 placeholder-gray-500 border-gray-300 rounded-lg focus:ring-indigo-600 focus:border-indigo-600 sm:text-sm caret-indigo-600"
                           />
                         </div>
@@ -180,7 +222,8 @@ const Settings = (props) => {
                         type="email"
                         name="email"
                         id="email"
-                        value={user_data?.data?.data?.email}
+                        value={emailAddress}
+                        onChange={(e) => setEmailAddress(e.target.value)}
                         className="border block w-full px-4 py-3 placeholder-gray-500 border-gray-300 rounded-lg focus:ring-indigo-600 focus:border-indigo-600 sm:text-sm caret-indigo-600"
                       />
                     </div>
@@ -190,6 +233,7 @@ const Settings = (props) => {
                 <div className="mt-6 sm:mt-12">
                   <button
                     type="submit"
+                    onClick={updateProfile}
                     className="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold leading-5 text-white transition-all duration-200 bg-indigo-600 border border-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-600 hover:bg-indigo-500"
                   >
                     Update
