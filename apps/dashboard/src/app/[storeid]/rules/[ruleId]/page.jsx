@@ -7,7 +7,7 @@ import { useRulesStore } from "@/store/rules.store";
 import CodeSnippet from "../component/codeSnippet";
 
 const MoreOnRule = (props) => {
-  const { ruleId } = useParams();
+  const { ruleId, storeid } = useParams();
   const getRuleById = useRulesStore((state) => state.getRuleById);
 
   const [rule, setRule] = React.useState(null);
@@ -51,7 +51,7 @@ const MoreOnRule = (props) => {
                 js = d.createElement(s), fjs = d.getElementsByTagName(s)[0];
                 js.id = o; js.src = f; js.async = 1; fjs.parentNode.insertBefore(js, fjs);
             }(window, document, 'script', '_bargainInit', 'https://bargain-widget-d6a7fad478ab.herokuapp.com/bargain-widget.js'));
-            _bargainInit('init', { widgetCode: "xxxxxxxxx", element: document.getElementById('bargain-widget') });
+            _bargainInit('init', { ruleId: "${ruleId}", storeSlug: "${storeid}", element: document.getElementById('bargain-widget') });
         </script>
     </div>`;
   };
