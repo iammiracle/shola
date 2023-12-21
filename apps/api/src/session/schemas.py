@@ -37,6 +37,6 @@ class MessageListSessionResp(ResponseModel):
 # Bargain Session Update
 class SessionUpdate(AbstractModel):
     chats: Optional[List[ChatMessage]]
-    truce: Optional[float]
+    truce: Optional[float] = None
 
     
