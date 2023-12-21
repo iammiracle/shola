@@ -110,3 +110,41 @@ def _shopify_session(shop_url, access_token=None):
     api_version = '2023-01'
     session = shopify.Session(shop_url, api_version, access_token)
     return session
+
+
+@shopify_router.patch(
+    "/{store_slug}/products/",
+    status_code=status.HTTP_200_OK,
+    # response_model=schemas.MessageBargainRuleResp,
+)
+def fetch_shopify_products(
+    store_slug: str,
+    current_user: User = Depends(access_right.member_of_store),
+    db: Session = Depends(get_db)
+):
+    store = store_service(db).get_store(store_slug)
+    print(store['data']['url'])
+    session = _shopify_session(store['data']['url'], access_token=store['data']['access_token'])
+    # session = _shopify_session('https://example-store.myshopify.com', access_token='REMOVED_SHOPIFY_TOKEN')    
+    shopify.ShopifyResource.activate_session(session)
+    
+    all_products = []
+    page = 1
+    limit = 250  # The maximum number of products you can fetch in one call
+
+    while True:
+        products = shopify.Product.find(8186949796063)
+    #     if not products:
+    #         break  # Break out of the loop if no more products are returned
+
+    #     all_products.extend(products)
+        page += 1
+
+    # Deactivate the session after use
+    shopify.ShopifyResource.clear_session()
+
+    return {
+        "message": "Rule Created Successfully",
+        "data": all_products,
+        "status": status.HTTP_201_CREATED,
+    }

@@ -1,6 +1,7 @@
 # Fastapi imports
 from fastapi import HTTPException, status
 from fastapi.encoders import jsonable_encoder
+from sqlalchemy.orm.attributes import flag_modified
 
 # application imports
 from config import auth_settings
@@ -40,6 +41,7 @@ class BargainRuleService:
         rule_dict = rule_create.model_dump()
         rule_dict["created_by"] = user_id
         rule_dict["store_id"] = store_check.id
+        rule_dict["items"] = [rule_item.dict() for rule_item in rule_create.items]
 
         # create store
         rule = self.bargain_rule_action.create_bargain_rule(rule_dict)
@@ -71,11 +73,20 @@ class BargainRuleService:
             )
             
         # update rule
-        rule_update_ = update_rule.dict(exclude_unset=True)
+        rule_update_ = update_rule.dict(exclude={'items'}, exclude_unset=True)
         # update store
         for key, value in rule_update_.items():
             setattr(rule, key, value)
-
+            
+        if update_rule.items:
+            items_serialized = [item.dict() for item in update_rule.items]        
+            
+            if rule.items is None:
+                rule.items = []
+            rule.items.extend(items_serialized)
+            
+            flag_modified(rule, "items")
+            
         rule = self.bargain_rule_action.update_bargain_rule(rule)
         # orm call
         rule_ = self.orm_call(rule)

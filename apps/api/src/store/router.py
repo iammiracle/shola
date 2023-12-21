@@ -298,3 +298,4 @@ def leave_workspace(store_slug: str, current_user: User = Depends(access_right.m
     store_service(db).leave_Store(store_slug, current_user)
 
     return {"status": status.HTTP_200_OK, "message": "Logged In User left Store."}
+

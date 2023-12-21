@@ -1,6 +1,9 @@
 # Fastapi imports
-from fastapi import HTTPException, status
+from datetime import datetime, timezone
+import socket
+from fastapi import HTTPException, status, WebSocket
 from fastapi.encoders import jsonable_encoder
+from sqlalchemy.orm.attributes import flag_modified
 
 # application imports
 from config import auth_settings
@@ -74,12 +77,26 @@ class SessionService:
             )
             
         # update session
-        session_update_ = update_session.dict(exclude_unset=True)
+        session_update_ = update_session.dict(exclude={'chats'}, exclude_unset=True)
+
         # update store
         for key, value in session_update_.items():
             setattr(session, key, value)
-
+            
+        if update_session.chats:
+            chat_serialized = [
+                {**chat.dict(), 'timestamp': datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z')}
+                for chat in update_session.chats
+            ]        
+            
+            if session.chats is None:
+                session.chats = []
+            session.chats.extend(chat_serialized)
+            
+            flag_modified(session, "chats")
+            
         session = self.session_action.update_session(session)
+        
         # orm call
         _session = self.orm_call(session)
         resp = {

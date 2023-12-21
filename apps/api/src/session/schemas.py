@@ -2,8 +2,12 @@ from pydantic import typing
 from typing import Optional, List, Union
 from utils.schema import AbstractModel, ResponseModel, RoleOptions, User
 
+class ChatMessage(AbstractModel):
+    sender: str
+    message: str
+
 class SessionCreate(AbstractModel):
-    chats: Optional[List]
+    # chats: Optional[List]
     rule_id: int
     # store_id: int
     
@@ -32,6 +36,7 @@ class MessageListSessionResp(ResponseModel):
 
 # Bargain Session Update
 class SessionUpdate(AbstractModel):
-    name: Optional[str]
+    chats: Optional[List[ChatMessage]]
+    truce: Optional[float]
 
     

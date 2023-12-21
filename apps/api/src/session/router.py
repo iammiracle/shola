@@ -1,8 +1,14 @@
+
+import os
+import traceback
+import openai
+from openai.types.chat import ChatCompletionMessageParam
 # framework import
-from fastapi import APIRouter, Depends, status, HTTPException
+from fastapi import APIRouter, Depends, status, HTTPException, WebSocket
 
 # application imports
 from auth.models import User
+from typing import Dict, List
 from store.models import Store
 from auth.oauth import get_current_user
 from store import access_right
@@ -91,5 +97,45 @@ def update_session(
     db: Session = Depends(get_db)
 ):
     resp = session_service(db).update_session(store_slug, session_id, update_session)
+    
+    # chat format - {'sender': 'Bot', 'timestamp': '2023-12-20T10:00:10Z', 'message': 'Hello, I have a question about my account.'}
 
     return resp
+
+
+@session_router.websocket("/chat")
+async def realtimechat(websocket: WebSocket):
+    await websocket.accept()
+
+    print("Incoming websocket connection...")
+
+    async def throw_error(
+        message: str,
+    ):
+        await websocket.send_json({"type": "error", "value": message})
+        await websocket.close()
+
+    # TODO: Are the values always strings?
+    params: Dict[str, str] = await websocket.receive_json()
+
+    print("Received params")
+
+    # Read the code config settings from the request. Fall back to default if not provided.
+    generated_code_config = ""
+    if "generatedCodeConfig" in params and params["generatedCodeConfig"]:
+        generated_code_config = params["generatedCodeConfig"]
+    print(f"Generating {generated_code_config} code")
+    
+    openai_api_key = None
+    
+    if not openai_api_key:
+        print("OpenAI API key not found")
+        await websocket.send_json(
+            {
+                "type": "error",
+                "value": "No OpenAI API key found. Please add your API key in the settings dialog or add it to backend/.env file.",
+            }
+        )
+        return        
+   
+    await websocket.close()

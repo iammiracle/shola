@@ -2,12 +2,18 @@ from pydantic import typing
 from typing import Optional, List, Union
 from utils.schema import AbstractModel, ResponseModel, RoleOptions, User
 
+class Items(AbstractModel):
+    id: str
+    name: str
+    price: float
+    url: Optional[str]
+
 class BargainRuleCreate(AbstractModel):
     name: str
     objective: Optional[str]
     scope: str
     threshold: float
-    items: Optional[List]
+    items: Optional[List[Items]]
     # store_id: int
     
 class Store(AbstractModel):
@@ -34,6 +40,10 @@ class MessageListBargainRuleResp(ResponseModel):
 
 # Bargain Rule Update
 class BargainRuleUpdate(AbstractModel):
-    name: Optional[str]
+    name: Optional[str] = None
+    objective: Optional[str] = None
+    scope: Optional[str] = None
+    threshold: Optional[float] = None
+    items: Optional[List[Items]] = None
 
-    
+# ccf5d9a047d840 10
