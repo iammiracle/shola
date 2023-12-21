@@ -284,106 +284,99 @@ const MoreOnRule = (props) => {
                                 <span class="text-sm font-medium text-gray-600">
                                   What shall we Bargain on?
                                 </span>
+
                                 <div className="mt-2 space-x-4 flex items-center">
-                                  <div className="flex items-start gap-2">
-                                    <div className="flex items-center h-5 pt-1.5">
-                                      <input
-                                        type="radio"
-                                        name="scope"
-                                        id="single_product"
-                                        className="w-5 h-5 text-indigo-600 border-gray-300 focus:ring-0"
-                                        value="SINGLE_PRODUCT"
-                                        checked={scope === "SINGLE_PRODUCT"}
-                                        onChange={(e) =>
-                                          setScope(e.target.value)
-                                        }
-                                      />
-                                    </div>
+                                  <label
+                                    htmlFor={`radio-two-one`}
+                                    className={`relative flex gap-4 rounded bg-white px-4 py-3 shadow transition-all duration-300 ease-in ${
+                                      scope === "SINGLE_PRODUCT"
+                                        ? "border-[2px] border-[#134653]"
+                                        : "shop-border"
+                                    }`}
+                                  >
+                                    <input
+                                      type="radio"
+                                      id={`radio-two-one`}
+                                      name="scope"
+                                      className="!hidden"
+                                      checked={scope === "SINGLE_PRODUCT"}
+                                      onChange={() => {
+                                        setScope("SINGLE_PRODUCT");
+                                      }}
+                                    />
 
-                                    <div className="w-max">
-                                      <label
-                                        htmlFor="single_product"
-                                        className="text-sm w-max font-bold text-gray-900 cursor-pointer"
-                                      >
-                                        Individual Products
-                                      </label>
+                                    <div className="pl-8 w-max">
+                                      <span
+                                        className={`flex-no-shrink absolute left-3 top-1/2 mr-2 inline-block h-6 w-6 -translate-y-1/2 rounded-full border-[2px] transition-all duration-300 ease-in ${
+                                          scope === "SINGLE_PRODUCT"
+                                            ? "border-[#134653]"
+                                            : "border-[#9CA3AF]"
+                                        }`}
+                                      ></span>
+                                      Individual Products
                                     </div>
-                                  </div>
+                                  </label>
+                                  <label
+                                    htmlFor={`radio-two-two`}
+                                    className={`relative flex gap-4 rounded bg-white px-4 py-3 shadow transition-all duration-300 ease-in ${
+                                      scope === "CATEGORIES"
+                                        ? "border-[2px] border-[#134653]"
+                                        : "shop-border"
+                                    }`}
+                                  >
+                                    <input
+                                      type="radio"
+                                      id={`radio-two-two`}
+                                      name="scope"
+                                      className="!hidden"
+                                      checked={scope === "CATEGORIES"}
+                                      onChange={() => {
+                                        setScope("CATEGORIES");
+                                      }}
+                                    />
 
-                                  <div className="flex items-start gap-2">
-                                    <div className="flex items-center h-5 pt-1.5">
-                                      <input
-                                        type="radio"
-                                        name="scope"
-                                        id="categories"
-                                        className="w-5 h-5 text-indigo-600 border-gray-300 focus:ring-0"
-                                        value="CATEGORIES"
-                                        checked={scope === "CATEGORIES"}
-                                        onChange={(e) =>
-                                          setScope(e.target.value)
-                                        }
-                                      />
+                                    <div className="pl-8 w-max">
+                                      <span
+                                        className={`flex-no-shrink absolute left-3 top-1/2 mr-2 inline-block h-6 w-6 -translate-y-1/2 rounded-full border-[2px] transition-all duration-300 ease-in ${
+                                          scope === "CATEGORIES"
+                                            ? "border-[#134653]"
+                                            : "border-[#9CA3AF]"
+                                        }`}
+                                      ></span>
+                                      Product Categories
                                     </div>
+                                  </label>
 
-                                    <div className="w-max">
-                                      <label
-                                        htmlFor="categories"
-                                        className="text-sm w-max font-bold text-gray-900 cursor-pointer"
-                                      >
-                                        Product Categories
-                                      </label>
-                                    </div>
-                                  </div>
+                                  <label
+                                    htmlFor={`radio-two-three`}
+                                    className={`relative flex gap-4 rounded bg-white px-4 py-3 shadow transition-all duration-300 ease-in ${
+                                      scope === "CART"
+                                        ? "border-[2px] border-[#134653]"
+                                        : "shop-border"
+                                    }`}
+                                  >
+                                    <input
+                                      type="radio"
+                                      id={`radio-two-three`}
+                                      name="scope"
+                                      className="!hidden"
+                                      checked={scope === "CART"}
+                                      onChange={() => {
+                                        setScope("CART");
+                                      }}
+                                    />
 
-                                  <div className="flex items-start gap-2">
-                                    <div className="flex items-center h-5 pt-1.5">
-                                      <input
-                                        type="radio"
-                                        name="scope"
-                                        id="cart"
-                                        className="w-5 h-5 text-indigo-600 border-gray-300 focus:ring-0"
-                                        value="CART"
-                                        checked={scope === "CART"}
-                                        onChange={(e) =>
-                                          setScope(e.target.value)
-                                        }
-                                      />
+                                    <div className="pl-8 w-max">
+                                      <span
+                                        className={`flex-no-shrink absolute left-3 top-1/2 mr-2 inline-block h-6 w-6 -translate-y-1/2 rounded-full border-[2px] transition-all duration-300 ease-in ${
+                                          scope === "CART"
+                                            ? "border-[#134653]"
+                                            : "border-[#9CA3AF]"
+                                        }`}
+                                      ></span>
+                                      Cart
                                     </div>
-
-                                    <div className="w-max">
-                                      <label
-                                        htmlFor="cart"
-                                        className="text-sm w-max font-bold text-gray-900 cursor-pointer"
-                                      >
-                                        Cart
-                                      </label>
-                                    </div>
-                                  </div>
-
-                                  <div className="flex items-start gap-2">
-                                    <div className="flex items-center h-5 pt-1.5">
-                                      <input
-                                        type="radio"
-                                        name="scope"
-                                        id="all"
-                                        className="w-5 h-5 text-indigo-600 border-gray-300 focus:ring-0"
-                                        value="ALL_PRODUCTS"
-                                        checked={scope === "ALL_PRODUCTS"}
-                                        onChange={(e) =>
-                                          setScope(e.target.value)
-                                        }
-                                      />
-                                    </div>
-
-                                    <div className="w-max">
-                                      <label
-                                        htmlFor="all"
-                                        className="text-sm w-max font-bold text-gray-900 cursor-pointer"
-                                      >
-                                        All Products
-                                      </label>
-                                    </div>
-                                  </div>
+                                  </label>
                                 </div>
                               </div>
                             </div>
@@ -473,57 +466,68 @@ const MoreOnRule = (props) => {
                                   What is your Primary Objective?
                                 </span>
                                 <div className="mt-2 space-x-4 flex items-center">
-                                  <div className="flex items-start gap-2">
-                                    <div className="flex items-center h-5 pt-1.5">
-                                      <input
-                                        type="radio"
-                                        name="objective"
-                                        id="conversion"
-                                        className="w-5 h-5 text-indigo-600 border-gray-300 focus:ring-0"
-                                        value="INCREASE_CONVERSION"
-                                        checked={
+                                  <label
+                                    htmlFor={`radio-one-one`}
+                                    className={`relative flex gap-4 rounded bg-white px-4 py-3 shadow transition-all duration-300 ease-in ${
+                                      objective === "INCREASE_CONVERSION"
+                                        ? "border-[2px] border-[#134653]"
+                                        : "shop-border"
+                                    }`}
+                                  >
+                                    <input
+                                      type="radio"
+                                      id={`radio-one-one`}
+                                      name="objective"
+                                      className="!hidden"
+                                      checked={
+                                        objective === "INCREASE_CONVERSION"
+                                      }
+                                      onChange={() => {
+                                        setObjective("INCREASE_CONVERSION");
+                                      }}
+                                    />
+
+                                    <div className="pl-8 w-max">
+                                      <span
+                                        className={`flex-no-shrink absolute left-3 top-1/2 mr-2 inline-block h-6 w-6 -translate-y-1/2 rounded-full border-[2px] transition-all duration-300 ease-in ${
                                           objective === "INCREASE_CONVERSION"
-                                        }
-                                        onChange={(e) =>
-                                          setObjective(e.target.value)
-                                        }
-                                      />
+                                            ? "border-[#134653]"
+                                            : "border-[#9CA3AF]"
+                                        }`}
+                                      ></span>
+                                      Increase Conversion
                                     </div>
+                                  </label>
+                                  <label
+                                    htmlFor={`radio-one-two`}
+                                    className={`relative flex gap-4 rounded bg-white px-4 py-3 shadow transition-all duration-300 ease-in ${
+                                      objective === "INCREASE_SALES"
+                                        ? "border-[2px] border-[#134653]"
+                                        : "shop-border"
+                                    }`}
+                                  >
+                                    <input
+                                      type="radio"
+                                      id={`radio-one-two`}
+                                      name="objective"
+                                      className="!hidden"
+                                      checked={objective === "INCREASE_SALES"}
+                                      onChange={() => {
+                                        setObjective("INCREASE_SALES");
+                                      }}
+                                    />
 
-                                    <div className="w-max">
-                                      <label
-                                        htmlFor="conversion"
-                                        className="text-sm w-max font-bold text-gray-900 cursor-pointer"
-                                      >
-                                        Increase Conversion
-                                      </label>
+                                    <div className="pl-8 w-max">
+                                      <span
+                                        className={`flex-no-shrink absolute left-3 top-1/2 mr-2 inline-block h-6 w-6 -translate-y-1/2 rounded-full border-[2px] transition-all duration-300 ease-in ${
+                                          objective === "INCREASE_SALES"
+                                            ? "border-[#134653]"
+                                            : "border-[#9CA3AF]"
+                                        }`}
+                                      ></span>
+                                      Generate More Sales
                                     </div>
-                                  </div>
-
-                                  <div className="flex items-start gap-2">
-                                    <div className="flex items-center h-5 pt-1.5">
-                                      <input
-                                        type="radio"
-                                        name="objective"
-                                        id="sales"
-                                        className="w-5 h-5 text-indigo-600 border-gray-300 focus:ring-0"
-                                        value="INCREASE_SALES"
-                                        checked={objective === "INCREASE_SALES"}
-                                        onChange={(e) =>
-                                          setObjective(e.target.value)
-                                        }
-                                      />
-                                    </div>
-
-                                    <div className="w-max">
-                                      <label
-                                        htmlFor="sales"
-                                        className="text-sm w-max font-bold text-gray-900 cursor-pointer"
-                                      >
-                                        Generate More Sales
-                                      </label>
-                                    </div>
-                                  </div>
+                                  </label>
                                 </div>
                               </div>
                             </div>
