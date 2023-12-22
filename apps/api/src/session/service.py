@@ -140,15 +140,12 @@ class SessionService:
             # dict_chats = dict((key, val) for key, val in update_session.chats)
             
             # chat_serialized = {'timestamp': current_time, **dict_chats}
-            
-            print(chat_serialized)
-                
+                            
             if session.chats is None:
                 session.chats = []
             session.chats.extend(chat_serialized)
             
             flag_modified(session, "chats")
-        print(session.chats)
             
         session = self.session_action.update_session(session)
                 

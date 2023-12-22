@@ -23,7 +23,7 @@ class SessionResponse(SessionCreate):
     slug: str
     truce: float    
     store: Store
-    chats: List | None
+    chats: List or []
     # rule: Rule
 
 # Bargain Session Response DTO

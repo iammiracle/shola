@@ -123,9 +123,9 @@ html = """
         </ul>
         <script>
             var client_id = Date.now()
-            document.querySelector("#ws-id").textContent = 7;
+            document.querySelector("#ws-id").textContent = 19;
             var ws_scheme = window.location.protocol === "https:" ? "wss" : "ws";
-            var ws = new WebSocket(`${ws_scheme}://${window.location.host}/api/v1/bargain/ccf5d9a047d840/session/ws/7`);
+            var ws = new WebSocket(`${ws_scheme}://${window.location.host}/api/v1/bargain/3bda9b9a9f244c/session/ws/19`);
             ws.onmessage = function(event) {
                 var messages = document.getElementById('messages')
                 var message = document.createElement('li')
@@ -196,21 +196,42 @@ async def websocket_endpoint(
     store_slug: str,
     session_id: int,
     db: Session = Depends(get_db)
-    ):
+):
     await manager.connect(websocket)
     try:
         while True:
-            json_data = await websocket.receive_text()
-            
-            json_data_dict = json.loads(json_data)
-           
-            update_data = schemas.ChatSession.parse_raw(json_data) 
-                                    
-            session_service(db).update_chat_session(store_slug, session_id, update_data)
-            await manager.send_personal_message(f"You wrote: {json_data_dict['chats'][0]['message']}", websocket)
-            
-            asyncio.create_task(handle_ai_response(json_data_dict['chats'][0]['message'], session_id, db, store_slug, websocket))
-            
+            try:
+                json_data = await websocket.receive_text()
+                update_data = schemas.ChatSession.parse_raw(json_data) 
+                
+                # Update chat session
+                try:
+                    session_service(db).update_chat_session(store_slug, session_id, update_data)
+                except Exception as e:
+                    print(f"Error updating chat session: {e}")
+
+                # Send personal message
+                try:
+                    message = update_data.chats[0].message  # Assuming your schema structure
+                    await manager.send_personal_message(f"You wrote: {message}", websocket)
+                except Exception as e:
+                    print(f"Error sending personal message: {e}")
+
+                # Handle AI response in a separate task                
+                asyncio.create_task(handle_ai_response(message, session_id, db, store_slug, websocket))
+            except json.JSONDecodeError:
+                await websocket.send_text("Error: Invalid JSON format")
+            except KeyError:
+                await websocket.send_text("Error: Required data missing in JSON")
+            except Exception as e:
+                print(f"Unexpected error: {e}")
+                break  # Break the loop on unexpected errors
+
     except WebSocketDisconnect:
         manager.disconnect(websocket)
         await manager.broadcast(f"Bot #{session_id} left the chat")
+    finally:
+        await websocket.close()
+    
+
+
