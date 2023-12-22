@@ -177,19 +177,14 @@ async def async_ai_response(user_message: str) -> str:
     return await asyncio.to_thread(ai_response, user_message)
     
 async def handle_ai_response(client_message, session_id, db, store_slug, websocket):
-    ai_reply = await async_ai_response(client_message)  # Assuming ai_response is an async function
-
-    # Prepare AI response for saving and broadcasting
-    ai_json_reply = {
-        'chats': [{'sender': "bot", 'message': ai_reply}]
-    }
-    update_data = schemas.ChatSession.parse_raw(json.dumps(ai_json_reply))
-
-    # Update session with AI response
-    session_service(db).update_chat_session(store_slug, session_id, update_data)
-
-    # Broadcast AI response
-    await manager.broadcast(ai_reply)
+    try:
+        ai_reply = await async_ai_response(client_message)
+        ai_json_reply = {'chats': [{'sender': "bot", 'message': ai_reply}]}
+        update_data = schemas.ChatSession.parse_raw(json.dumps(ai_json_reply))
+        session_service(db).update_chat_session(store_slug, session_id, update_data)
+        await manager.broadcast(ai_reply)
+    except Exception as e:
+        print(f"Error in handle_ai_response: {e}")
 
 @session_router.websocket("/ws/{session_id}")
 async def websocket_endpoint(
@@ -204,9 +199,7 @@ async def websocket_endpoint(
             try:
                 json_data = await websocket.receive_text()
                 update_data = schemas.ChatSession.parse_raw(json_data) 
-                
-                print(update_data.dict()['chats'])
-                
+                                
                 # Update chat session
                 try:
                     session_service(db).update_chat_session(store_slug, session_id, update_data)
@@ -234,7 +227,8 @@ async def websocket_endpoint(
         manager.disconnect(websocket)
         await manager.broadcast(f"Bot #{session_id} left the chat")
     finally:
-        await websocket.close()
+        manager.disconnect(websocket)
+        # await websocket.close()
     
 
 
