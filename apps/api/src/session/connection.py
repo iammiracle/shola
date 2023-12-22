@@ -14,7 +14,9 @@ class ConnectionManager:
 
     async def send_personal_message(self, message: str, websocket: WebSocket):
         await websocket.send_text(message)
+        return {"status": "sent", "message": message}
         
     async def broadcast(self, message: str):
         for connection in self.active_connections:
             await connection.send_text(message)
+        return {"status": "broadcasted", "message": message}
