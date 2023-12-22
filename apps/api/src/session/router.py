@@ -189,7 +189,7 @@ async def handle_ai_response(client_message, session_id, db, store_slug, websock
 
     # Broadcast AI response
     # await manager.broadcast(f"Bot #{session_id} says: {ai_reply}")
-    await manager.broadcast(ai_reply)
+    await manager.broadcast({"status": "broadcasted", "message": ai_reply})
 
 @session_router.websocket("/ws/{session_id}")
 async def websocket_endpoint(
@@ -214,8 +214,7 @@ async def websocket_endpoint(
                 # Send personal message
                 try:
                     message = update_data.chats[0].message  # Assuming your schema structure
-                    a = await manager.send_personal_message(message, websocket)
-                    print(a)
+                    await manager.send_personal_message({"status": "sent", "message": message}, websocket)
                 except Exception as e:
                     print(f"Error sending personal message: {e}")
 
