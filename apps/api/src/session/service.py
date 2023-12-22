@@ -83,15 +83,62 @@ class SessionService:
         for key, value in session_update_.items():
             setattr(session, key, value)
             
+        # if update_session.chats:
+        #     chat_serialized = [
+        #         {**chat.dict(), 'timestamp': datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z')}
+        #         for chat in update_session.chats
+        #     ]        
+            
+            # if session.chats is None:
+            #     session.chats = []
+            # session.chats.extend(chat_serialized)
+            
+            # flag_modified(session, "chats")
+            
+        session = self.session_action.update_session(session)
+                
+        # orm call
+        _session = self.orm_call(session)
+        resp = {
+            "message": "Session Updated Successfully",
+            "data": _session,
+            "status": status.HTTP_200_OK,
+        }
+        return resp
+    
+    def update_chat_session(
+        self, slug: str, session_id: int, update_session: schemas.SessionUpdate
+    ) -> schemas.MessageSessionResp:
+        # check store
+        store = self.store_action.get_store(slug)
+        if not store:
+            raise HTTPException(
+                detail="Store does not exists",
+                status_code=status.HTTP_404_NOT_FOUND,
+            )
+            
+        session = self.session_action.get_session(session_id, store.id)
+        if not session:
+            raise HTTPException(
+                detail="Session does not exists",
+                status_code=status.HTTP_404_NOT_FOUND,
+            )
+            
+        # update session
+        session_update_ = update_session.dict(exclude={'chats'}, exclude_unset=True)
+        
+        # update store
+        for key, value in session_update_.items():
+            setattr(session, key, value)
+            
+        print(update_session.chats)
         if update_session.chats:
-            chat_serialized = {
-                **update_session.chats.dict(),
-                'timestamp': datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z')
-            }
-            # chat_serialized = [
-            #     {**chat.dict(), 'timestamp': datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z')}
-            #     for chat in update_session.chats
-            # ]        
+            current_time = datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z')
+            
+            chat_serialized = [
+                {**chat.dict(), 'timestamp': current_time}
+                for chat in update_session.chats
+            ]   
             
             if session.chats is None:
                 session.chats = []
