@@ -1,11 +1,15 @@
 # python imports
 import os
+import openai
+from openai import OpenAI, AsyncOpenAI
 from typing import List
 
 # fastapi  imports
-from fastapi import Depends, FastAPI, status
+from fastapi import Depends, FastAPI, status, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 from database import engine, Base
+
+from fastapi.responses import HTMLResponse
 
 # application imports
 # from src.auth.router import user_router

@@ -1,10 +1,13 @@
 
 import os
 import traceback
+import json
 import openai
+from fastapi.responses import HTMLResponse
 from openai.types.chat import ChatCompletionMessageParam
+from session.connection import ConnectionManager
 # framework import
-from fastapi import APIRouter, Depends, status, HTTPException, WebSocket
+from fastapi import APIRouter, Depends, status, HTTPException, WebSocket, WebSocketDisconnect
 
 # application imports
 from auth.models import User
@@ -99,40 +102,97 @@ def update_session(
 
     return resp
 
-
-@session_router.websocket("/chat")
-async def realtimechat(websocket: WebSocket):
-    await websocket.accept()
-
-    print("Incoming websocket connection...")
-
-    async def throw_error(
-        message: str,
-    ):
-        await websocket.send_json({"type": "error", "value": message})
-        await websocket.close()
-
-    # TODO: Are the values always strings?
-    params: Dict[str, str] = await websocket.receive_json()
-
-    print("Received params")
-
-    # Read the code config settings from the request. Fall back to default if not provided.
-    generated_code_config = ""
-    if "generatedCodeConfig" in params and params["generatedCodeConfig"]:
-        generated_code_config = params["generatedCodeConfig"]
-    print(f"Generating {generated_code_config} code")
-    
-    openai_api_key = None
-    
-    if not openai_api_key:
-        print("OpenAI API key not found")
-        await websocket.send_json(
-            {
-                "type": "error",
-                "value": "No OpenAI API key found. Please add your API key in the settings dialog or add it to backend/.env file.",
+html = """
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Chat</title>
+    </head>
+    <body>
+        <h1>WebSocket Chat</h1>
+        <h2>Your ID: <span id="ws-id"></span></h2>
+        <form action="" onsubmit="sendMessage(event)">
+            <input type="text" id="messageText" autocomplete="off"/>
+            <button>Send</button>
+        </form>
+        <ul id='messages'>
+        </ul>
+        <script>
+            var client_id = Date.now()
+            document.querySelector("#ws-id").textContent = 7;
+            var ws = new WebSocket(`ws://localhost:8000/api/v1/bargain/ccf5d9a047d840/session/ws/7`);
+            ws.onmessage = function(event) {
+                var messages = document.getElementById('messages')
+                var message = document.createElement('li')
+                var content = document.createTextNode(event.data)
+                message.appendChild(content)
+                messages.appendChild(message)
+            };
+            function sendMessage(event) {
+                var input = document.getElementById("messageText")
+                var messageData = {
+                    chats: { sender: "client", message: input.value }
+                    
+                };
+                ws.send(JSON.stringify(messageData))
+                input.value = ''
+                event.preventDefault()
             }
+        </script>
+    </body>
+</html>
+"""
+
+@session_router.get("/ws")
+async def get():
+    return HTMLResponse(html)
+
+manager = ConnectionManager()
+openai.api_key = "REMOVED_OPENAI_KEY"
+
+def ai_response(user_message: str) -> str:
+    try:        
+        completion = openai.chat.completions.create(
+            model="gpt-4",
+            messages=[
+                {
+                    "role": "user",
+                    "content": user_message,
+                },
+            ],
         )
-        return        
-   
-    await websocket.close()
+        return completion.choices[0].message.content
+    except Exception as e:
+        return f"AI Error: {str(e)}"
+
+@session_router.websocket("/ws/{session_id}")
+async def websocket_endpoint(
+    websocket: WebSocket, 
+    store_slug: str,
+    session_id: int,
+    db: Session = Depends(get_db)
+    ):
+    await manager.connect(websocket)
+    try:
+        while True:
+            json_data = await websocket.receive_text()
+                        
+            update_data = schemas.ChatSession.parse_raw(json_data)            
+            
+            dict_update_data = update_data.dict()
+            
+            session_service(db).update_session(store_slug, session_id, update_data)
+            await manager.send_personal_message(f"You wrote: {dict_update_data['chats']['message']}", websocket)
+            
+            ai_reply = ai_response(dict_update_data['chats']['message'])
+            
+            ai_json_reply = {
+                'chats': { 'sender': "client", 'message': ai_reply }
+            }
+            update_data = schemas.ChatSession.parse_raw(json.dumps(ai_json_reply)) 
+            
+            session_service(db).update_session(store_slug, session_id, update_data)
+            await manager.broadcast(f"Bot #{session_id} says: {ai_reply}")
+    except WebSocketDisconnect:
+        manager.disconnect(websocket)
+        await manager.broadcast(f"Bot #{session_id} left the chat")

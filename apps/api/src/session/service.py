@@ -78,16 +78,20 @@ class SessionService:
             
         # update session
         session_update_ = update_session.dict(exclude={'chats'}, exclude_unset=True)
-
+        
         # update store
         for key, value in session_update_.items():
             setattr(session, key, value)
             
         if update_session.chats:
-            chat_serialized = [
-                {**chat.dict(), 'timestamp': datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z')}
-                for chat in update_session.chats
-            ]        
+            chat_serialized = {
+                **update_session.chats.dict(),
+                'timestamp': datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z')
+            }
+            # chat_serialized = [
+            #     {**chat.dict(), 'timestamp': datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z')}
+            #     for chat in update_session.chats
+            # ]        
             
             if session.chats is None:
                 session.chats = []
@@ -96,7 +100,7 @@ class SessionService:
             flag_modified(session, "chats")
             
         session = self.session_action.update_session(session)
-        
+                
         # orm call
         _session = self.orm_call(session)
         resp = {
