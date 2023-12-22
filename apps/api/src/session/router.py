@@ -122,7 +122,8 @@ html = """
         <script>
             var client_id = Date.now()
             document.querySelector("#ws-id").textContent = 7;
-            var ws = new WebSocket(`ws://bargain-api.onrender.com/api/v1/bargain/ccf5d9a047d840/session/ws/7`);
+            var ws_scheme = window.location.protocol === "https:" ? "wss" : "ws";
+            var ws = new WebSocket(`{ws_scheme}://{window.location.host}/api/v1/bargain/ccf5d9a047d840/session/ws/7`);
             ws.onmessage = function(event) {
                 var messages = document.getElementById('messages')
                 var message = document.createElement('li')
