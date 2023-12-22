@@ -205,6 +205,8 @@ async def websocket_endpoint(
                 json_data = await websocket.receive_text()
                 update_data = schemas.ChatSession.parse_raw(json_data) 
                 
+                print(update_data.dict()['chats'])
+                
                 # Update chat session
                 try:
                     session_service(db).update_chat_session(store_slug, session_id, update_data)
@@ -214,7 +216,7 @@ async def websocket_endpoint(
                 # Send personal message
                 try:
                     message = update_data.chats[0].message  # Assuming your schema structure
-                    await manager.send_personal_message(message, websocket)
+                    await manager.send_personal_message(update_data.dict()['chats'], websocket)
                 except Exception as e:
                     print(f"Error sending personal message: {e}")
 
