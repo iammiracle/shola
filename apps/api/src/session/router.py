@@ -1,6 +1,7 @@
 
 import os
 import traceback
+from datetime import datetime, timezone
 import json
 import openai
 import asyncio
@@ -135,7 +136,9 @@ html = """
             function sendMessage(event) {
                 var input = document.getElementById("messageText")
                 var messageData = {
-                    chats: { sender: "client", message: input.value }
+                    chats: [
+                        { sender: "client", message: input.value }
+                    ]
                     
                 };
                 ws.send(JSON.stringify(messageData))
@@ -177,7 +180,7 @@ async def handle_ai_response(client_message, session_id, db, store_slug, websock
 
     # Prepare AI response for saving and broadcasting
     ai_json_reply = {
-        'chats': {'sender': "bot", 'message': ai_reply}
+        'chats': [{'sender': "bot", 'message': ai_reply}]
     }
     update_data = schemas.ChatSession.parse_raw(json.dumps(ai_json_reply))
 
@@ -198,15 +201,15 @@ async def websocket_endpoint(
     try:
         while True:
             json_data = await websocket.receive_text()
-                        
-            update_data = schemas.ChatSession.parse_raw(json_data)            
             
-            dict_update_data = update_data.dict()
-            
+            json_data_dict = json.loads(json_data)
+           
+            update_data = schemas.ChatSession.parse_raw(json_data) 
+                                    
             session_service(db).update_chat_session(store_slug, session_id, update_data)
-            await manager.send_personal_message(f"You wrote: {dict_update_data['chats']['message']}", websocket)
+            await manager.send_personal_message(f"You wrote: {json_data_dict['chats'][0]['message']}", websocket)
             
-            asyncio.create_task(handle_ai_response(update_data.chats.message, session_id, db, store_slug, websocket))
+            asyncio.create_task(handle_ai_response(json_data_dict['chats'][0]['message'], session_id, db, store_slug, websocket))
             
     except WebSocketDisconnect:
         manager.disconnect(websocket)

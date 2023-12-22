@@ -23,7 +23,7 @@ class SessionResponse(SessionCreate):
     slug: str
     truce: float    
     store: Store
-    chats: List | None
+    chats: List = None
     # rule: Rule
 
 # Bargain Session Response DTO
@@ -40,6 +40,6 @@ class SessionUpdate(AbstractModel):
     
     
 class ChatSession(AbstractModel):
-    chats: Optional[ChatMessage]
+    chats: Optional[List[ChatMessage]]
 
     

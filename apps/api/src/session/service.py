@@ -84,10 +84,10 @@ class SessionService:
             setattr(session, key, value)
             
         # if update_session.chats:
-        #     chat_serialized = [
-        #         {**chat.dict(), 'timestamp': datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z')}
-        #         for chat in update_session.chats
-        #     ]        
+            # chat_serialized = [
+            #     {**chat.dict(), 'timestamp': datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z')}
+            #     for chat in update_session.chats
+            # ]        
             
             # if session.chats is None:
             #     session.chats = []
@@ -131,20 +131,24 @@ class SessionService:
         for key, value in session_update_.items():
             setattr(session, key, value)
             
-        print(update_session.chats)
-        if update_session.chats:
-            current_time = datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z')
-            
+        if update_session.chats:            
             chat_serialized = [
-                {**chat.dict(), 'timestamp': current_time}
+                {**chat.dict(), 'timestamp': datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z')}
                 for chat in update_session.chats
-            ]   
+            ]      
             
+            # dict_chats = dict((key, val) for key, val in update_session.chats)
+            
+            # chat_serialized = {'timestamp': current_time, **dict_chats}
+            
+            print(chat_serialized)
+                
             if session.chats is None:
                 session.chats = []
             session.chats.extend(chat_serialized)
             
             flag_modified(session, "chats")
+        print(session.chats)
             
         session = self.session_action.update_session(session)
                 
