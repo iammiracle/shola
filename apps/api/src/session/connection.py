@@ -1,5 +1,6 @@
 from  fastapi import WebSocket
 from typing import List
+import json
 
 class ConnectionManager:
     def __init__(self):
@@ -13,10 +14,10 @@ class ConnectionManager:
         self.active_connections.remove(websocket)
 
     async def send_personal_message(self, message: str, websocket: WebSocket):
-        await websocket.send_text(message)
+        await websocket.send_text(json.dumps({"status": "sent", "message": message}))
         return {"status": "sent", "message": message}
         
     async def broadcast(self, message: str):
         for connection in self.active_connections:
-            await connection.send_text(message)
+            await connection.send_text(json.dumps({"status": "broadcasted", "message": message}))
         return {"status": "broadcasted", "message": message}
