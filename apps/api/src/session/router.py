@@ -3,6 +3,7 @@ import os
 import traceback
 import json
 import openai
+import asyncio
 from fastapi.responses import HTMLResponse
 from openai.types.chat import ChatCompletionMessageParam
 from session.connection import ConnectionManager
@@ -123,7 +124,7 @@ html = """
             var client_id = Date.now()
             document.querySelector("#ws-id").textContent = 7;
             var ws_scheme = window.location.protocol === "https:" ? "wss" : "ws";
-            var ws = new WebSocket(`wss://bargain-api.onrender.com/api/v1/bargain/ccf5d9a047d840/session/ws/7`);
+            var ws = new WebSocket(`${ws_scheme}://${window.location.host}/api/v1/bargain/ccf5d9a047d840/session/ws/7`);
             ws.onmessage = function(event) {
                 var messages = document.getElementById('messages')
                 var message = document.createElement('li')
@@ -167,6 +168,24 @@ def ai_response(user_message: str) -> str:
         return completion.choices[0].message.content
     except Exception as e:
         return f"AI Error: {str(e)}"
+    
+async def async_ai_response(user_message: str) -> str:
+    return await asyncio.to_thread(ai_response, user_message)
+    
+async def handle_ai_response(client_message, session_id, db, store_slug, websocket):
+    ai_reply = await async_ai_response(client_message)  # Assuming ai_response is an async function
+
+    # Prepare AI response for saving and broadcasting
+    ai_json_reply = {
+        'chats': {'sender': "bot", 'message': ai_reply}
+    }
+    update_data = schemas.ChatSession.parse_raw(json.dumps(ai_json_reply))
+
+    # Update session with AI response
+    session_service(db).update_session(store_slug, session_id, update_data)
+
+    # Broadcast AI response
+    await manager.broadcast(f"Bot #{session_id} says: {ai_reply}")
 
 @session_router.websocket("/ws/{session_id}")
 async def websocket_endpoint(
@@ -187,15 +206,17 @@ async def websocket_endpoint(
             session_service(db).update_session(store_slug, session_id, update_data)
             await manager.send_personal_message(f"You wrote: {dict_update_data['chats']['message']}", websocket)
             
-            ai_reply = ai_response(dict_update_data['chats']['message'])
+            asyncio.create_task(handle_ai_response(update_data.chats.message, session_id, db, store_slug, websocket))
             
-            ai_json_reply = {
-                'chats': { 'sender': "client", 'message': ai_reply }
-            }
-            update_data = schemas.ChatSession.parse_raw(json.dumps(ai_json_reply)) 
+            # ai_reply = ai_response(dict_update_data['chats']['message'])
             
-            session_service(db).update_session(store_slug, session_id, update_data)
-            await manager.broadcast(f"Bot #{session_id} says: {ai_reply}")
+            # ai_json_reply = {
+            #     'chats': { 'sender': "client", 'message': ai_reply }
+            # }
+            # update_data = schemas.ChatSession.parse_raw(json.dumps(ai_json_reply)) 
+            
+            # session_service(db).update_session(store_slug, session_id, update_data)
+            # await manager.broadcast(f"Bot #{session_id} says: {ai_reply}")
     except WebSocketDisconnect:
         manager.disconnect(websocket)
         await manager.broadcast(f"Bot #{session_id} left the chat")
