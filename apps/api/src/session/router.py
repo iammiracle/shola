@@ -13,6 +13,7 @@ from fastapi import APIRouter, Depends, status, HTTPException, WebSocket, WebSoc
 from auth.models import User
 from typing import Dict, List
 from store.models import Store
+from dotenv import load_dotenv
 from auth.oauth import get_current_user
 from store import access_right
 from session import schemas
@@ -21,6 +22,7 @@ from session.service import session_service
 from utils.db_utils import get_db
 from sqlalchemy.orm import Session
 
+load_dotenv()
 
 # bargin session router
 session_router = APIRouter(prefix="/api/v1/bargain/{store_slug}/session", tags=["Bargain Sessions"])
@@ -120,7 +122,7 @@ html = """
         <script>
             var client_id = Date.now()
             document.querySelector("#ws-id").textContent = 7;
-            var ws = new WebSocket(`ws://localhost:8000/api/v1/bargain/ccf5d9a047d840/session/ws/7`);
+            var ws = new WebSocket(`ws://bargain-api.onrender.com/api/v1/bargain/ccf5d9a047d840/session/ws/7`);
             ws.onmessage = function(event) {
                 var messages = document.getElementById('messages')
                 var message = document.createElement('li')
