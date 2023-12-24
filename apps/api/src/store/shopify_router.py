@@ -1,7 +1,9 @@
 # framework import
 import shopify
 import binascii
+import requests
 import os
+import json
 import uuid
 from fastapi import APIRouter, Depends, status, Request, HTTPException
 
@@ -112,7 +114,7 @@ def _shopify_session(shop_url, access_token=None):
     return session
 
 
-@shopify_router.patch(
+@shopify_router.get(
     "/{store_slug}/products/",
     status_code=status.HTTP_200_OK,
     # response_model=schemas.MessageBargainRuleResp,
@@ -122,29 +124,103 @@ def fetch_shopify_products(
     current_user: User = Depends(access_right.member_of_store),
     db: Session = Depends(get_db)
 ):
-    store = store_service(db).get_store(store_slug)
-    print(store['data']['url'])
-    session = _shopify_session(store['data']['url'], access_token=store['data']['access_token'])
-    # session = _shopify_session('https://example-store.myshopify.com', access_token='REMOVED_SHOPIFY_TOKEN')    
-    shopify.ShopifyResource.activate_session(session)
+    store = store_service(db).get_store(store_slug)    
+    products = get_shopify_products(store['data']['url'], store['data']['access_token'])
+    if products is not None:
+        for product in products:
+            print(json.dumps(product, indent=4))  # Pretty print each product
     
-    all_products = []
-    page = 1
-    limit = 250  # The maximum number of products you can fetch in one call
-
-    while True:
-        products = shopify.Product.find(8186949796063)
-    #     if not products:
-    #         break  # Break out of the loop if no more products are returned
-
-    #     all_products.extend(products)
-        page += 1
-
-    # Deactivate the session after use
-    shopify.ShopifyResource.clear_session()
+    # all_products = []
 
     return {
-        "message": "Rule Created Successfully",
-        "data": all_products,
+        "message": "Products Returned",
+        # "data": all_products,
         "status": status.HTTP_201_CREATED,
     }
+    
+def get_shopify_products(shop_url, access_token):
+    products = []
+    headers = {
+        "Content-Type": "application/json",
+        "X-Shopify-Access-Token": access_token
+    }
+    url = f"https://{shop_url}/admin/api/2023-01/products.json"
+    response = requests.get(url, headers=headers)
+
+    while url:
+        response = requests.get(url, headers=headers)
+
+        if response.status_code == 200:
+            products.extend(response.json().get("products", []))
+
+            # Check for the 'Link' header to find the next page URL
+            link_header = response.headers.get('Link', None)
+            next_link = None
+            if link_header:
+                links = link_header.split(',')
+                for link in links:
+                    if 'rel="next"' in link:
+                        next_link = link.split(';')[0].strip('<> ')
+                        break
+
+            url = next_link  # Set URL for the next page, or None if there's no next page
+        else:
+            print(f"Failed to fetch products: {response.status_code}, {response.text}")
+            break  # Exit the loop in case of an error
+
+    return products
+    
+    
+@shopify_router.get(
+    "/{store_slug}/collections/",
+    status_code=status.HTTP_200_OK,
+    # response_model=schemas.MessageBargainRuleResp,
+)
+def fetch_shopify_products(
+    store_slug: str,
+    current_user: User = Depends(access_right.member_of_store),
+    db: Session = Depends(get_db)
+):
+    store = store_service(db).get_store(store_slug)    
+    collections = get_shopify_collections(store['data']['url'], store['data']['access_token'])
+    if collections is not None:
+        for product in collections:
+            print(json.dumps(product, indent=4))  # Pretty print each product
+    
+    return {
+        "message": "Collections Returned Successfully",
+        # "data": all_products,
+        "status": status.HTTP_201_CREATED,
+    }
+    
+    
+def get_shopify_collections(shop_url, access_token):
+    collections = []
+    headers = {
+        "Content-Type": "application/json",
+        "X-Shopify-Access-Token": access_token
+    }
+    url = f"https://{shop_url}/admin/api/2023-01/custom_collections.json"  # or use 'smart_collections.json'
+
+    while url:
+        response = requests.get(url, headers=headers)
+
+        if response.status_code == 200:
+            collections.extend(response.json().get("custom_collections", []))  # or 'smart_collections'
+
+            # Check for the 'Link' header to find the next page URL
+            link_header = response.headers.get('Link', None)
+            next_link = None
+            if link_header:
+                links = link_header.split(',')
+                for link in links:
+                    if 'rel="next"' in link:
+                        next_link = link.split(';')[0].strip('<> ')
+                        break
+
+            url = next_link  # Set URL for the next page, or None if there's no next page
+        else:
+            print(f"Failed to fetch collections: {response.status_code}, {response.text}")
+            break  # Exit the loop in case of an error
+
+    return collections
