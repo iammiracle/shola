@@ -116,6 +116,8 @@ html = """
         <h1>WebSocket Chat</h1>
         <h2>Your ID: <span id="ws-id"></span></h2>
         <form action="" onsubmit="sendMessage(event)">
+            Store: <input type="text" id="store_id" autocomplete="off"/>
+            Session: <input type="text" id="session_id" autocomplete="off"/>
             <input type="text" id="messageText" autocomplete="off"/>
             <button>Send</button>
         </form>
