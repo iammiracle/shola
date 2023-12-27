@@ -26,8 +26,8 @@ from sqlalchemy.orm import Session
 
 load_dotenv()
 
-# bargin session router
-session_router = APIRouter(prefix="/api/v1/bargain/{store_slug}/session", tags=["Bargain Sessions"])
+# session router
+session_router = APIRouter(prefix="/api/v1/bargain/{store_slug}/session", tags=["Sessions"])
 
 
 @session_router.post(
@@ -67,13 +67,13 @@ def get_sessions(
     return resp
 
 @session_router.get(
-    "/{session_id}/",
+    "/{session_slug}/",
     status_code=status.HTTP_200_OK,
     response_model=schemas.MessageSessionResp,
 )
 def get_session(
     store_slug: str,
-    session_id: int,
+    session_slug: str,
     db: Session = Depends(get_db)
 ):
     """Get Store
@@ -85,22 +85,22 @@ def get_session(
     Returns:
         _type_: resp
     """
-    resp = session_service(db).get_session(store_slug, session_id)
+    resp = session_service(db).get_session(store_slug, session_slug)
 
     return resp
 
 @session_router.patch(
-    "/{session_id}/update/",
+    "/{session_slug}/update/",
     status_code=status.HTTP_200_OK,
     response_model=schemas.MessageSessionResp,
 )
 def update_session(
     store_slug: str,
-    session_id: int,
+    session_slug: str,
     update_session: schemas.SessionUpdate,
     db: Session = Depends(get_db)
 ):
-    resp = session_service(db).update_session(store_slug, session_id, update_session)
+    resp = session_service(db).update_session(store_slug, session_slug, update_session)
     
     # chat format - {'sender': 'Bot', 'timestamp': '2023-12-20T10:00:10Z', 'message': 'Hello, I have a question about my account.'}
 

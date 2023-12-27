@@ -7,7 +7,7 @@ from utils.model_utils import AbstractModel
 
     
     
-class BargainSession(AbstractModel):
+class RuleSession(AbstractModel):
     __tablename__ = "sessions"
     
     slug = Column(String, nullable=False)
@@ -15,8 +15,8 @@ class BargainSession(AbstractModel):
     truce = Column(Float)
     
     
-    rule_id = Column(ForeignKey("bargain_rule.id", ondelete="CASCADE"), nullable=False)
-    rule = relationship("BargainRule", passive_deletes=True)
+    rule_id = Column(ForeignKey("rules.id", ondelete="CASCADE"), nullable=False)
+    rule = relationship("Rule", passive_deletes=True)
     
-    store_id = Column(ForeignKey("store.id", ondelete="CASCADE"), nullable=False)
+    store_id = Column(ForeignKey("stores.id", ondelete="CASCADE"), nullable=False)
     store = relationship("Store", passive_deletes=True)

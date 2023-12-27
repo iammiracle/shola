@@ -13,7 +13,7 @@ class StoreType(enum.Enum):
     MANGENTO = "magento"
 
 class Store(AbstractModel):
-    __tablename__ = "store"
+    __tablename__ = "stores"
     
     name = Column(String, nullable=False)
     
@@ -32,13 +32,14 @@ class Store(AbstractModel):
     store_member = relationship(
         "StoreMember", back_populates="store", cascade="all, delete-orphan"
     )
+    timezone = Column(String)
     
 # Store Member Table.
 class StoreMember(AbstractModel):
-    __tablename__ = "store_member"
+    __tablename__ = "store_members"
     
     store_id = Column(
-        Integer, ForeignKey("store.id", ondelete="CASCADE"), nullable=False
+        Integer, ForeignKey("stores.id", ondelete="CASCADE"), nullable=False
     )
     member_id = Column(
         Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False

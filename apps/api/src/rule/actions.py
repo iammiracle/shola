@@ -1,57 +1,57 @@
-from rule.models import BargainRule
+from rule.models import Rule
 from sqlalchemy.orm import Session
 
-class BargainRuleAction():
+class RuleAction():
     # store base query
 
     def __init__(self, db:Session ) -> None:
         self.db = db
         
     def base_query(self):
-        return self.db.query(BargainRule)
+        return self.db.query(Rule)
 
-    # check if bargain session exists.
-    def check_bargain_rule(self, bargin_rule_id: int, store_id: int):
-        return self.base_query().filter(BargainRule.store_id == store_id).filter(BargainRule.id == bargin_rule_id).first()
+    # check if session exists.
+    def check_rule(self, rule_slug: str, store_id: int):
+        return self.base_query().filter(Rule.store_id == store_id).filter(Rule.slug == rule_slug).first()
 
     # get store by id
-    def get_bargain_rule(self, bargin_rule_id: int, store_id: int):
-        return self.base_query().filter(BargainRule.store_id == store_id).filter(BargainRule.id == bargin_rule_id).first()
+    def get_rule(self, rule_slug: str, store_id: int):
+        return self.base_query().filter(Rule.store_id == store_id).filter(Rule.slug == rule_slug).first()
 
     # get stores  that user is a member of.
-    def get_bargain_rules(self, store_id: int):
+    def get_rules(self, store_id: int):
         return (
             self.base_query()
-            .filter(BargainRule.store.has(id=store_id))
+            .filter(Rule.store.has(id=store_id))
             .all()
         )
 
-    # return bargain rule data
-    def bargain_rule_data(self, bargain_rule_id: int):
-        bargain_rules = (
+    # return rule data
+    def rule_data(self, rule_slug: str):
+        rules = (
             self.base_query()
-            .filter(BargainRule.store.any(id=bargain_rule_id))
+            .filter(Rule.store.any(id=rule_slug))
             .all()
         )
-        return bargain_rules
+        return rules
     
-    def create_bargain_rule(self, bargain_rule_create: dict):
-        new_rule = BargainRule(**bargain_rule_create)
+    def create_rule(self, rule_create: dict):
+        new_rule = Rule(**rule_create)
         self.db.add(new_rule)
         self.db.commit()
         self.db.refresh(new_rule)
         return new_rule
     
-    def update_bargain_rule(self, rule_update: BargainRule):
+    def update_rule(self, rule_update: Rule):
         self.db.commit()
         self.db.refresh(rule_update)
         return rule_update
     
     def store_rule_count_data(self, user_id: int, store_id: int):
-        store_rule = self.base_query().filter(BargainRule.store_id == store_id).all()
+        store_rule = self.base_query().filter(Rule.store_id == store_id).all()
         
-        rule_count = self.base_query().filter(BargainRule.store_id == store_id).count()
+        rule_count = self.base_query().filter(Rule.store_id == store_id).count()
         
         return store_rule, rule_count
 
-bargain_rule_action = BargainRuleAction
+rule_action = RuleAction

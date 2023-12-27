@@ -6,31 +6,32 @@ from sqlalchemy.orm.attributes import flag_modified
 # application imports
 from config import auth_settings
 from utils.schema import RoleOptions
+from utils.slugger import slug_gen
 from utils.token import gen_token, retrieve_token
 from auth.actions import user_action
 from rule import schemas
 from store.models import Store, StoreMember
-from rule.models import BargainRule
-from rule.actions import bargain_rule_action
+from rule.models import Rule
+from rule.actions import rule_action
 from store.actions import store_action, store_member_action
 
 
-class BargainRuleService:
+class RuleService:
     def __init__(self,db):
         # intializing repository
         self.db = db
-        self.bargain_rule_action = bargain_rule_action(self.db)
+        self.rule_action = rule_action(self.db)
         self.store_action = store_action(self.db)
         
-    def orm_call(self, rule: BargainRule):
+    def orm_call(self, rule: Rule):
         rule_ = rule.__dict__
         rule_["creator"] = rule.creator
         rule_["store"] = rule.store
         return rule_
 
     def create_rule(
-        self, store_slug: str, user_id: int, rule_create: schemas.BargainRuleCreate
-    ) -> schemas.MessageBargainRuleResp:
+        self, store_slug: str, user_id: int, rule_create: schemas.RuleCreate
+    ) -> schemas.MessageRuleResp:
         # check store
         store_check = self.store_action.get_store(store_slug)
         if not store_check:
@@ -39,12 +40,13 @@ class BargainRuleService:
             )
         # data mapping
         rule_dict = rule_create.model_dump()
+        rule_dict["slug"] = slug_gen()[:14]
         rule_dict["created_by"] = user_id
         rule_dict["store_id"] = store_check.id
         rule_dict["items"] = [rule_item.dict() for rule_item in rule_create.items]
 
         # create store
-        rule = self.bargain_rule_action.create_bargain_rule(rule_dict)
+        rule = self.rule_action.create_rule(rule_dict)
         
         resp = {
             "message": "Rule Created Successfully",
@@ -55,8 +57,8 @@ class BargainRuleService:
         return resp
     
     def update_rule(
-        self, slug: str, rule_id: int, update_rule: schemas.BargainRuleUpdate
-    ) -> schemas.MessageBargainRuleResp:
+        self, slug: str, rule_slug: str, update_rule: schemas.RuleUpdate
+    ) -> schemas.MessageRuleResp:
         # check store
         store = self.store_action.get_store(slug)
         if not store:
@@ -65,7 +67,7 @@ class BargainRuleService:
                 status_code=status.HTTP_404_NOT_FOUND,
             )
             
-        rule = self.bargain_rule_action.get_bargain_rule(rule_id, store.id)
+        rule = self.rule_action.get_rule(rule_slug, store.id)
         if not rule:
             raise HTTPException(
                 detail="Rule does not exists",
@@ -87,7 +89,7 @@ class BargainRuleService:
             
             flag_modified(rule, "items")
             
-        rule = self.bargain_rule_action.update_bargain_rule(rule)
+        rule = self.rule_action.update_rule(rule)
         # orm call
         rule_ = self.orm_call(rule)
         resp = {
@@ -97,7 +99,7 @@ class BargainRuleService:
         }
         return resp
     
-    def get_store_rules(self, user_id: int, store_slug: str) -> schemas.MessageListBargainRuleResp:
+    def get_store_rules(self, user_id: int, store_slug: str) -> schemas.MessageListRuleResp:
         store_check = self.store_action.get_store(store_slug)
         if not store_check:
             raise HTTPException(
@@ -105,7 +107,7 @@ class BargainRuleService:
             )
             
         # all rules that belong to a store
-        store_rules, _ = self.bargain_rule_action.store_rule_count_data(user_id, store_check.id)
+        store_rules, _ = self.rule_action.store_rule_count_data(user_id, store_check.id)
 
         # ORM call
         rules = []
@@ -119,16 +121,16 @@ class BargainRuleService:
         }
         return resp
     
-    def get_rule(self, slug: str, rule_id: int) -> schemas.MessageBargainRuleResp:
+    def get_rule(self, store_slug: str, rule_slug: int) -> schemas.MessageRuleResp:
         # chek for store
-        store = self.store_action.get_store(slug)
+        store = self.store_action.get_store(store_slug)
         if not store:
             raise HTTPException(
                 detail="Store does not exists",
                 status_code=status.HTTP_404_NOT_FOUND,
             )
             
-        rule = self.bargain_rule_action.get_bargain_rule(rule_id, store.id)
+        rule = self.rule_action.get_rule(rule_slug, store.id)
         if not rule:
             raise HTTPException(
                 detail="Rule does not exists",
@@ -144,4 +146,4 @@ class BargainRuleService:
         }
         return resp
     
-bargain_rule_service = BargainRuleService
+rule_service = RuleService

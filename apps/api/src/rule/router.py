@@ -7,37 +7,37 @@ from store.models import Store
 from auth.oauth import get_current_user
 from store import access_right
 from rule import schemas
-from rule.service import bargain_rule_service
+from rule.service import rule_service
 
 from utils.db_utils import get_db
 from sqlalchemy.orm import Session
 
 
-# bargin rule router
-bargain_rule_router = APIRouter(prefix="/api/v1/bargain/{store_slug}/rule", tags=["Bargain Rules"])
+# rule router
+rule_router = APIRouter(prefix="/api/v1/bargain/{store_slug}/rule", tags=["Rules"])
 
 
-@bargain_rule_router.post(
+@rule_router.post(
     "/create/",
     status_code=status.HTTP_201_CREATED,
 )
-def create_bargain_rule(
+def create_rule(
     store_slug: str,
-    create_rule: schemas.BargainRuleCreate,
+    create_rule: schemas.RuleCreate,
     current_user: User = Depends(access_right.member_of_store),
     db: Session = Depends(get_db)
 ):
-    resp = bargain_rule_service(db).create_rule(store_slug, current_user.id, create_rule)
+    resp = rule_service(db).create_rule(store_slug, current_user.id, create_rule)
     
     return resp
 
 
-@bargain_rule_router.get(
+@rule_router.get(
     "s/",
     status_code=status.HTTP_200_OK,
-    response_model=schemas.MessageListBargainRuleResp,
+    response_model=schemas.MessageListRuleResp,
 )
-def get_bargain_rules(
+def get_rules(
     store_slug: str,
     current_user: User = Depends(access_right.member_of_store),
     db:Session = Depends(get_db)
@@ -50,18 +50,18 @@ def get_bargain_rules(
     Returns:
         _type_: resp
     """
-    resp = bargain_rule_service(db).get_store_rules(current_user.id, store_slug)
+    resp = rule_service(db).get_store_rules(current_user.id, store_slug)
 
     return resp
 
-@bargain_rule_router.get(
-    "/{rule_id}/",
+@rule_router.get(
+    "/{rule_slug}/",
     status_code=status.HTTP_200_OK,
-    response_model=schemas.MessageBargainRuleResp,
+    response_model=schemas.MessageRuleResp,
 )
 def get_rule(
     store_slug: str,
-    rule_id: int,
+    rule_slug: str,
     current_user: User = Depends(access_right.member_of_store),
     db: Session = Depends(get_db)
 ):
@@ -74,22 +74,22 @@ def get_rule(
     Returns:
         _type_: resp
     """
-    resp = bargain_rule_service(db).get_rule(store_slug, rule_id)
+    resp = rule_service(db).get_rule(store_slug, rule_slug)
 
     return resp
 
-@bargain_rule_router.patch(
-    "/{rule_id}/update/",
+@rule_router.patch(
+    "/{rule_slug}/update/",
     status_code=status.HTTP_200_OK,
-    response_model=schemas.MessageBargainRuleResp,
+    response_model=schemas.MessageRuleResp,
 )
-def update_bargain_rule(
+def update_rule(
     store_slug: str,
-    rule_id: int,
-    update_rule: schemas.BargainRuleUpdate,
+    rule_slug: str,
+    update_rule: schemas.RuleUpdate,
     current_user: User = Depends(access_right.member_of_store),
     db: Session = Depends(get_db)
 ):
-    resp = bargain_rule_service(db).update_rule(store_slug, rule_id, update_rule)
+    resp = rule_service(db).update_rule(store_slug, rule_slug, update_rule)
 
     return resp

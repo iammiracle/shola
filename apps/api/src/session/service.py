@@ -13,7 +13,7 @@ from utils.token import gen_token, retrieve_token
 from auth.actions import user_action
 from session import schemas
 from store.models import Store, StoreMember
-from session.models import BargainSession
+from session.models import RuleSession
 from session.actions import session_action
 from store.actions import store_action, store_member_action
 
@@ -25,7 +25,7 @@ class SessionService:
         self.session_action = session_action(self.db)
         self.store_action = store_action(self.db)
         
-    def orm_call(self, session: BargainSession):
+    def orm_call(self, session: RuleSession):
         _session = session.__dict__
         # _session["creator"] = session.creator
         _session["store"] = session.store
@@ -59,7 +59,7 @@ class SessionService:
         return resp
     
     def update_session(
-        self, slug: str, session_id: int, update_session: schemas.SessionUpdate
+        self, slug: str, session_slug: str, update_session: schemas.SessionUpdate
     ) -> schemas.MessageSessionResp:
         # check store
         store = self.store_action.get_store(slug)
@@ -69,7 +69,7 @@ class SessionService:
                 status_code=status.HTTP_404_NOT_FOUND,
             )
             
-        session = self.session_action.get_session(session_id, store.id)
+        session = self.session_action.get_session(session_slug, store.id)
         if not session:
             raise HTTPException(
                 detail="Session does not exists",
@@ -107,7 +107,7 @@ class SessionService:
         return resp
     
     def update_chat_session(
-        self, slug: str, session_id: int, update_session: schemas.SessionUpdate
+        self, slug: str, session_slug: str, update_session: schemas.SessionUpdate
     ) -> schemas.MessageSessionResp:
         # check store
         store = self.store_action.get_store(slug)
@@ -117,7 +117,7 @@ class SessionService:
                 status_code=status.HTTP_404_NOT_FOUND,
             )
             
-        session = self.session_action.get_session(session_id, store.id)
+        session = self.session_action.get_session(session_slug, store.id)
         if not session:
             raise HTTPException(
                 detail="Session does not exists",
@@ -181,7 +181,7 @@ class SessionService:
         }
         return resp
     
-    def get_session(self, slug: str, session_id: int) -> schemas.MessageSessionResp:
+    def get_session(self, slug: str, session_slug: str) -> schemas.MessageSessionResp:
         # chek for store
         store = self.store_action.get_store(slug)
         if not store:
@@ -190,7 +190,7 @@ class SessionService:
                 status_code=status.HTTP_404_NOT_FOUND,
             )
             
-        session = self.session_action.get_session(session_id, store.id)
+        session = self.session_action.get_session(session_slug, store.id)
         if not session:
             raise HTTPException(
                 detail="Session does not exists",
