@@ -8,7 +8,7 @@ class Items(AbstractModel):
     price: float
     url: Optional[str]
 
-class BargainRuleCreate(AbstractModel):
+class RuleCreate(AbstractModel):
     name: str
     objective: Optional[str]
     scope: str
@@ -19,27 +19,28 @@ class BargainRuleCreate(AbstractModel):
 class Store(AbstractModel):
     name: str
 
-# Bargain Rule Response
-class BargainRuleResponse(BargainRuleCreate):
+# Rule Response
+class RuleResponse(RuleCreate):
     id: int
     creator: User
     name: str    
     store: Store
     created_by: int
     objective: str
+    slug: str
     scope: str
     threshold: float
 
-# Bargain Rule Response DTO
-class MessageBargainRuleResp(ResponseModel):
-    data: BargainRuleResponse
+# Rule Response DTO
+class MessageRuleResp(ResponseModel):
+    data: RuleResponse
 
-# All Bargain Rules Response DTO
-class MessageListBargainRuleResp(ResponseModel):
-    data: List[BargainRuleResponse]
+# All Rules Response DTO
+class MessageListRuleResp(ResponseModel):
+    data: List[RuleResponse]
 
-# Bargain Rule Update
-class BargainRuleUpdate(AbstractModel):
+# Rule Update
+class RuleUpdate(AbstractModel):
     name: Optional[str] = None
     objective: Optional[str] = None
     scope: Optional[str] = None

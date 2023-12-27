@@ -17,7 +17,7 @@ class Store(AbstractModel):
 class Rule(AbstractModel):
     name: str
 
-# Bargain Session Response
+# Session Response
 class SessionResponse(SessionCreate):
     id: int
     slug: str
@@ -26,15 +26,15 @@ class SessionResponse(SessionCreate):
     chats: List or []
     # rule: Rule
 
-# Bargain Session Response DTO
+# Session Response DTO
 class MessageSessionResp(ResponseModel):
     data: SessionResponse
 
-# All Bargain Session Response DTO
+# All Session Response DTO
 class MessageListSessionResp(ResponseModel):
     data: List[SessionResponse]
 
-# Bargain Session Update
+# Session Update
 class SessionUpdate(AbstractModel):
     truce: Optional[float] = None
     

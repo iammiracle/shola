@@ -1,8 +1,11 @@
 # framework import
+from datetime import datetime, timedelta, timezone
 import shopify
+import pytz
 import binascii
 import requests
 import os
+from utils.slugger import slug_gen
 import json
 import uuid
 from fastapi import APIRouter, Depends, status, Request, HTTPException
@@ -42,7 +45,21 @@ def connect_shopify_store(
         # shop_url = "example-store.myshopify.com"
         state = f"{binascii.b2a_hex(os.urandom(15)).decode('utf-8')}:{current_user.email}"
         redirect_uri = f"{os.getenv('APP_URL', 'http://127.0.0.1:8000')}/api/v1/store/shopify/callback" 
-        scopes = ['read_products', 'read_orders']
+        scopes = [
+            'read_products', 
+            
+            'read_orders', 
+            'write_orders', 
+            
+            'write_checkouts', 
+            'read_checkouts', 
+            
+            'read_price_rules', 
+            'write_price_rules',
+             
+            'read_discounts', 
+            'write_discounts'
+        ]
 
         session = _shopify_session(shopify_store_url.url)
         auth_url = session.create_permission_url(scopes, redirect_uri, state)
@@ -101,7 +118,8 @@ def connect_shopify_store_callback(
         'type': 'SHOPIFY',
         'store_id': shop.name,
         'url': shop.domain,
-        'access_token': access_token
+        'access_token': access_token,
+        'timezone': shop.timezone
     }
     
     resp = store_service(db).create_shopify_store(current_user_id.id, shopify_store_vals)        
@@ -117,7 +135,6 @@ def _shopify_session(shop_url, access_token=None):
 @shopify_router.get(
     "/{store_slug}/products/",
     status_code=status.HTTP_200_OK,
-    # response_model=schemas.MessageBargainRuleResp,
 )
 def fetch_shopify_products(
     store_slug: str,
@@ -174,7 +191,6 @@ def get_shopify_products(shop_url, access_token):
 @shopify_router.get(
     "/{store_slug}/collections/",
     status_code=status.HTTP_200_OK,
-    # response_model=schemas.MessageBargainRuleResp,
 )
 def fetch_shopify_products(
     store_slug: str,
@@ -224,3 +240,106 @@ def get_shopify_collections(shop_url, access_token):
             break  # Exit the loop in case of an error
 
     return collections
+
+
+@shopify_router.get(
+    "/{store_slug}/checkout/",
+    status_code=status.HTTP_200_OK,
+)
+def _shopify_checkout(
+    store_slug: str,
+    current_user: User = Depends(access_right.member_of_store),
+    db: Session = Depends(get_db)
+):
+    store = store_service(db).get_store(store_slug) 
+    shop_url = store['data']['url']
+    
+    headers = {
+        "Content-Type": "application/json",
+        "X-Shopify-Access-Token": store['data']['access_token']
+    }
+    # product_id: 8186949304543; variant_id: 44527664365791
+    
+    data = {
+        "checkout": {
+            "line_items": [{"variant_id": 8186949304543, "quantity": 1}]
+        }
+    }
+    response = requests.post(f"https://{shop_url}/admin/api/2023-04/checkouts.json", headers=headers, json=data)
+    
+    print(response.json())
+
+    
+    return {
+        "message": "Checkout Returned Successfully",
+        # "data": all_products,
+        "status": status.HTTP_201_CREATED,
+    }
+    
+    
+@shopify_router.get(
+    "/{store_slug}/discounts/",
+    status_code=status.HTTP_200_OK,
+)
+def get_shopify_discount(
+    store_slug: str,
+    current_user: User = Depends(access_right.member_of_store),
+    db: Session = Depends(get_db)
+):
+    store = store_service(db).get_store(store_slug) 
+    shop_url = store['data']['url']
+    
+    headers = {
+        "Content-Type": "application/json",
+        "X-Shopify-Access-Token": store['data']['access_token']
+    }
+    # product_id: 8186949304543; variant_id: 44527664365791
+    if store['data']['timezone']:
+        timezone = pytz.timezone(store['data']['timezone'].split(" ")[-1])
+    else:
+        timezone = pytz.timezone("Europe/Stockholm")
+        
+    # print(datetime.now())
+    disc_code = slug_gen()[:10]
+    
+    price_rule_data = {
+        "price_rule": {
+            "title": f"haggle_truce_{disc_code}",
+            "target_type": "line_item",
+            "target_selection": "entitled",
+            "allocation_method": "across",
+            "value_type": "percentage",
+            "value": "-10.0",
+            "customer_selection": "all",
+            "usage_limit": 1,
+            "entitled_product_ids": [8186949304543],
+            "prerequisite_subtotal_range": {"greater_than_or_equal_to": "100.00"},
+            "starts_at": datetime.now(timezone).strftime("%Y-%m-%dT%H:%M:%S%z"),
+            "ends_at": (datetime.now(timezone) + timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%S%z")
+        }
+    }
+    
+    price_rule_response = requests.post(f"https://{shop_url}/admin/api/2023-04/price_rules.json", headers=headers, json=price_rule_data)
+            
+    if price_rule_response.status_code in [200, 201]:
+        price_rule = price_rule_response.json()["price_rule"]
+        print("Price Rule Created: ", price_rule)
+        
+        discount_code_data = {
+            "discount_code": {
+                "code": f"haggle_truce_{disc_code}"
+            }
+        }
+
+        discount_code_response = requests.post(f"https://{shop_url}/admin/api/2023-04/price_rules/{price_rule['id']}/discount_codes.json", headers=headers, json=discount_code_data)
+
+        if discount_code_response.ok:
+            discount_code = discount_code_response.json()["discount_code"]
+            print("Discount Code Created: ", discount_code)
+    
+    
+    return {
+        "message": "Discount Returned Successfully",
+        # "data": all_products,
+        "status": status.HTTP_201_CREATED,
+    }

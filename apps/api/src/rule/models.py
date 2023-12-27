@@ -16,11 +16,8 @@ class Objective(enum.Enum):
     INCREASE_CONVERSION = "increase_conversion"
 
 
-class BargainRule(AbstractModel):
-    __tablename__ = "bargain_rule"
-        
-    # user_id = Column(Integer, ForeignKey("users.id"), nullable=False)  
-    # user = relationship("User", back_populates="bargain_rule")
+class Rule(AbstractModel):
+    __tablename__ = "rules"
     
     created_by = Column(
         Integer, ForeignKey("users.id", ondelete="SET NULL"), nullable=True
@@ -29,11 +26,12 @@ class BargainRule(AbstractModel):
     
     name = Column(String, nullable=False)
     objective = Column(Enum(Objective))
+    slug = Column(String, nullable=False)
     
     scope = Column(Enum(Scope))
     threshold = Column(Float)
     
     items = Column(JSONB)
     
-    store_id = Column(ForeignKey("store.id", ondelete="CASCADE"), nullable=False)
+    store_id = Column(ForeignKey("stores.id", ondelete="CASCADE"), nullable=False)
     store = relationship("Store", passive_deletes=True)
