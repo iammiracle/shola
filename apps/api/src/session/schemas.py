@@ -8,7 +8,7 @@ class ChatMessage(AbstractModel):
 
 class SessionCreate(AbstractModel):
     # chats: Optional[List]
-    rule_id: int
+    rule_slug: str
     # store_id: int
     
 class Store(AbstractModel):

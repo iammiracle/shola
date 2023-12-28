@@ -15,6 +15,7 @@ from session import schemas
 from store.models import Store, StoreMember
 from session.models import RuleSession
 from session.actions import session_action
+from rule.actions import rule_action
 from store.actions import store_action, store_member_action
 
 
@@ -24,6 +25,7 @@ class SessionService:
         self.db = db
         self.session_action = session_action(self.db)
         self.store_action = store_action(self.db)
+        self.rule_action = rule_action(self.db)
         
     def orm_call(self, session: RuleSession):
         _session = session.__dict__
@@ -32,9 +34,9 @@ class SessionService:
         return _session
 
     def create_session(
-        self, store_slug: str, session_create: schemas.SessionCreate
+        self, store_slug: str, rule_slug: str
     ) -> schemas.MessageSessionResp:
-        # check store
+        # check store        
         store_check = self.store_action.get_store(store_slug)
         if not store_check:
             raise HTTPException(
@@ -42,10 +44,19 @@ class SessionService:
             )
         # data mapping
 
-        session_dict = session_create.model_dump()
-        session_dict["slug"] = slug_gen()[:14]
-        session_dict["truce"] = 0
-        session_dict["store_id"] = store_check.id
+        # rule check        
+        rule_check = self.rule_action.get_rule(rule_slug, store_check.id)
+        if not rule_check:
+            raise HTTPException(
+                detail="Rule does not exist in this store", status_code=status.HTTP_409_CONFLICT
+            )
+            
+        session_dict = {
+            "rule_id": rule_check.id,
+            "slug": slug_gen()[:14],
+            "truce": 0,
+            "store_id": store_check.id   
+        }
 
         # create store
         session = self.session_action.create_session(session_dict)

@@ -39,7 +39,10 @@ def create_session(
     create_session: schemas.SessionCreate,
     db: Session = Depends(get_db)
 ):
-    resp = session_service(db).create_session(store_slug, create_session)
+    session_dict = create_session.dict()
+    rule_slug = session_dict['rule_slug']
+    
+    resp = session_service(db).create_session(store_slug, rule_slug)
     
     return resp
 
