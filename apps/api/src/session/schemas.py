@@ -13,6 +13,7 @@ class SessionCreate(AbstractModel):
     
 class Store(AbstractModel):
     name: str
+    slug: str
     
 class Rule(AbstractModel):
     name: str
@@ -26,13 +27,22 @@ class SessionResponse(SessionCreate):
     chats: List or []
     # rule: Rule
 
+# Session Response
+class GetAllSessionResponse(AbstractModel):
+    id: int
+    slug: str
+    truce: float    
+    store: Store
+    chats: Optional[List[ChatMessage]]
+    # rule: Rule
+    
 # Session Response DTO
 class MessageSessionResp(ResponseModel):
     data: SessionResponse
 
 # All Session Response DTO
 class MessageListSessionResp(ResponseModel):
-    data: List[SessionResponse]
+    data: List[GetAllSessionResponse]
 
 # Session Update
 class SessionUpdate(AbstractModel):

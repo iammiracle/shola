@@ -128,7 +128,7 @@ def connect_shopify_store_callback(
     return resp
 
 def _shopify_session(shop_url, access_token=None):
-    api_version = '2023-01'
+    api_version = '2023-10'
     session = shopify.Session(shop_url, api_version, access_token)
     return session
 
@@ -162,7 +162,7 @@ def get_shopify_products(shop_url, access_token):
         "Content-Type": "application/json",
         "X-Shopify-Access-Token": access_token
     }
-    url = f"https://{shop_url}/admin/api/2023-01/products.json"
+    url = f"https://{shop_url}/admin/api/2023-10/products.json"
     response = requests.get(url, headers=headers)
 
     while url:
@@ -217,7 +217,7 @@ def get_shopify_collections(shop_url, access_token):
         "Content-Type": "application/json",
         "X-Shopify-Access-Token": access_token
     }
-    url = f"https://{shop_url}/admin/api/2023-01/custom_collections.json"  # or use 'smart_collections.json'
+    url = f"https://{shop_url}/admin/api/2023-10/custom_collections.json"  # or use 'smart_collections.json'
 
     while url:
         response = requests.get(url, headers=headers)
@@ -247,7 +247,7 @@ def get_shopify_collections(shop_url, access_token):
     "/{store_slug}/checkout/",
     status_code=status.HTTP_200_OK,
 )
-def _shopify_checkout(
+async def _shopify_checkout(
     store_slug: str,
     current_user: User = Depends(access_right.member_of_store),
     db: Session = Depends(get_db)
@@ -257,37 +257,51 @@ def _shopify_checkout(
     
     headers = {
         "Content-Type": "application/json",
+        "Accept": "application/json",
         "X-Shopify-Access-Token": store['data']['access_token']
     }
     # product_id: 8186949304543; variant_id: 44527664365791
-    
+    discount_vals, discount_code = await apply_discount(store, product_id=8186949304543)
+            
     data = {
         "checkout": {
-            "line_items": [{"variant_id": 8186949304543, "quantity": 1}]
+            "discount_code": discount_vals.get('code'),
+            "line_items": [
+                {
+                    "variant_id": 44527664365791, 
+                    "quantity": 1,
+                }
+            ]
         }
     }
-    response = requests.post(f"https://{shop_url}/admin/api/2023-04/checkouts.json", headers=headers, json=data)
+    checkout_data = await get_or_create_checkout(shop_url, headers, data)
     
-    print(response.json())
-
+    print(checkout_data)
     
     return {
         "message": "Checkout Returned Successfully",
-        # "data": all_products,
+        "data": checkout_data,
         "status": status.HTTP_201_CREATED,
     }
     
+async def get_or_create_checkout(shop_url, headers, data):
+    response = requests.get(f"https://{shop_url}/admin/api/2023-10/checkouts.json", headers=headers)
+    json_response = response.json()
     
-@shopify_router.get(
-    "/{store_slug}/discounts/",
-    status_code=status.HTTP_200_OK,
-)
-def get_shopify_discount(
-    store_slug: str,
-    current_user: User = Depends(access_right.member_of_store),
-    db: Session = Depends(get_db)
-):
-    store = store_service(db).get_store(store_slug) 
+    if json_response.get('checkout'):
+        response = requests.put(f"https://{shop_url}/admin/api/2023-10/checkouts.json", headers=headers, json=data)
+    else:
+        response = requests.post(f"https://{shop_url}/admin/api/2023-10/checkouts.json", headers=headers, json=data)
+        print(response.json())
+        
+    if response.status_code not in [200, 201]:
+        raise HTTPException(status_code=400, detail="Failed to create/update checkout")
+    
+    # checkout_token = response.json()['checkout']['token']
+    
+    return response.json()['checkout']
+
+async def apply_discount(store, product_id):
     shop_url = store['data']['url']
     
     headers = {
@@ -300,7 +314,6 @@ def get_shopify_discount(
     else:
         timezone = pytz.timezone("Europe/Stockholm")
         
-    # print(datetime.now())
     disc_code = slug_gen()[:10]
     
     price_rule_data = {
@@ -313,7 +326,7 @@ def get_shopify_discount(
             "value": "-10.0",
             "customer_selection": "all",
             "usage_limit": 1,
-            "entitled_product_ids": [8186949304543],
+            "entitled_product_ids": [product_id],
             "prerequisite_subtotal_range": {"greater_than_or_equal_to": "100.00"},
             "starts_at": datetime.now(timezone).strftime("%Y-%m-%dT%H:%M:%S%z"),
             "ends_at": (datetime.now(timezone) + timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%S%z")
@@ -321,11 +334,10 @@ def get_shopify_discount(
     }
     
     price_rule_response = requests.post(f"https://{shop_url}/admin/api/2023-04/price_rules.json", headers=headers, json=price_rule_data)
-            
+    
     if price_rule_response.status_code in [200, 201]:
-        price_rule = price_rule_response.json()["price_rule"]
-        print("Price Rule Created: ", price_rule)
-        
+        price_rule = price_rule_response.json()["price_rule"]  
+              
         discount_code_data = {
             "discount_code": {
                 "code": f"haggle_truce_{disc_code}"
@@ -335,8 +347,21 @@ def get_shopify_discount(
         discount_code_response = requests.post(f"https://{shop_url}/admin/api/2023-04/price_rules/{price_rule['id']}/discount_codes.json", headers=headers, json=discount_code_data)
 
         if discount_code_response.ok:
-            discount_code = discount_code_response.json()["discount_code"]
-            print("Discount Code Created: ", discount_code)
+            discount_vals = discount_code_response.json()            
+            return discount_vals["discount_code"], discount_vals["discount_code"]['code']
+            
+    
+@shopify_router.get(
+    "/{store_slug}/discounts/",
+    status_code=status.HTTP_200_OK,
+)
+def get_shopify_discount(
+    store_slug: str,
+    current_user: User = Depends(access_right.member_of_store),
+    db: Session = Depends(get_db)
+):
+    store = store_service(db).get_store(store_slug) 
+    apply_discount(store=store)
     
     
     return {
