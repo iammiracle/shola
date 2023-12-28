@@ -191,7 +191,7 @@ async def handle_ai_response(client_message, session_slug, db, store_slug, webso
     except Exception as e:
         print(f"Error in handle_ai_response: {e}")
 
-@session_router.websocket("/ws/{session_id}")
+@session_router.websocket("/ws/{session_slug}")
 async def websocket_endpoint(
     websocket: WebSocket, 
     store_slug: str,
