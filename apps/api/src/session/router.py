@@ -181,12 +181,12 @@ def ai_response(user_message: str) -> str:
 async def async_ai_response(user_message: str) -> str:
     return await asyncio.to_thread(ai_response, user_message)
     
-async def handle_ai_response(client_message, session_id, db, store_slug, websocket):
+async def handle_ai_response(client_message, session_slug, db, store_slug, websocket):
     try:
         ai_reply = await async_ai_response(client_message)
         ai_json_reply = {'chats': [{'sender': "bot", 'message': ai_reply}]}
         update_data = schemas.ChatSession.parse_raw(json.dumps(ai_json_reply))
-        session_service(db).update_chat_session(store_slug, session_id, update_data)
+        session_service(db).update_chat_session(store_slug, session_slug, update_data)
         await manager.broadcast(ai_reply)
     except Exception as e:
         print(f"Error in handle_ai_response: {e}")
@@ -195,7 +195,7 @@ async def handle_ai_response(client_message, session_id, db, store_slug, websock
 async def websocket_endpoint(
     websocket: WebSocket, 
     store_slug: str,
-    session_id: int,
+    session_slug: str,
     db: Session = Depends(get_db)
 ):
     await manager.connect(websocket)
@@ -207,7 +207,7 @@ async def websocket_endpoint(
                                 
                 # Update chat session
                 try:
-                    session_service(db).update_chat_session(store_slug, session_id, update_data)
+                    session_service(db).update_chat_session(store_slug, session_slug, update_data)
                 except Exception as e:
                     print(f"Error updating chat session: {e}")
 
@@ -219,7 +219,7 @@ async def websocket_endpoint(
                     print(f"Error sending personal message: {e}")
 
                 # Handle AI response in a separate task                
-                asyncio.create_task(handle_ai_response(message, session_id, db, store_slug, websocket))
+                asyncio.create_task(handle_ai_response(message, session_slug, db, store_slug, websocket))
             except json.JSONDecodeError:
                 await websocket.send_text("Error: Invalid JSON format")
             except KeyError:
@@ -230,7 +230,7 @@ async def websocket_endpoint(
 
     except WebSocketDisconnect:
         manager.disconnect(websocket)
-        await manager.broadcast(f"Bot #{session_id} left the chat")
+        await manager.broadcast(f"Bot #{session_slug} left the chat")
     finally:
         manager.disconnect(websocket)
         # await websocket.close()
