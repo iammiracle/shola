@@ -158,7 +158,7 @@ async def get():
     return HTMLResponse(html)
 
 manager = ConnectionManager()
-openai.api_key = "REMOVED_OPENAI_KEY"
+openai.api_key = os.getenv('OPENAI_SECRET_KEY')
 
 def ai_response(user_message: str) -> str:
     try:        

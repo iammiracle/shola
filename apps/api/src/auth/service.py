@@ -24,7 +24,7 @@ class UserService:
         self.user_repo = user_action(self.db)
         self.token_repo = token_action(self.db)
 
-    async def register(self, user: schemas.user_create) -> User:
+    async def register(self, user: schemas.user_create, client_host: str) -> User:
         # checking if user exists.
         user_check = self.user_repo.get_user(user.email)
 
@@ -42,10 +42,14 @@ class UserService:
         token = auth_token(new_user.email)
         # print(token)
         # mail data inserted in to the  template
+        
+        # frontend_url = "http://localhost:3000" if client_host == "localhost" else auth_settings.frontend_url
+
         mail_data = {
             "first_name": new_user.first_name,
             # "url": f"{auth_settings.frontend_url}/auth/account-verification?token={token}/",
-            "url": f"{auth_settings.frontend_url}/auth/login-email?token={token}",
+            # "url": f"{auth_settings.frontend_url}/auth/login-email?token={token}",
+            "url": f"{client_host}/auth/login-email?token={token}",
         }
         # mail title
         mail_title = "Verify your Account"
@@ -117,7 +121,7 @@ class UserService:
         # delete user
         return self.user_repo.delete(user)
 
-    async def password_reset(self, user_email: str):
+    async def password_reset(self, user_email: str, client_host: str):
         # check if user exist.
         user = self.user_repo.get_user(user_email)
         # raise Exception if user does not exist.
@@ -131,7 +135,8 @@ class UserService:
         # mail data
         mail_data = {
             "first_name": user.first_name,
-            "url": f"{auth_settings.frontend_url}/auth/forgot-password?token={token}",
+            "url": f"{client_host}/auth/forgot-password?token={token}",
+            # "url": f"{auth_settings.frontend_url}/auth/forgot-password?token={token}",
         }
         # mail subject
         mail_title = "Reset your Password"
@@ -199,7 +204,7 @@ class UserService:
             "status": status.HTTP_200_OK,
         }
 
-    async def resend_verification_token(self, user_email: str):
+    async def resend_verification_token(self, user_email: str, client_host: str):
         # get user
         user = self.user_repo.get_user(user_email)
         # if not user raise Exception
@@ -219,7 +224,8 @@ class UserService:
         # mail data for the template
         mail_data = {
             "first_name": user.first_name,
-            "url": f"{auth_settings.frontend_url}/auth/login-email?token={token}",
+            # "url": f"{auth_settings.frontend_url}/auth/login-email?token={token}",
+            "url": f"{client_host}/auth/login-email?token={token}",
         }
         # mail subject
         mail_title = "Verify your Account"

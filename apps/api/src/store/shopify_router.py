@@ -40,7 +40,7 @@ def connect_shopify_store(
     current_user: User = Depends(get_current_user), db:Session = Depends(get_db)
 ):
     try:
-        shopify.Session.setup(api_key='REMOVED', secret='REMOVED')
+        shopify.Session.setup(api_key=os.getenv('SHOPIFY_API_KEY'), secret=os.getenv('SHOPIFY_SECRET_KEY'))
         
         # shop_url = "example-store.myshopify.com"
         state = f"{binascii.b2a_hex(os.urandom(15)).decode('utf-8')}:{current_user.email}"

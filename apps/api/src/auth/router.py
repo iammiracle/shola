@@ -18,7 +18,8 @@ user_router = APIRouter(prefix="/api/v1/auth", tags=["User Authentication"])
     status_code=status.HTTP_201_CREATED,
     response_model=schemas.MessageUserResponse,
 )
-async def register(user_create: schemas.user_create, db:Session = Depends(get_db)):
+async def register(user_create: schemas.user_create, request: Request, db:Session = Depends(get_db)):
+    client_host = request.headers.get("origin")
     """Registration of User
 
     Args:
@@ -29,7 +30,7 @@ async def register(user_create: schemas.user_create, db:Session = Depends(get_db
     Returns:
         _type_: response
     """
-    new_user = await user_service(db).register(user_create)
+    new_user = await user_service(db).register(user_create, client_host)
     return {
         "message": "Registration Successful",
         "data": new_user,
@@ -107,13 +108,14 @@ def password_reset_complete(token: str, password_data: schemas.PasswordData,db:S
 
 
 @user_router.post("/reset-password/", status_code=status.HTTP_200_OK)
-async def reset_password(password_data: schemas.TokenData,db:Session = Depends(get_db)):
-    resp = await user_service(db).password_reset(password_data.email)
+async def reset_password(password_data: schemas.TokenData, request: Request, db:Session = Depends(get_db)):
+    client_host = request.headers.get("origin")
+    resp = await user_service(db).password_reset(password_data.email, client_host)
     return resp
 
 
 @user_router.post("/resend-account-verification/", status_code=status.HTTP_200_OK)
-async def resend_account_verification(email_data: schemas.TokenData,db:Session = Depends(get_db)):
+async def resend_account_verification(email_data: schemas.TokenData, request: Request, db:Session = Depends(get_db)):
     """Resend Account Verification
 
     Args:
@@ -122,7 +124,8 @@ async def resend_account_verification(email_data: schemas.TokenData,db:Session =
     Returns:
         _type_: resp
     """
-    resp = await user_service(db).resend_verification_token(email_data.email)
+    client_host = request.headers.get("origin")
+    resp = await user_service(db).resend_verification_token(email_data.email, client_host)
     return resp
 
 

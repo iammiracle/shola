@@ -9,7 +9,7 @@ from config import db_settings
 SQLALCHEMY_DATABASE_URL = f"postgresql://{db_settings.db_username}:{db_settings.db_password}@{db_settings.db_hostname}/{db_settings.db_username}"
 
 # Creating DB engine
-engine = create_engine(SQLALCHEMY_DATABASE_URL)
+engine = create_engine(SQLALCHEMY_DATABASE_URL, pool_size=10, max_overflow=20)
 
 # Creating and Managing session.
 SessionFactory = sessionmaker(autocommit=False, autoflush=False, bind=engine)
