@@ -8,13 +8,13 @@ import CodeSnippet from "./codeSnippet";
 import notification from "../../components/notification";
 
 const MoreOnRule = (props) => {
-  const { ruleId, storeid } = useParams();
+  const { slug, storeid } = useParams();
   const getRuleById = useRulesStore((state) => state.getRuleById);
 
   const [rule, setRule] = React.useState(null);
 
   const fetchRule = () => {
-    getRuleById(ruleId)
+    getRuleById(slug)
       .then((res) => {
         console.log(res);
         setRule(res?.data);
@@ -29,10 +29,10 @@ const MoreOnRule = (props) => {
   };
 
   useEffect(() => {
-    if (ruleId) {
+    if (slug) {
       fetchRule();
     }
-  }, [ruleId]);
+  }, [slug]);
 
   const [scope, setScope] = useState("");
   const [objective, setObjective] = useState("");
@@ -52,7 +52,7 @@ const MoreOnRule = (props) => {
                 js = d.createElement(s), fjs = d.getElementsByTagName(s)[0];
                 js.id = o; js.src = f; js.async = 1; fjs.parentNode.insertBefore(js, fjs);
             }(window, document, 'script', '_bargainInit', 'https://bargain-widget-d6a7fad478ab.herokuapp.com/bargain-widget.js'));
-            _bargainInit('init', { ruleId: "${ruleId}", storeSlug: "${storeid}", element: document.getElementById('bargain-widget') });
+            _bargainInit('init', { ruleSlug: "${slug}", storeSlug: "${storeid}", element: document.getElementById('bargain-widget') });
         </script>
     </div>`;
   };

@@ -8,6 +8,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useRulesStore } from "@/store/rules.store";
 import notification from "../components/notification";
 import Link from "next/link";
+import { useAuthStore } from "@/store/auth.store";
 
 const Rules = (props) => {
   const [showQuickCreateModal, setShowQuickCreateModal] = useState(false);
@@ -16,6 +17,7 @@ const Rules = (props) => {
     setShowQuickCreateModal(!showQuickCreateModal);
   };
 
+  const user_data = useAuthStore((state) => state.user_data);
   const storeDetails = useStoreStore((state) => state.storeDetails);
   const storeRules = useRulesStore((state) => state.storeRules);
   console.log(storeRules);
@@ -43,10 +45,10 @@ const Rules = (props) => {
   };
 
   useEffect(() => {
-    if (storeDetails && storeDetails[0]) {
+    if (storeDetails && storeDetails[0] && user_data?.access_token) {
       fetchRules();
     }
-  }, [storeDetails]);
+  }, [storeDetails, user_data]);
 
   const { storeid } = useParams();
   const router = useRouter();
@@ -61,6 +63,8 @@ const Rules = (props) => {
   }, [storeid, storeDetails]);
 
   const [isReady, setIsReady] = React.useState(false);
+
+  console.log(storeRules);
 
   useEffect(() => {
     setIsReady(true);
@@ -135,7 +139,7 @@ const Rules = (props) => {
 
 export default Rules;
 
-function OneRule({ name, scope, objective, threshold, items, id }) {
+function OneRule({ name, scope, slug, threshold, items, id }) {
   const getNameFromScope = (scope) => {
     switch (scope) {
       case "all_products":
@@ -216,7 +220,7 @@ function OneRule({ name, scope, objective, threshold, items, id }) {
 
                   <div className="mt-5 ml-auto sm:mt-0">
                     <Link
-                      href={`/${storeid}/rules/${id}`}
+                      href={`/${storeid}/rules/${slug}`}
                       className="
                                                                     inline-flex
                                                                     items-center

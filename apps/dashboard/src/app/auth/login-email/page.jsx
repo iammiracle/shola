@@ -73,7 +73,7 @@ const Login = () => {
       .catch((error) => {
         console.log("error", error);
         notification({
-          message: "Error activating account. Please try again.",
+          message: error?.message ?? "Error activating account. Please try again.",
           status: "error",
         });
       });

@@ -29,7 +29,7 @@ const QuickCreateModal = (props) => {
           message: "Rule created successfully.",
           status: "success",
         });
-        router.push(`/${storeid}/rules/${res?.data?.id}`);
+        router.push(`/${storeid}/rules/${res?.data?.slug}`);
       })
       .catch((error) => {
         notification({

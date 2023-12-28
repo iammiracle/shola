@@ -84,7 +84,7 @@ export const useAuthStore = create(
             };
           }
         } catch (error) {
-          console.log(error?.response || error);
+          console.log(error?.response?.data || error);
           throw new Error(error?.response?.data?.detail ?? error?.message);
         }
       },

@@ -17,8 +17,6 @@ const Frame = (props) => {
   const user_data = useAuthStore((state) => state.user_data);
   const getLoggedInUser = useAuthStore((state) => state.getLoggedInUser);
 
-
-
   const resetAuth = useAuthStore((state) => state.resetAuth);
   const resetStore = useStoreStore((state) => state.resetStore);
   const resetRules = useRulesStore((state) => state.resetRules);
@@ -46,8 +44,10 @@ const Frame = (props) => {
   };
 
   useEffect(() => {
-    getLoggedInProfile();
-  }, []);
+    if (user_data?.access_token) {
+      getLoggedInProfile();
+    }
+  }, [user_data]);
 
   return (
     <React.Fragment>
