@@ -89,8 +89,9 @@ def generate_hmac(params, secret):
 
 @shopify_router.get("/callback/", status_code=status.HTTP_200_OK)
 def connect_shopify_store_callback(
-    shop: str, code: str, hmac: str, state: str, timestamp: str, request: Request, db: Session = Depends(get_db)
+    shop: str, state: str, request: Request, db: Session = Depends(get_db)
 ):
+    print("callback url=====", request.headers.get("origin"))
     params = request.query_params
     
     current_user_id = db.query(User).filter(User.email == state.split(':')[-1]).first()

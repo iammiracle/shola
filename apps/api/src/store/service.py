@@ -79,7 +79,7 @@ class StoreService:
         return resp
     
     def create_shopify_store(
-        self, user_id: int, store_create: schemas.StoreCreate
+        self, user_id: int, client_host: str, store_create: schemas.StoreCreate
     ) -> schemas.MessageStoreResp:
         # check store
         if isinstance(store_create, dict):
@@ -88,7 +88,8 @@ class StoreService:
             store_check = self.store_action.check_store(store_create.name)
             
         if store_check:
-            url = f"{auth_settings.frontend_url}/welcome?store-created=fail"
+            # url = f"{auth_settings.frontend_url}/welcome?store-created=fail"
+            url = f"{client_host}/welcome?store-created=fail"
             return RedirectResponse(url=url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
 
         # data mapping
@@ -113,7 +114,8 @@ class StoreService:
         # store orm member
         store = self.orm_call(store)
 
-        url = f"{auth_settings.frontend_url}/welcome?store-created=success"
+        # url = f"{auth_settings.frontend_url}/welcome?store-created=success"
+        url = f"{client_host}/welcome?store-created=success"
         return RedirectResponse(url=url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
 
     def get_store(self, slug: str) -> schemas.MessageStoreResp:
@@ -195,13 +197,13 @@ class StoreService:
         self.store_action.delete_store(store)
 
     # raise HTTPException if not store
-    def store_check(self, workspace):
+    def store_check(self, workspace, ):
         if not workspace:
             raise HTTPException(
                 detail="Store does not exist", status_code=status.HTTP_404_NOT_FOUND
             )
 
-    def store_link_invite(self, slug: str, role: RoleOptions):
+    def store_link_invite(self, slug: str, role: RoleOptions, client_host: str):
         #  check store
         store = self.store_action.get_store(slug)
         self.store_check(store)
@@ -216,7 +218,8 @@ class StoreService:
         name = store.name.split(" ")
         name = "-".join(name)
         # generate link
-        invite_link = f"{auth_settings.frontend_url}{name}/invite/{token}/{role_tok}/mixer=invite/"
+        # invite_link = f"{auth_settings.frontend_url}{name}/invite/{token}/{role_tok}/mixer=invite/"
+        invite_link = f"{client_host}{name}/invite/{token}/{role_tok}/mixer=invite/"
         resp = {
             "message": "Invite Link Created successfully",
             "data": invite_link,
