@@ -197,6 +197,29 @@ export const useAuthStore = create(
         }
       },
 
+      getLoggedInUser: async () => {
+        try {
+          // /api/v1/auth/me/
+          const res = await axios.get(
+            `${process.env.NEXT_PUBLIC_API}auth/me/`,
+            {
+              headers: {
+                Authorization: `Bearer ${
+                  useAuthStore.getState().user_data?.access_token
+                }`,
+              },
+            }
+          );
+          console.log(res?.data);
+          return {
+            success: true,
+            data: res?.data?.data,
+          };
+        } catch (error) {
+          console.log(error?.response || error);
+          throw new Error(error?.response?.data?.detail ?? error?.message);
+        }
+      },
       resetAuth: () => {
         set((state) => {
           return { user_data: null };

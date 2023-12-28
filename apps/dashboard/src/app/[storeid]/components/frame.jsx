@@ -1,19 +1,53 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
-import React, { useState } from "react";
-import { useParams, usePathname } from "next/navigation";
+import React, { useEffect, useState } from "react";
+import { useParams, usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import { useAuthStore } from "@/store/auth.store";
 import DropDown from "./dropdown";
+import { useStoreStore } from "@/store/store.store";
+import { useRulesStore } from "@/store/rules.store";
 
 const Frame = (props) => {
   const { storeid } = useParams();
 
   const pathname = usePathname();
+  const router = useRouter();
 
   const user_data = useAuthStore((state) => state.user_data);
+  const getLoggedInUser = useAuthStore((state) => state.getLoggedInUser);
+
+
+
+  const resetAuth = useAuthStore((state) => state.resetAuth);
+  const resetStore = useStoreStore((state) => state.resetStore);
+  const resetRules = useRulesStore((state) => state.resetRules);
 
   const [showDropdown, setShowDropdown] = useState(false);
+
+  useEffect(() => {
+    if (!user_data?.access_token) {
+      router.replace("/");
+    }
+  }, [user_data]);
+
+  const getLoggedInProfile = async () => {
+    getLoggedInUser()
+      .then((res) => {
+        console.log(res);
+      })
+      .catch((err) => {
+        console.log(err);
+        resetAuth();
+        resetStore();
+        resetRules();
+        router.replace("/");
+      });
+  };
+
+  useEffect(() => {
+    getLoggedInProfile();
+  }, []);
 
   return (
     <React.Fragment>

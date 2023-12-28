@@ -23,18 +23,20 @@ const Login = () => {
     authenticateUser({ email, password })
       .then((res) => {
         if (res?.success) {
-          notification({
-            message: "Logged in successfully.",
-            status: "success",
-          });
+
           console.log(res);
           if (!res?.data) {
             // no store - go to /welcome
             router.push("/welcome");
             return;
           }
+          notification({
+            message: "Logged in successfully.",
+            status: "success",
+          });
           router.push(`/${res?.data}`);
         } else {
+          console.log(res)
           notification({
             message: res?.data ?? "Error logging in. Please try again.",
             status: "error",

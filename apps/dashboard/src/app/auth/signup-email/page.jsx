@@ -183,7 +183,7 @@ const Signup = () => {
 
                   <div className="ml-3">
                     <p className="text-sm font-medium text-gray-900">
-                      I agree to the
+                      I agree to the{" "}
                       <span className="text-indigo-600 hover:underline">
                         Terms & Conditions
                       </span>

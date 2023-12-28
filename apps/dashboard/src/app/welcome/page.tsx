@@ -6,6 +6,7 @@ import React, { useEffect, useState } from "react";
 import notification from "../[storeid]/components/notification";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { useAuthStore } from "@/store/auth.store";
 
 export default function WelcomePage() {
   const [connectionUrl, setConnectionUrl] = useState<string>("");
@@ -14,6 +15,17 @@ export default function WelcomePage() {
   const params = useSearchParams();
 
   const store = params.get("store-created");
+
+  const router = useRouter();
+
+  const user_data = useAuthStore((state: any) => state.user_data);
+  console.log(user_data?.data);
+
+  useEffect(() => {
+    if (!user_data?.access_token) {
+      router.replace("/");
+    }
+  }, [user_data]);
 
   const getPlaceholder = () => {
     switch (activeIntegration) {
@@ -59,16 +71,14 @@ export default function WelcomePage() {
   const getStore = useStoreStore((state) => state.getStore);
   const storeDetails = useStoreStore((state) => state.storeDetails);
 
-  const router = useRouter();
 
-  console.log(storeDetails);
 
   const getStoreDetails = () => {
     getStore()
       .then((res: any) => {
         if (res?.success) {
           console.log(res?.data);
-          // router.push(`/${res?.data?.data[0]?.slug}`);
+          router.push(`/${res?.data[0]?.slug}`);
         } else {
           notification({
             message: "Error getting store. Please try again.",
@@ -97,6 +107,8 @@ export default function WelcomePage() {
       });
     }
   }, [store]);
+
+  if(!user_data?.data) return null;
 
   return (
     <div className="fixed inset-0 z-[300] flex h-full w-full items-center justify-center bg-white backdrop:blur-md md:fixed">
@@ -219,14 +231,8 @@ export default function WelcomePage() {
                   {activeIntegration} Connected Successfully
                 </h2>
                 <p className="mt-1 text-base font-medium text-gray-500">
-                  Your store has been created and activated.
+                  Redirecting...
                 </p>
-                <Link
-                  href={storeDetails ? `/${storeDetails[0]?.slug}` : "/"}
-                  className="inline-flex items-center justify-center w-full px-6 py-4 text-xs font-bold tracking-widest text-white uppercase transition-all duration-200 bg-gray-900 border border-transparent rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 hover:bg-gray-700"
-                >
-                  Continue
-                </Link>
               </div>
             </div>
           </div>

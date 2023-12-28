@@ -4,7 +4,8 @@ import React, { useEffect, useState } from "react";
 import Frame from "../../components/frame";
 import { useParams } from "next/navigation";
 import { useRulesStore } from "@/store/rules.store";
-import CodeSnippet from "../component/codeSnippet";
+import CodeSnippet from "./codeSnippet";
+import notification from "../../components/notification";
 
 const MoreOnRule = (props) => {
   const { ruleId, storeid } = useParams();
