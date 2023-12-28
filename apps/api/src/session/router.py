@@ -207,7 +207,9 @@ async def websocket_endpoint(
                                 
                 # Update chat session
                 try:
+                    print("Updating chat session")
                     session_service(db).update_chat_session(store_slug, session_slug, update_data)
+                    print("ending chat session")
                 except Exception as e:
                     print(f"Error updating chat session: {e}")
 
