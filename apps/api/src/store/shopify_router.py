@@ -123,7 +123,7 @@ def connect_shopify_store_callback(
         'timezone': shop.timezone
     }
     
-    resp = store_service(db).create_shopify_store(current_user_id.id, shopify_store_vals)        
+    resp = store_service(db).create_shopify_store(current_user_id.id, request.headers.get("origin"), shopify_store_vals)        
     
     return resp
 

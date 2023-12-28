@@ -1,5 +1,5 @@
 # framework import
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, status, Request
 
 # application imports
 from auth.models import User
@@ -129,8 +129,10 @@ def store_delete(store_slug: str, current_user: User = Depends(access_right.chec
 def generate_Store_invite_link(
     store_slug: str,
     role_data: schemas.UpdateStoreMember,
+    request: Request,
     current_user: User = Depends(access_right.check_admin_right),db:Session = Depends(get_db)
 ):
+    
     """GENERATE Store LINK
 
     Args:
@@ -141,7 +143,7 @@ def generate_Store_invite_link(
     Returns:
         _type_: resp
     """
-    resp = store_service(db).store_link_invite(store_slug, role_data.role)
+    resp = store_service(db).store_link_invite(store_slug, role_data.role, request.headers.get("origin"))
 
     return resp
 
