@@ -6,11 +6,10 @@ const BargainDetails = ({ showSideProfile }) => {
   return (
     <React.Fragment>
       <div
-        className={`p-6 bg-white relative h-full ${
-          showSideProfile ? "!w-[300px] min-w-[300px]" : "w-0"
+        className={`bg-white relative h-full ${
+          showSideProfile ? "!w-[300px] min-w-[300px] p-6" : "w-0 p-0"
         } overflow-hidden`}
       >
-
         <div className={`${showSideProfile ? "opacity-100" : "opacity-0"}`}>
           <div className="max-w-md text-center lg:max-w-none lg:col-span-2">
             <img
