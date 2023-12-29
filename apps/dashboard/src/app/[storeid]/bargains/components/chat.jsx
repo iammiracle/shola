@@ -40,7 +40,7 @@ export default function Chat({ session, showSideProfile }) {
               <button
                 type="button"
                 onClick={() => showSideProfile()}
-                class="inline-flex items-center justify-center rounded-full border h-10 w-10 transition duration-500 ease-in-out text-gray-600 hover:bg-gray-300 focus:outline-none"
+                class="inline-flex items-center justify-center rounded-full border h-10 w-10 transition duration-500 ease-in-out text-gray-600 focus:outline-none"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -75,14 +75,14 @@ export default function Chat({ session, showSideProfile }) {
               </div>
             ))}
           </div>
-          <div class="border-t-[1px] border-gray-200 px-4 pt-2 mb-2 sm:mb-2">
+          <div class="border-t-[1px] border-gray-200 px-0 pt-2 mb-2 sm:mb-2">
             <div class="relative flex">
               <input
                 type="text"
                 placeholder="Type a message here..."
                 readOnly
                 disabled
-                class="w-full focus:outline-none focus:placeholder-gray-400 text-gray-600 placeholder-gray-600 pl-12 rounded-md py-3"
+                class="w-full focus:outline-none focus:placeholder-gray-400 text-gray-600 bg-transparent placeholder-gray-600 pl-12 rounded-md py-3"
               />
               <div class="absolute right-0 items-center inset-y-0 hidden sm:flex">
                 <button

@@ -69,6 +69,7 @@ const Bargains = () => {
           sessions={sessions}
           activeSessionId={activeSession?.id}
         />
+        <div className="w-px bg-gray-200 shrink-0 min-w-[1px]" />
 
         <div className="flex flex-col flex-1">
           <div className="flex flex-1 h-full">
@@ -76,7 +77,7 @@ const Bargains = () => {
               session={activeSession}
               showSideProfile={() => setShowSideProfile(!showSideProfile)}
             />
-            <div className="w-px bg-gray-200" />
+            <div className="w-px bg-gray-200 shrink-0 min-w-[1px]" />
             <BargainDetails showSideProfile={showSideProfile} />
           </div>
         </div>

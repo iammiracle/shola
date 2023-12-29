@@ -11,7 +11,7 @@ const BargainSessions = ({ sessions, setActiveSession, activeSessionId }) => {
 
   return (
     <React.Fragment>
-      <div className="hidden bg-gray-50 md:flex md:w-96 md:flex-col pl-0">
+      <div className="hidden bg-gray-50 md:flex md:!w-[300px] md:flex-col pl-0">
         <div className="flex flex-col pt-5 overflow-y-auto no-scrollbar">
           <h1 className="px-2 text-2xl font-semibold text-gray-900 pl-4">
             Bargains
@@ -52,7 +52,7 @@ const BargainSessions = ({ sessions, setActiveSession, activeSessionId }) => {
                 </div>
               </div>
 
-              <nav className="flex-1 space-y-2">
+              <nav className="flex-1 space-y-0 pb-6">
                 {sessions?.map((session) => (
                   <OneSession
                     key={session?.id}
@@ -77,27 +77,6 @@ const BargainSessions = ({ sessions, setActiveSession, activeSessionId }) => {
                 )}
               </nav>
             </div>
-
-            {sessions?.length && <div className="px-5 pb-8 mt-16">
-              <div className="flex items-center space-x-6">
-                <a
-                  href="#"
-                  title=""
-                  className="text-xs font-medium text-gray-500 hover:text-gray-900"
-                >
-                  {" "}
-                  Privacy Policy{" "}
-                </a>
-                <a
-                  href="#"
-                  title=""
-                  className="text-xs font-medium text-gray-500 hover:text-gray-900"
-                >
-                  {" "}
-                  Terms of Service{" "}
-                </a>
-              </div>
-            </div>}
           </div>
         </div>
       </div>
@@ -127,8 +106,10 @@ function OneSession({
   return (
     <div
       onClick={() => setActiveSession()}
-      className={`mt-2 space-y-6 px-4 py-3 cursor-pointer text-sm font-medium text-indigo-600 transition-all duration-200 group ${
-        isActive ? "bg-indigo-100" : "bg-indigo-50"
+      className={`space-y-6 px-4 py-3 cursor-pointer text-sm font-medium text-indigo-600 transition-all duration-200 group ${
+        isActive
+          ? "bg-indigo-100 border-[1px] border-transparent"
+          : "bg-transparent border-[1px] border-gray-100"
       }`}
     >
       <div className="flex items-center justify-between space-x-5">
@@ -142,13 +123,7 @@ function OneSession({
             <div className="absolute -top-px -right-px w-3.5 h-3.5 bg-green-500 border-2 border-white rounded-full"></div>
           </div>
           <div className="flex-1 min-w-0 ml-4">
-            <p className="text-sm font-bold text-gray-900">
-              {chats?.length > 0
-                ? chats[0]?.sender === "bot"
-                  ? "Bot"
-                  : "Visitor"
-                : ""}
-            </p>
+            <p className="text-sm font-bold text-gray-900">{slug}</p>
             <p className="mt-1 text-sm font-medium text-gray-500">
               {chats?.length > 0 ? chats[0]?.message : ""}
             </p>
@@ -159,9 +134,6 @@ function OneSession({
           <p className="text-xs font-medium text-gray-900">
             {formatDuration(date_created ?? new Date())}
           </p>
-          <span className="mt-2 text-xs font-semibold text-indigo-600 bg-indigo-50 border border-indigo-300 rounded-full inline-flex items-center px-1.5 py-1">
-            {chats?.length ?? 0}
-          </span>
         </div>
       </div>
     </div>

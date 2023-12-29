@@ -7,7 +7,7 @@ const BargainDetails = ({ showSideProfile }) => {
     <React.Fragment>
       <div
         className={`p-6 bg-white relative h-full ${
-          showSideProfile ? "w-1/3 min-w-80" : "w-0"
+          showSideProfile ? "!w-[300px] min-w-[300px]" : "w-0"
         } overflow-hidden`}
       >
 
