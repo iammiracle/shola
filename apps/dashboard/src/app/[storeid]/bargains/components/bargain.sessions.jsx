@@ -11,9 +11,9 @@ const BargainSessions = ({ sessions, setActiveSession, activeSessionId }) => {
 
   return (
     <React.Fragment>
-      <div className="hidden bg-gray-50 md:flex md:w-84 md:flex-col pl-8">
-        <div className="flex flex-col pt-5 overflow-y-auto">
-          <h1 className="px-2 text-2xl font-semibold text-gray-900">
+      <div className="hidden bg-gray-50 md:flex md:w-84 md:flex-col pl-0">
+        <div className="flex flex-col pt-5 overflow-y-auto no-scrollbar">
+          <h1 className="px-2 text-2xl font-semibold text-gray-900 pl-4">
             Bargains
           </h1>
 

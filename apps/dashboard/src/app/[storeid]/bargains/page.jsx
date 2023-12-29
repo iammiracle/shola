@@ -57,6 +57,8 @@ const Bargains = () => {
 
   const [activeSession, setActiveSession] = useState(null);
 
+  const [showSideProfile, setShowSideProfile] = useState(false);
+
   if (!isReady) return null;
 
   return (
@@ -70,9 +72,12 @@ const Bargains = () => {
 
         <div className="flex flex-col flex-1">
           <div className="flex flex-1 h-full">
-            <Chat session={activeSession} />
+            <Chat
+              session={activeSession}
+              showSideProfile={() => setShowSideProfile(!showSideProfile)}
+            />
             <div className="w-px bg-gray-200" />
-            <BargainDetails />
+            <BargainDetails showSideProfile={showSideProfile} />
           </div>
         </div>
       </div>

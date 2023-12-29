@@ -1,13 +1,13 @@
 "use client";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
-import Frame from "../../[storeid]/components/frame";
+import Frame from "../components/frame";
 
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { useStoreStore } from "@/store/store.store";
 import { useAuthStore } from "@/store/auth.store";
-import notification from "../../[storeid]/components/notification";
+import notification from "../components/notification";
 
 const Settings = (props) => {
   const params = useSearchParams();
