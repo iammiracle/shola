@@ -143,7 +143,7 @@ def fetch_shopify_products(
     db: Session = Depends(get_db)
 ):
     store = store_service(db).get_store(store_slug)    
-    products = get_shopify_products(store['data']['url'], store['data']['access_token'])
+    products = get_shopify_products(store['data']['url'], store['data']['access_token'], "snow")
     if products is not None:
         for product in products:
             print(json.dumps(product, indent=4))  # Pretty print each product
@@ -156,32 +156,39 @@ def fetch_shopify_products(
         "status": status.HTTP_201_CREATED,
     }
     
-def get_shopify_products(shop_url, access_token):
+def get_shopify_products(shop_url, access_token, query):
+    fields = "id,title,price,image,images,handle,variants"
+    
     products = []
     headers = {
         "Content-Type": "application/json",
         "X-Shopify-Access-Token": access_token
     }
-    url = f"https://{shop_url}/admin/api/2023-10/products.json"
+    url = f"https://{shop_url}/admin/api/2023-10/products.json?limit=250&fields={fields}"
     response = requests.get(url, headers=headers)
 
     while url:
         response = requests.get(url, headers=headers)
 
         if response.status_code == 200:
-            products.extend(response.json().get("products", []))
+            # products.extend(response.json().get("products", []))
+            products = response.json().get("products", [])
+            
+            filtered_products = [product for product in products if query.lower() in product['title'].lower()]
+            return filtered_products
 
             # Check for the 'Link' header to find the next page URL
-            link_header = response.headers.get('Link', None)
-            next_link = None
-            if link_header:
-                links = link_header.split(',')
-                for link in links:
-                    if 'rel="next"' in link:
-                        next_link = link.split(';')[0].strip('<> ')
-                        break
+            
+            # link_header = response.headers.get('Link', None)
+            # next_link = None
+            # if link_header:
+            #     links = link_header.split(',')
+            #     for link in links:
+            #         if 'rel="next"' in link:
+            #             next_link = link.split(';')[0].strip('<> ')
+            #             break
 
-            url = next_link  # Set URL for the next page, or None if there's no next page
+            # url = next_link  # Set URL for the next page, or None if there's no next page
         else:
             print(f"Failed to fetch products: {response.status_code}, {response.text}")
             break  # Exit the loop in case of an error

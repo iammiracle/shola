@@ -246,7 +246,7 @@ async def websocket_endpoint(
 async def _shopify_checkout(
     store_slug: str,
     session_slug: str,
-    current_user: User = Depends(access_right.member_of_store),
+    # current_user: User = Depends(access_right.member_of_store),
     db: Session = Depends(get_db)
 ):
     
