@@ -347,7 +347,7 @@ const MoreOnRule = (props) => {
                               </div>
                             </div>
 
-                            <div class="grid grid-cols-2 mt-5 sm:grid-cols-4 gap-x-6 gap-y-5">
+                            <div class="grid grid-cols-2 mt-5 sm:grid-cols-4 gap-x-6 gap-y-5 w-full">
                               <div class="col-span-2 sm:col-span-4">
                                 <label
                                   for=""
@@ -366,15 +366,15 @@ const MoreOnRule = (props) => {
                                 </div>
                               </div>
 
-                              <div class="col-span-2">
+                              <div class="col-span-4 w-full">
                                 <span class="text-sm font-medium text-gray-600">
                                   What shall we Bargain on?
                                 </span>
 
-                                <div className="mt-2 space-x-4 flex items-center">
+                                <div className="mt-2 grid grid-cols-3 gap-2 w-full">
                                   <label
                                     htmlFor={`radio-two-one`}
-                                    className={`relative flex gap-4 rounded bg-white px-4 py-3 shadow transition-all duration-300 ease-in ${
+                                    className={`relative flex gap-4 items-center w-full rounded bg-white px-4 py-3 shadow transition-all duration-300 ease-in ${
                                       scope === "SINGLE_PRODUCT"
                                         ? "border-[2px] border-[#134653]"
                                         : "shop-border"
@@ -391,9 +391,9 @@ const MoreOnRule = (props) => {
                                       }}
                                     />
 
-                                    <div className="pl-8 w-max">
+                                    <div className="pl-8 w-max text-sm">
                                       <span
-                                        className={`flex-no-shrink absolute left-3 top-1/2 mr-2 inline-block h-6 w-6 -translate-y-1/2 rounded-full border-[2px] transition-all duration-300 ease-in ${
+                                        className={`flex-no-shrink absolute text-sm left-3 top-1/2 mr-2 inline-block h-6 w-6 -translate-y-1/2 rounded-full border-[2px] transition-all duration-300 ease-in ${
                                           scope === "SINGLE_PRODUCT"
                                             ? "border-[#134653]"
                                             : "border-[#9CA3AF]"
@@ -404,7 +404,7 @@ const MoreOnRule = (props) => {
                                   </label>
                                   <label
                                     htmlFor={`radio-two-two`}
-                                    className={`relative flex gap-4 rounded bg-white px-4 py-3 shadow transition-all duration-300 ease-in ${
+                                    className={`relative flex gap-4 rounded items-center w-full bg-white px-4 py-3 shadow transition-all duration-300 ease-in ${
                                       scope === "CATEGORIES"
                                         ? "border-[2px] border-[#134653]"
                                         : "shop-border"
@@ -421,9 +421,9 @@ const MoreOnRule = (props) => {
                                       }}
                                     />
 
-                                    <div className="pl-8 w-max">
+                                    <div className="pl-8 w-max text-sm">
                                       <span
-                                        className={`flex-no-shrink absolute left-3 top-1/2 mr-2 inline-block h-6 w-6 -translate-y-1/2 rounded-full border-[2px] transition-all duration-300 ease-in ${
+                                        className={`flex-no-shrink absolute left-3 text-sm top-1/2 mr-2 inline-block h-6 w-6 -translate-y-1/2 rounded-full border-[2px] transition-all duration-300 ease-in ${
                                           scope === "CATEGORIES"
                                             ? "border-[#134653]"
                                             : "border-[#9CA3AF]"
@@ -435,7 +435,7 @@ const MoreOnRule = (props) => {
 
                                   <label
                                     htmlFor={`radio-two-three`}
-                                    className={`relative flex gap-4 rounded bg-white px-4 py-3 shadow transition-all duration-300 ease-in ${
+                                    className={`relative flex gap-4 w-full rounded items-center bg-white px-4 py-3 shadow transition-all duration-300 ease-in ${
                                       scope === "CART"
                                         ? "border-[2px] border-[#134653]"
                                         : "shop-border"
@@ -452,9 +452,9 @@ const MoreOnRule = (props) => {
                                       }}
                                     />
 
-                                    <div className="pl-8 w-max">
+                                    <div className="pl-8 w-max text-sm">
                                       <span
-                                        className={`flex-no-shrink absolute left-3 top-1/2 mr-2 inline-block h-6 w-6 -translate-y-1/2 rounded-full border-[2px] transition-all duration-300 ease-in ${
+                                        className={`flex-no-shrink absolute left-3 text-sm top-1/2 mr-2 inline-block h-6 w-6 -translate-y-1/2 rounded-full border-[2px] transition-all duration-300 ease-in ${
                                           scope === "CART"
                                             ? "border-[#134653]"
                                             : "border-[#9CA3AF]"
@@ -528,7 +528,7 @@ const MoreOnRule = (props) => {
                               </div>
                             </div>
 
-                            <div class="grid grid-cols-2 mt-5 sm:grid-cols-4 gap-x-6 gap-y-5">
+                            <div class="grid grid-cols-2 mt-5 sm:grid-cols-4 gap-x-6 gap-y-5 w-full">
                               <div class="col-span-2 sm:col-span-4">
                                 <label
                                   for=""
@@ -547,14 +547,14 @@ const MoreOnRule = (props) => {
                                 </div>
                               </div>
 
-                              <div class="col-span-2">
+                              <div class="col-span-4">
                                 <span class="text-sm font-medium text-gray-600">
                                   What is your Primary Objective?
                                 </span>
-                                <div className="mt-2 space-x-4 flex items-center">
+                                <div className="mt-2 grid grid-cols-2 gap-2">
                                   <label
                                     htmlFor={`radio-one-one`}
-                                    className={`relative flex gap-4 rounded bg-white px-4 py-3 shadow transition-all duration-300 ease-in ${
+                                    className={`relative flex gap-4 rounded items-center bg-white px-4 py-3 shadow transition-all duration-300 ease-in ${
                                       objective === "INCREASE_CONVERSION"
                                         ? "border-[2px] border-[#134653]"
                                         : "shop-border"
@@ -573,7 +573,7 @@ const MoreOnRule = (props) => {
                                       }}
                                     />
 
-                                    <div className="pl-8 w-max">
+                                    <div className="pl-8 w-max text-sm">
                                       <span
                                         className={`flex-no-shrink absolute left-3 top-1/2 mr-2 inline-block h-6 w-6 -translate-y-1/2 rounded-full border-[2px] transition-all duration-300 ease-in ${
                                           objective === "INCREASE_CONVERSION"
@@ -586,7 +586,7 @@ const MoreOnRule = (props) => {
                                   </label>
                                   <label
                                     htmlFor={`radio-one-two`}
-                                    className={`relative flex gap-4 rounded bg-white px-4 py-3 shadow transition-all duration-300 ease-in ${
+                                    className={`relative flex gap-4 rounded items-center bg-white px-4 py-3 shadow transition-all duration-300 ease-in ${
                                       objective === "INCREASE_SALES"
                                         ? "border-[2px] border-[#134653]"
                                         : "shop-border"
@@ -603,7 +603,7 @@ const MoreOnRule = (props) => {
                                       }}
                                     />
 
-                                    <div className="pl-8 w-max">
+                                    <div className="pl-8 w-max text-sm">
                                       <span
                                         className={`flex-no-shrink absolute left-3 top-1/2 mr-2 inline-block h-6 w-6 -translate-y-1/2 rounded-full border-[2px] transition-all duration-300 ease-in ${
                                           objective === "INCREASE_SALES"
