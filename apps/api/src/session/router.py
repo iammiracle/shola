@@ -123,8 +123,6 @@ html = """
         <h1>WebSocket Chat</h1>
         <h2>Your ID: <span id="ws-id"></span></h2>
         <form action="" onsubmit="sendMessage(event)">
-            Store: <input type="text" id="store_id" autocomplete="off"/>
-            Session: <input type="text" id="session_id" autocomplete="off"/>
             <input type="text" id="messageText" autocomplete="off"/>
             <button>Send</button>
         </form>
@@ -134,7 +132,7 @@ html = """
             var client_id = Date.now()
             document.querySelector("#ws-id").textContent = 19;
             var ws_scheme = window.location.protocol === "https:" ? "wss" : "ws";
-            var ws = new WebSocket(`${ws_scheme}://${window.location.host}/api/v1/bargain/3bda9b9a9f244c/session/ws/19`);
+            var ws = new WebSocket(`${ws_scheme}://${window.location.host}/api/v1/bargain/3120f3d4b77248/session/ws/43c66ba182cc49`);
             ws.onmessage = function(event) {
                 var messages = document.getElementById('messages')
                 console.log(event)
@@ -190,8 +188,9 @@ async def handle_ai_response(client_message, session_slug, db, store_slug, webso
         ai_reply = await async_ai_response(client_message)
         ai_json_reply = {'chats': [{'sender': "bot", 'message': ai_reply}]}
         update_data = schemas.ChatSession.parse_raw(json.dumps(ai_json_reply))
+
         session_service(db).update_chat_session(store_slug, session_slug, update_data)
-        await manager.broadcast(ai_reply)
+        await manager.broadcast(update_data.dict()['chats'][-1])
     except Exception as e:
         print(f"Error in handle_ai_response: {e}")
 
@@ -208,7 +207,7 @@ async def websocket_endpoint(
             try:
                 json_data = await websocket.receive_text()
                 update_data = schemas.ChatSession.parse_raw(json_data) 
-                                
+                                                                
                 # Update chat session
                 try:
                     session_service(db).update_chat_session(store_slug, session_slug, update_data)
@@ -218,7 +217,7 @@ async def websocket_endpoint(
                 # Send personal message
                 try:
                     message = update_data.chats[0].message  # Assuming your schema structure
-                    await manager.send_personal_message(update_data.dict()['chats'], websocket)
+                    await manager.send_personal_message(update_data.dict()['chats'][-1], websocket)
                 except Exception as e:
                     print(f"Error sending personal message: {e}")
 
