@@ -108,6 +108,31 @@ export const useRulesStore = create(
           return { storeRules: [] };
         });
       },
+      getStoreSessions: async () => {
+        try {
+          // endpoint: /api/v1/bargain/{store_slug}/sessions/
+          const res = await axios.get(
+            `${process.env.NEXT_PUBLIC_API}bargain/${
+              useStoreStore.getState().storeDetails[0]?.slug
+            }/sessions/`,
+            {
+              headers: {
+                Authorization: `Bearer ${
+                  useAuthStore.getState().user_data?.access_token
+                }`,
+              },
+            }
+          );
+          console.log(res?.data);
+          return {
+            success: true,
+            data: res?.data?.data,
+          };
+        } catch (error) {
+          console.log(error?.response?.data || error);
+          throw new Error(error?.response?.data?.detail ?? error?.message);
+        }
+      }
     }),
     {
       name: "rules",

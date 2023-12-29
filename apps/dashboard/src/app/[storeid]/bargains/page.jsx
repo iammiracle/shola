@@ -9,6 +9,9 @@ import ActiveBargainChatActions from "./components/active.bargain.chat.actions";
 import Chat from "./components/chat";
 import { useStoreStore } from "@/store/store.store";
 import { useParams, usePathname, useRouter } from "next/navigation";
+import { get } from "http";
+import notification from "../components/notification";
+import { useRulesStore } from "@/store/rules.store";
 
 const Bargains = () => {
   const storeDetails = useStoreStore((state) => state.storeDetails);
@@ -30,16 +33,44 @@ const Bargains = () => {
     setIsReady(true);
   }, []);
 
+  const [sessions, setSessions] = useState(null);
+  const getStoreSessions = useRulesStore((state) => state.getStoreSessions);
+
+  const fetchSessions = async () => {
+    getStoreSessions(storeid)
+      .then((res) => {
+        console.log(res);
+        setSessions(res?.data?.filter((x) => !!x?.chats));
+      })
+      .catch((err) => {
+        console.log(err);
+        notification({
+          status: "error",
+          message: err?.message ?? "Error fetching sessions",
+        });
+      });
+  };
+
+  useEffect(() => {
+    fetchSessions();
+  }, []);
+
+  const [activeSession, setActiveSession] = useState(null);
+
   if (!isReady) return null;
 
   return (
     <Frame>
       <div className="flex flex-1 bg-white h-[calc(100vh_-_65px)]">
-        <BargainSessions />
+        <BargainSessions
+          setActiveSession={(val) => setActiveSession(val)}
+          sessions={sessions}
+          activeSessionId={activeSession?.id}
+        />
 
         <div className="flex flex-col flex-1">
           <div className="flex flex-1 h-full">
-            <Chat />
+            <Chat session={activeSession} />
             <div className="w-px bg-gray-200" />
             <BargainDetails />
           </div>
