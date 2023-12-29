@@ -240,7 +240,7 @@ async def websocket_endpoint(
     
 
 @session_router.get(
-    "/{sesssion_slug}/checkout/",
+    "/{session_slug}/checkout/",
     status_code=status.HTTP_200_OK,
 )
 async def _shopify_checkout(
