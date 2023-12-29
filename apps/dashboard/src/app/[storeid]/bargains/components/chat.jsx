@@ -26,14 +26,14 @@ export default function Chat({ session, showSideProfile }) {
                 <img
                   src="https://images.unsplash.com/photo-1549078642-b2ba4bda0cdb?ixlib=rb-1.2.1&amp;ixid=eyJhcHBfaWQiOjEyMDd9&amp;auto=format&amp;fit=facearea&amp;facepad=3&amp;w=144&amp;h=144"
                   alt=""
-                  class="w-10 sm:w-16 h-10 sm:h-16 rounded-full"
+                  class="w-10 sm:w-10 h-10 sm:h-10 rounded-full"
                 />
               </div>
               <div class="flex flex-col leading-tight">
-                <div class="text-2xl mt-1 flex items-center">
+                <div class="text-lg mt-1 flex items-center">
                   <span class="text-gray-900 font-semibold mr-3">Visitor</span>
                 </div>
-                <span class="text-lg text-gray-400">Visitor info</span>
+                <span class="text-xs text-gray-400">Visitor info</span>
               </div>
             </div>
             <div class="flex items-center space-x-2">
