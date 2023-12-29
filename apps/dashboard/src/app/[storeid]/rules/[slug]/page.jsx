@@ -289,7 +289,7 @@ const MoreOnRule = (props) => {
 
               <div class="border-gray-200 lg:order-1 lg:col-span-3 xl:col-span-4">
                 <div class="flow-root">
-                  <div class="divide-y divide-gray-200 -my-7">
+                  <div class="divide-y divide-gray-200 -my-[50px]">
                     <div class="py-7">
                       <div class="mt-6 space-y-4">
                         <div class="bg-white border-2 border-gray-900 rounded-md">
