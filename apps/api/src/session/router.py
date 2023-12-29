@@ -239,23 +239,23 @@ async def websocket_endpoint(
         # await websocket.close()
     
 
-@session_router.get(
+@session_router.post(
     "/{session_slug}/checkout/",
     status_code=status.HTTP_200_OK,
 )
 async def _shopify_checkout(
     store_slug: str,
     session_slug: str,
+    checkout_session: schemas.SessionCheckout,
     # current_user: User = Depends(access_right.member_of_store),
     db: Session = Depends(get_db)
 ):
+    checkout_data = False
     
     session_data = session_service(db).get_session(store_slug, session_slug)
     
     # store_slug: 3120f3d4b77248, session_slug: 43c66ba182cc49
-    
-    # if session_data['data']:
-    
+        
     truce = session_data['data']['truce']        
     
     store = store_service(db).get_store(store_slug) 
@@ -268,28 +268,45 @@ async def _shopify_checkout(
     }
     # product_id: 8186949304543; variant_id: 44527664365791
     
-    discount_vals, discount_code = await apply_discount(store, product_id=8186949304543, truce=truce)
-            
-    data = {
-        "checkout": {
-            "discount_code": discount_vals.get('code'),
-            "line_items": [
-                {
-                    "variant_id": 44527664365791, 
-                    "quantity": 1,
-                }
-            ]
+    product_id_vals = await get_variant_details(shop_url, headers, variant_id=checkout_session.variant_id)
+        
+    if product_id_vals:    
+        discount_vals = await apply_discount(store, product_id=product_id_vals.get('product_id'), truce=truce)
+        print("discount_vals", discount_vals)
+                
+        data = {
+            "checkout": {
+                "discount_code": discount_vals.get('code'),
+                "line_items": [
+                    {
+                        "variant_id": product_id_vals.get('id'), 
+                        "quantity": 1,
+                    }
+                ]
+            }
         }
-    }
-    checkout_data = await get_or_create_checkout(shop_url, headers, data)
-    
-    print(checkout_data)
-    
+        checkout_data = await get_or_create_checkout(shop_url, headers, data)
+            
     return {
         "message": "Checkout Returned Successfully",
         "data": checkout_data,
         "status": status.HTTP_201_CREATED,
     }
+    
+async def get_product_details(shop_url, headers, product_id):
+    response = requests.get(f"https://{shop_url}/admin/api/2023-10/products/{product_id}.json", headers=headers)
+    
+    if response.ok:
+        return response.json()['product']
+    raise HTTPException(status_code=404, detail="Product not found on shopify")
+
+async def get_variant_details(shop_url, headers, variant_id):
+    response = requests.get(f"https://{shop_url}/admin/api/2023-10/variants/{variant_id}.json", headers=headers)
+    
+    if response.ok:
+        return response.json()['variant']
+    raise HTTPException(status_code=404, detail="Product Variant not found on shopify")
+        
     
 async def get_or_create_checkout(shop_url, headers, data):
     response = requests.get(f"https://{shop_url}/admin/api/2023-10/checkouts.json", headers=headers)
@@ -355,4 +372,4 @@ async def apply_discount(store, product_id, truce):
 
         if discount_code_response.ok:
             discount_vals = discount_code_response.json()            
-            return discount_vals["discount_code"], discount_vals["discount_code"]['code']
+            return discount_vals["discount_code"]

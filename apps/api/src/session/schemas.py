@@ -59,3 +59,5 @@ class ChatSession(AbstractModel):
     chats: Optional[List[ChatMessage]]
 
     
+class SessionCheckout(AbstractModel):
+    variant_id: str

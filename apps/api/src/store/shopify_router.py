@@ -139,20 +139,21 @@ def _shopify_session(shop_url, access_token=None):
 )
 def fetch_shopify_products(
     store_slug: str,
+    product_name: str,
     current_user: User = Depends(access_right.member_of_store),
     db: Session = Depends(get_db)
 ):
     store = store_service(db).get_store(store_slug)    
-    products = get_shopify_products(store['data']['url'], store['data']['access_token'], "snow")
-    if products is not None:
-        for product in products:
-            print(json.dumps(product, indent=4))  # Pretty print each product
+    products = get_shopify_products(store['data']['url'], store['data']['access_token'], product_name)
+    # if products is not None:
+    #     for product in products:
+    #         print(json.dumps(product, indent=4))  # Pretty print each product
     
     # all_products = []
 
     return {
         "message": "Products Returned",
-        # "data": all_products,
+        "data": products,
         "status": status.HTTP_201_CREATED,
     }
     
@@ -164,7 +165,7 @@ def get_shopify_products(shop_url, access_token, query):
         "Content-Type": "application/json",
         "X-Shopify-Access-Token": access_token
     }
-    url = f"https://{shop_url}/admin/api/2023-10/products.json?limit=250&fields={fields}"
+    url = f"https://{shop_url}/admin/api/2023-10/products.json?limit=250&fields={fields}&title={query}"
     response = requests.get(url, headers=headers)
 
     while url:
