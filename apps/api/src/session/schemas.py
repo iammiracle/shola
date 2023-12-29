@@ -1,10 +1,16 @@
-from pydantic import typing
+from pydantic import typing, Field
 from typing import Optional, List, Union
 from utils.schema import AbstractModel, ResponseModel, RoleOptions, User
+from datetime import datetime, timezone
+
+
+def current_utc_timestamp():
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S%z")
 
 class ChatMessage(AbstractModel):
     sender: str
     message: str
+    timestamp: str = Field(default_factory=current_utc_timestamp)
 
 class SessionCreate(AbstractModel):
     # chats: Optional[List]
@@ -19,7 +25,7 @@ class Rule(AbstractModel):
     name: str
 
 # Session Response
-class SessionResponse(SessionCreate):
+class SessionResponse(AbstractModel):
     id: int
     slug: str
     truce: float    

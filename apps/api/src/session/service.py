@@ -122,6 +122,7 @@ class SessionService:
     ) -> schemas.MessageSessionResp:
         # check store
         store = self.store_action.get_store(slug)
+
         if not store:
             raise HTTPException(
                 detail="Store does not exists",
@@ -129,6 +130,7 @@ class SessionService:
             )
             
         session = self.session_action.get_session(session_slug, store.id)
+
         if not session:
             raise HTTPException(
                 detail="Session does not exists",
@@ -142,17 +144,14 @@ class SessionService:
         for key, value in session_update_.items():
             setattr(session, key, value)
             
-        # if update_session.chats:            
-        #     chat_serialized = [
-        #         {**chat.dict(), 'timestamp': datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z')}
-        #         for chat in update_session.chats
-        #     ]      
-                                                    
-        #     if session.chats is None:
-        #         session.chats = []
-        #     session.chats.extend(chat_serialized)
+        if update_session.chats:            
+            chat_serialized = [{ **chat.dict() } for chat in update_session.chats]      
+                            
+            if session.chats is None:
+                session.chats = []
+            session.chats.extend(chat_serialized)
             
-        #     flag_modified(session, "chats")
+            flag_modified(session, "chats")
             
         session = self.session_action.update_session(session)
                 
