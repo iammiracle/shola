@@ -14,7 +14,7 @@ class ConnectionManager:
         self.active_connections[websocket] = False
 
     async def send_personal_message(self, message: str, websocket: WebSocket):
-        await websocket.send_text(json.dumps({"status": "sent", **message[-1]}))
+        await websocket.send_text(json.dumps({"status": "sent","timestamp": "", **message[-1]}))
         return {"status": "sent", **message[-1]}
         
     async def broadcast(self, message: str):

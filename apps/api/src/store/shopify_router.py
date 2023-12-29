@@ -144,9 +144,10 @@ def fetch_shopify_products(
 ):
     store = store_service(db).get_store(store_slug)    
     products = get_shopify_products(store['data']['url'], store['data']['access_token'])
-    if products is not None:
-        for product in products:
-            print(json.dumps(product, indent=4))  # Pretty print each product
+    print(products)
+    # if products is not None:
+    #     for product in products:
+    #         print(json.dumps(product, indent=4))  # Pretty print each product
     
     # all_products = []
 

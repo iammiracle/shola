@@ -123,8 +123,6 @@ html = """
         <h1>WebSocket Chat</h1>
         <h2>Your ID: <span id="ws-id"></span></h2>
         <form action="" onsubmit="sendMessage(event)">
-            Store: <input type="text" id="store_id" autocomplete="off"/>
-            Session: <input type="text" id="session_id" autocomplete="off"/>
             <input type="text" id="messageText" autocomplete="off"/>
             <button>Send</button>
         </form>
@@ -208,6 +206,20 @@ async def websocket_endpoint(
             try:
                 json_data = await websocket.receive_text()
                 update_data = schemas.ChatSession.parse_raw(json_data) 
+                
+                print(update_data.dict())
+                
+                update_data = {
+                    'chats': [
+                        {
+                            **chat.dict(), 
+                            'timestamp': datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z')
+                        }
+                        for chat in update_data.chats
+                    ]  
+                }
+                
+                print(update_data)   
                                 
                 # Update chat session
                 try:
@@ -216,14 +228,14 @@ async def websocket_endpoint(
                     print(f"Error updating chat session: {e}")
 
                 # Send personal message
-                try:
-                    message = update_data.chats[0].message  # Assuming your schema structure
-                    await manager.send_personal_message(update_data.dict()['chats'], websocket)
-                except Exception as e:
-                    print(f"Error sending personal message: {e}")
+                # try:
+                #     message = update_data.chats[0].message  # Assuming your schema structure
+                #     await manager.send_personal_message(update_data.dict()['chats'], websocket)
+                # except Exception as e:
+                #     print(f"Error sending personal message: {e}")
 
                 # Handle AI response in a separate task                
-                asyncio.create_task(handle_ai_response(message, session_slug, db, store_slug, websocket))
+            #     asyncio.create_task(handle_ai_response(message, session_slug, db, store_slug, websocket))
             except json.JSONDecodeError:
                 await websocket.send_text("Error: Invalid JSON format")
             except KeyError:
