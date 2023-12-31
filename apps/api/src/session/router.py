@@ -250,16 +250,26 @@ async def _shopify_checkout(
     db: Session = Depends(get_db)
 ):
     
+    print(store_slug, session_slug)
+    
     session_data = session_service(db).get_session(store_slug, session_slug)
+    
+    # print(session_data)
     
     # store_slug: 3120f3d4b77248, session_slug: 43c66ba182cc49
     
     # if session_data['data']:
     
-    truce = session_data['data']['truce']        
+    truce = session_data['data']['truce']    
+    
+    print(truce)    
     
     store = store_service(db).get_store(store_slug) 
     shop_url = store['data']['url']
+    
+    print(shop_url)
+    
+    checkout_data = False
     
     headers = {
         "Content-Type": "application/json",
@@ -268,23 +278,25 @@ async def _shopify_checkout(
     }
     # product_id: 8186949304543; variant_id: 44527664365791
     
-    discount_vals, discount_code = await apply_discount(store, product_id=8186949304543, truce=truce)
-            
-    data = {
-        "checkout": {
-            "discount_code": discount_vals.get('code'),
-            "line_items": [
-                {
-                    "variant_id": 44527664365791, 
-                    "quantity": 1,
-                }
-            ]
+    discount_vals = await apply_discount(store, product_id=8186949304543, truce=truce)
+    
+    if discount_vals:
+    
+        print(discount_vals.get('code'))
+                
+        data = {
+            "checkout": {
+                "discount_code": discount_vals.get('code'),
+                "line_items": [
+                    {
+                        "variant_id": 44527664365791, 
+                        "quantity": 1,
+                    }
+                ]
+            }
         }
-    }
-    checkout_data = await get_or_create_checkout(shop_url, headers, data)
-    
-    print(checkout_data)
-    
+        checkout_data = await get_or_create_checkout(shop_url, headers, data)
+                
     return {
         "message": "Checkout Returned Successfully",
         "data": checkout_data,
@@ -340,7 +352,12 @@ async def apply_discount(store, product_id, truce):
         }
     }
     
+    
+    print("====================")
+    
     price_rule_response = requests.post(f"https://{shop_url}/admin/api/2023-04/price_rules.json", headers=headers, json=price_rule_data)
+    
+    print("price_rule_response", price_rule_response.json())
     
     if price_rule_response.status_code in [200, 201]:
         price_rule = price_rule_response.json()["price_rule"]  
@@ -352,7 +369,10 @@ async def apply_discount(store, product_id, truce):
         }
 
         discount_code_response = requests.post(f"https://{shop_url}/admin/api/2023-04/price_rules/{price_rule['id']}/discount_codes.json", headers=headers, json=discount_code_data)
+        
+        print(discount_code_response.json())
 
         if discount_code_response.ok:
             discount_vals = discount_code_response.json()            
-            return discount_vals["discount_code"], discount_vals["discount_code"]['code']
+            return discount_vals["discount_code"]
+    return False
