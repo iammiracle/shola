@@ -40,7 +40,7 @@ class GetAllSessionResponse(AbstractModel):
     truce: float    
     store: Store
     chats: Optional[List[ChatMessage]]
-    # rule: Rule
+    date_created: datetime
     
 # Session Response DTO
 class MessageSessionResp(ResponseModel):
@@ -59,3 +59,5 @@ class ChatSession(AbstractModel):
     chats: Optional[List[ChatMessage]]
 
     
+class SessionCheckout(AbstractModel):
+    variant_id: str
