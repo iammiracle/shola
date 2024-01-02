@@ -131,18 +131,19 @@ def connect_shopify_store_callback(
             
             if shop := get_shop_info(shop, access_token):
                 shopify_store_vals = {
-                    'name': f"{shop.name}-{str(uuid.uuid4())[:8]}",
+                    'name': f"{shop.get('name')}-{str(uuid.uuid4())[:8]}",
                     'type': 'SHOPIFY',
-                    'store_id': shop.id,
-                    'url': shop.domain,
+                    'store_id': shop.get('id'),
+                    'url': shop.get('domain'),
                     'access_token': response.json().get('access_token'),
-                    'timezone': shop.iana_timezone
+                    'timezone': shop.get('iana_timezone')
                 }
                 resp = store_service(db).create_shopify_store(current_user_id.id, frontend_origin, shopify_store_vals) 
                 return resp
         else:
             raise Exception(f"Failed to get access token: {response.text}")
     except Exception as e:
+        print
         return {
             "message": "Something went wrong, make this request again",
             "status": status.HTTP_500_INTERNAL_SERVER_ERROR,
