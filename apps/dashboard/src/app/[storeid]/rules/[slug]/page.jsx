@@ -733,7 +733,7 @@ const MoreOnRule = (props) => {
 
 export default MoreOnRule;
 
-export function OneProduct({ name, price, id, url }) {
+function OneProduct({ name, price, id, url }) {
   return (
     <li class="flex items-stretch justify-between space-x-5 py-7">
       <div class="flex-shrink-0">
