@@ -119,6 +119,11 @@ def connect_shopify_store_callback(
             
         if response.ok:
             access_token = response.json().get('access_token')
+            print(access_token)
+            
+            print(get_shop_info(shop, access_token))
+            
+            
             
             if shop := get_shop_info(shop, access_token):
                 shopify_store_vals = {
