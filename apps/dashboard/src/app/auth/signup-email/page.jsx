@@ -37,6 +37,11 @@ const Signup = () => {
             "Account created successfully. An activation link has been sent to your email.",
           status: "success",
         });
+        // reset form
+        setFirstName("");
+        setLastName("");
+        setEmail("");
+        setPassword("");
       })
       .catch((err) => {
         notification({
