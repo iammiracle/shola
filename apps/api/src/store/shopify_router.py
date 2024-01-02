@@ -40,31 +40,63 @@ def connect_shopify_store(
     current_user: User = Depends(get_current_user), db:Session = Depends(get_db)
 ):
     try:
-        shopify.Session.setup(api_key=os.getenv('SHOPIFY_API_KEY'), secret=os.getenv('SHOPIFY_SECRET_KEY'))
+        # Ensure the shop URL does not include 'https://' or a trailing slash
+        shop_url = shopify_store_url.url.strip('/').replace('https://', '')
         
-        # shop_url = "example-store.myshopify.com"
-        state = f"{binascii.b2a_hex(os.urandom(15)).decode('utf-8')}:{current_user.email}"
-        redirect_uri = f"{os.getenv('APP_URL', 'http://127.0.0.1:8000')}/api/v1/store/shopify/callback" 
         scopes = [
             'read_products', 
-            
             'read_orders', 
             'write_orders', 
-            
             'write_checkouts', 
             'read_checkouts', 
-            
             'read_price_rules', 
             'write_price_rules',
-             
             'read_discounts', 
             'write_discounts'
         ]
 
-        session = _shopify_session(shopify_store_url.url)
-        auth_url = session.create_permission_url(scopes, redirect_uri, state)
+        # Convert the list of scopes into a comma-separated string
+        scope_string = ','.join(scopes)
+        redirect_uri = f"{os.getenv('APP_URL', 'http://127.0.0.1:8000')}/api/v1/store/shopify/callback" 
+
+        # Build the permission URL
+        permission_url = (
+            f"https://{shop_url}/admin/oauth/authorize?"
+            f"client_id={os.getenv('SHOPIFY_API_KEY')}&"
+            f"scope={scope_string}&"
+            f"redirect_uri={redirect_uri}&"
+            f"response_type=code&"
+            f"state={binascii.b2a_hex(os.urandom(15)).decode('utf-8')}:{current_user.email}"
+        )
         
-    except Exception:
+        print(permission_url)
+    
+        # shopify.Session.setup(api_key=os.getenv('SHOPIFY_API_KEY'), secret=os.getenv('SHOPIFY_SECRET_KEY'))
+        
+        # # shop_url = "example-store.myshopify.com"
+        # state = f"{binascii.b2a_hex(os.urandom(15)).decode('utf-8')}:{current_user.email}"
+        # print(state)
+        # redirect_uri = f"{os.getenv('APP_URL', 'http://127.0.0.1:8000')}/api/v1/store/shopify/callback" 
+        # print(redirect_uri)
+        # scopes = [
+        #     'read_products', 
+        #     'read_orders', 
+        #     'write_orders', 
+        #     'write_checkouts', 
+        #     'read_checkouts', 
+        #     'read_price_rules', 
+        #     'write_price_rules',
+        #     'read_discounts', 
+        #     'write_discounts'
+        # ]
+
+        # session = _shopify_session(shopify_store_url.url)
+        # print(session)
+        # auth_url = session.create_permission_url(scopes, redirect_uri, state)
+        # print(auth_url)
+        
+    except Exception as e:
+        print(e)
         raise HTTPException(
             detail="Something went wrong, ensure you have the correct shop url",
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -72,7 +104,7 @@ def connect_shopify_store(
             
     resp = {
             "message": "Shopify Auth URL",
-            "auth_url": auth_url,
+            "auth_url": permission_url,
             "status": status.HTTP_201_CREATED,
         }
         
