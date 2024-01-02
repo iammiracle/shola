@@ -69,32 +69,6 @@ def connect_shopify_store(
             f"state={binascii.b2a_hex(os.urandom(15)).decode('utf-8')}:{current_user.email}"
         )
         
-        print(permission_url)
-    
-        # shopify.Session.setup(api_key=os.getenv('SHOPIFY_API_KEY'), secret=os.getenv('SHOPIFY_SECRET_KEY'))
-        
-        # # shop_url = "example-store.myshopify.com"
-        # state = f"{binascii.b2a_hex(os.urandom(15)).decode('utf-8')}:{current_user.email}"
-        # print(state)
-        # redirect_uri = f"{os.getenv('APP_URL', 'http://127.0.0.1:8000')}/api/v1/store/shopify/callback" 
-        # print(redirect_uri)
-        # scopes = [
-        #     'read_products', 
-        #     'read_orders', 
-        #     'write_orders', 
-        #     'write_checkouts', 
-        #     'read_checkouts', 
-        #     'read_price_rules', 
-        #     'write_price_rules',
-        #     'read_discounts', 
-        #     'write_discounts'
-        # ]
-
-        # session = _shopify_session(shopify_store_url.url)
-        # print(session)
-        # auth_url = session.create_permission_url(scopes, redirect_uri, state)
-        # print(auth_url)
-        
     except Exception as e:
         print(e)
         raise HTTPException(
@@ -123,9 +97,7 @@ def generate_hmac(params, secret):
 def connect_shopify_store_callback(
     shop: str, code: str, state: str, request: Request, db: Session = Depends(get_db)
 ):
-    # print("callback url=====", request.headers.get("origin"))
-    params = request.query_params
-    
+        
     current_user_id = db.query(User).filter(User.email == state.split(':')[-1]).first()
             
     if not current_user_id:
@@ -136,57 +108,51 @@ def connect_shopify_store_callback(
         
     try:
         token_url = f"https://{shop}/admin/oauth/access_token"
-        print(token_url)
-        # print(params)
-        # print("code", code)
+
         payload = {
             "client_id": os.getenv('SHOPIFY_API_KEY'),
             "client_secret": os.getenv('SHOPIFY_SECRET_KEY'),
             "code": code
         }
-        
-        print(payload)
-        
+                
         response = requests.post(token_url, data=payload)
-        print(response.reason)
             
-        # if response.ok:
-        #     print("response.json()", response.json())
-        #     # return response.json().get('access_token')
-        # else:
-        #     raise Exception(f"Failed to get access token: {response.text}")
-        
-        # session = _shopify_session(shop)    
-        # access_token = session.request_token(params)
-
-        # shopify.ShopifyResource.activate_session(session)
-        # shop = shopify.Shop.current()
+        if response.ok:
+            access_token = response.json().get('access_token')
+            
+            if shop := get_shop_info(shop, access_token):
+                shopify_store_vals = {
+                    'name': f"{shop.name}-{str(uuid.uuid4())[:8]}",
+                    'type': 'SHOPIFY',
+                    'store_id': shop.id,
+                    'url': shop.domain,
+                    'access_token': response.json().get('access_token'),
+                    'timezone': shop.iana_timezone
+                }
+                resp = store_service(db).create_shopify_store(current_user_id.id, request.headers.get("origin"), shopify_store_vals) 
+                return resp
+        else:
+            raise Exception(f"Failed to get access token: {response.text}")
     except Exception as e:
         return {
             "message": "Something went wrong, make this request again",
             "status": status.HTTP_500_INTERNAL_SERVER_ERROR,
         }
-        
-    # shopify_store_vals = {
-    #     'name': f"{shop.name}-{str(uuid.uuid4())[:8]}",
-    #     'type': 'SHOPIFY',
-    #     'store_id': shop.name,
-    #     'url': shop.domain,
-    #     'access_token': response.json().get('access_token'),
-    #     'timezone': shop.timezone
-    # }
-    
-    # print(shopify_store_vals)
-    
-    # resp = store_service(db).create_shopify_store(current_user_id.id, request.headers.get("origin"), shopify_store_vals)        
-    
-    # return resp
 
-def _shopify_session(shop_url, access_token=None):
-    api_version = '2023-10'
-    session = shopify.Session(shop_url, api_version, access_token)
-    return session
 
+def get_shop_info(shop_url, access_token):
+    headers = {
+        "Content-Type": "application/json",
+        "X-Shopify-Access-Token": access_token
+    }
+
+    response = requests.get(f"https://{shop_url}/admin/api/2023-10/shop.json", headers=headers)
+
+    if response.ok:
+        return response.json()["shop"]
+    else:
+        raise Exception(f"Failed to fetch shop information: {response.status_code}, {response.text}")
+    
 
 @shopify_router.get(
     "/{store_slug}/products/",

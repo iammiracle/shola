@@ -334,7 +334,7 @@ async def apply_discount(store, product_id, truce):
     }
     # product_id: 8186949304543; variant_id: 44527664365791
     if store['data']['timezone']:
-        timezone = pytz.timezone(store['data']['timezone'].split(" ")[-1])
+        timezone = pytz.timezone(store['data']['timezone'])
     else:
         timezone = pytz.timezone("Europe/Stockholm")
         
