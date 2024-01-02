@@ -7,6 +7,8 @@ import { useRulesStore } from "@/store/rules.store";
 import CodeSnippet from "./codeSnippet";
 import notification from "../../components/notification";
 
+import TagProducts from "./tagProducts";
+
 const MoreOnRule = (props) => {
   const { slug, storeid } = useParams();
   const getRuleById = useRulesStore((state) => state.getRuleById);
@@ -64,6 +66,24 @@ const MoreOnRule = (props) => {
     setHasCopied(true);
   };
 
+  console.log(rule);
+
+  const getEmptyMessageBasedOnScope = () => {
+    switch (scope.toUpperCase()) {
+      case "SINGLE_PRODUCT":
+        return "No products found for this rule";
+      case "CATEGORIES":
+        return "No categories found for this rule";
+      case "CART":
+        return "No cart found for this rule";
+
+      default:
+        return "No products found for this rule";
+    }
+  };
+
+  const [showSelectModal, setShowSelectModal] = useState(false);
+
   return (
     <Frame>
       <section class="py-12 bg-white">
@@ -79,103 +99,31 @@ const MoreOnRule = (props) => {
 
                     <div class="flow-root mt-8">
                       <ul class="divide-y divide-gray-200 -my-7">
-                        <li class="flex items-stretch justify-between space-x-5 py-7">
-                          <div class="flex-shrink-0">
-                            <img
-                              class="object-cover w-16 h-16 rounded-lg"
-                              src="https://cdn.rareblocks.xyz/collection/clarity-ecommerce/images/checkout/1/product-1.png"
-                              alt=""
-                            />
-                          </div>
-
-                          <div class="flex flex-col justify-between flex-1 ml-5">
-                            <div class="flex-1">
-                              <p class="text-base font-bold text-gray-900">
-                                Apple Watch Series 7
-                              </p>
-                              <p class="mt-1 text-sm font-medium text-gray-500">
-                                Golden
-                              </p>
-                            </div>
-                            <p class="mt-2 text-sm font-bold text-gray-900">
-                              $359
+                        {rule?.items?.length > 0 &&
+                          rule?.items?.map((item) => (
+                            <OneProduct key={item.id} {...item} />
+                          ))}
+                        {rule?.items?.length === 0 && (
+                          <div class="flex py-7 flex-col">
+                            <p className="text-gray-500 font-medium">
+                              {getEmptyMessageBasedOnScope()}
                             </p>
                           </div>
-
-                          <div class="ml-auto">
-                            <button
-                              type="button"
-                              class="inline-flex p-2 -m-2 text-gray-400 transition-all duration-200 rounded focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 hover:text-gray-900"
-                            >
-                              <svg
-                                class="w-5 h-5"
-                                xmlns="http://www.w3.org/2000/svg"
-                                fill="none"
-                                viewBox="0 0 24 24"
-                                stroke="currentColor"
-                              >
-                                <path
-                                  stroke-linecap="round"
-                                  stroke-linejoin="round"
-                                  stroke-width="2"
-                                  d="M6 18L18 6M6 6l12 12"
-                                />
-                              </svg>
-                            </button>
-                          </div>
-                        </li>
-
-                        <li class="flex items-stretch justify-between space-x-5 py-7">
-                          <div class="flex-shrink-0">
-                            <img
-                              class="object-cover w-16 h-16 rounded-lg"
-                              src="https://cdn.rareblocks.xyz/collection/clarity-ecommerce/images/checkout/1/product-2.png"
-                              alt=""
-                            />
-                          </div>
-
-                          <div class="flex flex-col justify-between flex-1 ml-5">
-                            <div class="flex-1">
-                              <p class="text-base font-bold text-gray-900">
-                                Beylob 90 Speaker
-                              </p>
-                              <p class="mt-1 text-sm font-medium text-gray-500">
-                                Space Gray
-                              </p>
-                            </div>
-                            <p class="mt-2 text-sm font-bold text-gray-900">
-                              $49
-                            </p>
-                          </div>
-
-                          <div class="ml-auto">
-                            <button
-                              type="button"
-                              class="inline-flex p-2 -m-2 text-gray-400 transition-all duration-200 rounded focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 hover:text-gray-900"
-                            >
-                              <svg
-                                class="w-5 h-5"
-                                xmlns="http://www.w3.org/2000/svg"
-                                fill="none"
-                                viewBox="0 0 24 24"
-                                stroke="currentColor"
-                              >
-                                <path
-                                  stroke-linecap="round"
-                                  stroke-linejoin="round"
-                                  stroke-width="2"
-                                  d="M6 18L18 6M6 6l12 12"
-                                />
-                              </svg>
-                            </button>
-                          </div>
-                        </li>
+                        )}
+                        {rule?.items && (
+                          <button
+                            onClick={() => setShowSelectModal(true)}
+                            className="bg-indigo-600 text-white w-max text-sm font-medium px-8 py-1.5 rounded-md mt-4"
+                          >
+                            Add {rule?.items?.length === 0 ? "" : "More"}{" "}
+                          </button>
+                        )}
                       </ul>
                     </div>
 
                     <hr class="mt-6 border-gray-200" />
 
-                    <div class="flow-root mt-5">
+                    <div class="hidden mt-5">
                       <div class="-my-5 divide-y divide-gray-200">
                         <div class="flex items-center justify-between py-5">
                           <p class="text-sm font-medium text-gray-600">
@@ -211,7 +159,7 @@ const MoreOnRule = (props) => {
                       </div>
                     </div>
 
-                    <div class="mt-6">
+                    <div class="mt-6 hidden">
                       <button
                         type="button"
                         class="inline-flex items-center justify-center w-full px-6 py-4 text-sm font-bold text-white transition-all duration-200 bg-gray-900 border border-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 hover:bg-gray-700"
@@ -769,8 +717,58 @@ const MoreOnRule = (props) => {
           </div>
         </div>
       </section>
+
+      {showSelectModal && (
+        <TagProducts
+          rule={rule}
+          handleModalClose={() => {
+            fetchRule();
+            setShowSelectModal(false);
+          }}
+        />
+      )}
     </Frame>
   );
 };
 
 export default MoreOnRule;
+
+export function OneProduct({ name, price, id, url }) {
+  return (
+    <li class="flex items-stretch justify-between space-x-5 py-7">
+      <div class="flex-shrink-0">
+        <img class="object-cover w-16 h-16 rounded-lg" src={url} alt="" />
+      </div>
+
+      <div class="flex flex-col justify-between flex-1 ml-5">
+        <div class="flex-1">
+          <p class="text-base font-bold text-gray-900">{name}</p>
+          <p class="mt-1 text-sm font-medium text-gray-500 hidden">Golden</p>
+        </div>
+        <p class="mt-2 text-sm font-bold text-gray-900">${price}</p>
+      </div>
+
+      <div class="ml-auto">
+        <button
+          type="button"
+          class="inline-flex p-2 -m-2 text-gray-400 transition-all duration-200 rounded focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 hover:text-gray-900"
+        >
+          <svg
+            class="w-5 h-5"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            />
+          </svg>
+        </button>
+      </div>
+    </li>
+  );
+}
