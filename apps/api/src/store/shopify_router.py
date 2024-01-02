@@ -1,6 +1,7 @@
 # framework import
 from datetime import datetime, timedelta, timezone
 import shopify
+import re
 import pytz
 import binascii
 import requests
@@ -100,9 +101,9 @@ def generate_hmac(params, secret):
 def connect_shopify_store_callback(
     shop: str, code: str, state: str, request: Request, db: Session = Depends(get_db)
 ):
-    user_email, frontend_origin = state.split(':')
-    print(user_email, frontend_origin)
-        
+    pattern = r':(?!//|\d)'
+    state_code, user_email, frontend_origin = re.split(pattern, state)
+            
     current_user_id = db.query(User).filter(User.email == user_email).first()
             
     if not current_user_id:
