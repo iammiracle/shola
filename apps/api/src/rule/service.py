@@ -80,14 +80,19 @@ class RuleService:
         for key, value in rule_update_.items():
             setattr(rule, key, value)
             
-        if update_rule.items:
-            items_serialized = [item.dict() for item in update_rule.items]        
+        # Replace existing 'items' with new items
+        if update_rule.items is not None:  # Check if there are items to update
+            rule.items = [item.dict() for item in update_rule.items]
+            flag_modified(rule, "items")  # Notify SQLAlchemy that 'items' has been "mutated"
             
-            if rule.items is None:
-                rule.items = []
-            rule.items.extend(items_serialized)
+        # if update_rule.items:
+        #     items_serialized = [item.dict() for item in update_rule.items]        
             
-            flag_modified(rule, "items")
+        #     if rule.items is None:
+        #         rule.items = []
+        #     rule.items.extend(items_serialized)
+            
+        #     flag_modified(rule, "items")
             
         rule = self.rule_action.update_rule(rule)
         # orm call
