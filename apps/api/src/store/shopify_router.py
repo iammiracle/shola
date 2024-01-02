@@ -100,8 +100,8 @@ def generate_hmac(params, secret):
 def connect_shopify_store_callback(
     shop: str, code: str, state: str, request: Request, db: Session = Depends(get_db)
 ):
-    state_code, user_email, frontend_origin = state.split(':')
-    print(state_code, user_email, frontend_origin)
+    user_email, frontend_origin = state.split(':')
+    print(user_email, frontend_origin)
         
     current_user_id = db.query(User).filter(User.email == user_email).first()
             
