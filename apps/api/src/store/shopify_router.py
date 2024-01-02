@@ -36,6 +36,7 @@ shopify_router = APIRouter(prefix="/api/v1/store/shopify", tags=["Shopify Store"
     response_model=schemas.MessageShopifyStoreConnectResponse,
 )
 def connect_shopify_store(
+    request: Request,
     shopify_store_url: schemas.ShopifyStoreConnect,
     current_user: User = Depends(get_current_user), db:Session = Depends(get_db)
 ):
@@ -58,6 +59,8 @@ def connect_shopify_store(
         # Convert the list of scopes into a comma-separated string
         scope_string = ','.join(scopes)
         redirect_uri = f"{os.getenv('APP_URL', 'http://127.0.0.1:8000')}/api/v1/store/shopify/callback" 
+        
+        origin = request.headers.get("origin")
 
         # Build the permission URL
         permission_url = (
@@ -66,7 +69,7 @@ def connect_shopify_store(
             f"scope={scope_string}&"
             f"redirect_uri={redirect_uri}&"
             f"response_type=code&"
-            f"state={binascii.b2a_hex(os.urandom(15)).decode('utf-8')}:{current_user.email}"
+            f"state={binascii.b2a_hex(os.urandom(15)).decode('utf-8')}:{current_user.email}:{origin}"
         )
         
     except Exception as e:
@@ -97,8 +100,10 @@ def generate_hmac(params, secret):
 def connect_shopify_store_callback(
     shop: str, code: str, state: str, request: Request, db: Session = Depends(get_db)
 ):
+    state_code, user_email, frontend_origin = state.split(':')
+    print(state_code, user_email, frontend_origin)
         
-    current_user_id = db.query(User).filter(User.email == state.split(':')[-1]).first()
+    current_user_id = db.query(User).filter(User.email == user_email).first()
             
     if not current_user_id:
         raise HTTPException(
@@ -119,11 +124,9 @@ def connect_shopify_store_callback(
             
         if response.ok:
             access_token = response.json().get('access_token')
-            print(access_token)
             
-            print(get_shop_info(shop, access_token))
-            
-            
+            frontend_origin = frontend_origin or auth_settings.frontend_url      
+            print("frontend_origin", frontend_origin) 
             
             if shop := get_shop_info(shop, access_token):
                 shopify_store_vals = {
@@ -134,7 +137,7 @@ def connect_shopify_store_callback(
                     'access_token': response.json().get('access_token'),
                     'timezone': shop.iana_timezone
                 }
-                resp = store_service(db).create_shopify_store(current_user_id.id, request.headers.get("origin"), shopify_store_vals) 
+                resp = store_service(db).create_shopify_store(current_user_id.id, frontend_origin, shopify_store_vals) 
                 return resp
         else:
             raise Exception(f"Failed to get access token: {response.text}")
