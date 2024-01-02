@@ -101,7 +101,9 @@ def generate_hmac(params, secret):
 def connect_shopify_store_callback(
     shop: str, code: str, state: str, request: Request, db: Session = Depends(get_db)
 ):
+    state = state = state.replace(" ", "+")
     pattern = r':(?!//|\d)'
+                        
     state_code, user_email, frontend_origin = re.split(pattern, state)
             
     current_user_id = db.query(User).filter(User.email == user_email).first()
@@ -111,7 +113,7 @@ def connect_shopify_store_callback(
             detail="This User does not have an account",
             status_code=status.HTTP_400_BAD_REQUEST,
         )
-        
+                
     try:
         token_url = f"https://{shop}/admin/oauth/access_token"
 
