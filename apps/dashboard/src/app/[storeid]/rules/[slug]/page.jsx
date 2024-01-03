@@ -66,8 +66,6 @@ const MoreOnRule = (props) => {
     setHasCopied(true);
   };
 
-  console.log(rule);
-
   const getEmptyMessageBasedOnScope = () => {
     switch (scope.toUpperCase()) {
       case "SINGLE_PRODUCT":
@@ -83,6 +81,39 @@ const MoreOnRule = (props) => {
   };
 
   const [showSelectModal, setShowSelectModal] = useState(false);
+
+  const [isReady, setIsReady] = React.useState(false);
+
+  useEffect(() => {
+    setIsReady(true);
+  }, []);
+
+  const updateRule = useRulesStore((state) => state.updateRule);
+
+  const sendNewList = async (id) => {
+    const body = {
+      items: rule?.items?.filter(
+        (item) => item.id.toString() !== id.toString()
+      ),
+    };
+    updateRule(rule?.slug, body)
+      .then((res) => {
+        notification({
+          status: "success",
+          message: "Products updated successfully",
+        });
+        fetchRule();
+      })
+      .catch((err) => {
+        console.log(err);
+        notification({
+          status: "error",
+          message: err?.messsage ?? "Something went wrong",
+        });
+      });
+  };
+
+  if (!isReady) return null;
 
   return (
     <Frame>
@@ -101,7 +132,11 @@ const MoreOnRule = (props) => {
                       <ul class="divide-y divide-gray-200 -my-7">
                         {rule?.items?.length > 0 &&
                           rule?.items?.map((item) => (
-                            <OneProduct key={item.id} {...item} />
+                            <OneProduct
+                              key={item.id}
+                              {...item}
+                              removeThis={() => sendNewList(item.id)}
+                            />
                           ))}
                         {rule?.items?.length === 0 && (
                           <div class="flex py-7 flex-col">
@@ -733,7 +768,7 @@ const MoreOnRule = (props) => {
 
 export default MoreOnRule;
 
-function OneProduct({ name, price, id, url }) {
+function OneProduct({ name, price, id, url, removeThis }) {
   return (
     <li class="flex items-stretch justify-between space-x-5 py-7">
       <div class="flex-shrink-0">
@@ -751,6 +786,7 @@ function OneProduct({ name, price, id, url }) {
       <div class="ml-auto">
         <button
           type="button"
+          onClick={() => removeThis()}
           class="inline-flex p-2 -m-2 text-gray-400 transition-all duration-200 rounded focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 hover:text-gray-900"
         >
           <svg

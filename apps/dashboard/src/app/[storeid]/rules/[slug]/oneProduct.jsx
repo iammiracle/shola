@@ -7,15 +7,10 @@ export default function OneProduct({
   removeFromList,
   existsInList,
   isVariant,
-  selectedVariantIds,
+  selectedIds,
+  isCategory,
 }) {
   const [showvariants, setShowVariants] = React.useState(false);
-
-  const [selectedVariants, setSelectedVariants] = React.useState([]);
-
-  useEffect(() => {
-    selectedVariantIds(selectedVariants);
-  }, [selectedVariants]);
 
   return (
     <label
@@ -28,7 +23,7 @@ export default function OneProduct({
         <div class="flex-shrink-0">
           <img
             class="object-cover w-16 h-16 rounded-lg"
-            src={product?.image?.src}
+            src={isCategory ? "/shopify.svg" : product?.image?.src}
             alt=""
           />
         </div>
@@ -84,23 +79,26 @@ export default function OneProduct({
               checked={existsInList}
               onChange={() => {
                 if (existsInList) {
-                  // if is variant, remove from list, if not variant and has variants, removeAll(), if not variant and no variants, remove from list
-                  if (isVariant) {
-                    removeFromList(product?.variants?.[0]?.id);
-                  } else if (product?.variants?.length > 1) {
+                  if (!isCategory) {
                     removeFromList(product?.variants?.[0]?.id);
                   } else {
-                    removeFromList(product?.variants?.[0]?.id);
+                    removeFromList(product?.id);
                   }
                 } else {
-                  // if is variant, add to list, if not variant and has variants, addToAll(), if not variant and no variants, add to list
-                  if (isVariant) {
-                    addToList(product?.variants?.[0]);
-                  } else if (product?.variants?.length > 1) {
-                    addToList(product?.variants?.[0]);
-                    //
+                  if (!isCategory) {
+                    addToList({
+                      ...product?.variants?.[0],
+                      name: product?.title,
+                      url: product?.image?.src,
+                      id: product?.variants?.[0]?.id.toString(),
+                    });
                   } else {
-                    addToList(product?.variants?.[0]);
+                    addToList({
+                      name: product?.title,
+                      url: "",
+                      id: product?.id.toString(),
+                      price: 0,
+                    });
                   }
                 }
               }}
@@ -122,26 +120,24 @@ export default function OneProduct({
                 title: variant?.title,
                 image: product?.image,
                 price: variant?.price,
-                id: variant?.id,
+                id: variant?.id.toString(),
               }}
               isVariant
               addToList={() => {
-                setSelectedVariants([
-                  ...selectedVariants,
-                  {
-                    ...variant,
-                    name: variant?.title,
-                    url: product?.image?.src,
-                  },
-                ]);
+                addToList({
+                  ...variant,
+                  name: variant?.title,
+                  url: product?.image?.src,
+                  id: variant?.id.toString(),
+                });
               }}
               removeFromList={() => {
-                setSelectedVariants(
-                  selectedVariants.filter((x) => x.id !== variant?.id)
-                );
+                removeFromList(variant?.id.toString());
               }}
               existsInList={
-                selectedVariants.filter((x) => x?.id === variant?.id).length > 0
+                selectedIds.filter(
+                  (x) => x?.id.toString() === variant?.id.toString()
+                ).length > 0
               }
               selectedVariantIds={() => {}}
             />
