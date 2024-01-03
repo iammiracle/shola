@@ -16,10 +16,12 @@ const MoreOnRule = (props) => {
   const [rule, setRule] = React.useState(null);
 
   const fetchRule = () => {
+    if (!slug) return;
     getRuleById(slug)
       .then((res) => {
         console.log(res);
         setRule(res?.data);
+        setSelectedIds([]);
       })
       .catch((error) => {
         console.log(error);
@@ -126,7 +128,6 @@ const MoreOnRule = (props) => {
           message: "Products added successfully",
         });
         fetchRule();
-        setSelectedIds([]);
       })
       .catch((err) => {
         console.log(err);
@@ -137,7 +138,15 @@ const MoreOnRule = (props) => {
       });
   };
 
+  const removeFromSelected = (id) => {
+    setSelectedIds(
+      selectedIds.filter((item) => item.id.toString() !== id.toString())
+    );
+  };
+
   const [selectedIds, setSelectedIds] = useState([]);
+
+  console.log(selectedIds);
 
   if (!isReady) return null;
 
@@ -180,8 +189,9 @@ const MoreOnRule = (props) => {
                     </div>
 
                     <div class="flow-root mt-8">
-                      <ul class="divide-y divide-gray-200 -my-7">
+                      <ul class="-my-7">
                         {rule?.items?.length > 0 &&
+                          selectedIds?.length === 0 &&
                           rule?.items?.map((item) => (
                             <OneProduct
                               key={item.id}
@@ -192,13 +202,27 @@ const MoreOnRule = (props) => {
                               }
                             />
                           ))}
-                        {rule?.items?.length === 0 && (
-                          <div class="flex py-7 flex-col">
-                            <p className="text-gray-500 font-medium">
-                              {getEmptyMessageBasedOnScope()}
-                            </p>
-                          </div>
-                        )}
+                        {selectedIds?.length > 0 &&
+                          selectedIds?.map((item) => (
+                            <OneProduct
+                              key={item.id}
+                              {...item}
+                              removeThis={() => {
+                                removeFromSelected(item.id);
+                              }}
+                              isCategory={
+                                rule?.scope.toUpperCase() === "COLLECTIONS"
+                              }
+                            />
+                          ))}
+                        {rule?.items?.length === 0 &&
+                          selectedIds?.length === 0 && (
+                            <div class="flex py-7 flex-col">
+                              <p className="text-gray-500 font-medium">
+                                {getEmptyMessageBasedOnScope()}
+                              </p>
+                            </div>
+                          )}
                       </ul>
                     </div>
 
