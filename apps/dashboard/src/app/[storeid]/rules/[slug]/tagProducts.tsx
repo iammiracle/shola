@@ -13,10 +13,13 @@ interface ItemRule {
   url: string;
 }
 
+const PAGE_SIZE = 20;
+
 const TagProducts = (props: {
   handleModalClose: () => void;
   rule: any;
   sendIds: (val: ItemRule[]) => void;
+  alreadySelectedIds: ItemRule[];
 }) => {
   const [selectedIds, setSelectedIds] = useState<ItemRule[]>([]);
 
@@ -24,7 +27,10 @@ const TagProducts = (props: {
     if (props.rule?.items?.length > 0) {
       setSelectedIds(props.rule?.items);
     }
-  }, [props.rule]);
+    if (props.alreadySelectedIds.length > 0) {
+      setSelectedIds((prev) => [...prev, ...props.alreadySelectedIds]);
+    }
+  }, [props.rule, props.alreadySelectedIds]);
 
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -45,11 +51,9 @@ const TagProducts = (props: {
 
     // search locally in searchResults
     if (term) {
-      console.log(term);
       const results = searchResults.filter((item) =>
-        item?.title.toLowerCase().includes(term.toLowerCase())
+        item?.title.toLowerCase().includes(term.trim().toLowerCase())
       );
-      console.log(results);
       setSearchResults(results);
       setIsLoading(false);
       return;
@@ -59,8 +63,8 @@ const TagProducts = (props: {
       case "PRODUCTS":
         searchProducts()
           .then((res: any) => {
-            setSearchResults(res?.data.slice(0, 30));
-            setTotalPages(Math.ceil(res?.data?.length / 30));
+            setSearchResults(res?.data.slice(0, PAGE_SIZE));
+            setTotalPages(Math.ceil(res?.data?.length / PAGE_SIZE));
             setAllItems(res?.data);
             setIsLoading(false);
           })
@@ -77,8 +81,8 @@ const TagProducts = (props: {
         searchCollections()
           .then((res: any) => {
             console.log(res?.data);
-            setSearchResults(res?.data.slice(0, 30));
-            setTotalPages(Math.ceil(res?.data?.length / 30));
+            setSearchResults(res?.data.slice(0, PAGE_SIZE));
+            setTotalPages(Math.ceil(res?.data?.length / PAGE_SIZE));
             setAllItems(res?.data);
             setIsLoading(false);
           })
@@ -149,7 +153,7 @@ const TagProducts = (props: {
 
   const loadPage = (page: number) => {
     setCurrentPage(page);
-    setSearchResults(allItems.slice((page - 1) * 30, page * 30));
+    setSearchResults(allItems.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE));
   };
 
   return (
@@ -187,7 +191,11 @@ const TagProducts = (props: {
               </button>
             </div>
           </div>
-          <div className={`${totalPages > 1 ? "h-[75%] " : "h-[81%] "}`}>
+          <div
+            className={`${
+              totalPages > 1 && !searchTerm ? "h-[75%] " : "h-[81%] "
+            }`}
+          >
             <div className="px-4 py-2 sm:px-6 pb-0 h-full">
               <div className="flow-root h-full">
                 <form
@@ -224,7 +232,7 @@ const TagProducts = (props: {
                     <path d="m21 21-4.3-4.3" />
                   </svg>
                 </form>
-                {isLoading && (
+                {isLoading && searchResults?.length === 0 && (
                   <div className="flex items-center justify-center">
                     <svg
                       className="w-10 h-10 text-gray-300 animate-spin"
@@ -246,7 +254,7 @@ const TagProducts = (props: {
                     </svg>
                   </div>
                 )}
-                {searchResults?.length > 0 && !isLoading && (
+                {searchResults?.length > 0 && (
                   <ul className="divide-y divide-gray-200 divide-dotted h-full self-end mt-auto pb-24 space-y-3 my-1 overflow-y-auto no-scrollbar">
                     {searchResults?.map((product: any) => (
                       <OneProduct
@@ -328,13 +336,13 @@ const TagProducts = (props: {
 
           <div className="px-4 py-5 pt-0 border-t border-gray-200 relative z-20 bg-white sm:p-6 sm:pt-0">
             <div className="mt-5 space-y-3">
-              {totalPages > 1 && (
+              {totalPages > 1 && !searchTerm && (
                 <div className="w-full">
                   <ol className="flex justify-center text-xs font-medium space-x-1">
                     <li>
                       <button
                         onClick={() => loadPage(currentPage - 1)}
-                        disabled={currentPage - 1 >= 1}
+                        disabled={!(currentPage - 1 >= 1)}
                         className="inline-flex items-center justify-center w-8 h-8 border border-gray-100 rounded"
                       >
                         <svg
@@ -367,28 +375,32 @@ const TagProducts = (props: {
                       {currentPage}
                     </li>
 
-                    <li>
-                      <button
-                        onClick={() => loadPage(currentPage + 1)}
-                        className="block w-8 h-8 text-center border border-gray-100 rounded leading-8"
-                      >
-                        {currentPage + 1}
-                      </button>
-                    </li>
+                    {!(currentPage + 1 > totalPages) && (
+                      <li>
+                        <button
+                          onClick={() => loadPage(currentPage + 1)}
+                          className="block w-8 h-8 text-center border border-gray-100 rounded leading-8"
+                        >
+                          {currentPage + 1}
+                        </button>
+                      </li>
+                    )}
+
+                    {!(currentPage + 2 > totalPages) && (
+                      <li>
+                        <button
+                          onClick={() => loadPage(currentPage + 2)}
+                          className="block w-8 h-8 text-center border border-gray-100 rounded leading-8"
+                        >
+                          {currentPage + 2}
+                        </button>
+                      </li>
+                    )}
 
                     <li>
                       <button
-                        onClick={() => loadPage(currentPage + 2)}
-                        className="block w-8 h-8 text-center border border-gray-100 rounded leading-8"
-                      >
-                        {currentPage + 2}
-                      </button>
-                    </li>
-
-                    <li>
-                      <button
                         onClick={() => loadPage(currentPage + 1)}
-                        disabled={currentPage + 1 <= totalPages}
+                        disabled={currentPage + 1 > totalPages}
                         className="inline-flex items-center justify-center w-8 h-8 border border-gray-100 rounded"
                       >
                         <svg

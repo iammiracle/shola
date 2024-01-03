@@ -292,70 +292,6 @@ const MoreOnRule = (props) => {
                     </div>
                   </div>
                 </div>
-                <div className="flex flex-col mt-8">
-                  <h3 class="text-xl font-bold text-gray-900">Copy Snippet</h3>
-                  <p className="text-gray-400 text-sm font-medium">
-                    Copy and paste below snippet where to render the Bargain
-                    button
-                  </p>
-                  <code className="relative w-full mt-2 rounded-xl p-0 font-mono text-white">
-                    <CodeSnippet language="javascript" code={getCopyText()} />
-                    <span
-                      onClick={() => copySnippet()}
-                      className="absolute top-4 right-4 flex w-max cursor-pointer gap-2 self-end rounded bg-gray-400 px-4 py-2 text-base font-semibold text-white transition-all duration-200 ease-in"
-                    >
-                      {hasCopied ? (
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="24"
-                          height="24"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          className="lucide lucide-copy-check text-white"
-                        >
-                          <path d="m12 15 2 2 4-4" />
-                          <rect
-                            width="14"
-                            height="14"
-                            x="8"
-                            y="8"
-                            rx="2"
-                            ry="2"
-                          />
-                          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-                        </svg>
-                      ) : (
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="24"
-                          height="24"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          className="lucide lucide-copy text-white"
-                        >
-                          <rect
-                            width="14"
-                            height="14"
-                            x="8"
-                            y="8"
-                            rx="2"
-                            ry="2"
-                          />
-                          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-                        </svg>
-                      )}
-                      {hasCopied ? "Copied!" : "Copy"}
-                    </span>
-                  </code>
-                </div>
               </div>
 
               <div class="border-gray-200 lg:order-1 lg:col-span-3 xl:col-span-4">
@@ -867,6 +803,76 @@ const MoreOnRule = (props) => {
                         </div>
                       </div>
                     </div>
+
+                    <div className="flex flex-col py-7">
+                      <h3 class="text-xl font-bold text-gray-900">
+                        Copy Snippet
+                      </h3>
+                      <p className="text-gray-400 text-sm font-medium">
+                        Copy and paste below snippet where to render the Bargain
+                        button
+                      </p>
+                      <code className="relative w-full mt-2 rounded-xl p-0 font-mono text-white">
+                        <CodeSnippet
+                          language="javascript"
+                          code={getCopyText()}
+                        />
+                        <span
+                          onClick={() => copySnippet()}
+                          className="absolute top-4 right-4 flex w-max cursor-pointer gap-2 self-end rounded bg-gray-400 px-4 py-2 text-base font-semibold text-white transition-all duration-200 ease-in"
+                        >
+                          {hasCopied ? (
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="24"
+                              height="24"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              className="lucide lucide-copy-check text-white"
+                            >
+                              <path d="m12 15 2 2 4-4" />
+                              <rect
+                                width="14"
+                                height="14"
+                                x="8"
+                                y="8"
+                                rx="2"
+                                ry="2"
+                              />
+                              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                            </svg>
+                          ) : (
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="24"
+                              height="24"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              className="lucide lucide-copy text-white"
+                            >
+                              <rect
+                                width="14"
+                                height="14"
+                                x="8"
+                                y="8"
+                                rx="2"
+                                ry="2"
+                              />
+                              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                            </svg>
+                          )}
+                          {hasCopied ? "Copied!" : "Copy"}
+                        </span>
+                      </code>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -886,6 +892,7 @@ const MoreOnRule = (props) => {
             setSelectedIds(vals);
             setShowSelectModal(false);
           }}
+          alreadySelectedIds={selectedIds}
         />
       )}
     </Frame>
