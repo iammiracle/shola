@@ -173,7 +173,7 @@ def get_shop_info(shop_url, access_token):
 )
 def fetch_shopify_products(
     store_slug: str,
-    product_title: str,
+    product_title: Optional[str] = None,
     current_user: User = Depends(access_right.member_of_store),
     db: Session = Depends(get_db)
 ):
@@ -227,43 +227,43 @@ def get_shopify_products(shop_url, access_token):
 def _process_products(all_products, query):
     filtered_products = []
     for product in all_products:
-        if query.lower() in product['title'].lower():
+        # if query.lower() in product['title'].lower():
             # Extract specific fields from product and its variants
-            filtered_product = {
-                "id": product["id"],
-                "title": product["title"],
-                "handle": product["handle"],
-            }
-            if product.get("image"):
-                filtered_product.update({
-                    "image": {
-                        "id": product["image"]["id"], 
-                        "product_id": product["image"]["product_id"],
-                        "src": product["image"]["src"],
-                    }
-                })
-            if product.get("images"):
-                filtered_product.update({
-                    "images": [
-                        {
-                            "id": image["id"], 
-                            "product_id": image["product_id"],
-                            "src": image["src"],
-                        } for image in product["images"]
-                    ],
-                })
-                
-            if product.get("variants"):
-                filtered_product.update({
-                    "variants": [
-                        {
-                            "id": variant["id"], 
-                            "title": variant["title"],
-                            "price": variant["price"],
-                        } for variant in product["variants"]
-                    ]
-                })
-            filtered_products.append(filtered_product)
+        filtered_product = {
+            "id": product["id"],
+            "title": product["title"],
+            "handle": product["handle"],
+        }
+        if product.get("image"):
+            filtered_product.update({
+                "image": {
+                    "id": product["image"]["id"], 
+                    "product_id": product["image"]["product_id"],
+                    "src": product["image"]["src"],
+                }
+            })
+        if product.get("images"):
+            filtered_product.update({
+                "images": [
+                    {
+                        "id": image["id"], 
+                        "product_id": image["product_id"],
+                        "src": image["src"],
+                    } for image in product["images"]
+                ],
+            })
+            
+        if product.get("variants"):
+            filtered_product.update({
+                "variants": [
+                    {
+                        "id": variant["id"], 
+                        "title": variant["title"],
+                        "price": variant["price"],
+                    } for variant in product["variants"]
+                ]
+            })
+        filtered_products.append(filtered_product)
     return filtered_products
 
 @shopify_router.get(
