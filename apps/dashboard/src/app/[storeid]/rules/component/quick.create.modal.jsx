@@ -5,7 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 
 const QuickCreateModal = (props) => {
   const [name, setName] = useState("");
-  const [scope, setScope] = useState("SINGLE_PRODUCT");
+  const [scope, setScope] = useState("PRODUCTS");
   const [threshold, setThreshold] = useState(10);
 
   const createRule = useRulesStore((state) => state.createRule);
@@ -105,21 +105,21 @@ const QuickCreateModal = (props) => {
                             <input
                               type="radio"
                               name="scope"
-                              id="single_product"
+                              id="products"
                               className="w-5 h-5 text-indigo-600 border-gray-300 focus:ring-0"
                               x-model="selected"
-                              value="SINGLE_PRODUCT"
-                              checked={scope === "SINGLE_PRODUCT"}
+                              value="PRODUCTS"
+                              checked={scope === "PRODUCTS"}
                               onChange={(e) => setScope(e.target.value)}
                             />
                           </div>
 
                           <div className="ml-4">
                             <label
-                              htmlFor="single_product"
+                              htmlFor="products"
                               className="text-sm font-bold text-gray-900 cursor-pointer"
                             >
-                              Individual Products
+                              Products
                             </label>
                             <p className="mt-1 text-sm font-medium text-gray-500">
                               Customers can bargin on products you want
@@ -150,6 +150,33 @@ const QuickCreateModal = (props) => {
                             </label>
                             <p className="mt-1 text-sm font-medium text-gray-500">
                               Customers can bargin on categories
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="flex items-start">
+                          <div className="flex items-center h-5 pt-1.5">
+                            <input
+                              type="radio"
+                              name="scope"
+                              id="collections"
+                              className="w-5 h-5 text-indigo-600 border-gray-300 focus:ring-0"
+                              x-model="selected"
+                              value="COLLECTIONS"
+                              checked={scope === "COLLECTIONS"}
+                              onChange={(e) => setScope(e.target.value)}
+                            />
+                          </div>
+
+                          <div className="ml-4">
+                            <label
+                              htmlFor="collections"
+                              className="text-sm font-bold text-gray-900 cursor-pointer"
+                            >
+                              Product Collections
+                            </label>
+                            <p className="mt-1 text-sm font-medium text-gray-500">
+                              Customers can bargin on collections
                             </p>
                           </div>
                         </div>

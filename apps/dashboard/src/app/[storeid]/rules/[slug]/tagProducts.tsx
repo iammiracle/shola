@@ -34,7 +34,7 @@ const TagProducts = (props: { handleModalClose: () => void; rule: any }) => {
   const search = async (term: string) => {
     setIsLoading(true);
     switch (props.rule?.scope.toUpperCase()) {
-      case "SINGLE_PRODUCT":
+      case "PRODUCTS":
         searchProducts(term)
           .then((res: any) => {
             setSearchResults(res?.data);
@@ -49,7 +49,7 @@ const TagProducts = (props: { handleModalClose: () => void; rule: any }) => {
             setIsLoading(false);
           });
         break;
-      case "CATEGORIES":
+      case "COLLECTIONS":
         searchCollections(term)
           .then((res: any) => {
             console.log(res?.data);
@@ -133,8 +133,8 @@ const TagProducts = (props: { handleModalClose: () => void; rule: any }) => {
             <div className="flex items-center justify-between">
               <p className="text-xs font-semibold tracking-widest text-gray-500 uppercase">
                 Select{" "}
-                {props.rule?.scope.toUpperCase() === "CATEGORIES"
-                  ? "categories"
+                {props.rule?.scope.toUpperCase() === "COLLECTIONS"
+                  ? "collections"
                   : "products"}
               </p>
 
@@ -170,8 +170,8 @@ const TagProducts = (props: { handleModalClose: () => void; rule: any }) => {
                   <input
                     type="text"
                     placeholder={`Search ${
-                      props.rule?.scope.toUpperCase() === "CATEGORIES"
-                        ? "categories"
+                      props.rule?.scope.toUpperCase() === "COLLECTIONS"
+                        ? "collections"
                         : "products"
                     }`}
                     name="search"
@@ -219,7 +219,7 @@ const TagProducts = (props: { handleModalClose: () => void; rule: any }) => {
                     </svg>
                   </div>
                 )}
-                {searchResults?.length > 0 && (
+                {searchResults?.length > 0 && !isLoading && (
                   <ul className="divide-y divide-gray-200 divide-dotted h-full self-end mt-auto pb-16 space-y-3 my-1 overflow-y-auto no-scrollbar">
                     {searchResults?.map((product: any) => (
                       <OneProduct
@@ -227,9 +227,7 @@ const TagProducts = (props: { handleModalClose: () => void; rule: any }) => {
                         product={product}
                         addToList={(val: any) => {
                           // if single product, remove all other products
-                          if (
-                            props.rule?.scope.toUpperCase() === "SINGLE_PRODUCT"
-                          ) {
+                          if (props.rule?.scope.toUpperCase() === "PRODUCTS") {
                             // setSelectedIds([val]);
                             setSelectedIds([...selectedIds, val]);
                             return;
@@ -242,7 +240,7 @@ const TagProducts = (props: { handleModalClose: () => void; rule: any }) => {
                           }
                           // if categories, add to list
                           if (
-                            props.rule?.scope.toUpperCase() === "CATEGORIES"
+                            props.rule?.scope.toUpperCase() === "COLLECTIONS"
                           ) {
                             setSelectedIds([...selectedIds, val]);
                           }
@@ -255,15 +253,20 @@ const TagProducts = (props: { handleModalClose: () => void; rule: any }) => {
                           );
                         }}
                         existsInList={
-                          selectedIds.filter(
-                            (item) =>
-                              item.id === product?.variants[0]?.id.toString()
-                          ).length > 0
+                          props.rule?.scope.toUpperCase() === "COLLECTIONS"
+                            ? selectedIds.filter(
+                                (item) => item.id === product?.id.toString()
+                              ).length > 0
+                            : selectedIds.filter(
+                                (item) =>
+                                  item.id ===
+                                  product?.variants[0]?.id.toString()
+                              ).length > 0
                         }
                         isVariant={false}
                         selectedIds={selectedIds}
                         isCategory={
-                          props.rule?.scope.toUpperCase() === "CATEGORIES"
+                          props.rule?.scope.toUpperCase() === "COLLECTIONS"
                         }
                       />
                     ))}
@@ -273,8 +276,8 @@ const TagProducts = (props: { handleModalClose: () => void; rule: any }) => {
                   <div className="flex flex-col items-center justify-center h-1/3 w-full">
                     <p className="mt-2 text-sm font-medium text-gray-500">
                       No{" "}
-                      {props.rule?.scope.toUpperCase() === "CATEGORIES"
-                        ? "categories"
+                      {props.rule?.scope.toUpperCase() === "COLLECTIONS"
+                        ? "collections"
                         : "products"}{" "}
                       found
                     </p>
@@ -286,8 +289,8 @@ const TagProducts = (props: { handleModalClose: () => void; rule: any }) => {
                     <div className="flex flex-col items-center justify-center h-1/3 w-full">
                       <p className="mt-2 text-sm font-medium text-gray-500">
                         Search for a{" "}
-                        {props.rule?.scope.toUpperCase() === "CATEGORIES"
-                          ? "categorie"
+                        {props.rule?.scope.toUpperCase() === "COLLECTIONS"
+                          ? "collection"
                           : "product"}
                       </p>
                     </div>
@@ -306,8 +309,8 @@ const TagProducts = (props: { handleModalClose: () => void; rule: any }) => {
                 className="inline-flex items-center justify-center w-full px-6 py-3 text-sm font-bold text-white transition-all duration-200 bg-gray-900 border border-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 hover:bg-gray-700 disabled:bg-gray-300 disabled:text-gray-800"
               >
                 Add{" "}
-                {props.rule?.scope.toUpperCase() === "CATEGORIES"
-                  ? "Categories"
+                {props.rule?.scope.toUpperCase() === "COLLECTIONS"
+                  ? "Collections"
                   : "Products"}
               </button>
 

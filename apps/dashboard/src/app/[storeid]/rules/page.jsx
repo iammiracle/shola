@@ -144,7 +144,7 @@ function OneRule({ name, scope, slug, threshold, items, id }) {
     switch (scope) {
       case "all_products":
         return "All Products";
-      case "single_product":
+      case "products":
         return "Multiple Products";
       case "collections":
         return "Collections";

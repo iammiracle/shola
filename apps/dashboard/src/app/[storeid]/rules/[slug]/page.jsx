@@ -68,10 +68,12 @@ const MoreOnRule = (props) => {
 
   const getEmptyMessageBasedOnScope = () => {
     switch (scope.toUpperCase()) {
-      case "SINGLE_PRODUCT":
+      case "PRODUCTS":
         return "No products found for this rule";
       case "CATEGORIES":
         return "No categories found for this rule";
+      case "COLLECTIONS":
+        return "No collections found for this rule";
       case "CART":
         return "No cart found for this rule";
 
@@ -113,6 +115,8 @@ const MoreOnRule = (props) => {
       });
   };
 
+  console.log(rule?.scope);
+
   if (!isReady) return null;
 
   return (
@@ -136,6 +140,9 @@ const MoreOnRule = (props) => {
                               key={item.id}
                               {...item}
                               removeThis={() => sendNewList(item.id)}
+                              isCategory={
+                                rule?.scope.toUpperCase() === "COLLECTIONS"
+                              }
                             />
                           ))}
                         {rule?.items?.length === 0 && (
@@ -354,11 +361,11 @@ const MoreOnRule = (props) => {
                                   What shall we Bargain on?
                                 </span>
 
-                                <div className="mt-2 grid grid-cols-3 gap-2 w-full">
+                                <div className="mt-2 grid grid-cols-4 gap-2 w-full">
                                   <label
                                     htmlFor={`radio-two-one`}
                                     className={`relative flex gap-4 items-center w-full rounded bg-white px-4 py-3 shadow transition-all duration-300 ease-in ${
-                                      scope === "SINGLE_PRODUCT"
+                                      scope === "PRODUCTS"
                                         ? "border-[2px] border-[#134653]"
                                         : "shop-border"
                                     }`}
@@ -368,21 +375,22 @@ const MoreOnRule = (props) => {
                                       id={`radio-two-one`}
                                       name="scope"
                                       className="!hidden"
-                                      checked={scope === "SINGLE_PRODUCT"}
+                                      checked={scope === "PRODUCTS"}
+                                      disabled={rule?.items?.length > 0}
                                       onChange={() => {
-                                        setScope("SINGLE_PRODUCT");
+                                        setScope("PRODUCTS");
                                       }}
                                     />
 
                                     <div className="pl-8 w-max text-sm">
                                       <span
                                         className={`flex-no-shrink absolute text-sm left-3 top-1/2 mr-2 inline-block h-6 w-6 -translate-y-1/2 rounded-full border-[2px] transition-all duration-300 ease-in ${
-                                          scope === "SINGLE_PRODUCT"
+                                          scope === "PRODUCTS"
                                             ? "border-[#134653]"
                                             : "border-[#9CA3AF]"
                                         }`}
                                       ></span>
-                                      Individual Products
+                                      Products
                                     </div>
                                   </label>
                                   <label
@@ -399,6 +407,7 @@ const MoreOnRule = (props) => {
                                       name="scope"
                                       className="!hidden"
                                       checked={scope === "CATEGORIES"}
+                                      disabled={rule?.items?.length > 0}
                                       onChange={() => {
                                         setScope("CATEGORIES");
                                       }}
@@ -413,6 +422,37 @@ const MoreOnRule = (props) => {
                                         }`}
                                       ></span>
                                       Product Categories
+                                    </div>
+                                  </label>
+                                  <label
+                                    htmlFor={`radio-two-two`}
+                                    className={`relative flex gap-4 rounded items-center w-full bg-white px-4 py-3 shadow transition-all duration-300 ease-in ${
+                                      scope === "COLLECTIONS"
+                                        ? "border-[2px] border-[#134653]"
+                                        : "shop-border"
+                                    }`}
+                                  >
+                                    <input
+                                      type="radio"
+                                      id={`radio-two-two`}
+                                      name="scope"
+                                      className="!hidden"
+                                      checked={scope === "COLLECTIONS"}
+                                      disabled={rule?.items?.length > 0}
+                                      onChange={() => {
+                                        setScope("COLLECTIONS");
+                                      }}
+                                    />
+
+                                    <div className="pl-8 w-max text-sm">
+                                      <span
+                                        className={`flex-no-shrink absolute left-3 text-sm top-1/2 mr-2 inline-block h-6 w-6 -translate-y-1/2 rounded-full border-[2px] transition-all duration-300 ease-in ${
+                                          scope === "COLLECTIONS"
+                                            ? "border-[#134653]"
+                                            : "border-[#9CA3AF]"
+                                        }`}
+                                      ></span>
+                                      Product Collections
                                     </div>
                                   </label>
 
@@ -430,6 +470,7 @@ const MoreOnRule = (props) => {
                                       name="scope"
                                       className="!hidden"
                                       checked={scope === "CART"}
+                                      disabled={rule?.items?.length > 0}
                                       onChange={() => {
                                         setScope("CART");
                                       }}
@@ -768,11 +809,15 @@ const MoreOnRule = (props) => {
 
 export default MoreOnRule;
 
-function OneProduct({ name, price, id, url, removeThis }) {
+function OneProduct({ name, price, id, url, removeThis, isCategory }) {
   return (
     <li class="flex items-stretch justify-between space-x-5 py-7">
       <div class="flex-shrink-0">
-        <img class="object-cover w-16 h-16 rounded-lg" src={url} alt="" />
+        <img
+          class="object-cover w-16 h-16 rounded-lg"
+          src={isCategory ? "/shopify.svg" : url}
+          alt=""
+        />
       </div>
 
       <div class="flex flex-col justify-between flex-1 ml-5">
@@ -780,7 +825,9 @@ function OneProduct({ name, price, id, url, removeThis }) {
           <p class="text-base font-bold text-gray-900">{name}</p>
           <p class="mt-1 text-sm font-medium text-gray-500 hidden">Golden</p>
         </div>
-        <p class="mt-2 text-sm font-bold text-gray-900">${price}</p>
+        {!isCategory && (
+          <p class="mt-2 text-sm font-bold text-gray-900">${price}</p>
+        )}
       </div>
 
       <div class="ml-auto">
