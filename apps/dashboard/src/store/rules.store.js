@@ -165,13 +165,13 @@ export const useRulesStore = create(
           throw new Error(error?.response?.data?.detail ?? error?.message);
         }
       },
-      searchProducts: async (query) => {
+      searchProducts: async () => {
         try {
           // endpoint: /api/v1/store/shopify/store_slug/products?product_title=""
           const res = await axios.get(
             `${process.env.NEXT_PUBLIC_API}store/shopify/${
               useStoreStore.getState().storeDetails[0]?.slug
-            }/products?product_title=${query}`,
+            }/products/`,
             {
               headers: {
                 Authorization: `Bearer ${
@@ -190,13 +190,13 @@ export const useRulesStore = create(
           throw new Error(error?.response?.data?.detail ?? error?.message);
         }
       },
-      searchCollections: async (query) => {
+      searchCollections: async () => {
         try {
           // endpoint: /api/v1/store/shopify/e53def0892bc40/collections?collection_title=""
           const res = await axios.get(
             `${process.env.NEXT_PUBLIC_API}store/shopify/${
               useStoreStore.getState().storeDetails[0]?.slug
-            }/collections?collection_title=${query}`,
+            }/collections`,
             {
               headers: {
                 Authorization: `Bearer ${

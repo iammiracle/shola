@@ -32,16 +32,31 @@ const TagProducts = (props: {
   const searchCollections = useRulesStore((state) => state.searchCollections);
 
   const [searchResults, setSearchResults] = useState<any[]>([]);
+  const [allItems, setAllItems] = useState<any[]>([]);
 
   const [isLoading, setIsLoading] = useState(false);
 
-  const search = async (term: string) => {
+  const search = async (term?: string) => {
     setIsLoading(true);
+
+    // search locally in searchResults
+    if (term) {
+      console.log(term);
+      const results = searchResults.filter((item) =>
+        item?.title.toLowerCase().includes(term.toLowerCase())
+      );
+      console.log(results);
+      setSearchResults(results);
+      setIsLoading(false);
+      return;
+    }
+
     switch (props.rule?.scope.toUpperCase()) {
       case "PRODUCTS":
-        searchProducts(term)
+        searchProducts()
           .then((res: any) => {
             setSearchResults(res?.data);
+            setAllItems(res?.data);
             setIsLoading(false);
           })
           .catch((err: any) => {
@@ -54,10 +69,11 @@ const TagProducts = (props: {
           });
         break;
       case "COLLECTIONS":
-        searchCollections(term)
+        searchCollections()
           .then((res: any) => {
             console.log(res?.data);
             setSearchResults(res?.data);
+            setAllItems(res?.data);
             setIsLoading(false);
           })
           .catch((err: any) => {
@@ -78,6 +94,21 @@ const TagProducts = (props: {
     }
   };
 
+  useEffect(() => {
+    if (searchResults?.length === 0) {
+      search();
+    }
+  }, []);
+
+  useEffect(() => {
+    // remove scroll in body
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = "auto";
+    };
+  }, []);
+
   // @ts-ignore
   const debouncedValue: string = useDebounce(searchTerm, 500);
 
@@ -85,7 +116,7 @@ const TagProducts = (props: {
     if (debouncedValue) {
       search(debouncedValue);
     } else if (!debouncedValue || debouncedValue === "") {
-      setSearchResults([]);
+      setSearchResults(allItems);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedValue]);
