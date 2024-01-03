@@ -6,8 +6,7 @@ from sqlalchemy.orm import relationship
 from utils.model_utils import AbstractModel
 
 class Scope(enum.Enum):
-    SINGLE_PRODUCT = "single_product"
-    ALL_PRODUCTS = "all_products"
+    PRODUCTS = "products"
     COLLECTIONS = "collections"
     CATEGORIES = "categories"
     CART = "cart"

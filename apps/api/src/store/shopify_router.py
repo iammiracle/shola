@@ -9,6 +9,7 @@ import os
 from utils.slugger import slug_gen
 import json
 import uuid
+from typing import Optional, List, Union
 from fastapi import APIRouter, Depends, status, Request, HTTPException
 
 # application imports
@@ -271,7 +272,7 @@ def _process_products(all_products, query):
 )
 def fetch_shopify_products(
     store_slug: str,
-    collection_title: str,
+    collection_title: Optional[str] = None,
     current_user: User = Depends(access_right.member_of_store),
     db: Session = Depends(get_db)
 ):
@@ -334,7 +335,8 @@ def get_shopify_collections(shop_url, access_token):
 def _process_collections(collections, query):
     filtered_colltions = []
     for collection in collections:
-        if query.lower() in collection['title'].lower():
+        
+        if query and query.lower() in collection['title'].lower():
             # Extract specific fields from product and its variants
             filtered_colltion = {
                 "id": collection["id"],
@@ -342,4 +344,12 @@ def _process_collections(collections, query):
                 "handle": collection["handle"],
             }
             filtered_colltions.append(filtered_colltion)
+        if not query:
+            filtered_colltion = {
+                "id": collection["id"],
+                "title": collection["title"],
+                "handle": collection["handle"],
+            }
+            filtered_colltions.append(filtered_colltion)
+            
     return filtered_colltions
