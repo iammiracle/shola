@@ -272,7 +272,6 @@ async def _shopify_checkout(
         
     if product_id_vals:    
         discount_vals = await apply_discount(store, product_id=product_id_vals.get('product_id'), truce=truce)
-        print("discount_vals", discount_vals)
                 
         data = {
             "checkout": {
@@ -316,7 +315,6 @@ async def get_or_create_checkout(shop_url, headers, data):
         response = requests.put(f"https://{shop_url}/admin/api/2023-10/checkouts.json", headers=headers, json=data)
     else:
         response = requests.post(f"https://{shop_url}/admin/api/2023-10/checkouts.json", headers=headers, json=data)
-        print(response.json())
         
     if response.status_code not in [200, 201]:
         raise HTTPException(status_code=400, detail="Failed to create/update checkout")
