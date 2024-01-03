@@ -178,7 +178,7 @@ const TagProducts = (props: {
               </button>
             </div>
           </div>
-          <div className="h-[82.5%]">
+          <div className="h-[81%]">
             <div className="px-4 py-2 sm:px-6 pb-0 h-full">
               <div className="flow-root h-full">
                 <form
@@ -238,7 +238,7 @@ const TagProducts = (props: {
                   </div>
                 )}
                 {searchResults?.length > 0 && !isLoading && (
-                  <ul className="divide-y divide-gray-200 divide-dotted h-full self-end mt-auto pb-16 space-y-3 my-1 overflow-y-auto no-scrollbar">
+                  <ul className="divide-y divide-gray-200 divide-dotted h-full self-end mt-auto pb-24 space-y-3 my-1 overflow-y-auto no-scrollbar">
                     {searchResults?.map((product: any) => (
                       <OneProduct
                         key={product?.id}
@@ -319,6 +319,65 @@ const TagProducts = (props: {
 
           <div className="px-4 py-5 pt-0 border-t border-gray-200 relative z-20 bg-white sm:p-6 sm:pt-0">
             <div className="mt-5 space-y-3">
+              <div className="w-full hidden">
+                <ol className="flex justify-center text-xs font-medium space-x-1">
+                  <li>
+                    <button className="inline-flex items-center justify-center w-8 h-8 border border-gray-100 rounded">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        className="w-3 h-3"
+                        viewBox="0 0 20 20"
+                        fill="currentColor"
+                      >
+                        <path
+                          fill-rule="evenodd"
+                          d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
+                          clip-rule="evenodd"
+                        />
+                      </svg>
+                    </button>
+                  </li>
+
+                  <li>
+                    <button className="block w-8 h-8 text-center border border-gray-100 rounded leading-8">
+                      1
+                    </button>
+                  </li>
+
+                  <li className="block w-8 h-8 text-center text-white bg-blue-600 border-blue-600 rounded leading-8">
+                    2
+                  </li>
+
+                  <li>
+                    <button className="block w-8 h-8 text-center border border-gray-100 rounded leading-8">
+                      3
+                    </button>
+                  </li>
+
+                  <li>
+                    <button className="block w-8 h-8 text-center border border-gray-100 rounded leading-8">
+                      4
+                    </button>
+                  </li>
+
+                  <li>
+                    <button className="inline-flex items-center justify-center w-8 h-8 border border-gray-100 rounded">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        className="w-3 h-3"
+                        viewBox="0 0 20 20"
+                        fill="currentColor"
+                      >
+                        <path
+                          fill-rule="evenodd"
+                          d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                          clip-rule="evenodd"
+                        />
+                      </svg>
+                    </button>
+                  </li>
+                </ol>
+              </div>
               <button
                 type="button"
                 onClick={() => {
