@@ -5,7 +5,7 @@ from sqlalchemy.orm import relationship
 
 from utils.model_utils import AbstractModel
 
-class Scope(enum.Enum):
+class Scopes(enum.Enum):
     PRODUCTS = "products"
     COLLECTIONS = "collections"
     CATEGORIES = "categories"
@@ -27,7 +27,7 @@ class Rule(AbstractModel):
     objective = Column(Enum(Objective))
     slug = Column(String, nullable=False)
     
-    scope = Column(Enum(Scope))
+    scope = Column(Enum(Scopes))
     threshold = Column(Float)
     
     items = Column(JSONB)
