@@ -115,7 +115,29 @@ const MoreOnRule = (props) => {
       });
   };
 
-  console.log(rule?.scope);
+  const addProductsAction = async () => {
+    const body = {
+      items: selectedIds,
+    };
+    updateRule(rule?.slug, body)
+      .then((res) => {
+        notification({
+          status: "success",
+          message: "Products added successfully",
+        });
+        fetchRule();
+        setSelectedIds([]);
+      })
+      .catch((err) => {
+        console.log(err);
+        notification({
+          status: "error",
+          message: err?.messsage ?? "Something went wrong",
+        });
+      });
+  };
+
+  const [selectedIds, setSelectedIds] = useState([]);
 
   if (!isReady) return null;
 
@@ -124,13 +146,38 @@ const MoreOnRule = (props) => {
       <section class="py-12 bg-white">
         <div class="px-4 mx-auto sm:px-6 lg:px-8 max-w-7xl">
           <div class="max-w-7xl mx-auto">
-            <div class="grid grid-cols-1 mt-8 lg:grid-cols-5 lg:items-start xl:grid-cols-6 gap-y-10 lg:gap-x-12 xl:gap-x-16">
+            <div class="grid grid-cols-1 mt-8 lg:grid-cols-5 lg:items-start xl:grid-cols-6 gap-y-10 lg:gap-x-12 xl:gap-x-16 relative">
+              <button
+                type="button"
+                onClick={() => addProductsAction()}
+                disabled={selectedIds.length === 0}
+                className="inline-flex absolute right-0 -top-16 w-max items-center justify-center px-6 py-3 text-sm font-bold text-white transition-all duration-200 bg-gray-900 border border-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 hover:bg-gray-700 disabled:bg-gray-300 disabled:text-gray-400"
+              >
+                Save Changes
+              </button>
+
               <div class="lg:sticky lg:order-2 lg:top-6 lg:col-span-2">
                 <div class="overflow-hidden rounded bg-gray-50">
                   <div class="px-4 py-6 sm:p-6 lg:p-8">
-                    <h3 class="text-xl font-bold text-gray-900">
-                      Order details
-                    </h3>
+                    <div className="w-full flex items-center justify-between">
+                      <h3 class="text-xl font-bold text-gray-900">
+                        {rule?.scope.toUpperCase() === "COLLECTIONS"
+                          ? "Collections"
+                          : "Products"}
+                      </h3>
+                      {rule?.items && (
+                        <span
+                          role="button"
+                          onClick={() => setShowSelectModal(true)}
+                          className="bg-transparent text-indigo-500 underline border-0 outline-none w-max text-sm font-medium px-8 rounded-md"
+                        >
+                          Add{" "}
+                          {rule?.scope.toUpperCase() === "COLLECTIONS"
+                            ? "collection"
+                            : "product"}
+                        </span>
+                      )}
+                    </div>
 
                     <div class="flow-root mt-8">
                       <ul class="divide-y divide-gray-200 -my-7">
@@ -151,14 +198,6 @@ const MoreOnRule = (props) => {
                               {getEmptyMessageBasedOnScope()}
                             </p>
                           </div>
-                        )}
-                        {rule?.items && (
-                          <button
-                            onClick={() => setShowSelectModal(true)}
-                            className="bg-indigo-600 text-white w-max text-sm font-medium px-8 py-1.5 rounded-md mt-4"
-                          >
-                            Add {rule?.items?.length === 0 ? "" : "More"}{" "}
-                          </button>
                         )}
                       </ul>
                     </div>
@@ -798,7 +837,11 @@ const MoreOnRule = (props) => {
         <TagProducts
           rule={rule}
           handleModalClose={() => {
-            fetchRule();
+            setSelectedIds([]);
+            setShowSelectModal(false);
+          }}
+          sendIds={(vals) => {
+            setSelectedIds(vals);
             setShowSelectModal(false);
           }}
         />

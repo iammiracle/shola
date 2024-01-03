@@ -13,7 +13,11 @@ interface ItemRule {
   url: string;
 }
 
-const TagProducts = (props: { handleModalClose: () => void; rule: any }) => {
+const TagProducts = (props: {
+  handleModalClose: () => void;
+  rule: any;
+  sendIds: (val: ItemRule[]) => void;
+}) => {
   const [selectedIds, setSelectedIds] = useState<ItemRule[]>([]);
 
   useEffect(() => {
@@ -105,24 +109,7 @@ const TagProducts = (props: { handleModalClose: () => void; rule: any }) => {
   const updateRule = useRulesStore((state) => state.updateRule);
 
   const addProductsAction = async () => {
-    const body = {
-      items: removeDuplicates(selectedIds),
-    };
-    updateRule(props.rule?.slug, body)
-      .then((res: any) => {
-        notification({
-          status: "success",
-          message: "Products added successfully",
-        });
-        props.handleModalClose();
-      })
-      .catch((err: any) => {
-        console.log(err);
-        notification({
-          status: "error",
-          message: err?.messsage ?? "Something went wrong",
-        });
-      });
+    props.sendIds(removeDuplicates(selectedIds));
   };
 
   return (
