@@ -36,6 +36,10 @@ const TagProducts = (props: {
 
   const [isLoading, setIsLoading] = useState(false);
 
+  // pagination, 30 per page
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+
   const search = async (term?: string) => {
     setIsLoading(true);
 
@@ -55,7 +59,8 @@ const TagProducts = (props: {
       case "PRODUCTS":
         searchProducts()
           .then((res: any) => {
-            setSearchResults(res?.data);
+            setSearchResults(res?.data.slice(0, 30));
+            setTotalPages(Math.ceil(res?.data?.length / 30));
             setAllItems(res?.data);
             setIsLoading(false);
           })
@@ -72,7 +77,8 @@ const TagProducts = (props: {
         searchCollections()
           .then((res: any) => {
             console.log(res?.data);
-            setSearchResults(res?.data);
+            setSearchResults(res?.data.slice(0, 30));
+            setTotalPages(Math.ceil(res?.data?.length / 30));
             setAllItems(res?.data);
             setIsLoading(false);
           })
@@ -137,10 +143,13 @@ const TagProducts = (props: {
     return uniqueArr;
   };
 
-  const updateRule = useRulesStore((state) => state.updateRule);
-
   const addProductsAction = async () => {
     props.sendIds(removeDuplicates(selectedIds));
+  };
+
+  const loadPage = (page: number) => {
+    setCurrentPage(page);
+    setSearchResults(allItems.slice((page - 1) * 30, page * 30));
   };
 
   return (
@@ -178,7 +187,7 @@ const TagProducts = (props: {
               </button>
             </div>
           </div>
-          <div className="h-[81%]">
+          <div className={`${totalPages > 1 ? "h-[75%] " : "h-[81%] "}`}>
             <div className="px-4 py-2 sm:px-6 pb-0 h-full">
               <div className="flow-root h-full">
                 <form
@@ -319,65 +328,86 @@ const TagProducts = (props: {
 
           <div className="px-4 py-5 pt-0 border-t border-gray-200 relative z-20 bg-white sm:p-6 sm:pt-0">
             <div className="mt-5 space-y-3">
-              <div className="w-full hidden">
-                <ol className="flex justify-center text-xs font-medium space-x-1">
-                  <li>
-                    <button className="inline-flex items-center justify-center w-8 h-8 border border-gray-100 rounded">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        className="w-3 h-3"
-                        viewBox="0 0 20 20"
-                        fill="currentColor"
+              {totalPages > 1 && (
+                <div className="w-full">
+                  <ol className="flex justify-center text-xs font-medium space-x-1">
+                    <li>
+                      <button
+                        onClick={() => loadPage(currentPage - 1)}
+                        disabled={currentPage - 1 >= 1}
+                        className="inline-flex items-center justify-center w-8 h-8 border border-gray-100 rounded"
                       >
-                        <path
-                          fill-rule="evenodd"
-                          d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
-                          clip-rule="evenodd"
-                        />
-                      </svg>
-                    </button>
-                  </li>
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          className="w-3 h-3"
+                          viewBox="0 0 20 20"
+                          fill="currentColor"
+                        >
+                          <path
+                            fill-rule="evenodd"
+                            d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
+                            clip-rule="evenodd"
+                          />
+                        </svg>
+                      </button>
+                    </li>
 
-                  <li>
-                    <button className="block w-8 h-8 text-center border border-gray-100 rounded leading-8">
-                      1
-                    </button>
-                  </li>
+                    {currentPage - 1 > 0 && (
+                      <li>
+                        <button
+                          className="block w-8 h-8 text-center border border-gray-100 rounded leading-8"
+                          onClick={() => loadPage(currentPage - 1)}
+                        >
+                          {currentPage - 1}
+                        </button>
+                      </li>
+                    )}
 
-                  <li className="block w-8 h-8 text-center text-white bg-blue-600 border-blue-600 rounded leading-8">
-                    2
-                  </li>
+                    <li className="block w-8 h-8 text-center text-white bg-blue-600 border-blue-600 rounded leading-8">
+                      {currentPage}
+                    </li>
 
-                  <li>
-                    <button className="block w-8 h-8 text-center border border-gray-100 rounded leading-8">
-                      3
-                    </button>
-                  </li>
-
-                  <li>
-                    <button className="block w-8 h-8 text-center border border-gray-100 rounded leading-8">
-                      4
-                    </button>
-                  </li>
-
-                  <li>
-                    <button className="inline-flex items-center justify-center w-8 h-8 border border-gray-100 rounded">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        className="w-3 h-3"
-                        viewBox="0 0 20 20"
-                        fill="currentColor"
+                    <li>
+                      <button
+                        onClick={() => loadPage(currentPage + 1)}
+                        className="block w-8 h-8 text-center border border-gray-100 rounded leading-8"
                       >
-                        <path
-                          fill-rule="evenodd"
-                          d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-                          clip-rule="evenodd"
-                        />
-                      </svg>
-                    </button>
-                  </li>
-                </ol>
-              </div>
+                        {currentPage + 1}
+                      </button>
+                    </li>
+
+                    <li>
+                      <button
+                        onClick={() => loadPage(currentPage + 2)}
+                        className="block w-8 h-8 text-center border border-gray-100 rounded leading-8"
+                      >
+                        {currentPage + 2}
+                      </button>
+                    </li>
+
+                    <li>
+                      <button
+                        onClick={() => loadPage(currentPage + 1)}
+                        disabled={currentPage + 1 <= totalPages}
+                        className="inline-flex items-center justify-center w-8 h-8 border border-gray-100 rounded"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          className="w-3 h-3"
+                          viewBox="0 0 20 20"
+                          fill="currentColor"
+                        >
+                          <path
+                            fill-rule="evenodd"
+                            d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                            clip-rule="evenodd"
+                          />
+                        </svg>
+                      </button>
+                    </li>
+                  </ol>
+                </div>
+              )}
               <button
                 type="button"
                 onClick={() => {

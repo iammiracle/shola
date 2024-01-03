@@ -148,6 +148,14 @@ const MoreOnRule = (props) => {
 
   console.log(selectedIds);
 
+  const [allItems, setItems] = useState([]);
+
+  useEffect(() => {
+    if (rule) {
+      setItems(rule?.items);
+    }
+  }, [rule]);
+
   if (!isReady) return null;
 
   return (
@@ -189,14 +197,26 @@ const MoreOnRule = (props) => {
                     </div>
 
                     <div class="flow-root mt-8">
-                      <ul class="-my-7">
+                      <ul class="-my-7 divide-y divide-gray-200">
                         {rule?.items?.length > 0 &&
                           selectedIds?.length === 0 &&
-                          rule?.items?.map((item) => (
+                          allItems?.map((item) => (
                             <OneProduct
                               key={item.id}
                               {...item}
-                              removeThis={() => sendNewList(item.id)}
+                              removeThis={() => {
+                                // sendNewList(item.id);
+                                console.log(selectedIds);
+                                if (selectedIds?.length === 0) {
+                                  // this is first remove, we add all items to selectedIds except the one we are removing
+                                  setSelectedIds(
+                                    allItems?.filter(
+                                      (x) =>
+                                        x.id.toString() !== item.id.toString()
+                                    )
+                                  );
+                                }
+                              }}
                               isCategory={
                                 rule?.scope.toUpperCase() === "COLLECTIONS"
                               }
@@ -225,8 +245,6 @@ const MoreOnRule = (props) => {
                           )}
                       </ul>
                     </div>
-
-                    <hr class="mt-6 border-gray-200" />
 
                     <div class="hidden mt-5">
                       <div class="-my-5 divide-y divide-gray-200">
