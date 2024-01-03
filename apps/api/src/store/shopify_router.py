@@ -290,7 +290,7 @@ def fetch_shopify_products(
         "status": status.HTTP_201_CREATED,
     }
     
-    
+
 def get_shopify_collections(shop_url, access_token):
     collections = []
     headers = {
