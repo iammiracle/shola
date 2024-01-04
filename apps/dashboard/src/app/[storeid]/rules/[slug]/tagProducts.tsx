@@ -38,6 +38,7 @@ const TagProducts = (props: {
   const searchCollections = useRulesStore((state) => state.searchCollections);
 
   const [searchResults, setSearchResults] = useState<any[]>([]);
+  console.log(searchResults);
   const [allItems, setAllItems] = useState<any[]>([]);
 
   const [isLoading, setIsLoading] = useState(false);
@@ -76,6 +77,7 @@ const TagProducts = (props: {
             });
             setIsLoading(false);
           });
+
         break;
       case "COLLECTIONS":
         searchCollections()
@@ -94,6 +96,7 @@ const TagProducts = (props: {
             });
             setIsLoading(false);
           });
+
         break;
 
       case "CART":

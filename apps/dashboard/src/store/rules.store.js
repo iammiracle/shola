@@ -9,6 +9,8 @@ export const useRulesStore = create(
   persist(
     (set) => ({
       storeRules: [],
+      storeCollections: [],
+      storeProducts: [],
 
       getRules: async () => {
         try {
@@ -166,6 +168,13 @@ export const useRulesStore = create(
         }
       },
       searchProducts: async () => {
+        // check if store products is empty
+        if (useRulesStore.getState().storeProducts.length > 0) {
+          return {
+            success: true,
+            data: useRulesStore.getState().storeProducts,
+          };
+        }
         try {
           // endpoint: /api/v1/store/shopify/store_slug/products?product_title=""
           const res = await axios.get(
@@ -181,6 +190,10 @@ export const useRulesStore = create(
             }
           );
           console.log(res?.data);
+          // save to store
+          set((state) => {
+            return { storeProducts: res?.data?.data };
+          });
           return {
             success: true,
             data: res?.data?.data,
@@ -191,6 +204,13 @@ export const useRulesStore = create(
         }
       },
       searchCollections: async () => {
+        // check if store collections is empty
+        if (useRulesStore.getState().storeCollections.length > 0) {
+          return {
+            success: true,
+            data: useRulesStore.getState().storeCollections,
+          };
+        }
         try {
           // endpoint: /api/v1/store/shopify/e53def0892bc40/collections?collection_title=""
           const res = await axios.get(
@@ -206,6 +226,10 @@ export const useRulesStore = create(
             }
           );
           console.log(res?.data);
+          // save to store
+          set((state) => {
+            return { storeCollections: res?.data?.data };
+          });
           return {
             success: true,
             data: res?.data?.data,

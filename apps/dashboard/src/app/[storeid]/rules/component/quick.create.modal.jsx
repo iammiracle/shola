@@ -126,34 +126,6 @@ const QuickCreateModal = (props) => {
                             </p>
                           </div>
                         </div>
-
-                        <div className="flex items-start">
-                          <div className="flex items-center h-5 pt-1.5">
-                            <input
-                              type="radio"
-                              name="scope"
-                              id="categories"
-                              className="w-5 h-5 text-indigo-600 border-gray-300 focus:ring-0"
-                              x-model="selected"
-                              value="CATEGORIES"
-                              checked={scope === "CATEGORIES"}
-                              onChange={(e) => setScope(e.target.value)}
-                            />
-                          </div>
-
-                          <div className="ml-4">
-                            <label
-                              htmlFor="categories"
-                              className="text-sm font-bold text-gray-900 cursor-pointer"
-                            >
-                              Product Categories
-                            </label>
-                            <p className="mt-1 text-sm font-medium text-gray-500">
-                              Customers can bargin on categories
-                            </p>
-                          </div>
-                        </div>
-
                         <div className="flex items-start">
                           <div className="flex items-center h-5 pt-1.5">
                             <input

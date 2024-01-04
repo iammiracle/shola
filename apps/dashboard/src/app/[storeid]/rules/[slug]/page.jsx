@@ -94,38 +94,19 @@ const MoreOnRule = (props) => {
 
   const updateRule = useRulesStore((state) => state.updateRule);
 
-  const sendNewList = async (id) => {
-    const body = {
-      items: rule?.items?.filter(
-        (item) => item.id.toString() !== id.toString()
-      ),
-    };
-    updateRule(rule?.slug, body)
-      .then((res) => {
-        notification({
-          status: "success",
-          message: "Products updated successfully",
-        });
-        fetchRule();
-      })
-      .catch((err) => {
-        console.log(err);
-        notification({
-          status: "error",
-          message: err?.messsage ?? "Something went wrong",
-        });
-      });
-  };
-
   const addProductsAction = async () => {
     const body = {
-      items: selectedIds,
+      items: selectedIds?.length > 0 ? selectedIds : rule?.items,
+      name,
+      threshold,
+      scope,
+      objective,
     };
     updateRule(rule?.slug, body)
       .then((res) => {
         notification({
           status: "success",
-          message: "Products added successfully",
+          message: "Rule updated successfully",
         });
         fetchRule();
       })
@@ -146,8 +127,6 @@ const MoreOnRule = (props) => {
 
   const [selectedIds, setSelectedIds] = useState([]);
 
-  console.log(selectedIds);
-
   const [allItems, setItems] = useState([]);
 
   useEffect(() => {
@@ -155,6 +134,18 @@ const MoreOnRule = (props) => {
       setItems(rule?.items);
     }
   }, [rule]);
+
+  const [name, setName] = useState("");
+  const [threshold, setThreshold] = useState("");
+
+  useEffect(() => {
+    if (rule) {
+      setName(rule?.name);
+      setThreshold(rule?.threshold);
+    }
+  }, [rule]);
+
+  console.log(rule);
 
   if (!isReady) return null;
 
@@ -167,7 +158,13 @@ const MoreOnRule = (props) => {
               <button
                 type="button"
                 onClick={() => addProductsAction()}
-                disabled={selectedIds.length === 0}
+                disabled={
+                  selectedIds.length === 0 &&
+                  rule?.name === name &&
+                  rule?.threshold === threshold &&
+                  rule?.scope === scope.toLowerCase() &&
+                  rule?.objective === objective.toLowerCase()
+                }
                 className="inline-flex absolute right-0 -top-16 w-max items-center justify-center px-6 py-3 text-sm font-bold text-white transition-all duration-200 bg-gray-900 border border-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 hover:bg-gray-700 disabled:bg-gray-300 disabled:text-gray-400"
               >
                 Save Changes
@@ -367,7 +364,8 @@ const MoreOnRule = (props) => {
                                     type="text"
                                     name="name"
                                     id="name"
-                                    value={rule?.name ?? ""}
+                                    value={name}
+                                    onChange={(e) => setName(e.target.value)}
                                     class="block w-full px-4 py-3 text-sm font-normal text-gray-900 placeholder-gray-500 bg-white border border-gray-300 rounded-md caret-gray-900 focus:ring-gray-900 focus:border-gray-900"
                                   />
                                 </div>
@@ -378,7 +376,7 @@ const MoreOnRule = (props) => {
                                   What shall we Bargain on?
                                 </span>
 
-                                <div className="mt-2 grid grid-cols-4 gap-2 w-full">
+                                <div className="mt-2 grid grid-cols-3 gap-2 w-full">
                                   <label
                                     htmlFor={`radio-two-one`}
                                     className={`relative flex gap-4 items-center w-full rounded bg-white px-4 py-3 shadow transition-all duration-300 ease-in ${
@@ -410,37 +408,7 @@ const MoreOnRule = (props) => {
                                       Products
                                     </div>
                                   </label>
-                                  <label
-                                    htmlFor={`radio-two-two`}
-                                    className={`relative flex gap-4 rounded items-center w-full bg-white px-4 py-3 shadow transition-all duration-300 ease-in ${
-                                      scope === "CATEGORIES"
-                                        ? "border-[2px] border-[#134653]"
-                                        : "shop-border"
-                                    }`}
-                                  >
-                                    <input
-                                      type="radio"
-                                      id={`radio-two-two`}
-                                      name="scope"
-                                      className="!hidden"
-                                      checked={scope === "CATEGORIES"}
-                                      disabled={rule?.items?.length > 0}
-                                      onChange={() => {
-                                        setScope("CATEGORIES");
-                                      }}
-                                    />
 
-                                    <div className="pl-8 w-max text-sm">
-                                      <span
-                                        className={`flex-no-shrink absolute left-3 text-sm top-1/2 mr-2 inline-block h-6 w-6 -translate-y-1/2 rounded-full border-[2px] transition-all duration-300 ease-in ${
-                                          scope === "CATEGORIES"
-                                            ? "border-[#134653]"
-                                            : "border-[#9CA3AF]"
-                                        }`}
-                                      ></span>
-                                      Product Categories
-                                    </div>
-                                  </label>
                                   <label
                                     htmlFor={`radio-two-two`}
                                     className={`relative flex gap-4 rounded items-center w-full bg-white px-4 py-3 shadow transition-all duration-300 ease-in ${
@@ -582,7 +550,10 @@ const MoreOnRule = (props) => {
                                     type="number"
                                     name="threshold"
                                     id="threshold"
-                                    value={rule?.threshold ?? ""}
+                                    value={threshold}
+                                    onChange={(e) => {
+                                      setThreshold(e.target.value);
+                                    }}
                                     class="block w-full px-4 py-3 text-sm font-normal text-gray-900 placeholder-gray-500 bg-white border border-gray-300 rounded-md caret-gray-900 focus:ring-gray-900 focus:border-gray-900"
                                   />
                                 </div>
@@ -605,6 +576,7 @@ const MoreOnRule = (props) => {
                                       type="radio"
                                       id={`radio-one-one`}
                                       name="objective"
+                                      disabled
                                       className="!hidden"
                                       checked={
                                         objective === "INCREASE_CONVERSION"
@@ -638,6 +610,7 @@ const MoreOnRule = (props) => {
                                       id={`radio-one-two`}
                                       name="objective"
                                       className="!hidden"
+                                      disabled
                                       checked={objective === "INCREASE_SALES"}
                                       onChange={() => {
                                         setObjective("INCREASE_SALES");
