@@ -210,7 +210,6 @@ export const useAuthStore = create(
               },
             }
           );
-          console.log(res?.data);
           return {
             success: true,
             data: res?.data?.data,

@@ -69,9 +69,6 @@ export default function WelcomePage() {
   };
 
   const getStore = useStoreStore((state) => state.getStore);
-  const storeDetails = useStoreStore((state) => state.storeDetails);
-
-
 
   const getStoreDetails = () => {
     getStore()
@@ -90,7 +87,7 @@ export default function WelcomePage() {
       .catch((error: any) => {
         console.log("error", error);
         notification({
-          message: "Error getting store. Please try again.",
+          message: error?.message ?? "Error getting store. Please try again.",
           status: "error",
         });
       });
@@ -108,7 +105,7 @@ export default function WelcomePage() {
     }
   }, [store]);
 
-  if(!user_data?.data) return null;
+  if (!user_data?.data) return null;
 
   return (
     <div className="fixed inset-0 z-[300] flex h-full w-full items-center justify-center bg-white backdrop:blur-md md:fixed">

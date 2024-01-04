@@ -49,6 +49,37 @@ const Frame = (props) => {
     }
   }, [user_data]);
 
+  const getStore = useStoreStore((state) => state.getStore);
+
+  const getStoreDetails = () => {
+    getStore()
+      .then((res) => {
+        console.log(res);
+      })
+      .catch((error) => {
+        console.log("error", error);
+        if (error?.message === "Store not found") {
+          notification({
+            message: "Store not found.",
+            status: "error",
+          });
+          resetAuth();
+          resetStore();
+          resetRules();
+          router.replace("/");
+          return;
+        }
+        notification({
+          message: error?.message ?? "Error getting store. Please try again.",
+          status: "error",
+        });
+      });
+  };
+
+  useEffect(() => {
+    getStoreDetails();
+  }, []);
+
   return (
     <React.Fragment>
       <div className="flex flex-col flex-1 bg-white min-h-screen pt-[40px]">
