@@ -95,8 +95,14 @@ const MoreOnRule = (props) => {
   const updateRule = useRulesStore((state) => state.updateRule);
 
   const addProductsAction = async () => {
+    const scopeWasChanged = rule?.scope.toUpperCase() !== scope.toUpperCase();
     const body = {
-      items: selectedIds?.length > 0 ? selectedIds : rule?.items,
+      items:
+        selectedIds?.length > 0
+          ? selectedIds
+          : scopeWasChanged
+          ? []
+          : rule?.items,
       name,
       threshold,
       scope,
@@ -145,7 +151,16 @@ const MoreOnRule = (props) => {
     }
   }, [rule]);
 
-  console.log(rule);
+  const validate = (evt) => {
+    const theEvent = evt || window.event;
+    let key = theEvent.keyCode || theEvent.which;
+    key = String.fromCharCode(key);
+    const regex = /[0-9]|\./;
+    if (!regex.test(key)) {
+      theEvent.returnValue = false;
+      if (theEvent.preventDefault) theEvent.preventDefault();
+    }
+  };
 
   if (!isReady) return null;
 
@@ -175,7 +190,7 @@ const MoreOnRule = (props) => {
                   <div class="px-4 py-6 sm:p-6 lg:p-8">
                     <div className="w-full flex items-center justify-between">
                       <h3 class="text-xl font-bold text-gray-900">
-                        {rule?.scope.toUpperCase() === "COLLECTIONS"
+                        {scope.toUpperCase() === "COLLECTIONS"
                           ? "Collections"
                           : "Products"}
                       </h3>
@@ -186,9 +201,9 @@ const MoreOnRule = (props) => {
                           className="bg-transparent text-indigo-500 underline border-0 outline-none w-max text-sm font-medium px-8 rounded-md"
                         >
                           Add{" "}
-                          {rule?.scope.toUpperCase() === "COLLECTIONS"
-                            ? "collection"
-                            : "product"}
+                          {scope.toUpperCase() === "COLLECTIONS"
+                            ? "Collection(s)"
+                            : "Product(s)"}
                         </span>
                       )}
                     </div>
@@ -202,8 +217,6 @@ const MoreOnRule = (props) => {
                               key={item.id}
                               {...item}
                               removeThis={() => {
-                                // sendNewList(item.id);
-                                console.log(selectedIds);
                                 if (selectedIds?.length === 0) {
                                   // this is first remove, we add all items to selectedIds except the one we are removing
                                   setSelectedIds(
@@ -214,9 +227,7 @@ const MoreOnRule = (props) => {
                                   );
                                 }
                               }}
-                              isCategory={
-                                rule?.scope.toUpperCase() === "COLLECTIONS"
-                              }
+                              isCategory={scope.toUpperCase() === "COLLECTIONS"}
                             />
                           ))}
                         {selectedIds?.length > 0 &&
@@ -227,9 +238,7 @@ const MoreOnRule = (props) => {
                               removeThis={() => {
                                 removeFromSelected(item.id);
                               }}
-                              isCategory={
-                                rule?.scope.toUpperCase() === "COLLECTIONS"
-                              }
+                              isCategory={scope.toUpperCase() === "COLLECTIONS"}
                             />
                           ))}
                         {rule?.items?.length === 0 &&
@@ -391,9 +400,24 @@ const MoreOnRule = (props) => {
                                       name="scope"
                                       className="!hidden"
                                       checked={scope === "PRODUCTS"}
-                                      disabled={rule?.items?.length > 0}
                                       onChange={() => {
                                         setScope("PRODUCTS");
+                                        // check if current scope was collections and if we have items, we clear allItems
+                                        if (
+                                          rule?.scope.toUpperCase() ===
+                                            "COLLECTIONS" &&
+                                          rule?.items?.length > 0
+                                        ) {
+                                          setItems([]);
+                                        }
+                                        // if they are going back to saved scope, we set items to rule.items
+                                        if (
+                                          rule?.scope.toUpperCase() ===
+                                            "PRODUCTS" &&
+                                          rule?.items?.length > 0
+                                        ) {
+                                          setItems(rule?.items);
+                                        }
                                       }}
                                     />
 
@@ -423,9 +447,24 @@ const MoreOnRule = (props) => {
                                       name="scope"
                                       className="!hidden"
                                       checked={scope === "COLLECTIONS"}
-                                      disabled={rule?.items?.length > 0}
                                       onChange={() => {
                                         setScope("COLLECTIONS");
+                                        // check if current scope was products and if we have items, we clear allItems
+                                        if (
+                                          rule?.scope.toUpperCase() ===
+                                            "PRODUCTS" &&
+                                          rule?.items?.length > 0
+                                        ) {
+                                          setItems([]);
+                                        }
+                                        // if they are going back to saved scope, we set items to rule.items
+                                        if (
+                                          rule?.scope.toUpperCase() ===
+                                            "COLLECTIONS" &&
+                                          rule?.items?.length > 0
+                                        ) {
+                                          setItems(rule?.items);
+                                        }
                                       }}
                                     />
 
@@ -455,7 +494,6 @@ const MoreOnRule = (props) => {
                                       name="scope"
                                       className="!hidden"
                                       checked={scope === "CART"}
-                                      disabled={rule?.items?.length > 0}
                                       onChange={() => {
                                         setScope("CART");
                                       }}
@@ -551,6 +589,7 @@ const MoreOnRule = (props) => {
                                     name="threshold"
                                     id="threshold"
                                     value={threshold}
+                                    onKeyPress={(e) => validate(e)}
                                     onChange={(e) => {
                                       setThreshold(e.target.value);
                                     }}
@@ -866,6 +905,8 @@ const MoreOnRule = (props) => {
             setShowSelectModal(false);
           }}
           alreadySelectedIds={selectedIds}
+          scopeHasChanged={rule?.scope.toUpperCase() !== scope.toUpperCase()}
+          scope={scope}
         />
       )}
     </Frame>

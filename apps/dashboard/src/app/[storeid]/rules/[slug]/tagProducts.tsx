@@ -13,24 +13,27 @@ interface ItemRule {
   url: string;
 }
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 10;
 
 const TagProducts = (props: {
   handleModalClose: () => void;
   rule: any;
   sendIds: (val: ItemRule[]) => void;
   alreadySelectedIds: ItemRule[];
+  scopeHasChanged: boolean;
+  scope: string;
 }) => {
+  console.log(props.scope);
   const [selectedIds, setSelectedIds] = useState<ItemRule[]>([]);
 
   useEffect(() => {
-    if (props.rule?.items?.length > 0) {
+    if (props.rule?.items?.length > 0 && !props.scopeHasChanged) {
       setSelectedIds(props.rule?.items);
     }
-    if (props.alreadySelectedIds.length > 0) {
+    if (props.alreadySelectedIds.length > 0 && !props.scopeHasChanged) {
       setSelectedIds((prev) => [...prev, ...props.alreadySelectedIds]);
     }
-  }, [props.rule, props.alreadySelectedIds]);
+  }, [props.rule, props.alreadySelectedIds, props.scopeHasChanged]);
 
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -60,7 +63,7 @@ const TagProducts = (props: {
       return;
     }
 
-    switch (props.rule?.scope.toUpperCase()) {
+    switch (props?.scope.toUpperCase()) {
       case "PRODUCTS":
         searchProducts()
           .then((res: any) => {
@@ -167,7 +170,7 @@ const TagProducts = (props: {
             <div className="flex items-center justify-between">
               <p className="text-xs font-semibold tracking-widest text-gray-500 uppercase">
                 Select{" "}
-                {props.rule?.scope.toUpperCase() === "COLLECTIONS"
+                {props?.scope.toUpperCase() === "COLLECTIONS"
                   ? "collections"
                   : "products"}
               </p>
@@ -208,7 +211,7 @@ const TagProducts = (props: {
                   <input
                     type="text"
                     placeholder={`Search ${
-                      props.rule?.scope.toUpperCase() === "COLLECTIONS"
+                      props?.scope.toUpperCase() === "COLLECTIONS"
                         ? "collections"
                         : "products"
                     }`}
@@ -265,21 +268,17 @@ const TagProducts = (props: {
                         product={product}
                         addToList={(val: any) => {
                           // if single product, remove all other products
-                          if (props.rule?.scope.toUpperCase() === "PRODUCTS") {
+                          if (props?.scope.toUpperCase() === "PRODUCTS") {
                             // setSelectedIds([val]);
                             setSelectedIds([...selectedIds, val]);
                             return;
                           }
                           // if multiple products, add to list
-                          if (
-                            props.rule?.scope.toUpperCase() === "ALL_PRODUCTS"
-                          ) {
+                          if (props?.scope.toUpperCase() === "ALL_PRODUCTS") {
                             setSelectedIds([...selectedIds, val]);
                           }
                           // if categories, add to list
-                          if (
-                            props.rule?.scope.toUpperCase() === "COLLECTIONS"
-                          ) {
+                          if (props?.scope.toUpperCase() === "COLLECTIONS") {
                             setSelectedIds([...selectedIds, val]);
                           }
                         }}
@@ -291,7 +290,7 @@ const TagProducts = (props: {
                           );
                         }}
                         existsInList={
-                          props.rule?.scope.toUpperCase() === "COLLECTIONS"
+                          props?.scope.toUpperCase() === "COLLECTIONS"
                             ? selectedIds.filter(
                                 (item) => item.id === product?.id.toString()
                               ).length > 0
@@ -304,7 +303,7 @@ const TagProducts = (props: {
                         isVariant={false}
                         selectedIds={selectedIds}
                         isCategory={
-                          props.rule?.scope.toUpperCase() === "COLLECTIONS"
+                          props?.scope.toUpperCase() === "COLLECTIONS"
                         }
                       />
                     ))}
@@ -314,7 +313,7 @@ const TagProducts = (props: {
                   <div className="flex flex-col items-center justify-center h-1/3 w-full">
                     <p className="mt-2 text-sm font-medium text-gray-500">
                       No{" "}
-                      {props.rule?.scope.toUpperCase() === "COLLECTIONS"
+                      {props?.scope.toUpperCase() === "COLLECTIONS"
                         ? "collections"
                         : "products"}{" "}
                       found
@@ -327,7 +326,7 @@ const TagProducts = (props: {
                     <div className="flex flex-col items-center justify-center h-1/3 w-full">
                       <p className="mt-2 text-sm font-medium text-gray-500">
                         Search for a{" "}
-                        {props.rule?.scope.toUpperCase() === "COLLECTIONS"
+                        {props?.scope.toUpperCase() === "COLLECTIONS"
                           ? "collection"
                           : "product"}
                       </p>
@@ -431,7 +430,7 @@ const TagProducts = (props: {
                 className="inline-flex items-center justify-center w-full px-6 py-3 text-sm font-bold text-white transition-all duration-200 bg-gray-900 border border-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 hover:bg-gray-700 disabled:bg-gray-300 disabled:text-gray-800"
               >
                 Add{" "}
-                {props.rule?.scope.toUpperCase() === "COLLECTIONS"
+                {props?.scope.toUpperCase() === "COLLECTIONS"
                   ? "Collections"
                   : "Products"}
               </button>

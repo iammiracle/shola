@@ -7,6 +7,7 @@ import { useAuthStore } from "@/store/auth.store";
 import DropDown from "./dropdown";
 import { useStoreStore } from "@/store/store.store";
 import { useRulesStore } from "@/store/rules.store";
+import notification from "./notification";
 
 const Frame = (props) => {
   const { storeid } = useParams();

@@ -39,6 +39,17 @@ const QuickCreateModal = (props) => {
       });
   };
 
+  const validate = (evt) => {
+    const theEvent = evt || window.event;
+    let key = theEvent.keyCode || theEvent.which;
+    key = String.fromCharCode(key);
+    const regex = /[0-9]|\./;
+    if (!regex.test(key)) {
+      theEvent.returnValue = false;
+      if (theEvent.preventDefault) theEvent.preventDefault();
+    }
+  };
+
   return (
     <div className="fixed inset-0 z-[200] flex h-screen w-screen items-center justify-end bg-black/50 backdrop:blur-md">
       <div className="h-full overflow-hidden bg-white">
@@ -198,6 +209,7 @@ const QuickCreateModal = (props) => {
                       inputMode="numeric"
                       id="threshold"
                       value={threshold}
+                      onKeyPress={(e) => validate(e)}
                       onChange={(e) => setThreshold(e.target.value)}
                       className="block w-full px-4 py-3 placeholder-gray-500 border-gray-300 border rounded-md focus:ring-indigo-600 focus:border-indigo-600 sm:text-sm caret-indigo-600"
                     />
