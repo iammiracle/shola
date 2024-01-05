@@ -2,6 +2,7 @@ import React from "react";
 import Navbar from "./landing/navbar";
 import Hero from "./landing/hero";
 import Brands from "./landing/brands";
+import FeaturesOne from "./landing/features.one";
 
 export default function Home() {
   return (
@@ -9,6 +10,7 @@ export default function Home() {
       <Navbar />
       <Hero />
       <Brands />
+      <FeaturesOne />
     </main>
   );
 }

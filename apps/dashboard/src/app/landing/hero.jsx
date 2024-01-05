@@ -13,10 +13,10 @@ export default function Hero() {
           focus on reaching results, faster
         </p>
         <div className="flex gap-12">
-          <button className="py-4 px-8 text-white text-xl leading-none bg-[#0c0c0d] transition-all ease-in duration-300">
+          <button className="py-4 px-8 font-medium text-white text-xl leading-none bg-[#0c0c0d] transition-all ease-in duration-300">
             Try Smartbot - Free
           </button>
-          <button className="py-4 px-8 text-xl leading-none border-[#0c0c0d] transition-all ease-in duration-300 bg-white border-[1px] text-[#0c0c0d]">
+          <button className="py-4 px-8 text-xl leading-none font-medium border-[#0c0c0d] transition-all ease-in duration-300 bg-white border-[1px] text-[#0c0c0d]">
             Book Demo
           </button>
         </div>

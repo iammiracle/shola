@@ -58,3 +58,12 @@ input[type="radio"]:checked+div span {
   background-color: #134653;
   box-shadow: 0px 0px 0px 3px #ffffff inset;
 }
+
+.second-last:nth-last-child(2) {
+  border-top: 0px;
+  border-left: 0px;
+}
+
+.second-child:nth-child(2) {
+  border-right: 0px;
+}
