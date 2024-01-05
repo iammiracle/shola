@@ -7,6 +7,7 @@ import Brands from "./landing/brands";
 import FeaturesOne from "./landing/features.one";
 import FeaturesTwo from "./landing/features.two";
 import FeaturesThree from "./landing/features.three";
+import Footer from "./landing/footer";
 
 export default function Home() {
   return (
@@ -17,6 +18,7 @@ export default function Home() {
       <FeaturesOne />
       <FeaturesTwo />
       <FeaturesThree />
+      <Footer />
     </main>
   );
 }

@@ -15,7 +15,7 @@ export default function FeaturesThree() {
 
 function OneCube({ children }) {
   return (
-    <div className="w-full h-[800px] border-[2px] border-[#0c0c0d] even:border-r-[0px] last:border-t-[0px] first:border-l-[0px] last:border-r-[0px] flex justify-center items-start second-last-three flex-col gap-8 pl-16 second-child-three first:border-b-[0px] odd:border-l-[0px] odd:border-r-[0px] first-two">
+    <div className="w-full h-[800px] border-[2px] border-[#0c0c0d] even:border-r-[0px] last:border-t-[0px] last:border-b-[0px] first:border-l-[0px] last:border-r-[0px] flex justify-center items-start second-last-three flex-col gap-8 pl-16 second-child-three first:border-b-[0px] odd:border-l-[0px] odd:border-r-[0px] first-two">
       {children}
     </div>
   );

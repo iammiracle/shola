@@ -75,4 +75,13 @@ input[type="radio"]:checked+div span {
 
 .second-last-three:nth-last-child(2) {
   border-top: 0px;
+  border-bottom: 0px;
+}
+
+button {
+  transition: all 0.2s ease-in-out;
+}
+
+button:hover {
+  transform: scale(1.05);
 }
