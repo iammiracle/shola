@@ -4,11 +4,11 @@ export default function Hero() {
   return (
     <section className="w-full h-[calc(100vh_-_70px)] flex items-center justify-center">
       <div className="ml-auto flex flex-col gap-8">
-        <h1 className="text-[#0c0c0d] text-8xl leading-[120%] font-semibold">
+        <h1 className="text-[#0c0c0d] 2xl:text-8xl text-6xl leading-[120%] font-semibold">
           Scale Results. <br />
           Not Workload
         </h1>
-        <p className="text-2xl text-gray-600 leading-[170%]">
+        <p className="2xl:text-2xl text-xl text-gray-600 leading-[170%]">
           Smartbot automates your ad management routine <br /> so that you can
           focus on reaching results, faster
         </p>

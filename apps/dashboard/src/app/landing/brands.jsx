@@ -7,7 +7,7 @@ export default function Brands() {
         Trusted by great companies
       </h2>
       <div className="py-8 lg:py-8 mx-auto px-4">
-        <div className="grid grid-cols-2 gap-8 text-gray-500 sm:gap-[10rem] md:grid-cols-3 lg:grid-cols-6">
+        <div className="grid grid-cols-2 gap-8 text-gray-500 2xl:gap-[10rem] sm:gap-16 md:grid-cols-3 lg:grid-cols-6">
           <span className="flex justify-center items-center">
             <svg
               className="h-9 hover:text-gray-900"

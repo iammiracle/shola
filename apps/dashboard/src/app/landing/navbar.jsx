@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export default function Navbar() {
   return (
-    <header className="w-full px-[10rem] flex items-center pt-4 justify-between h-[70px]">
+    <header className="w-full 2xl:px-[10rem] px-[7.5rem] flex items-center pt-8 justify-between">
       <Link href="/" className="flex items-center gap-3 text-[#0c0c0d]">
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -29,7 +29,7 @@ export default function Navbar() {
         <span className="text-3xl font-semibold">SmartBot</span>
       </Link>
 
-      <div className="flex gap-8 items-center">
+      <div className="flex gap-6 2xl:gap-8 items-center">
         <NavLink
           link="#features"
           text="Product"
@@ -81,7 +81,7 @@ export default function Navbar() {
         <NavLink link="#features" text="Experts" />
         <NavLink link="#pricing" text="Pricing" />
         <NavLink link="#pricing" text="Log in" />
-        <button className="py-3 px-8 text-white text-xl leading-none bg-[#0c0c0d] transition-all ease-in duration-300">
+        <button className="py-6 font-medium px-12 text-white text-xl leading-none bg-[#0c0c0d] transition-all ease-in duration-300">
           Try for free
         </button>
       </div>
@@ -93,7 +93,7 @@ function NavLink({ link, text, svg, trigger }) {
   return svg ? (
     <button
       id={text}
-      className="text-[#0c0c0d] flex items-center text-lg hover:bg-[#c698fd]/30 p-2 rounded-lg px-4 transition-all ease-in duration-300"
+      className="text-[#0c0c0d] flex items-center text-2xl hover:bg-[#c698fd]/30 p-2 rounded-lg px-4 transition-all ease-in duration-300"
     >
       {text}
       {svg}
@@ -101,7 +101,7 @@ function NavLink({ link, text, svg, trigger }) {
   ) : (
     <Link
       href={link}
-      className="text-[#0c0c0d] flex items-center text-lg hover:bg-[#c698fd]/30 p-2 rounded-lg px-4 transition-all ease-in duration-300"
+      className="text-[#0c0c0d] flex items-center text-2xl hover:bg-[#c698fd]/30 p-2 rounded-lg px-4 transition-all ease-in duration-300"
     >
       {text}
     </Link>
