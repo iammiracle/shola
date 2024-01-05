@@ -1,10 +1,12 @@
 import React from "react";
-import Login from "./auth/login-email/page";
+import Navbar from "./landing/navbar";
+import Hero from "./landing/hero";
 
-export default function Home(props) {
+export default function Home() {
   return (
-    <React.Fragment>
-      <Login />
-    </React.Fragment>
+    <main className="w-full flex flex-col">
+      <Navbar />
+      <Hero />
+    </main>
   );
 }
