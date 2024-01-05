@@ -73,7 +73,7 @@ export default function FeaturesTwo() {
             Explore Strageties - pre-build automations
           </li>
         </ul>
-        <button className="py-5 px-12 text-black w-max font-medium text-xl leading-none bg-white transition-all ease-in duration-300">
+        <button className="py-7 px-12 text-black w-max font-medium text-xl leading-none bg-white transition-all ease-in duration-300">
           Try Smartbot - Free
         </button>
       </div>

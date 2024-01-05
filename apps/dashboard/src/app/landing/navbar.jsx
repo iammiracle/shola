@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export default function Navbar() {
   return (
-    <header className="w-full px-16 flex items-center pt-2 justify-between h-[70px]">
+    <header className="w-full px-[10rem] flex items-center pt-4 justify-between h-[70px]">
       <Link href="/" className="flex items-center gap-3 text-[#0c0c0d]">
         <svg
           xmlns="http://www.w3.org/2000/svg"

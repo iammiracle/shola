@@ -15,7 +15,7 @@ export default function FeaturesThree() {
 
 function OneCube({ children }) {
   return (
-    <div className="w-full h-[800px] border-[2px] border-[#0c0c0d] even:border-r-[0px] last:border-t-[0px] last:border-b-[0px] first:border-l-[0px] last:border-r-[0px] flex justify-center items-start second-last-three flex-col gap-8 px-12 second-child-three first:border-b-[0px] odd:border-l-[0px] odd:border-r-[0px] first-two">
+    <div className="w-full h-[800px] border-[2px] border-[#0c0c0d] even:border-r-[0px] last:border-t-[0px] last:border-b-[0px] first:border-l-[0px] last:border-r-[0px] flex justify-center items-start second-last-three flex-col gap-8 px-12 2xl:px-20 second-child-three first:border-b-[0px] odd:border-l-[0px] odd:border-r-[0px] first-two">
       {children}
     </div>
   );
@@ -46,7 +46,7 @@ function CubeFour() {
         action in-flight and make decisions backed by real-time data to reach
         your business goals.
       </p>
-      <button className="py-5 px-12 text-white flex items-center gap-2 font-medium text-xl leading-none bg-[#0c0c0d] transition-all ease-in duration-300">
+      <button className="py-7 px-12 text-white flex items-center gap-2 font-medium text-xl leading-none bg-[#0c0c0d] transition-all ease-in duration-300">
         Learn Automation
         <svg
           xmlns="http://www.w3.org/2000/svg"
