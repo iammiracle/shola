@@ -2,9 +2,9 @@ import React from "react";
 
 export default function FeaturesTwo() {
   return (
-    <section className="w-full bg-black h-screen grid grid-cols-2">
-      <div className="flex flex-col gap-10 justify-center pl-16">
-        <h2 className="text-white font-medium 2xl:text-7xl text-5xl leading-[120%]">
+    <section className="w-full bg-black h-screen grid grid-cols-2 2xl:px-48 px-32 pr-8">
+      <div className="flex flex-col gap-10 justify-center">
+        <h2 className="text-white font-medium 2xl:text-6xl text-5xl leading-[120%]">
           Create new ads and <br /> ad variants at the <br /> click of a button
           engine
         </h2>

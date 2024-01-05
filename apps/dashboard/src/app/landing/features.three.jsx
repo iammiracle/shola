@@ -15,7 +15,7 @@ export default function FeaturesThree() {
 
 function OneCube({ children }) {
   return (
-    <div className="w-full h-[800px] border-[2px] border-[#0c0c0d] even:border-r-[0px] last:border-t-[0px] last:border-b-[0px] first:border-l-[0px] last:border-r-[0px] flex justify-center items-start second-last-three flex-col gap-8 px-12 2xl:px-20 second-child-three first:border-b-[0px] odd:border-l-[0px] odd:border-r-[0px] first-two">
+    <div className="w-full h-[800px] border-[2px] border-[#0c0c0d] even:border-r-[0px] last:border-t-[0px] last:border-b-[0px] first:border-l-[0px] last:border-r-[0px] flex justify-center items-start second-last-three flex-col gap-8 odd:pl-32 2xl:odd:pl-48 odd:pr-16 2xl:even:pr-48 even:pr-8 even:pl-16 second-child-three first:border-b-[0px] odd:border-l-[0px] odd:border-r-[0px] first-two">
       {children}
     </div>
   );
@@ -38,7 +38,7 @@ function CubeOne() {
 function CubeFour() {
   return (
     <OneCube>
-      <h2 className="text-[#0c0c0d] font-medium 2xl:text-7xl text-5xl leading-[120%]">
+      <h2 className="text-[#0c0c0d] font-medium 2xl:text-6xl text-5xl leading-[120%]">
         Platforms & <br /> Integrations
       </h2>
       <p className="flex items-center gap-2 text-[#0c0c0d] max-w-[500px]">
@@ -108,7 +108,7 @@ function CubeThree() {
 function CubeFive() {
   return (
     <OneCube>
-      <div className="w-[500px] h-[600px] rounded-md bg-blue-600 self-center"></div>
+      <div className="w-[500px] h-[600px] rounded-md bg-blue-600 self-left"></div>
     </OneCube>
   );
 }
@@ -154,7 +154,7 @@ function CubeSix() {
     <OneCube>
       <div
         id="all-cards"
-        className="w-[80%] flex  snap-x snap-mandatory snap-start overflow-scroll no-scrollbar"
+        className="w-[100%] flex  snap-x snap-mandatory snap-start overflow-scroll no-scrollbar"
       >
         {testimonials.map((testimonial, i) => (
           <OneTestimonial
@@ -225,7 +225,7 @@ function OneTestimonial({ text, name, title, goLeft, goRight, index }) {
 
 function CaseStudy({ title, image, desc, link }) {
   return (
-    <div className="w-full 2xl:h-[300px] h-[200px] flex gap-8 text-[#0c0c0d] 2xl:max-w-[700px]">
+    <div className="w-full 2xl:h-[300px] h-[200px] flex gap-8 text-[#0c0c0d]">
       <div className="border-[1px] border-[#0c0c0d] bg-blue-600 w-1/2 h-full"></div>
       <div className="flex flex-col gap-4 w-1/2">
         <h2 className="text-3xl font-semibold">{title}</h2>

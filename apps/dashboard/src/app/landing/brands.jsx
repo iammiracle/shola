@@ -2,11 +2,11 @@ import React from "react";
 
 export default function Brands() {
   return (
-    <section className="bg-white w-full my-16 flex flex-col gap-4">
+    <section className="bg-white w-full my-16 2xl:mt-0 mt-16 flex flex-col gap-4 2xl:px-48 px-32">
       <h2 className="text-[#3d3d3d] text-3xl w-full text-center">
         Trusted by great companies
       </h2>
-      <div className="py-8 lg:py-8 mx-auto px-4">
+      <div className="py-8 lg:py-8 mx-auto">
         <div className="grid grid-cols-2 gap-8 text-gray-500 2xl:gap-[10rem] sm:gap-16 md:grid-cols-3 lg:grid-cols-6">
           <span className="flex justify-center items-center">
             <svg

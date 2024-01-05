@@ -2,8 +2,8 @@ import React from "react";
 
 export default function Hero() {
   return (
-    <section className="w-full h-[calc(100vh_-_70px)] flex items-center justify-center pt-16">
-      <div className="ml-auto flex flex-col gap-12">
+    <section className="w-full h-[calc(100vh_-_70px)] 2xl:px-48 px-32 flex items-center justify-center pt-16">
+      <div className="flex flex-col gap-12">
         <h1 className="text-[#0c0c0d] 2xl:text-8xl text-6xl leading-[120%] font-semibold">
           Scale Results. <br />
           Not Workload
@@ -75,11 +75,11 @@ export default function Hero() {
         </div>
       </div>
       <div className="w-1/2 h-full relative ml-auto">
-        <div className="w-[125px] h-[200px] 2xl:w-[150px] 2xl:h-[200px] bg-indigo-500 absolute right-[5rem] top-16"></div>
-        <div className="w-[300px] h-[160px] 2xl:w-[325px] 2xl:h-[200px] bg-blue-600 absolute right-[15rem] top-[6rem]"></div>
-        <div className="w-[250px] h-[300px] 2xl:w-[275px] 2xl:h-[325px] bg-red-500 absolute right-[31rem] top-[10rem]"></div>
-        <div className="w-[350px] h-[250px] 2xl:w-[360px] 2xl:h-[275px] bg-yellow-500 absolute right-[7rem] top-[20rem]"></div>
-        <div className="w-[250px] h-[100px] 2xl:w-[275px] 2xl:h-[125px] bg-purple-500 absolute right-[31rem] top-[30rem] 2xl:top-[35rem]"></div>
+        <div className="w-[125px] h-[200px] 2xl:w-[150px] 2xl:h-[200px] bg-indigo-500 absolute right-[0rem] top-8"></div>
+        <div className="w-[300px] h-[160px] 2xl:w-[325px] 2xl:h-[200px] bg-blue-600 absolute right-[10rem] top-[4rem]"></div>
+        <div className="w-[250px] h-[300px] 2xl:w-[275px] 2xl:h-[325px] bg-red-500 absolute right-[26rem] top-[8rem]"></div>
+        <div className="w-[350px] h-[250px] 2xl:w-[360px] 2xl:h-[275px] bg-yellow-500 absolute right-[2rem] top-[18rem]"></div>
+        <div className="w-[250px] h-[100px] 2xl:w-[275px] 2xl:h-[125px] bg-purple-500 absolute right-[26rem] top-[28rem] 2xl:top-[33rem]"></div>
       </div>
     </section>
   );

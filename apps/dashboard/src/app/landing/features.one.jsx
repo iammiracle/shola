@@ -13,7 +13,7 @@ export default function FeaturesOne() {
 
 function OneCube({ children }) {
   return (
-    <div className="w-full h-[800px] border-[2px] border-[#0c0c0d] even:border-l-[0px] last:border-t-[0px] second-last first:border-l-[0px] last:border-r-[0px] second-child flex justify-center items-start flex-col gap-8 px-12 2xl:px-20">
+    <div className="w-full h-[800px] border-[2px] border-[#0c0c0d] even:border-l-[0px] last:border-t-[0px] second-last first:border-l-[0px] last:border-r-[0px] second-child flex justify-center items-start flex-col gap-8 odd:pl-32 2xl:odd:pl-48 odd:pr-16 2xl:even:pr-48 even:pr-8 even:pl-16">
       {children}
     </div>
   );
@@ -22,7 +22,7 @@ function OneCube({ children }) {
 function CubeOne() {
   return (
     <OneCube>
-      <h2 className="text-[#0c0c0d] font-medium 2xl:text-7xl text-5xl leading-[120%]">
+      <h2 className="text-[#0c0c0d] font-medium 2xl:text-6xl text-5xl leading-[120%]">
         Take Advantage of <br /> our incredibly robust <br /> automations engine
       </h2>
       <ul className="flex flex-col gap-4 2xl:text-xl text-lg">
@@ -100,7 +100,7 @@ function CubeOne() {
 function CubeFour() {
   return (
     <OneCube>
-      <h2 className="text-[#0c0c0d] font-medium 2xl:text-7xl text-5xl leading-[120%]">
+      <h2 className="text-[#0c0c0d] font-medium 2xl:text-6xl text-5xl leading-[120%]">
         Find Actionable <br /> insights reports for <br /> your clients
       </h2>
       <ul className="flex flex-col gap-4 2xl:text-xl text-lg">
@@ -224,7 +224,7 @@ function CubeThree() {
       <div className="w-full h-full relative">
         <div className="w-[200px] h-[100px] bg-indigo-500 absolute 2xl:right-[12rem] right-[5rem] z-10 top-[14rem] 2xl:top-[8rem]"></div>
         <div className="w-[175px] h-[200px] bg-blue-600 absolute 2xl:left-[3rem] -left-8 z-10 top-[12rem]"></div>
-        <div className="w-[450px] h-[450px] bg-red-500 absolute left-[40%] -translate-x-1/2 top-[40%] -translate-y-1/2"></div>
+        <div className="w-[400px] h-[400px] bg-red-500 absolute left-[40%] -translate-x-1/2 top-[40%] -translate-y-1/2"></div>
         <div className="w-[300px] h-[120px] bg-yellow-500 absolute left-[0rem] bottom-[12rem]"></div>
       </div>
     </OneCube>
