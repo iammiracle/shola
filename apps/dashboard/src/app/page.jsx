@@ -1,9 +1,12 @@
+"use client";
+
 import React from "react";
 import Navbar from "./landing/navbar";
 import Hero from "./landing/hero";
 import Brands from "./landing/brands";
 import FeaturesOne from "./landing/features.one";
 import FeaturesTwo from "./landing/features.two";
+import FeaturesThree from "./landing/features.three";
 
 export default function Home() {
   return (
@@ -13,6 +16,7 @@ export default function Home() {
       <Brands />
       <FeaturesOne />
       <FeaturesTwo />
+      <FeaturesThree />
     </main>
   );
 }

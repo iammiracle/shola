@@ -67,3 +67,12 @@ input[type="radio"]:checked+div span {
 .second-child:nth-child(2) {
   border-right: 0px;
 }
+
+.second-child-three:nth-child(2) {
+  border-right: 0px;
+  border-bottom: 0px;
+}
+
+.second-last-three:nth-last-child(2) {
+  border-top: 0px;
+}
