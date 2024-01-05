@@ -81,7 +81,7 @@ export default function Navbar() {
         <NavLink link="#features" text="Experts" />
         <NavLink link="#pricing" text="Pricing" />
         <NavLink link="#pricing" text="Log in" />
-        <button className="py-6 font-medium px-12 text-white text-xl leading-none bg-[#0c0c0d] transition-all ease-in duration-300">
+        <button className="py-5 font-medium px-12 text-white text-xl leading-none bg-[#0c0c0d] transition-all ease-in duration-300">
           Try for free
         </button>
       </div>
@@ -93,7 +93,7 @@ function NavLink({ link, text, svg, trigger }) {
   return svg ? (
     <button
       id={text}
-      className="text-[#0c0c0d] flex items-center text-2xl hover:bg-[#c698fd]/30 p-2 rounded-lg px-4 transition-all ease-in duration-300"
+      className="text-[#0c0c0d] flex items-center font-normal text-[1.2rem] hover:bg-[#c698fd]/30 p-2 rounded-lg px-4 transition-all ease-in duration-300"
     >
       {text}
       {svg}
@@ -101,7 +101,7 @@ function NavLink({ link, text, svg, trigger }) {
   ) : (
     <Link
       href={link}
-      className="text-[#0c0c0d] flex items-center text-2xl hover:bg-[#c698fd]/30 p-2 rounded-lg px-4 transition-all ease-in duration-300"
+      className="text-[#0c0c0d] flex items-center text-[1.2rem] font-normal hover:bg-[#c698fd]/30 p-2 rounded-lg px-4 transition-all ease-in duration-300"
     >
       {text}
     </Link>

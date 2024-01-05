@@ -2,8 +2,8 @@ import React from "react";
 
 export default function Hero() {
   return (
-    <section className="w-full h-[calc(100vh_-_70px)] flex items-center justify-center">
-      <div className="ml-auto flex flex-col gap-8">
+    <section className="w-full h-[calc(100vh_-_70px)] flex items-center justify-center pt-16">
+      <div className="ml-auto flex flex-col gap-12">
         <h1 className="text-[#0c0c0d] 2xl:text-8xl text-6xl leading-[120%] font-semibold">
           Scale Results. <br />
           Not Workload
@@ -12,11 +12,11 @@ export default function Hero() {
           Smartbot automates your ad management routine <br /> so that you can
           focus on reaching results, faster
         </p>
-        <div className="flex gap-12 mb-8">
-          <button className="py-6 px-8 font-medium text-white text-xl leading-none bg-[#0c0c0d] transition-all ease-in duration-300">
+        <div className="flex gap-10 w-full justify-between">
+          <button className="py-6 px-8 w-[60%] font-medium text-white text-xl leading-none bg-[#0c0c0d] transition-all ease-in duration-300">
             Try Smartbot - Free
           </button>
-          <button className="py-6 px-8 text-xl leading-none font-medium border-[#0c0c0d] transition-all ease-in duration-300 bg-white border-[1px] text-[#0c0c0d]">
+          <button className="py-6 px-8 w-[40%] text-xl leading-none font-medium border-[#0c0c0d] transition-all ease-in duration-300 bg-white border-[1px] text-[#0c0c0d]">
             Book Demo
           </button>
         </div>
