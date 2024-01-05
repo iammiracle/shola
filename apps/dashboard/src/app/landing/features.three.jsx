@@ -15,7 +15,7 @@ export default function FeaturesThree() {
 
 function OneCube({ children }) {
   return (
-    <div className="w-full h-[800px] border-[2px] border-[#0c0c0d] even:border-r-[0px] last:border-t-[0px] last:border-b-[0px] first:border-l-[0px] last:border-r-[0px] flex justify-center items-start second-last-three flex-col gap-8 pl-16 second-child-three first:border-b-[0px] odd:border-l-[0px] odd:border-r-[0px] first-two">
+    <div className="w-full h-[800px] border-[2px] border-[#0c0c0d] even:border-r-[0px] last:border-t-[0px] last:border-b-[0px] first:border-l-[0px] last:border-r-[0px] flex justify-center items-start second-last-three flex-col gap-8 px-12 second-child-three first:border-b-[0px] odd:border-l-[0px] odd:border-r-[0px] first-two">
       {children}
     </div>
   );
@@ -38,7 +38,7 @@ function CubeOne() {
 function CubeFour() {
   return (
     <OneCube>
-      <h2 className="text-[#0c0c0d] font-medium text-7xl leading-[120%]">
+      <h2 className="text-[#0c0c0d] font-medium 2xl:text-7xl text-5xl leading-[120%]">
         Platforms & <br /> Integrations
       </h2>
       <p className="flex items-center gap-2 text-[#0c0c0d] max-w-[500px]">
@@ -85,20 +85,20 @@ function CubeThree() {
   return (
     <OneCube>
       <div className="w-full h-full relative flex flex-col">
-        <div className="absolute top-[100px] left-[200px] flex">
-          <div className="w-[200px] h-[200px] bg-yellow-500"></div>
-          <div className="w-[200px] h-[200px] bg-blue-600"></div>
-          <div className="w-[200px] h-[200px] bg-red-500"></div>
+        <div className="absolute top-[100px] left-[150px] flex">
+          <div className="w-[150px] h-[150px] bg-yellow-500"></div>
+          <div className="w-[150px] h-[150px] bg-blue-600"></div>
+          <div className="w-[150px] h-[150px] bg-red-500"></div>
         </div>
-        <div className="absolute top-[300px] left-[0px] flex">
-          <div className="w-[200px] h-[200px] bg-yellow-500"></div>
-          <div className="w-[200px] h-[200px] bg-blue-600"></div>
-          <div className="w-[200px] h-[200px] bg-red-500"></div>
+        <div className="absolute top-[250px] left-[0px] flex">
+          <div className="w-[150px] h-[150px] bg-yellow-500"></div>
+          <div className="w-[150px] h-[150px] bg-blue-600"></div>
+          <div className="w-[150px] h-[150px] bg-red-500"></div>
         </div>
-        <div className="absolute top-[500px] left-[0px] flex">
-          <div className="w-[200px] h-[200px] bg-blue-600"></div>
-          <div className="w-[200px] h-[200px] bg-red-500"></div>
-          <div className="w-[200px] h-[200px] bg-yellow-500"></div>
+        <div className="absolute top-[400px] left-[0px] flex">
+          <div className="w-[150px] h-[150px] bg-blue-600"></div>
+          <div className="w-[150px] h-[150px] bg-red-500"></div>
+          <div className="w-[150px] h-[150px] bg-yellow-500"></div>
         </div>
       </div>
     </OneCube>
@@ -225,11 +225,11 @@ function OneTestimonial({ text, name, title, goLeft, goRight, index }) {
 
 function CaseStudy({ title, image, desc, link }) {
   return (
-    <div className="w-full h-[300px] flex gap-8 text-[#0c0c0d] max-w-[700px]">
+    <div className="w-full 2xl:h-[300px] h-[200px] flex gap-8 text-[#0c0c0d] 2xl:max-w-[700px]">
       <div className="border-[1px] border-[#0c0c0d] bg-blue-600 w-1/2 h-full"></div>
       <div className="flex flex-col gap-4 w-1/2">
         <h2 className="text-3xl font-semibold">{title}</h2>
-        <p className="text-xl text-gray-600 !leading-[170%]">{desc}</p>
+        <p className="2xl:text-xl text-lg text-gray-600 !leading-[170%]">{desc}</p>
         <span className="text-indigo-500 text-lg font-medium flex items-center gap-2">
           Read case study{" "}
           <svg

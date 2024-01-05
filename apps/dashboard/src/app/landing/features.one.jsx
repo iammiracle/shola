@@ -22,10 +22,10 @@ function OneCube({ children }) {
 function CubeOne() {
   return (
     <OneCube>
-      <h2 className="text-[#0c0c0d] font-medium text-7xl leading-[120%]">
+      <h2 className="text-[#0c0c0d] font-medium 2xl:text-7xl text-5xl leading-[120%]">
         Take Advantage of <br /> our incredibly robust <br /> automations engine
       </h2>
-      <ul className="flex flex-col gap-4 text-xl">
+      <ul className="flex flex-col gap-4 2xl:text-xl text-lg">
         <li className="flex items-center gap-2 text-gray-700">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -100,10 +100,10 @@ function CubeOne() {
 function CubeFour() {
   return (
     <OneCube>
-      <h2 className="text-[#0c0c0d] font-medium text-7xl leading-[120%]">
+      <h2 className="text-[#0c0c0d] font-medium 2xl:text-7xl text-5xl leading-[120%]">
         Find Actionable <br /> insights reports for <br /> your clients
       </h2>
-      <ul className="flex flex-col gap-4 text-xl">
+      <ul className="flex flex-col gap-4 2xl:text-xl text-lg">
         <li className="flex items-center gap-2 text-indigo-400">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -209,10 +209,10 @@ function CubeTwo() {
   return (
     <OneCube>
       <div className="w-full h-full relative">
-        <div className="w-[200px] h-[300px] bg-indigo-500 absolute right-[5rem] top-16"></div>
-        <div className="w-[400px] h-[160px] bg-blue-600 absolute right-[22rem] top-24"></div>
-        <div className="w-[400px] h-[350px] bg-red-500 absolute right-[19rem] top-[18rem]"></div>
-        <div className="w-[200px] h-[200px] bg-yellow-500 absolute right-[5rem] top-[25rem]"></div>
+        <div className="w-[200px] h-[275px] bg-indigo-500 absolute right-[5rem] top-16"></div>
+        <div className="w-[300px] 2xl:w-[350px] h-[160px] bg-blue-600 absolute right-[22rem] top-24"></div>
+        <div className="w-[350px] h-[300px] bg-red-500 absolute right-[19rem] top-[18rem]"></div>
+        <div className="w-[200px] h-[175px] bg-yellow-500 absolute right-[5rem] top-[25rem]"></div>
       </div>
     </OneCube>
   );
@@ -222,10 +222,10 @@ function CubeThree() {
   return (
     <OneCube>
       <div className="w-full h-full relative">
-        <div className="w-[200px] h-[100px] bg-indigo-500 absolute right-[12rem] z-10 top-[18rem]"></div>
-        <div className="w-[200px] h-[250px] bg-blue-600 absolute left-8 z-10 top-[15rem]"></div>
-        <div className="w-[500px] h-[500px] bg-red-500 absolute left-[40%] -translate-x-1/2 top-1/2 -translate-y-1/2"></div>
-        <div className="w-[300px] h-[120px] bg-yellow-500 absolute left-[5rem] bottom-[6rem]"></div>
+        <div className="w-[200px] h-[100px] bg-indigo-500 absolute 2xl:right-[12rem] right-[5rem] z-10 top-[14rem] 2xl:top-[8rem]"></div>
+        <div className="w-[175px] h-[200px] bg-blue-600 absolute 2xl:left-[3rem] -left-8 z-10 top-[12rem]"></div>
+        <div className="w-[450px] h-[450px] bg-red-500 absolute left-[40%] -translate-x-1/2 top-[40%] -translate-y-1/2"></div>
+        <div className="w-[300px] h-[120px] bg-yellow-500 absolute left-[0rem] bottom-[12rem]"></div>
       </div>
     </OneCube>
   );

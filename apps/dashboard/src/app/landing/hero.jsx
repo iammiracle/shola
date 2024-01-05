@@ -75,11 +75,11 @@ export default function Hero() {
         </div>
       </div>
       <div className="w-1/2 h-full relative ml-auto">
-        <div className="w-[125px] h-[200px] bg-indigo-500 absolute right-[5rem] top-32"></div>
-        <div className="w-[400px] h-[160px] bg-blue-600 absolute right-[15rem] top-[10rem]"></div>
-        <div className="w-[300px] h-[400px] bg-red-500 absolute right-[37rem] top-[14rem]"></div>
-        <div className="w-[450px] h-[300px] bg-yellow-500 absolute right-[7rem] top-[25rem]"></div>
-        <div className="w-[300px] h-[200px] bg-purple-500 absolute right-[37rem] top-[40rem]"></div>
+        <div className="w-[125px] h-[200px] 2xl:w-[150px] 2xl:h-[200px] bg-indigo-500 absolute right-[5rem] top-16"></div>
+        <div className="w-[300px] h-[160px] 2xl:w-[325px] 2xl:h-[200px] bg-blue-600 absolute right-[15rem] top-[6rem]"></div>
+        <div className="w-[250px] h-[300px] 2xl:w-[275px] 2xl:h-[325px] bg-red-500 absolute right-[31rem] top-[10rem]"></div>
+        <div className="w-[350px] h-[250px] 2xl:w-[360px] 2xl:h-[275px] bg-yellow-500 absolute right-[7rem] top-[20rem]"></div>
+        <div className="w-[250px] h-[100px] 2xl:w-[275px] 2xl:h-[125px] bg-purple-500 absolute right-[31rem] top-[30rem] 2xl:top-[35rem]"></div>
       </div>
     </section>
   );
