@@ -33,7 +33,7 @@ class StoreResponse(StoreCreate):
     slug: str
     type: str
     url: str
-    revoke_link: Optional[bool]
+    active: Optional[bool]
     creator: User
     members: Union[List[StoreMember], None]
 
@@ -51,7 +51,7 @@ class MessageListStoreResp(ResponseModel):
 # Store Update
 class StoreUpdate(AbstractModel):
     name: Optional[str]
-    revoke_link: Optional[bool]
+    active: Optional[bool]
 
 
 # Update Role

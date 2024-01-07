@@ -92,7 +92,7 @@ def store_update(
     Args:
         store_slug (str): Slug
         update_Store (schemas.StoreUpdate): Data
-        current_user (User, optional): _description_. Defaults to Depends(access_right.check_admin_right): Loggeed inn userr with write access.
+        current_user (User, optional): _description_. Defaults to Depends(access_right.check_admin_right): Loggeed in user with write access.
 
     Returns:
         _type_: resp
@@ -121,94 +121,94 @@ def store_delete(store_slug: str, current_user: User = Depends(access_right.chec
     return {"status": status.HTTP_204_NO_CONTENT}
 
 
-@store_router.post(
-    "/{store_slug}/invite-link/gen/",
-    status_code=status.HTTP_200_OK,
-    response_model=schemas.InviteStoreResponse,
-)
-def generate_Store_invite_link(
-    store_slug: str,
-    role_data: schemas.UpdateStoreMember,
-    request: Request,
-    current_user: User = Depends(access_right.check_admin_right),db:Session = Depends(get_db)
-):
+# @store_router.post(
+#     "/{store_slug}/invite-link/gen/",
+#     status_code=status.HTTP_200_OK,
+#     response_model=schemas.InviteStoreResponse,
+# )
+# def generate_Store_invite_link(
+#     store_slug: str,
+#     role_data: schemas.UpdateStoreMember,
+#     request: Request,
+#     current_user: User = Depends(access_right.check_admin_right),db:Session = Depends(get_db)
+# ):
     
-    """GENERATE Store LINK
+#     """GENERATE Store LINK
 
-    Args:
-        store_slug (str): str
-        role_data (schemas.UpdateStoreMember): role information
-        current_user (User, optional): _description_. Defaults to Depends(access_right.check_admin_right).
+#     Args:
+#         store_slug (str): str
+#         role_data (schemas.UpdateStoreMember): role information
+#         current_user (User, optional): _description_. Defaults to Depends(access_right.check_admin_right).
 
-    Returns:
-        _type_: resp
-    """
-    resp = store_service(db).store_link_invite(store_slug, role_data.role, request.headers.get("origin"))
+#     Returns:
+#         _type_: resp
+#     """
+#     resp = store_service(db).store_link_invite(store_slug, role_data.role, request.headers.get("origin"))
 
-    return resp
-
-
-@store_router.post(
-    "/{store_slug}/revoke-link/",
-    status_code=status.HTTP_200_OK,
-    response_model=schemas.MessageStoreResp,
-)
-def revoke_Store(store_slug: str, current_user: User = Depends(access_right.check_admin_right),db:Session = Depends(get_db)):
-    """Revoke Store Access
-
-    Args:
-        store_slug (str): slug
-        current_user (User, optional): _description_. Defaults to Depends(access_right.check_admin_right): Logged in user with right access.
-
-    Returns:
-        _type_: resp
-    """
-    resp = store_service(db).revoke_store_link(store_slug)
-    return resp
+#     return resp
 
 
-@store_router.post(
-    "/join/",
-    status_code=status.HTTP_200_OK,
-    response_model=schemas.MessageStoreMembResp,
-)
-def store_member_join(token: str, role_token: str, new_store_member: schemas.JoinStore,db:Session = Depends(get_db)):
-    """Join Store
+# @store_router.post(
+#     "/{store_slug}/revoke-link/",
+#     status_code=status.HTTP_200_OK,
+#     response_model=schemas.MessageStoreResp,
+# )
+# def revoke_Store(store_slug: str, current_user: User = Depends(access_right.check_admin_right),db:Session = Depends(get_db)):
+#     """Revoke Store Access
 
-    Args:
-        token (str): str
-        role_token (str): role token
-        new_Store_member (schemas.JoinStore): data
+#     Args:
+#         store_slug (str): slug
+#         current_user (User, optional): _description_. Defaults to Depends(access_right.check_admin_right): Logged in user with right access.
 
-    Returns:
-        _type_: resp
-    """
-    resp = store_service(db).join_store(token, role_token, new_store_member)
-
-    return resp
+#     Returns:
+#         _type_: resp
+#     """
+#     resp = store_service(db).revoke_store_link(store_slug)
+#     return resp
 
 
-@store_router.get(
-    "/{store_slug}/member/{member_id}/",
-    status_code=status.HTTP_200_OK,
-    response_model=schemas.MessageStoreMembResp,
-)
-def get_Store_member(
-    store_slug: str, member_id: int, current_user: User = Depends(access_right.member_of_store),db:Session = Depends(get_db)
-):
-    """Get Store  Member
+# @store_router.post(
+#     "/join/",
+#     status_code=status.HTTP_200_OK,
+#     response_model=schemas.MessageStoreMembResp,
+# )
+# def store_member_join(token: str, role_token: str, new_store_member: schemas.JoinStore,db:Session = Depends(get_db)):
+#     """Join Store
 
-    Args:
-        store_slug (str): Slug
-        member_id (int): Member id
-        current_user (User, optional): _description_. Defaults to Depends(get_current_user): Logged in User a member of Store.
+#     Args:
+#         token (str): str
+#         role_token (str): role token
+#         new_Store_member (schemas.JoinStore): data
 
-    Returns:
-        _type_: resp
-    """
-    resp = store_service(db).get_Store_member(member_id, store_slug)
+#     Returns:
+#         _type_: resp
+#     """
+#     resp = store_service(db).join_store(token, role_token, new_store_member)
 
-    return resp
+#     return resp
+
+
+# @store_router.get(
+#     "/{store_slug}/member/{member_id}/",
+#     status_code=status.HTTP_200_OK,
+#     response_model=schemas.MessageStoreMembResp,
+# )
+# def get_store_member(
+#     store_slug: str, member_id: int, current_user: User = Depends(access_right.member_of_store),db:Session = Depends(get_db)
+# ):
+#     """Get Store  Member
+
+#     Args:
+#         store_slug (str): Slug
+#         member_id (int): Member id
+#         current_user (User, optional): _description_. Defaults to Depends(get_current_user): Logged in User a member of Store.
+
+#     Returns:
+#         _type_: resp
+#     """
+#     resp = store_service(db).get_store_member(member_id, store_slug)
+
+#     return resp
 
 
 @store_router.get(
@@ -226,78 +226,78 @@ def get_store_members(store_slug: str, current_user: User = Depends(access_right
     Returns:
         _type_: Resp
     """
-    resp = store_service(db).get_all_Store_member(store_slug)
+    resp = store_service(db).get_all_store_member(store_slug)
 
     return resp
 
 
-@store_router.patch(
-    "/{store_slug}/member/{member_id}/update/",
-    status_code=status.HTTP_200_OK,
-    response_model=schemas.MessageStoreMembResp,
-)
-def update_Store_member(
-    store_slug: str,
-    member_id: int,
-    update_store_member: schemas.UpdateStoreMember,
-    current_user: User = Depends(access_right.check_admin_right),db:Session = Depends(get_db)
-):
-    """_summary_
+# @store_router.patch(
+#     "/{store_slug}/member/{member_id}/update/",
+#     status_code=status.HTTP_200_OK,
+#     response_model=schemas.MessageStoreMembResp,
+# )
+# def update_Store_member(
+#     store_slug: str,
+#     member_id: int,
+#     update_store_member: schemas.UpdateStoreMember,
+#     current_user: User = Depends(access_right.check_admin_right),db:Session = Depends(get_db)
+# ):
+#     """_summary_
 
-    Args:
-        store_slug (str): slug
-        member_id (int): member id
-        update_Store_member (schemas.UpdateStoreMember): role data
-        current_user (User, optional): _description_. Defaults to Depends(access_right.check_admin_right).
+#     Args:
+#         store_slug (str): slug
+#         member_id (int): member id
+#         update_Store_member (schemas.UpdateStoreMember): role data
+#         current_user (User, optional): _description_. Defaults to Depends(access_right.check_admin_right).
 
-    Returns:
-        _type_: resp
-    """
-    resp = store_service(db).update_Store_member(store_slug, member_id, update_Store_member)
+#     Returns:
+#         _type_: resp
+#     """
+#     resp = store_service(db).update_store_member(store_slug, member_id, update_Store_member)
 
-    return resp
-
-
-@store_router.delete(
-    "/{store_slug}/member/{member_id}/delete/",
-    status_code=status.HTTP_204_NO_CONTENT
-)
-def delete_workspace_member(
-    store_slug: str,
-    member_id: int,
-    current_user: User = Depends(access_right.check_admin_right),db:Session = Depends(get_db)
-):
-    """Remove from Storeanization
-
-    Args:
-        store_slug (str): Slug
-        member_id (int): Member id
-        current_user (User, optional): _description_. Defaults to Depends(access_right.check_admin_right): Logged in User with right permissions.
-
-    Returns:
-        _type_: 204
-    """
-    store_service(db).delete_store_member(store_slug, member_id)
-
-    return {"status": status.HTTP_204_NO_CONTENT}
+#     return resp
 
 
-@store_router.delete(
-    "/{store_slug}/member/leave/",
-    status_code=status.HTTP_200_OK,
-    response_model=schemas.ResponseModel,
-)
-def leave_workspace(store_slug: str, current_user: User = Depends(access_right.member_of_store),db:Session = Depends(get_db)):
-    """Leave a Workspace
+# @store_router.delete(
+#     "/{store_slug}/member/{member_id}/delete/",
+#     status_code=status.HTTP_204_NO_CONTENT
+# )
+# def delete_workspace_member(
+#     store_slug: str,
+#     member_id: int,
+#     current_user: User = Depends(access_right.check_admin_right),db:Session = Depends(get_db)
+# ):
+#     """Remove from Storeanization
 
-    Args:
-        store_slug (str): Store slug
-        current_user (User, optional): _description_. Defaults to Depends(access_right.member_of_store)= Logged in User with the right permission.
+#     Args:
+#         store_slug (str): Slug
+#         member_id (int): Member id
+#         current_user (User, optional): _description_. Defaults to Depends(access_right.check_admin_right): Logged in User with right permissions.
 
-    Returns:
-        _type_: _description_
-    """
-    store_service(db).leave_Store(store_slug, current_user)
+#     Returns:
+#         _type_: 204
+#     """
+#     store_service(db).delete_store_member(store_slug, member_id)
 
-    return {"status": status.HTTP_200_OK, "message": "Logged In User left Store."}
+#     return {"status": status.HTTP_204_NO_CONTENT}
+
+
+# @store_router.delete(
+#     "/{store_slug}/member/leave/",
+#     status_code=status.HTTP_200_OK,
+#     response_model=schemas.ResponseModel,
+# )
+# def leave_workspace(store_slug: str, current_user: User = Depends(access_right.member_of_store),db:Session = Depends(get_db)):
+#     """Leave a Workspace
+
+#     Args:
+#         store_slug (str): Store slug
+#         current_user (User, optional): _description_. Defaults to Depends(access_right.member_of_store)= Logged in User with the right permission.
+
+#     Returns:
+#         _type_: _description_
+#     """
+#     store_service(db).leave_store(store_slug, current_user)
+
+#     return {"status": status.HTTP_200_OK, "message": "Logged In User left Store."}
 

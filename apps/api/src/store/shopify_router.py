@@ -130,7 +130,6 @@ def connect_shopify_store_callback(
             access_token = response.json().get('access_token')
             
             frontend_origin = frontend_origin or auth_settings.frontend_url      
-            print("frontend_origin", frontend_origin) 
             
             if shop := get_shop_info(shop, access_token):
                 shopify_store_vals = {
@@ -166,6 +165,65 @@ def get_shop_info(shop_url, access_token):
     else:
         raise Exception(f"Failed to fetch shop information: {response.status_code}, {response.text}")
     
+    
+@shopify_router.get(
+    "/{store_slug}/billing/",
+    status_code=status.HTTP_200_OK,
+)
+def set_recurring_shopify_billing(
+    store_slug: str,
+    current_user: User = Depends(access_right.member_of_store),
+    db: Session = Depends(get_db)
+):
+    store = store_service(db).get_store(store_slug)    
+    url = store['data']['url']
+    slug = store['data']['slug']
+    access_token = store['data']['access_token']
+    
+    headers = {
+        "Content-Type": "application/json",
+        "X-Shopify-Access-Token": access_token
+    }
+    
+    return_url = f"{os.getenv('APP_URL', 'http://127.0.0.1:8000')}/api/v1/store/{slug}/charge/confirm" 
+    
+    # Define the charge details
+    post_data = {
+        "recurring_application_charge": {
+            "name": "Super Mega Plan",
+            "price": 9.99,
+            "return_url": return_url,
+            "trial_days": 14,
+            "test": True  # Set to False in production
+        }
+    }
+    
+    # Create the charge
+    response = requests.post(
+        f"https://{url}/admin/api/2023-10/recurring_application_charges.json",
+        data=post_data,
+        headers=headers
+    )
+
+    # Handle the response
+    if response.status_code == 201:
+        charge = response.json()['recurring_application_charge']
+        confirmation_url = charge['confirmation_url']
+        # Redirect the user to confirmation_url
+    else:
+        print("Failed to create charge:", response.content)
+    
+@shopify_router.get(
+    "/{store_slug}/charge/confirm",
+    status_code=status.HTTP_200_OK,
+)
+def confirm_recurring_shopify_billing(
+    store_slug: str,
+    request: Request,
+    current_user: User = Depends(access_right.member_of_store),
+    db: Session = Depends(get_db)
+):
+     charge_id = request.args.get('charge_id')
 
 @shopify_router.get(
     "/{store_slug}/products/",
