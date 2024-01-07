@@ -55,10 +55,10 @@ function CubeFour() {
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          class="lucide lucide-move-right"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="lucide lucide-move-right"
         >
           <path d="M18 8L22 12L18 16" />
           <path d="M2 12H22" />
@@ -192,10 +192,10 @@ function OneTestimonial({ text, name, title, goLeft, goRight, index }) {
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="1"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            class="lucide lucide-chevron-left-circle cursor-pointer"
+            strokeWidth="1"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="lucide lucide-chevron-left-circle cursor-pointer"
             onClick={() => goLeft()}
           >
             <circle cx="12" cy="12" r="10" />
@@ -208,10 +208,10 @@ function OneTestimonial({ text, name, title, goLeft, goRight, index }) {
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="1"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            class="lucide lucide-chevron-right-circle cursor-pointer"
+            strokeWidth="1"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="lucide lucide-chevron-right-circle cursor-pointer"
             onClick={() => goRight()}
           >
             <circle cx="12" cy="12" r="10" />
@@ -239,9 +239,9 @@ function CaseStudy({ title, image, desc, link }) {
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
             className="lucide lucide-arrow-right"
           >
             <path d="M5 12h14" />

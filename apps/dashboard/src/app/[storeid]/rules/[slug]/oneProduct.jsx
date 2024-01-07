@@ -14,37 +14,37 @@ export default function OneProduct({
 
   return (
     <label
-      class={`flex items-stretch justify-between relative z-10 flex-col space-x-5 light-border rounded-md p-2 w-full ${
+      className={`flex items-stretch justify-between relative z-10 flex-col space-x-5 light-border rounded-md p-2 w-full ${
         isVariant ? "py-3" : "py-7"
       }`}
       htmlFor={`product-${product?.id}`}
     >
       <div className="flex items-stretch justify-between space-x-5 w-full">
-        <div class="flex-shrink-0">
+        <div className="flex-shrink-0">
           <img
-            class="object-cover w-16 h-16 rounded-lg"
+            className="object-cover w-16 h-16 rounded-lg"
             src={isCategory ? "/shopify.svg" : product?.image?.src}
             alt=""
           />
         </div>
 
-        <div class="flex flex-col justify-between flex-1 ml-5">
-          <div class="flex-1">
-            <p class="text-sm font-bold text-gray-900">
+        <div className="flex flex-col justify-between flex-1 ml-5">
+          <div className="flex-1">
+            <p className="text-sm font-bold text-gray-900">
               {product?.title?.length > 50
                 ? product?.title?.slice(0, 50) + "..."
                 : product?.title}
             </p>
-            <p class="mt-1 text-sm font-medium text-gray-500 hidden">Golden</p>
+            <p className="mt-1 text-sm font-medium text-gray-500 hidden">Golden</p>
           </div>
           <div className="mt-2 w-full">
             {product?.variants?.length === 1 && (
-              <p class="text-sm font-bold text-gray-900">
+              <p className="text-sm font-bold text-gray-900">
                 ${product?.variants?.[0]?.price}
               </p>
             )}
             {isVariant && (
-              <p class="text-sm font-bold text-gray-900">${product?.price}</p>
+              <p className="text-sm font-bold text-gray-900">${product?.price}</p>
             )}
             {product?.variants?.length > 1 && (
               <button
@@ -58,10 +58,10 @@ export default function OneProduct({
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class={`lucide lucide-chevron-down ${
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className={`lucide lucide-chevron-down ${
                     showvariants ? "transform rotate-180" : ""
                   }`}
                 >
@@ -74,7 +74,7 @@ export default function OneProduct({
         </div>
 
         {!(product?.variants?.length > 1) && (
-          <div class="ml-auto">
+          <div className="ml-auto">
             <input
               checked={existsInList}
               onChange={() => {

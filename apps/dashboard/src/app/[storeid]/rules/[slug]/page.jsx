@@ -166,10 +166,10 @@ const MoreOnRule = (props) => {
 
   return (
     <Frame>
-      <section class="py-12 bg-white">
-        <div class="px-4 mx-auto sm:px-6 lg:px-8 max-w-7xl">
-          <div class="max-w-7xl mx-auto">
-            <div class="grid grid-cols-1 mt-8 lg:grid-cols-5 lg:items-start xl:grid-cols-6 gap-y-10 lg:gap-x-12 xl:gap-x-16 relative">
+      <section className="py-12 bg-white">
+        <div className="px-4 mx-auto sm:px-6 lg:px-8 max-w-7xl">
+          <div className="max-w-7xl mx-auto">
+            <div className="grid grid-cols-1 mt-8 lg:grid-cols-5 lg:items-start xl:grid-cols-6 gap-y-10 lg:gap-x-12 xl:gap-x-16 relative">
               <button
                 type="button"
                 onClick={() => addProductsAction()}
@@ -185,11 +185,11 @@ const MoreOnRule = (props) => {
                 Save Changes
               </button>
 
-              <div class="lg:sticky lg:order-2 lg:top-6 lg:col-span-2">
-                <div class="overflow-hidden rounded bg-gray-50">
-                  <div class="px-4 py-6 sm:p-6 lg:p-8">
+              <div className="lg:sticky lg:order-2 lg:top-6 lg:col-span-2">
+                <div className="overflow-hidden rounded bg-gray-50">
+                  <div className="px-4 py-6 sm:p-6 lg:p-8">
                     <div className="w-full flex items-center justify-between">
-                      <h3 class="text-xl font-bold text-gray-900">
+                      <h3 className="text-xl font-bold text-gray-900">
                         {scope.toUpperCase() === "COLLECTIONS"
                           ? "Collections"
                           : "Products"}
@@ -208,8 +208,8 @@ const MoreOnRule = (props) => {
                       )}
                     </div>
 
-                    <div class="flow-root mt-8">
-                      <ul class="-my-7 divide-y divide-gray-200">
+                    <div className="flow-root mt-8">
+                      <ul className="-my-7 divide-y divide-gray-200">
                         {rule?.items?.length > 0 &&
                           selectedIds?.length === 0 &&
                           allItems?.map((item) => (
@@ -243,7 +243,7 @@ const MoreOnRule = (props) => {
                           ))}
                         {rule?.items?.length === 0 &&
                           selectedIds?.length === 0 && (
-                            <div class="flex py-7 flex-col">
+                            <div className="flex py-7 flex-col">
                               <p className="text-gray-500 font-medium">
                                 {getEmptyMessageBasedOnScope()}
                               </p>
@@ -252,46 +252,46 @@ const MoreOnRule = (props) => {
                       </ul>
                     </div>
 
-                    <div class="hidden mt-5">
-                      <div class="-my-5 divide-y divide-gray-200">
-                        <div class="flex items-center justify-between py-5">
-                          <p class="text-sm font-medium text-gray-600">
+                    <div className="hidden mt-5">
+                      <div className="-my-5 divide-y divide-gray-200">
+                        <div className="flex items-center justify-between py-5">
+                          <p className="text-sm font-medium text-gray-600">
                             Subtotal
                           </p>
-                          <p class="text-sm font-medium text-right text-gray-600">
+                          <p className="text-sm font-medium text-right text-gray-600">
                             $589
                           </p>
                         </div>
 
-                        <div class="flex items-center justify-between py-5">
-                          <p class="text-sm font-medium text-gray-600">Tax</p>
-                          <p class="text-sm font-medium text-right text-gray-600">
+                        <div className="flex items-center justify-between py-5">
+                          <p className="text-sm font-medium text-gray-600">Tax</p>
+                          <p className="text-sm font-medium text-right text-gray-600">
                             $0
                           </p>
                         </div>
 
-                        <div class="flex items-center justify-between py-5">
-                          <p class="text-sm font-medium text-gray-600">
+                        <div className="flex items-center justify-between py-5">
+                          <p className="text-sm font-medium text-gray-600">
                             Shipping
                           </p>
-                          <p class="text-sm font-medium text-right text-gray-600">
+                          <p className="text-sm font-medium text-right text-gray-600">
                             $10
                           </p>
                         </div>
 
-                        <div class="flex items-center justify-between py-5">
-                          <p class="text-sm font-bold text-gray-900">Total</p>
-                          <p class="text-sm font-bold text-right text-gray-900">
+                        <div className="flex items-center justify-between py-5">
+                          <p className="text-sm font-bold text-gray-900">Total</p>
+                          <p className="text-sm font-bold text-right text-gray-900">
                             $599
                           </p>
                         </div>
                       </div>
                     </div>
 
-                    <div class="mt-6 hidden">
+                    <div className="mt-6 hidden">
                       <button
                         type="button"
-                        class="inline-flex items-center justify-center w-full px-6 py-4 text-sm font-bold text-white transition-all duration-200 bg-gray-900 border border-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 hover:bg-gray-700"
+                        className="inline-flex items-center justify-center w-full px-6 py-4 text-sm font-bold text-white transition-all duration-200 bg-gray-900 border border-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 hover:bg-gray-700"
                       >
                         Confirm payment
                       </button>
@@ -300,18 +300,18 @@ const MoreOnRule = (props) => {
                 </div>
               </div>
 
-              <div class="border-gray-200 lg:order-1 lg:col-span-3 xl:col-span-4">
-                <div class="flow-root">
-                  <div class="divide-y divide-gray-200 -my-[50px]">
-                    <div class="py-7">
-                      <div class="mt-6 space-y-4">
-                        <div class="bg-white border-2 border-gray-900 rounded-md">
-                          <div class="px-4 py-5 sm:p-6">
-                            <div class="flex items-center">
+              <div className="border-gray-200 lg:order-1 lg:col-span-3 xl:col-span-4">
+                <div className="flow-root">
+                  <div className="divide-y divide-gray-200 -my-[50px]">
+                    <div className="py-7">
+                      <div className="mt-6 space-y-4">
+                        <div className="bg-white border-2 border-gray-900 rounded-md">
+                          <div className="px-4 py-5 sm:p-6">
+                            <div className="flex items-center">
                               <div>
-                                <span class="hidden">
+                                <span className="hidden">
                                   <svg
-                                    class="w-6 h-6 text-gray-300"
+                                    className="w-6 h-6 text-gray-300"
                                     viewBox="0 0 22 22"
                                     fill="none"
                                     stroke="currentColor"
@@ -321,14 +321,14 @@ const MoreOnRule = (props) => {
                                       cx="11"
                                       cy="11"
                                       r="10.25"
-                                      stroke-width="1.5"
+                                      strokeWidth="1.5"
                                     />
                                   </svg>
                                 </span>
 
                                 <span>
                                   <svg
-                                    class="w-6 h-6"
+                                    className="w-6 h-6"
                                     viewBox="0 0 22 22"
                                     fill="none"
                                     xmlns="http://www.w3.org/2000/svg"
@@ -342,46 +342,46 @@ const MoreOnRule = (props) => {
                                     <path
                                       d="M6.91699 11.5833L9.25033 13.9166L15.0837 8.08331"
                                       stroke="white"
-                                      stroke-width="2"
-                                      stroke-linecap="round"
-                                      stroke-linejoin="round"
+                                      strokeWidth="2"
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
                                     />
                                   </svg>
                                 </span>
                               </div>
 
-                              <div class="ml-4">
-                                <p class="text-base font-bold text-gray-900">
+                              <div className="ml-4">
+                                <p className="text-base font-bold text-gray-900">
                                   Credit Card
                                 </p>
-                                <p class="mt-1 text-sm font-medium text-gray-500">
+                                <p className="mt-1 text-sm font-medium text-gray-500">
                                   Visa, Mastercard, American Amex
                                 </p>
                               </div>
                             </div>
 
-                            <div class="grid grid-cols-2 mt-5 sm:grid-cols-4 gap-x-6 gap-y-5 w-full">
-                              <div class="col-span-2 sm:col-span-4">
+                            <div className="grid grid-cols-2 mt-5 sm:grid-cols-4 gap-x-6 gap-y-5 w-full">
+                              <div className="col-span-2 sm:col-span-4">
                                 <label
                                   for=""
-                                  class="text-sm font-medium text-gray-600"
+                                  className="text-sm font-medium text-gray-600"
                                 >
                                   The Rule Name
                                 </label>
-                                <div class="mt-2">
+                                <div className="mt-2">
                                   <input
                                     type="text"
                                     name="name"
                                     id="name"
                                     value={name}
                                     onChange={(e) => setName(e.target.value)}
-                                    class="block w-full px-4 py-3 text-sm font-normal text-gray-900 placeholder-gray-500 bg-white border border-gray-300 rounded-md caret-gray-900 focus:ring-gray-900 focus:border-gray-900"
+                                    className="block w-full px-4 py-3 text-sm font-normal text-gray-900 placeholder-gray-500 bg-white border border-gray-300 rounded-md caret-gray-900 focus:ring-gray-900 focus:border-gray-900"
                                   />
                                 </div>
                               </div>
 
-                              <div class="col-span-4 w-full">
-                                <span class="text-sm font-medium text-gray-600">
+                              <div className="col-span-4 w-full">
+                                <span className="text-sm font-medium text-gray-600">
                                   What shall we Bargain on?
                                 </span>
 
@@ -518,15 +518,15 @@ const MoreOnRule = (props) => {
                       </div>
                     </div>
 
-                    <div class="py-7">
-                      <div class="mt-1 space-y-4">
-                        <div class="bg-white border-2 border-gray-900 rounded-md">
-                          <div class="px-4 py-5 sm:p-6">
-                            <div class="flex items-center">
+                    <div className="py-7">
+                      <div className="mt-1 space-y-4">
+                        <div className="bg-white border-2 border-gray-900 rounded-md">
+                          <div className="px-4 py-5 sm:p-6">
+                            <div className="flex items-center">
                               <div>
-                                <span class="hidden">
+                                <span className="hidden">
                                   <svg
-                                    class="w-6 h-6 text-gray-300"
+                                    className="w-6 h-6 text-gray-300"
                                     viewBox="0 0 22 22"
                                     fill="none"
                                     stroke="currentColor"
@@ -536,14 +536,14 @@ const MoreOnRule = (props) => {
                                       cx="11"
                                       cy="11"
                                       r="10.25"
-                                      stroke-width="1.5"
+                                      strokeWidth="1.5"
                                     />
                                   </svg>
                                 </span>
 
                                 <span>
                                   <svg
-                                    class="w-6 h-6"
+                                    className="w-6 h-6"
                                     viewBox="0 0 22 22"
                                     fill="none"
                                     xmlns="http://www.w3.org/2000/svg"
@@ -557,33 +557,33 @@ const MoreOnRule = (props) => {
                                     <path
                                       d="M6.91699 11.5833L9.25033 13.9166L15.0837 8.08331"
                                       stroke="white"
-                                      stroke-width="2"
-                                      stroke-linecap="round"
-                                      stroke-linejoin="round"
+                                      strokeWidth="2"
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
                                     />
                                   </svg>
                                 </span>
                               </div>
 
-                              <div class="ml-4">
-                                <p class="text-base font-bold text-gray-900">
+                              <div className="ml-4">
+                                <p className="text-base font-bold text-gray-900">
                                   Objectives
                                 </p>
-                                <p class="mt-1 text-sm font-medium text-gray-500">
+                                <p className="mt-1 text-sm font-medium text-gray-500">
                                   Visa, Mastercard, American Amex
                                 </p>
                               </div>
                             </div>
 
-                            <div class="grid grid-cols-2 mt-5 sm:grid-cols-4 gap-x-6 gap-y-5 w-full">
-                              <div class="col-span-2 sm:col-span-4">
+                            <div className="grid grid-cols-2 mt-5 sm:grid-cols-4 gap-x-6 gap-y-5 w-full">
+                              <div className="col-span-2 sm:col-span-4">
                                 <label
                                   for=""
-                                  class="text-sm font-medium text-gray-600"
+                                  className="text-sm font-medium text-gray-600"
                                 >
                                   What is your Discount Threshold?
                                 </label>
-                                <div class="mt-2">
+                                <div className="mt-2">
                                   <input
                                     type="number"
                                     name="threshold"
@@ -593,13 +593,13 @@ const MoreOnRule = (props) => {
                                     onChange={(e) => {
                                       setThreshold(e.target.value);
                                     }}
-                                    class="block w-full px-4 py-3 text-sm font-normal text-gray-900 placeholder-gray-500 bg-white border border-gray-300 rounded-md caret-gray-900 focus:ring-gray-900 focus:border-gray-900"
+                                    className="block w-full px-4 py-3 text-sm font-normal text-gray-900 placeholder-gray-500 bg-white border border-gray-300 rounded-md caret-gray-900 focus:ring-gray-900 focus:border-gray-900"
                                   />
                                 </div>
                               </div>
 
-                              <div class="col-span-4">
-                                <span class="text-sm font-medium text-gray-600">
+                              <div className="col-span-4">
+                                <span className="text-sm font-medium text-gray-600">
                                   What is your Primary Objective?
                                 </span>
                                 <div className="mt-2 grid grid-cols-2 gap-2">
@@ -675,17 +675,17 @@ const MoreOnRule = (props) => {
                       </div>
                     </div>
 
-                    <div class="py-7 hidden">
-                      {/* <h2 class="text-base font-bold text-gray-900">Payment</h2> */}
+                    <div className="py-7 hidden">
+                      {/* <h2 className="text-base font-bold text-gray-900">Payment</h2> */}
 
-                      <div class="mt-1 space-y-4">
-                        <div class="bg-white border-2 border-gray-900 rounded-md">
-                          <div class="px-4 py-5 sm:p-6">
-                            <div class="flex items-center">
+                      <div className="mt-1 space-y-4">
+                        <div className="bg-white border-2 border-gray-900 rounded-md">
+                          <div className="px-4 py-5 sm:p-6">
+                            <div className="flex items-center">
                               <div>
-                                <span class="hidden">
+                                <span className="hidden">
                                   <svg
-                                    class="w-6 h-6 text-gray-300"
+                                    className="w-6 h-6 text-gray-300"
                                     viewBox="0 0 22 22"
                                     fill="none"
                                     stroke="currentColor"
@@ -695,14 +695,14 @@ const MoreOnRule = (props) => {
                                       cx="11"
                                       cy="11"
                                       r="10.25"
-                                      stroke-width="1.5"
+                                      strokeWidth="1.5"
                                     />
                                   </svg>
                                 </span>
 
                                 <span>
                                   <svg
-                                    class="w-6 h-6"
+                                    className="w-6 h-6"
                                     viewBox="0 0 22 22"
                                     fill="none"
                                     xmlns="http://www.w3.org/2000/svg"
@@ -716,59 +716,59 @@ const MoreOnRule = (props) => {
                                     <path
                                       d="M6.91699 11.5833L9.25033 13.9166L15.0837 8.08331"
                                       stroke="white"
-                                      stroke-width="2"
-                                      stroke-linecap="round"
-                                      stroke-linejoin="round"
+                                      strokeWidth="2"
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
                                     />
                                   </svg>
                                 </span>
                               </div>
 
-                              <div class="ml-4">
-                                <p class="text-base font-bold text-gray-900">
+                              <div className="ml-4">
+                                <p className="text-base font-bold text-gray-900">
                                   Credit Cards
                                 </p>
-                                <p class="mt-1 text-sm font-medium text-gray-500">
+                                <p className="mt-1 text-sm font-medium text-gray-500">
                                   Visa, Mastercard, American Amex
                                 </p>
                               </div>
                             </div>
 
-                            <div class="grid grid-cols-2 mt-5 sm:grid-cols-4 gap-x-6 gap-y-5">
-                              <div class="col-span-2 sm:col-span-4">
+                            <div className="grid grid-cols-2 mt-5 sm:grid-cols-4 gap-x-6 gap-y-5">
+                              <div className="col-span-2 sm:col-span-4">
                                 <label
                                   for=""
-                                  class="text-sm font-medium text-gray-600"
+                                  className="text-sm font-medium text-gray-600"
                                 >
                                   {" "}
                                   The Rule Name{" "}
                                 </label>
-                                <div class="mt-2">
+                                <div className="mt-2">
                                   <input
                                     type="text"
                                     name=""
                                     id=""
                                     placeholder="XXXX XXXX XXXX XXXX"
-                                    class="block w-full px-4 py-3 text-sm font-normal text-gray-900 placeholder-gray-500 bg-white border border-gray-300 rounded-md caret-gray-900 focus:ring-gray-900 focus:border-gray-900"
+                                    className="block w-full px-4 py-3 text-sm font-normal text-gray-900 placeholder-gray-500 bg-white border border-gray-300 rounded-md caret-gray-900 focus:ring-gray-900 focus:border-gray-900"
                                   />
                                 </div>
                               </div>
 
-                              <div class="col-span-2">
+                              <div className="col-span-2">
                                 <label
                                   for=""
-                                  class="text-sm font-medium text-gray-600"
+                                  className="text-sm font-medium text-gray-600"
                                 >
                                   {" "}
                                   Name on the card{" "}
                                 </label>
-                                <div class="mt-2">
+                                <div className="mt-2">
                                   <input
                                     type="text"
                                     name=""
                                     id=""
                                     placeholder="ex: John Doe"
-                                    class="block w-full px-4 py-3 text-sm font-normal text-gray-900 placeholder-gray-500 bg-white border border-gray-300 rounded-md caret-gray-900 focus:ring-gray-900 focus:border-gray-900"
+                                    className="block w-full px-4 py-3 text-sm font-normal text-gray-900 placeholder-gray-500 bg-white border border-gray-300 rounded-md caret-gray-900 focus:ring-gray-900 focus:border-gray-900"
                                   />
                                 </div>
                               </div>
@@ -776,18 +776,18 @@ const MoreOnRule = (props) => {
                               <div>
                                 <label
                                   for=""
-                                  class="text-sm font-medium text-gray-600"
+                                  className="text-sm font-medium text-gray-600"
                                 >
                                   {" "}
                                   Expiry date{" "}
                                 </label>
-                                <div class="mt-2">
+                                <div className="mt-2">
                                   <input
                                     type="text"
                                     name=""
                                     id=""
                                     placeholder="MM/YYYY"
-                                    class="block w-full px-4 py-3 text-sm font-normal text-gray-900 placeholder-gray-500 bg-white border border-gray-300 rounded-md caret-gray-900 focus:ring-gray-900 focus:border-gray-900"
+                                    className="block w-full px-4 py-3 text-sm font-normal text-gray-900 placeholder-gray-500 bg-white border border-gray-300 rounded-md caret-gray-900 focus:ring-gray-900 focus:border-gray-900"
                                   />
                                 </div>
                               </div>
@@ -795,18 +795,18 @@ const MoreOnRule = (props) => {
                               <div>
                                 <label
                                   for=""
-                                  class="text-sm font-medium text-gray-600"
+                                  className="text-sm font-medium text-gray-600"
                                 >
                                   {" "}
                                   CSV{" "}
                                 </label>
-                                <div class="mt-2">
+                                <div className="mt-2">
                                   <input
                                     type="text"
                                     name=""
                                     id=""
                                     placeholder="XXX"
-                                    class="block w-full px-4 py-3 text-sm font-normal text-gray-900 placeholder-gray-500 bg-white border border-gray-300 rounded-md caret-gray-900 focus:ring-gray-900 focus:border-gray-900"
+                                    className="block w-full px-4 py-3 text-sm font-normal text-gray-900 placeholder-gray-500 bg-white border border-gray-300 rounded-md caret-gray-900 focus:ring-gray-900 focus:border-gray-900"
                                   />
                                 </div>
                               </div>
@@ -817,7 +817,7 @@ const MoreOnRule = (props) => {
                     </div>
 
                     <div className="flex flex-col py-7">
-                      <h3 class="text-xl font-bold text-gray-900">
+                      <h3 className="text-xl font-bold text-gray-900">
                         Copy Snippet
                       </h3>
                       <p className="text-gray-400 text-sm font-medium">
@@ -917,42 +917,42 @@ export default MoreOnRule;
 
 function OneProduct({ name, price, id, url, removeThis, isCategory }) {
   return (
-    <li class="flex items-stretch justify-between space-x-5 py-7">
-      <div class="flex-shrink-0">
+    <li className="flex items-stretch justify-between space-x-5 py-7">
+      <div className="flex-shrink-0">
         <img
-          class="object-cover w-16 h-16 rounded-lg"
+          className="object-cover w-16 h-16 rounded-lg"
           src={isCategory ? "/shopify.svg" : url}
           alt=""
         />
       </div>
 
-      <div class="flex flex-col justify-between flex-1 ml-5">
-        <div class="flex-1">
-          <p class="text-base font-bold text-gray-900">{name}</p>
-          <p class="mt-1 text-sm font-medium text-gray-500 hidden">Golden</p>
+      <div className="flex flex-col justify-between flex-1 ml-5">
+        <div className="flex-1">
+          <p className="text-base font-bold text-gray-900">{name}</p>
+          <p className="mt-1 text-sm font-medium text-gray-500 hidden">Golden</p>
         </div>
         {!isCategory && (
-          <p class="mt-2 text-sm font-bold text-gray-900">${price}</p>
+          <p className="mt-2 text-sm font-bold text-gray-900">${price}</p>
         )}
       </div>
 
-      <div class="ml-auto">
+      <div className="ml-auto">
         <button
           type="button"
           onClick={() => removeThis()}
-          class="inline-flex p-2 -m-2 text-gray-400 transition-all duration-200 rounded focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 hover:text-gray-900"
+          className="inline-flex p-2 -m-2 text-gray-400 transition-all duration-200 rounded focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 hover:text-gray-900"
         >
           <svg
-            class="w-5 h-5"
+            className="w-5 h-5"
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
           >
             <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2"
               d="M6 18L18 6M6 6l12 12"
             />
           </svg>
