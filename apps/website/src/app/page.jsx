@@ -1,10 +1,61 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 import Link from "next/link";
-import React from "react";
+import React, { useState, useEffect } from "react";
+
+import { motion } from "framer-motion";
+
+const texts = ["better deals.", "more margins.", "more sales."];
 
 export default function Home() {
+  const [activeText, setActiveText] = useState(texts[0]);
+
+  const [iterationsDone, setIterationsDone] = useState(0);
+
+  useEffect(() => {
+    const changingText = document.getElementById("changingText");
+
+    console.log(changingText?.textContent);
+
+    const showNextText = () => {
+      if (changingText && changingText.textContent === texts[0]) {
+        setTimeout(() => {
+          setActiveText(texts[1]);
+        }, 5000);
+      } else if (changingText && changingText.textContent === texts[1]) {
+        setTimeout(() => {
+          setActiveText(texts[2]);
+          setIterationsDone(iterationsDone + 1);
+        }, 5000);
+      } else if (changingText && changingText.textContent === texts[2]) {
+        setTimeout(() => {
+          setActiveText(texts[0]);
+        }, 5000);
+      }
+    };
+
+    if (iterationsDone < 3) {
+      showNextText();
+    }
+  }, [activeText]);
+
   return (
     <div className="overflow-x-hidden bg-gray-50">
+      <style key={activeText}>
+        {`
+        @keyframes typing {
+  from {
+    width: 0;
+  }
+
+  to {
+  width: ${
+    activeText === texts[0] ? "100%" : activeText === texts[1] ? "100%" : "100%"
+  };
+  }
+}
+      `}
+      </style>
       <header className="relative py-4 md:py-6">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <div className="relative flex items-center justify-between">
@@ -71,18 +122,16 @@ export default function Home() {
                 Login
               </Link>
 
-              <Link
-                href="/"
-                className="inline-flex items-center justify-center w-full px-8 py-3 text-lg font-bold text-white transition-all duration-200 bg-gray-900 border-2 border-transparent sm:w-auto rounded-xl font-pj hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900"
+              <button
+                className="inline-flex linkAsBtn items-center justify-center w-full px-8 py-3 text-lg font-bold text-white transition-all duration-200 bg-gray-900 border-2 border-transparent sm:w-auto rounded-xl font-pj hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900"
                 role="button"
               >
                 Try for Free
-              </Link>
+              </button>
             </div>
           </div>
         </div>
       </header>
-
       <section className="pt-12 bg-gray-50 sm:pt-16">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <div className="max-w-2xl mx-auto text-center">
@@ -90,25 +139,33 @@ export default function Home() {
               className="mt-5 text-4xl font-bold leading-tight text-gray-900 sm:leading-tight sm:text-5xl lg:text-6xl lg:leading-tight font-pj"
               style={{ lineHeight: "inherit" }}
             >
-              Win-Win Negotiation for
-              <span className="relative inline-flex sm:inline">
+              Win-Win Negotiation for{" "}
+              <span className="relative inline-flex">
                 <span className="bg-gradient-to-r from-[#44BCFF] via-[#FF44EC] to-[#FF675E] blur-lg filter opacity-30 w-full h-full absolute inset-0"></span>
-                <span className="relative"> better deals. </span>
+                <span
+                  className="typing hpc-underlined__text text-center block"
+                  id="changingText"
+                  key={activeText}
+                >
+                  {activeText}
+                </span>
+                <span
+                  className="hpc-caret md:block hidden hpc-caret--show hpc-caret--blink ml-1"
+                  id="hpc_caret"
+                ></span>
               </span>
             </p>
 
             <div className="px-8 sm:items-center sm:justify-center sm:px-0 sm:space-x-5 sm:flex mt-9">
-              <Link
-                href="/"
-                className="inline-flex items-center justify-center w-full px-8 py-3 text-lg font-bold text-white transition-all duration-200 bg-gray-900 border-2 border-transparent sm:w-auto rounded-xl font-pj hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900"
+              <button
+                className="inline-flex linkAsBtn items-center justify-center w-full px-8 py-3 text-lg font-bold text-white transition-all duration-200 bg-gray-900 border-2 border-transparent sm:w-auto rounded-xl font-pj hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900"
                 role="button"
               >
                 Seal Bigger Deals
-              </Link>
+              </button>
 
-              <Link
-                href="/"
-                className="inline-flex items-center justify-center w-full px-6 py-3 mt-4 text-lg font-bold text-gray-900 transition-all duration-200 border-2 border-gray-400 sm:w-auto sm:mt-0 rounded-xl font-pj focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 hover:bg-gray-900 focus:bg-gray-900 hover:text-white focus:text-white hover:border-gray-900 focus:border-gray-900"
+              <button
+                className="inline-flex linkAsBtn items-center justify-center w-full px-6 py-3 mt-4 text-lg font-bold text-gray-900 transition-all duration-200 border-2 border-gray-400 sm:w-auto sm:mt-0 rounded-xl font-pj focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 hover:bg-gray-900 focus:bg-gray-900 hover:text-white focus:text-white hover:border-gray-900 focus:border-gray-900"
                 role="button"
               >
                 <svg
@@ -127,7 +184,7 @@ export default function Home() {
                   />
                 </svg>
                 Watch bargain demo
-              </Link>
+              </button>
             </div>
 
             <p className="mt-8 text-base text-gray-500 font-inter">
@@ -141,8 +198,12 @@ export default function Home() {
             <div className="absolute inset-0 h-2/3 bg-gray-50"></div>
             <div className="relative mx-auto">
               <div className="lg:max-w-6xl lg:mx-auto">
-                <img
-                  className="transform scale-110"
+                <motion.img
+                  initial={{ y: 30, scale: 1 }}
+                  whileInView={{ y: 0, scale: 1.05 }}
+                  transition={{ ease: "easeOut", duration: 0.5 }}
+                  viewport={{ amount: 1, once: true }}
+                  className=""
                   src="https://cdn.rareblocks.xyz/collection/clarity/images/hero/2/illustration.png"
                   alt=""
                 />
@@ -206,9 +267,9 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="lg:col-span-3">
+            <div className="lg:col-span-3 overflow-hidden rounded-3xl">
               <img
-                className="w-full xl:h-full xl:object-cover rounded-3xl"
+                className="w-full xl:h-full xl:object-cover rounded-3xl hover:scale-105 overflow-hidden transition-all ease-in duration-300"
                 src="https://landingfoliocom.imgix.net/store/collection/saasui/images/features/2/feature-2.svg"
                 alt=""
               />
@@ -216,7 +277,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       <section className="py-12 bg-gray-50 sm:py-16 lg:py-20">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <div className="text-center">
@@ -227,7 +287,13 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="relative max-w-sm mx-auto mt-8 md:mt-12 md:max-w-3xl">
+          <motion.div
+            initial={{ y: 30 }}
+            whileInView={{ y: 0 }}
+            transition={{ ease: "easeIn", duration: 0.5 }}
+            viewport={{ amount: 1, once: false }}
+            className="relative max-w-sm mx-auto mt-8 md:mt-12 md:max-w-3xl"
+          >
             <div className="absolute -inset-4">
               <div
                 className="w-full h-full mx-auto opacity-30 blur-lg filter"
@@ -721,7 +787,7 @@ export default function Home() {
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
 
           <div className="mt-8 text-center">
             <p className="text-base font-medium text-gray-600 font-pj">
@@ -734,13 +800,12 @@ export default function Home() {
               <p className="text-lg font-bold text-gray-400 font-pj">/month</p>
             </div>
 
-            <Link
-              href="/"
-              className="relative inline-flex items-center justify-center px-8 py-3.5 text-base font-bold text-white transition-all duration-200 bg-gray-900 border border-transparent mt-9 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 font-pj hover:bg-opacity-90 rounded-xl"
+            <button
+              className="relative inline-flex linkAsBtn items-center justify-center px-8 py-3.5 text-base font-bold text-white transition-all duration-200 bg-gray-900 border border-transparent mt-9 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 font-pj hover:bg-opacity-90 rounded-xl"
               role="button"
             >
               Get started for $39 only
-            </Link>
+            </button>
 
             <p className="mt-4 text-sm font-normal text-gray-600 font-pj">
               30 Days free trial · No credit card required

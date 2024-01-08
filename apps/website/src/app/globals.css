@@ -79,9 +79,62 @@ input[type="radio"]:checked+div span {
 }
 
 button {
-  transition: all 0.2s ease-in-out;
+  transition: all 3s ease-in;
 }
 
 button:hover {
-  transform: scale(1.05);
+  transform: scale(1.03);
+}
+
+
+.typing {
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.hpc-underlined__text {
+  /* background-image: linear-gradient(to right, #7AC262, #E5B00F); */
+  background-size: 100% .3em, 0 0;
+  background-position: 60% .8em, 0 100%;
+  background-repeat: no-repeat;
+  padding: 0 .1em;
+  margin: 0 -.1em;
+  animation-duration: .5s;
+  animation-name: grow;
+  animation-iteration-count: 1;
+  white-space: nowrap;
+  animation: typing 2s steps(25, end) forwards;
+}
+
+@keyframes grow {
+  0% {
+    background-size: 100% .1em, 0 0;
+    background-position: 100% 100%, 0 100%;
+  }
+
+  100% {
+    background-size: 100% .3em, 0 0;
+    background-position: 100% .8em, 0 100%;
+  }
+}
+
+.hpc-caret--blink {
+  animation-name: hpc-caret-blink;
+  animation-iteration-count: infinite;
+  animation-duration: 1s;
+  border-right: 5px solid rgb(17 24 39 / var(--tw-text-opacity));
+}
+
+@keyframes hpc-caret-blink {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
 }
