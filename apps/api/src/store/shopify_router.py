@@ -255,7 +255,11 @@ def confirm_recurring_shopify_billing(
     
     if charge_details and charge_details['recurring_application_charge']:
         charge_info = charge_details['recurring_application_charge']
-        update_store = schemas.StoreUpdate.parse_raw(json.dumps({'active': True}))
+        if charge_info['status'] == 'active':
+            val = {'active': True}
+        else:
+            val = {'active': False}
+        update_store = schemas.StoreUpdate.parse_raw(json.dumps(val))
         resp = store_service(db).update_store(store_slug, update_store)
         return resp
     else:
