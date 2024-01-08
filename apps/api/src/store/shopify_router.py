@@ -23,6 +23,7 @@ from dotenv import load_dotenv
 from store.service import store_service
 from store import access_right
 from utils.db_utils import get_db
+from fastapi.responses import RedirectResponse
 from sqlalchemy.orm import Session
 from utils.token import auth_retrieve_token, auth_settings, auth_token
 
@@ -163,10 +164,13 @@ def get_shop_info(shop_url, access_token):
 )
 def set_recurring_shopify_billing(
     store_slug: str,
+    request: Request,
     current_user: User = Depends(access_right.member_of_store),
     db: Session = Depends(get_db)
 ):
     store = store_service(db).get_store(store_slug)  
+    
+    origin = request.headers.get("origin") or request.headers.get("host")
     
     if not store:
         raise HTTPException(
@@ -183,7 +187,9 @@ def set_recurring_shopify_billing(
         "X-Shopify-Access-Token": access_token
     }
     
-    return_url = f"{os.getenv('APP_URL', 'http://127.0.0.1:8000')}/api/v1/store/shopify/{slug}/charge/confirm" 
+    return_url = f"{os.getenv('APP_URL', 'http://127.0.0.1:8000')}/api/v1/store/shopify/{slug}/charge/confirm?frontend_url={origin}" 
+    
+    print(return_url)
     
     # Define the charge details
     post_data = {
@@ -236,9 +242,13 @@ def confirm_recurring_shopify_billing(
     store_slug: str,
     request: Request,
     charge_id: str,
+    frontend_url: Optional[str] = None,
     # current_user: User = Depends(access_right.member_of_store),
     db: Session = Depends(get_db)
 ):
+    
+    if not frontend_url:
+        frontend_url = auth_settings.frontend_url
     
     store = store_service(db).get_store(store_slug)  
     
@@ -257,11 +267,16 @@ def confirm_recurring_shopify_billing(
         charge_info = charge_details['recurring_application_charge']
         if charge_info['status'] == 'active':
             val = {'active': True}
+            redirect_url = f"{frontend_url}/welcome?billing_activated=success"
         else:
             val = {'active': False}
+            redirect_url = f"{frontend_url}/welcome?billing_activated=failed"
         update_store = schemas.StoreUpdate.parse_raw(json.dumps(val))
-        resp = store_service(db).update_store(store_slug, update_store)
-        return resp
+        store_service(db).update_store(store_slug, update_store)
+        
+        print("==========================", redirect_url)
+                
+        return RedirectResponse(url=redirect_url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
     else:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
