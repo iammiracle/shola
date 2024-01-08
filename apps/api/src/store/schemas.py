@@ -50,8 +50,8 @@ class MessageListStoreResp(ResponseModel):
 
 # Store Update
 class StoreUpdate(AbstractModel):
-    name: Optional[str]
-    active: Optional[bool]
+    name: Optional[str] = None
+    active: Optional[bool] = None
 
 
 # Update Role

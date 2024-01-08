@@ -89,14 +89,6 @@ def connect_shopify_store(
         
     return resp
 
-def generate_hmac(params, secret):
-    sorted_params = sorted(params.items())
-    encoded_params = urlencode(sorted_params, quote_via=quote)
-    return hmac.new(
-        secret.encode('utf-8'),
-        encoded_params.encode('utf-8'),
-        hashlib.sha256
-    ).hexdigest()
 
 @shopify_router.get("/callback/", status_code=status.HTTP_200_OK)
 def connect_shopify_store_callback(
@@ -145,7 +137,6 @@ def connect_shopify_store_callback(
         else:
             raise Exception(f"Failed to get access token: {response.text}")
     except Exception as e:
-        print
         return {
             "message": "Something went wrong, make this request again",
             "status": status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -175,7 +166,14 @@ def set_recurring_shopify_billing(
     current_user: User = Depends(access_right.member_of_store),
     db: Session = Depends(get_db)
 ):
-    store = store_service(db).get_store(store_slug)    
+    store = store_service(db).get_store(store_slug)  
+    
+    if not store:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Store not found."
+        )
+          
     url = store['data']['url']
     slug = store['data']['slug']
     access_token = store['data']['access_token']
@@ -185,33 +183,50 @@ def set_recurring_shopify_billing(
         "X-Shopify-Access-Token": access_token
     }
     
-    return_url = f"{os.getenv('APP_URL', 'http://127.0.0.1:8000')}/api/v1/store/{slug}/charge/confirm" 
+    return_url = f"{os.getenv('APP_URL', 'http://127.0.0.1:8000')}/api/v1/store/shopify/{slug}/charge/confirm" 
     
     # Define the charge details
     post_data = {
         "recurring_application_charge": {
-            "name": "Super Mega Plan",
-            "price": 9.99,
+            "name": os.getenv('STARTER_PLAN_NAME'),
+            "price": os.getenv('STARTER_PLAN_PRICE'),
             "return_url": return_url,
-            "trial_days": 14,
-            "test": True  # Set to False in production
+            "trial_days": os.getenv('TRIAL_DAYS'),
+            "test": os.getenv('TEST_CHARGE')   # Set to False in production 
         }
     }
     
-    # Create the charge
-    response = requests.post(
-        f"https://{url}/admin/api/2023-10/recurring_application_charges.json",
-        data=post_data,
-        headers=headers
-    )
-
-    # Handle the response
-    if response.status_code == 201:
-        charge = response.json()['recurring_application_charge']
-        confirmation_url = charge['confirmation_url']
-        # Redirect the user to confirmation_url
-    else:
-        print("Failed to create charge:", response.content)
+    try:    
+        # Create the charge
+        response = requests.post(
+            f"https://{url}/admin/api/2023-10/recurring_application_charges.json",
+            json=post_data,
+            headers=headers
+        )
+        
+        # Handle the response
+        if response.status_code == 201:
+            charge = response.json()['recurring_application_charge']
+            confirmation_url = charge['confirmation_url']
+             # Redirect the user to confirmation_url
+            resp = {
+                "message": "Shopify Billing URL",
+                "confirmation_url": confirmation_url,
+                "status": status.HTTP_201_CREATED,
+            }
+            return resp
+        else:
+            detail = response.json().get('errors', 'Unknown error')
+            raise HTTPException(
+                detail=f"Shopify billing error: {detail}",
+                status_code=status.HTTP_400_BAD_REQUEST,
+            )    
+    except requests.RequestException as e:
+        raise HTTPException(
+            detail=f"HTTP request failed: {e}",
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+        )         
+    
     
 @shopify_router.get(
     "/{store_slug}/charge/confirm",
@@ -220,10 +235,52 @@ def set_recurring_shopify_billing(
 def confirm_recurring_shopify_billing(
     store_slug: str,
     request: Request,
-    current_user: User = Depends(access_right.member_of_store),
+    charge_id: str,
+    # current_user: User = Depends(access_right.member_of_store),
     db: Session = Depends(get_db)
 ):
-     charge_id = request.args.get('charge_id')
+    
+    store = store_service(db).get_store(store_slug)  
+    
+    if not store:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Store not found."
+        )
+        
+    shop_url = store['data']['url']
+    access_token = store['data']['access_token']
+            
+    charge_details = get_charge_details(shop_url, access_token, charge_id)
+    
+    if charge_details and charge_details['recurring_application_charge']:
+        charge_info = charge_details['recurring_application_charge']
+        update_store = schemas.StoreUpdate.parse_raw(json.dumps({'active': True}))
+        resp = store_service(db).update_store(store_slug, update_store)
+        return resp
+    else:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Invalid Charge ID."
+        )
+        
+    
+def get_charge_details(shop_url, access_token, charge_id):
+    headers = {
+        "Content-Type": "application/json",
+        "X-Shopify-Access-Token": access_token,
+    }
+
+    response = requests.get(
+        f"https://{shop_url}/admin/api/2023-10/recurring_application_charges/{charge_id}.json",
+        headers=headers
+    )
+
+    if response.status_code == 200:
+        return response.json()  # Contains the charge details
+    else:
+        return None
+
 
 @shopify_router.get(
     "/{store_slug}/products/",

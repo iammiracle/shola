@@ -13,6 +13,7 @@ class RuleSession(AbstractModel):
     slug = Column(String, nullable=False)
     chats = Column(JSON)
     truce = Column(Float)
+    active = Column(Boolean, server_default=text("false"))
     
     
     rule_id = Column(ForeignKey("rules.id", ondelete="CASCADE"), nullable=False)
