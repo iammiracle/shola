@@ -1,13 +1,6 @@
 "use client";
-
+import Link from "next/link";
 import React from "react";
-import Navbar from "./landing/navbar";
-import Hero from "./landing/hero";
-import Brands from "./landing/brands";
-import FeaturesOne from "./landing/features.one";
-import FeaturesTwo from "./landing/features.two";
-import FeaturesThree from "./landing/features.three";
-import Footer from "./landing/footer";
 
 export default function Home() {
   return (
@@ -16,9 +9,8 @@ export default function Home() {
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <div className="relative flex items-center justify-between">
             <div className="flex-shrink-0">
-              <a
-                href="#"
-                title=""
+              <Link
+                href="/"
                 className="flex rounded outline-none focus:ring-1 focus:ring-gray-900 focus:ring-offset-2"
               >
                 <img
@@ -26,7 +18,7 @@ export default function Home() {
                   src="https://d33wubrfki0l68.cloudfront.net/682a555ec15382f2c6e7457ca1ef48d8dbb179ac/f8cd3/images/logo.svg"
                   alt=""
                 />
-              </a>
+              </Link>
             </div>
 
             <div className="flex lg:hidden">
@@ -49,55 +41,43 @@ export default function Home() {
             </div>
 
             <div className="hidden lg:absolute lg:inset-y-0 lg:flex lg:items-center lg:justify-center lg:space-x-12 lg:-translate-x-1/2 lg:left-1/2">
-              <a
-                href="#"
-                title=""
+              <Link
+                href="/"
                 className="text-base font-medium text-gray-900 transition-all duration-200 rounded focus:outline-none font-pj hover:text-opacity-50 focus:ring-1 focus:ring-gray-900 focus:ring-offset-2"
               >
-                {" "}
-                Features{" "}
-              </a>
+                Features
+              </Link>
 
-              <a
-                href="#"
-                title=""
+              <Link
+                href="/"
                 className="text-base font-medium text-gray-900 transition-all duration-200 rounded focus:outline-none font-pj hover:text-opacity-50 focus:ring-1 focus:ring-gray-900 focus:ring-offset-2"
               >
-                {" "}
-                Pricing{" "}
-              </a>
+                Pricing
+              </Link>
 
-              {/* <a href="#" title="" className="text-base font-medium text-gray-900 transition-all duration-200 rounded focus:outline-none font-pj hover:text-opacity-50 focus:ring-1 focus:ring-gray-900 focus:ring-offset-2"> Community Groups </a> */}
-
-              <a
-                href="#"
-                title=""
+              <Link
+                href="/"
                 className="text-base font-medium text-gray-900 transition-all duration-200 rounded focus:outline-none font-pj hover:text-opacity-50 focus:ring-1 focus:ring-gray-900 focus:ring-offset-2"
               >
-                {" "}
-                Support{" "}
-              </a>
+                Support
+              </Link>
             </div>
 
             <div className="hidden lg:flex lg:items-center lg:justify-center lg:space-x-10">
-              <a
-                href="#"
-                title=""
+              <Link
+                href="/"
                 className="text-base font-medium text-gray-900 transition-all duration-200 rounded focus:outline-none font-pj hover:text-opacity-50 focus:ring-1 focus:ring-gray-900 focus:ring-offset-2"
               >
-                {" "}
-                Login{" "}
-              </a>
+                Login
+              </Link>
 
-              <a
-                href="#"
-                title=""
+              <Link
+                href="/"
                 className="inline-flex items-center justify-center w-full px-8 py-3 text-lg font-bold text-white transition-all duration-200 bg-gray-900 border-2 border-transparent sm:w-auto rounded-xl font-pj hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900"
-                // className="px-5 py-2 text-base font-semibold leading-7 text-gray-900 transition-all duration-200 bg-transparent border border-gray-900 rounded-xl font-pj focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 hover:bg-gray-900 hover:text-white focus:bg-gray-900 focus:text-white"
                 role="button"
               >
                 Try for Free
-              </a>
+              </Link>
             </div>
           </div>
         </div>
@@ -106,15 +86,11 @@ export default function Home() {
       <section className="pt-12 bg-gray-50 sm:pt-16">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <div className="max-w-2xl mx-auto text-center">
-            {/* <p className="inline-flex px-4 py-2 text-base text-gray-900 border border-gray-500 rounded-full font-pj">Made by Developers, for Developers</p> */}
-
             <p
               className="mt-5 text-4xl font-bold leading-tight text-gray-900 sm:leading-tight sm:text-5xl lg:text-6xl lg:leading-tight font-pj"
               style={{ lineHeight: "inherit" }}
             >
               Win-Win Negotiation for
-              {/* more margins */}
-              {/* more sales */}
               <span className="relative inline-flex sm:inline">
                 <span className="bg-gradient-to-r from-[#44BCFF] via-[#FF44EC] to-[#FF675E] blur-lg filter opacity-30 w-full h-full absolute inset-0"></span>
                 <span className="relative"> better deals. </span>
@@ -122,18 +98,16 @@ export default function Home() {
             </p>
 
             <div className="px-8 sm:items-center sm:justify-center sm:px-0 sm:space-x-5 sm:flex mt-9">
-              <a
-                href="#"
-                title=""
+              <Link
+                href="/"
                 className="inline-flex items-center justify-center w-full px-8 py-3 text-lg font-bold text-white transition-all duration-200 bg-gray-900 border-2 border-transparent sm:w-auto rounded-xl font-pj hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900"
                 role="button"
               >
                 Seal Bigger Deals
-              </a>
+              </Link>
 
-              <a
-                href="#"
-                title=""
+              <Link
+                href="/"
                 className="inline-flex items-center justify-center w-full px-6 py-3 mt-4 text-lg font-bold text-gray-900 transition-all duration-200 border-2 border-gray-400 sm:w-auto sm:mt-0 rounded-xl font-pj focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 hover:bg-gray-900 focus:bg-gray-900 hover:text-white focus:text-white hover:border-gray-900 focus:border-gray-900"
                 role="button"
               >
@@ -153,7 +127,7 @@ export default function Home() {
                   />
                 </svg>
                 Watch bargain demo
-              </a>
+              </Link>
             </div>
 
             <p className="mt-8 text-base text-gray-500 font-inter">
@@ -185,7 +159,6 @@ export default function Home() {
                 <span className="inline-flex items-center px-3 py-2 text-sm font-medium text-blue-600 rounded-xl bg-blue-50">
                   CLOSE MORE DEALS FASTER
                 </span>
-                {/* <p className="text-base font-semibold text-gray-500">CLOSE MORE DEALS FASTER</p> */}
                 <h2
                   className="mt-6 text-3xl font-semibold tracking-tight text-gray-900 lg:mt-8 sm:text-4xl lg:text-5xl"
                   style={{ lineHeight: "inherit" }}
@@ -212,9 +185,8 @@ export default function Home() {
               </div>
 
               <div className="mt-12">
-                <a
-                  href="#"
-                  title=""
+                <Link
+                  href="/"
                   className="inline-flex items-center text-sm font-semibold text-blue-600 transition-all duration-200 group hover:text-blue-800 hover:underline"
                 >
                   Start using Bargain
@@ -230,7 +202,7 @@ export default function Home() {
                     <line x1="7" y1="17" x2="17" y2="7"></line>
                     <polyline points="7 7 17 7 17 17"></polyline>
                   </svg>
-                </a>
+                </Link>
               </div>
             </div>
 
@@ -249,12 +221,10 @@ export default function Home() {
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <div className="text-center">
             <div className="flex items-center justify-center">
-              {/* <div className="inline-flex items-center justify-center text-lg bg-gray-900 rounded-full w-9 h-9">🔥</div> */}
               <h2 className="ml-3 text-4xl font-bold text-gray-900 font-pj">
                 Pricing
               </h2>
             </div>
-            {/* <p className="mt-4 text-base font-medium text-gray-600 font-pj">No ads. No trials. No commitments.</p> */}
           </div>
 
           <div className="relative max-w-sm mx-auto mt-8 md:mt-12 md:max-w-3xl">
@@ -764,14 +734,13 @@ export default function Home() {
               <p className="text-lg font-bold text-gray-400 font-pj">/month</p>
             </div>
 
-            <a
-              href="#"
-              title=""
+            <Link
+              href="/"
               className="relative inline-flex items-center justify-center px-8 py-3.5 text-base font-bold text-white transition-all duration-200 bg-gray-900 border border-transparent mt-9 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 font-pj hover:bg-opacity-90 rounded-xl"
               role="button"
             >
               Get started for $39 only
-            </a>
+            </Link>
 
             <p className="mt-4 text-sm font-normal text-gray-600 font-pj">
               30 Days free trial · No credit card required
@@ -786,28 +755,6 @@ export default function Home() {
             src="https://cdn.rareblocks.xyz/collection/clarity/images/logo.svg"
             alt=""
           />
-
-          {/* <ul className="flex flex-wrap items-center justify-center space-x-12 md:space-x-16 mt-14">
-            <li>
-                <a href="#" title="" className="inline-flex text-lg font-medium text-gray-900 transition-all duration-200 transform font-pj hover:-translate-y-1 hover:text-gray-600"> About </a>
-            </li>
-
-            <li>
-                <a href="#" title="" className="inline-flex text-lg font-medium text-gray-900 transition-all duration-200 transform font-pj hover:-translate-y-1 hover:text-gray-600"> Features </a>
-            </li>
-
-            <li>
-                <a href="#" title="" className="inline-flex text-lg font-medium text-gray-900 transition-all duration-200 transform font-pj hover:-translate-y-1 hover:text-gray-600"> Works </a>
-            </li>
-
-            <li>
-                <a href="#" title="" className="inline-flex mt-8 -ml-12 text-lg font-medium text-gray-900 transition-all duration-200 transform font-pj hover:-translate-y-1 hover:text-gray-600 sm:ml-0 sm:mt-0"> Support </a>
-            </li>
-
-            <li>
-                <a href="#" title="" className="inline-flex mt-8 text-lg font-medium text-gray-900 transition-all duration-200 transform font-pj hover:-translate-y-1 hover:text-gray-600 sm:mt-0"> Help </a>
-            </li>
-        </ul> */}
 
           <div className="mt-12">
             <svg
@@ -967,9 +914,8 @@ export default function Home() {
           <ul className="flex items-center justify-center mt-12 space-x-3">
             <li>
               <a
-                href="#"
+                href="https://twitter.com/x"
                 target="_blank"
-                title=""
                 className="inline-flex items-center justify-center w-10 h-10 text-gray-900 transition-all duration-200 rounded-full hover:bg-gray-100 focus:outline-none focus:bg-gray-200 focus:ring-2 focus:ring-offset-2 focus:ring-gray-200"
                 rel="noopener"
               >
@@ -986,9 +932,8 @@ export default function Home() {
 
             <li>
               <a
-                href="#"
+                href="https://twitter.com/x"
                 target="_blank"
-                title=""
                 className="inline-flex items-center justify-center w-10 h-10 text-gray-900 transition-all duration-200 rounded-full hover:bg-gray-100 focus:outline-none focus:bg-gray-200 focus:ring-2 focus:ring-offset-2 focus:ring-gray-200"
                 rel="noopener"
               >
@@ -1005,9 +950,8 @@ export default function Home() {
 
             <li>
               <a
-                href="#"
+                href="https://twitter.com/x"
                 target="_blank"
-                title=""
                 className="inline-flex items-center justify-center w-10 h-10 text-gray-900 transition-all duration-200 rounded-full hover:bg-gray-100 focus:outline-none focus:bg-gray-200 focus:ring-2 focus:ring-offset-2 focus:ring-gray-200"
                 rel="noopener"
               >
@@ -1026,9 +970,8 @@ export default function Home() {
 
             <li>
               <a
-                href="#"
+                href="https://twitter.com/x"
                 target="_blank"
-                title=""
                 className="inline-flex items-center justify-center w-10 h-10 text-gray-900 transition-all duration-200 rounded-full hover:bg-gray-100 focus:outline-none focus:bg-gray-200 focus:ring-2 focus:ring-offset-2 focus:ring-gray-200"
                 rel="noopener"
               >
