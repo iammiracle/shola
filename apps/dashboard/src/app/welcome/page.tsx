@@ -7,6 +7,7 @@ import notification from "../[storeid]/components/notification";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useAuthStore } from "@/store/auth.store";
+import Pricing from "../[storeid]/components/pricing";
 
 export default function WelcomePage() {
   const [connectionUrl, setConnectionUrl] = useState<string>("");
@@ -15,17 +16,26 @@ export default function WelcomePage() {
   const params = useSearchParams();
 
   const store = params.get("store-created");
+  const status = params.get("status");
+  const billing_activated = params.get("billing_activated");
 
   const router = useRouter();
 
+  const storeDetails = useStoreStore((state) => state.storeDetails);
+
   const user_data = useAuthStore((state: any) => state.user_data);
-  console.log(user_data?.data);
 
   useEffect(() => {
     if (!user_data?.access_token) {
       router.replace("/");
     }
   }, [user_data]);
+
+  useEffect(() => {
+    if (storeDetails && storeDetails[0]?.active) {
+      router.push(`/${storeDetails[0]?.slug}`);
+    }
+  }, [storeDetails, store, status]);
 
   const getPlaceholder = () => {
     switch (activeIntegration) {
@@ -69,13 +79,42 @@ export default function WelcomePage() {
   };
 
   const getStore = useStoreStore((state) => state.getStore);
+  const subscribeToPlan = useStoreStore((state) => state.subscribeToPlan);
+  const confirmPlan = useStoreStore((state) => state.confirmPlan);
+
+  const subscribe = () => {
+    subscribeToPlan()
+      .then((res: any) => {
+        if (res?.success) {
+          console.log(res?.data);
+          // open res?.data?.confirmation_url in same tab
+          window.location.href = res?.data?.confirmation_url;
+          // confirmPlan(res?.data?.id);
+        } else {
+          notification({
+            message: "Error subscribing to plan. Please try again.",
+            status: "error",
+          });
+          console.log("error", res);
+        }
+      })
+      .catch((error: any) => {
+        console.log("error", error);
+        notification({
+          message: "Error subscribing to plan. Please try again.",
+          status: "error",
+        });
+      });
+  };
 
   const getStoreDetails = () => {
     getStore()
       .then((res: any) => {
         if (res?.success) {
           console.log(res?.data);
-          router.push(`/${res?.data[0]?.slug}`);
+          if (res?.data[0]?.active) {
+            router.push(`/${res?.data[0]?.slug}`);
+          }
         } else {
           notification({
             message: "Error getting store. Please try again.",
@@ -105,12 +144,22 @@ export default function WelcomePage() {
     }
   }, [store]);
 
+  useEffect(() => {
+    if (billing_activated === "success") {
+      getStoreDetails();
+    }
+  }, [billing_activated]);
+
   if (!user_data?.data) return null;
 
   return (
     <div className="fixed inset-0 z-[300] flex h-full w-full items-center justify-center bg-white backdrop:blur-md md:fixed">
-      <div className="relative w-full max-w-xl mx-auto overflow-hidden bg-white rounded-xl shadow-md">
-        {store !== "success" && (
+      <div
+        className={`relative w-full mx-auto overflow-hidden bg-white rounded-xl ${
+          store !== "success" && !status && "max-w-2xl shadow-md"
+        }`}
+      >
+        {store !== "success" && !billing_activated && !status && (
           <div className="p-6 sm:p-8">
             <div className="flex items-start justify-between">
               <div className="flex-1">
@@ -220,7 +269,12 @@ export default function WelcomePage() {
             </div>
           </div>
         )}
-        {store === "success" && (
+        {(store === "success" || status) && !billing_activated && (
+          <div className="p-6 sm:p-8 w-full">
+            <Pricing subscribe={() => subscribe()} fromInApp />
+          </div>
+        )}
+        {billing_activated === "success" && (
           <div className="p-6 sm:p-8">
             <div className="flex items-start justify-between">
               <div className="flex-1 gap-6 flex flex-col">

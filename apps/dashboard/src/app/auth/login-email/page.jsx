@@ -23,20 +23,24 @@ const Login = () => {
     authenticateUser({ email, password })
       .then((res) => {
         if (res?.success) {
-
           console.log(res);
           if (!res?.data) {
             // no store - go to /welcome
             router.push("/welcome");
             return;
           }
+          // check if active
+          if (!res?.data?.active) {
+            router.push("/welcome?status=inactive");
+            return;
+          }
           notification({
             message: "Logged in successfully.",
             status: "success",
           });
-          router.push(`/${res?.data}`);
+          router.push(`/${res?.data?.slug}`);
         } else {
-          console.log(res)
+          console.log(res);
           notification({
             message: res?.data ?? "Error logging in. Please try again.",
             status: "error",
@@ -73,7 +77,8 @@ const Login = () => {
       .catch((error) => {
         console.log("error", error);
         notification({
-          message: error?.message ?? "Error activating account. Please try again.",
+          message:
+            error?.message ?? "Error activating account. Please try again.",
           status: "error",
         });
       });

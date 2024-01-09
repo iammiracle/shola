@@ -72,6 +72,60 @@ export const useStoreStore = create(
           return { storeDetails: null };
         });
       },
+      subscribeToPlan: async () => {
+        try {
+          // endpoint: GET /api/v1/store/shopify/{store_slug}/billing/
+          const res = await axios.get(
+            `${process.env.NEXT_PUBLIC_API}store/shopify/${
+              useStoreStore.getState().storeDetails[0]?.slug
+            }/billing/`,
+            {
+              headers: {
+                Authorization: `Bearer ${
+                  useAuthStore.getState().user_data?.access_token
+                }`,
+              },
+            }
+          );
+          if (res?.data) {
+            console.log(res?.data);
+            return {
+              success: true,
+              data: res?.data,
+            };
+          }
+        } catch (error) {
+          console.log(error?.response?.data || error);
+          throw new Error(error?.response?.data?.detail ?? error?.message);
+        }
+      },
+      confirmPlan: async (charge_id) => {
+        try {
+          // endpoint: GET /api/v1/store/shopify/{store_slug}/charge/confirm?charge_id={charge_id}
+          const res = await axios.get(
+            `${process.env.NEXT_PUBLIC_API}store/shopify/${
+              useStoreStore.getState().storeDetails[0]?.slug
+            }/charge/confirm?charge_id=${charge_id}`,
+            {
+              headers: {
+                Authorization: `Bearer ${
+                  useAuthStore.getState().user_data?.access_token
+                }`,
+              },
+            }
+          );
+          if (res?.data) {
+            console.log(res?.data);
+            return {
+              success: true,
+              data: res?.data,
+            };
+          }
+        } catch (error) {
+          console.log(error?.response?.data || error);
+          throw new Error(error?.response?.data?.detail ?? error?.message);
+        }
+      },
     }),
     {
       name: "store",

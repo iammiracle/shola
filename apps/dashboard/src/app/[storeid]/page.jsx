@@ -21,6 +21,12 @@ const Home = (props) => {
       // compare storeid with storeDetails[0].slug. if not equal, we redirect to /storeDetails[0].slug
       if (storeid !== storeDetails[0].slug) {
         router.replace(`/${storeDetails[0].slug}`);
+        return;
+      }
+      // check if store is active
+      if (!storeDetails[0].active) {
+        router.replace("/welcome?status=inactive");
+        return;
       }
     }
   }, [storeid, storeDetails]);
