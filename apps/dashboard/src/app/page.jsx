@@ -18,7 +18,7 @@ export default function Home() {
               >
                 <img
                   className="w-auto h-8"
-                  src="https://d33wubrfki0l68.cloudfront.net/682a555ec15382f2c6e7457ca1ef48d8dbb179ac/f8cd3/images/logo.svg"
+                  src="/bargain.png"
                   alt=""
                 />
               </a>
@@ -237,7 +237,7 @@ export default function Home() {
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <img
             className="w-auto h-8 mx-auto"
-            src="https://cdn.rareblocks.xyz/collection/clarity/images/logo.svg"
+            src="/bargain.png"
             alt=""
           />
 
