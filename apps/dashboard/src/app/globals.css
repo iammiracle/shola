@@ -3,8 +3,9 @@
 @tailwind utilities;
 
 
-body {
+body, html {
   background-color: #ffffff;
+  scroll-behavior: smooth;
 }
 
 .no-scrollbar {
