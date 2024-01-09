@@ -62,7 +62,13 @@ export default function Home() {
           <div className="relative flex items-center justify-between">
             <div className="flex-shrink-0">
               <Link href="/" className="flex rounded outline-none">
-                <img className="w-auto h-8" src="/bargain.png" alt="" />
+                <img
+                  className="w-auto h-8"
+                  height={32}
+                  width={92}
+                  src="/bargain.png"
+                  alt=""
+                />
               </Link>
             </div>
 
@@ -268,8 +274,9 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="lg:col-span-3 overflow-hidden rounded-3xl">
-              <img
+            <div className="lg:col-span-3 overflow-hidden rounded-3xl relative">
+              <Image
+                fill
                 className="w-full xl:h-full xl:object-cover rounded-3xl hover:scale-105 overflow-hidden transition-all ease-in duration-300"
                 src="https://landingfoliocom.imgix.net/store/collection/saasui/images/features/2/feature-2.svg"
                 alt=""
@@ -817,7 +824,13 @@ export default function Home() {
       <footer className="py-12 bg-white sm:py-16 lg:py-20 lg:pb-4">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <Link href="/">
-            <img className="w-auto h-14 mx-auto" src="/bargain.png" alt="" />
+            <img
+              height={56}
+              width={162}
+              className="w-auto h-14 mx-auto"
+              src="/bargain.png"
+              alt=""
+            />
           </Link>
 
           <div className="mt-4">
