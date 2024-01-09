@@ -212,8 +212,10 @@ export default function Home() {
                   className="object-cover object-center w-full h-full rounded-3xl"
                   fill
                   priority
+                  quality={100}
                   src="https://cdn.rareblocks.xyz/collection/clarity/images/hero/2/illustration.png"
                   alt="Bargain Hero"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 />
               </motion.div>
             </div>
