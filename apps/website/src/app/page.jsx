@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import React, { useState, useEffect } from "react";
 
 import { motion } from "framer-motion";
@@ -190,22 +191,29 @@ export default function Home() {
           <div className="relative">
             <div className="absolute inset-0 h-2/3 bg-gray-50"></div>
             <div className="relative mx-auto">
-              <div className="lg:max-w-6xl lg:mx-auto">
-                <motion.img
-                  initial={{ y: 30, scale: 1 }}
-                  whileInView={{ y: 0, scale: 1.05 }}
-                  transition={{ ease: "easeOut", duration: 0.5 }}
-                  viewport={{ amount: 1, once: true }}
-                  className=""
+              <motion.div
+                initial={{ y: 30, scale: 1 }}
+                whileInView={{ y: 0, scale: 1.05 }}
+                transition={{ ease: "easeOut", duration: 0.5 }}
+                viewport={{ amount: 1, once: true }}
+                className="lg:max-w-6xl lg:mx-auto relative w-full px-4 mx-auto sm:px-6 lg:px-8 h-[600px]"
+              >
+                <Image
+                  className="object-cover object-center w-full h-full rounded-3xl"
+                  fill
+                  priority
                   src="https://cdn.rareblocks.xyz/collection/clarity/images/hero/2/illustration.png"
-                  alt=""
+                  alt="Bargain Hero"
                 />
-              </div>
+              </motion.div>
             </div>
           </div>
         </div>
       </section>
-      <section id="features" className="py-12 bg-white sm:py-16 lg:py-20 xl:py-24">
+      <section
+        id="features"
+        className="py-12 bg-white sm:py-16 lg:py-20 xl:py-24"
+      >
         <div className="px-4 mx-auto sm:px-6 lg:px-8 max-w-7xl">
           <div className="grid grid-cols-1 lg:grid-cols-8 lg:gap-x-16 xl:gap-x-24 gap-y-12">
             <div className="lg:col-span-5 xl:pr-24">

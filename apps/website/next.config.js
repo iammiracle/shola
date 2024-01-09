@@ -6,6 +6,10 @@ const nextConfig = {
         hostname: "landingfoliocom.imgix.net",
         protocol: "https",
       },
+      {
+        hostname: "cdn.rareblocks.xyz",
+        protocol: "https",
+      },
     ],
   },
 };
