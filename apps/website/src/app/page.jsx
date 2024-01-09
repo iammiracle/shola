@@ -61,7 +61,11 @@ export default function Home() {
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <div className="relative flex items-center justify-between">
             <div className="flex-shrink-0">
-              <Link href="/" className="flex rounded outline-none">
+              <Link
+                href="/"
+                className="flex rounded outline-none"
+                title="Go home"
+              >
                 <img
                   className="w-auto h-8"
                   height={32}
@@ -805,7 +809,7 @@ export default function Home() {
             <div className="flex items-end justify-center mt-10">
               <p className="text-lg font-bold text-gray-400 font-pj">$</p>
               <p className="text-6xl font-bold text-gray-900 font-pj">39</p>
-              <p className="text-lg font-bold text-gray-400 font-pj">/month</p>
+              <p className="text-lg font-bold text-gray-500 font-pj">/month</p>
             </div>
 
             <button
@@ -823,7 +827,7 @@ export default function Home() {
       </section>
       <footer className="py-12 bg-white sm:py-16 lg:py-20 lg:pb-4">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
-          <Link href="/">
+          <Link href="/" title="Go home">
             <img
               height={56}
               width={162}
