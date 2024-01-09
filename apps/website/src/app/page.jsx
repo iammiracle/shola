@@ -64,11 +64,7 @@ export default function Home() {
                 href="/"
                 className="flex rounded outline-none focus:ring-1 focus:ring-gray-900 focus:ring-offset-2"
               >
-                <img
-                  className="w-auto h-8"
-                  src="https://d33wubrfki0l68.cloudfront.net/682a555ec15382f2c6e7457ca1ef48d8dbb179ac/f8cd3/images/logo.svg"
-                  alt=""
-                />
+                <img className="w-auto h-8" src="/bargain.png" alt="" />
               </Link>
             </div>
 
@@ -815,11 +811,7 @@ export default function Home() {
       </section>
       <footer className="py-12 bg-white sm:py-16 lg:py-20">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
-          <img
-            className="w-auto h-8 mx-auto"
-            src="https://cdn.rareblocks.xyz/collection/clarity/images/logo.svg"
-            alt=""
-          />
+          <img className="w-auto h-8 mx-auto" src="/bargain.png" alt="" />
 
           <div className="mt-12">
             <svg
