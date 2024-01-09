@@ -46,6 +46,9 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
+      <head>
+        <link rel="canonical" href="https://example.com" />
+      </head>
       <body className={inter.className}>
         {children}
         <Analytics />
