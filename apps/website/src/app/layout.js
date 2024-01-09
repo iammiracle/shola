@@ -21,7 +21,7 @@ export const metadata = {
     siteName: "Bargain",
     images: [
       {
-        url: "https://ik.imagekit.io/vpmuiyu4v/bargain%20(1).svg?updatedAt=1704797549589",
+        url: "https://ik.imagekit.io/vpmuiyu4v/87e83389-5142-4b74-bdd7-3f37a367a31c.jpeg?updatedAt=1704802174585",
         width: 800,
         height: 600,
       },
@@ -41,7 +41,7 @@ export const metadata = {
     description:
       "Boost your sales with AI negotiation techniques that create win-win deals for online retailers and customers",
     images: [
-      "https://ik.imagekit.io/vpmuiyu4v/bargain%20(1).svg?updatedAt=1704797549589",
+      "https://ik.imagekit.io/vpmuiyu4v/87e83389-5142-4b74-bdd7-3f37a367a31c.jpeg?updatedAt=1704802174585",
     ],
   },
   alternates: {
