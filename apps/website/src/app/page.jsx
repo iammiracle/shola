@@ -62,7 +62,7 @@ export default function Home() {
             <div className="flex-shrink-0">
               <Link
                 href="/"
-                className="flex rounded outline-none focus:ring-1 focus:ring-gray-900 focus:ring-offset-2"
+                className="flex rounded outline-none"
               >
                 <img className="w-auto h-8" src="/bargain.png" alt="" />
               </Link>
@@ -90,21 +90,21 @@ export default function Home() {
             <div className="hidden lg:absolute lg:inset-y-0 lg:flex lg:items-center lg:justify-center lg:space-x-12 lg:-translate-x-1/2 lg:left-1/2">
               <Link
                 href="/"
-                className="text-base font-medium text-gray-900 transition-all duration-200 rounded focus:outline-none font-pj hover:text-opacity-50 focus:ring-1 focus:ring-gray-900 focus:ring-offset-2"
+                className="text-base font-medium text-gray-900 transition-all duration-200 rounded font-pj hover:text-opacity-50"
               >
                 Features
               </Link>
 
               <Link
                 href="/"
-                className="text-base font-medium text-gray-900 transition-all duration-200 rounded focus:outline-none font-pj hover:text-opacity-50 focus:ring-1 focus:ring-gray-900 focus:ring-offset-2"
+                className="text-base font-medium text-gray-900 transition-all duration-200 rounded font-pj hover:text-opacity-50"
               >
                 Pricing
               </Link>
 
               <Link
                 href="/"
-                className="text-base font-medium text-gray-900 transition-all duration-200 rounded focus:outline-none font-pj hover:text-opacity-50 focus:ring-1 focus:ring-gray-900 focus:ring-offset-2"
+                className="text-base font-medium text-gray-900 transition-all duration-200 rounded font-pj hover:text-opacity-50"
               >
                 Support
               </Link>
@@ -113,7 +113,7 @@ export default function Home() {
             <div className="hidden lg:flex lg:items-center lg:justify-center lg:space-x-10">
               <Link
                 href="/"
-                className="text-base font-medium text-gray-900 transition-all duration-200 rounded focus:outline-none font-pj hover:text-opacity-50 focus:ring-1 focus:ring-gray-900 focus:ring-offset-2"
+                className="text-base font-medium text-gray-900 transition-all duration-200 rounded font-pj hover:text-opacity-50"
               >
                 Login
               </Link>
@@ -811,7 +811,7 @@ export default function Home() {
       </section>
       <footer className="py-12 bg-white sm:py-16 lg:py-20">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
-          <img className="w-auto h-8 mx-auto" src="/bargain.png" alt="" />
+          <img className="w-auto h-14 mx-auto" src="/bargain.png" alt="" />
 
           <div className="mt-12">
             <svg
