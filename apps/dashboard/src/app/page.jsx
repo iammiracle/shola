@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import React from "react";
 import Pricing from "./[storeid]/components/pricing";
 
@@ -74,24 +75,19 @@ export default function Home() {
             </div>
 
             <div className="hidden lg:flex lg:items-center lg:justify-center lg:space-x-10">
-              <a
-                href="#"
-                title=""
+              <Link
+                href="/auth/login-email"
                 className="text-base font-medium text-gray-900 transition-all duration-200 rounded focus:outline-none font-pj hover:text-opacity-50 focus:ring-1 focus:ring-gray-900 focus:ring-offset-2"
               >
-                {" "}
-                Login{" "}
-              </a>
+                Login
+              </Link>
 
-              <a
-                href="#"
-                title=""
+              <Link
+                href="/auth/signup-email"
                 className="inline-flex items-center justify-center w-full px-8 py-3 text-lg font-bold text-white transition-all duration-200 bg-gray-900 border-2 border-transparent sm:w-auto rounded-xl font-pj hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900"
-                // className="px-5 py-2 text-base font-semibold leading-7 text-gray-900 transition-all duration-200 bg-transparent border border-gray-900 rounded-xl font-pj focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 hover:bg-gray-900 hover:text-white focus:bg-gray-900 focus:text-white"
-                role="button"
               >
                 Try for Free
-              </a>
+              </Link>
             </div>
           </div>
         </div>
@@ -116,14 +112,12 @@ export default function Home() {
             </p>
 
             <div className="px-8 sm:items-center sm:justify-center sm:px-0 sm:space-x-5 sm:flex mt-9">
-              <a
-                href="#"
-                title=""
+              <Link
+                href="/auth/signup-email"
                 className="inline-flex items-center justify-center w-full px-8 py-3 text-lg font-bold text-white transition-all duration-200 bg-gray-900 border-2 border-transparent sm:w-auto rounded-xl font-pj hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900"
-                role="button"
               >
                 Seal Bigger Deals
-              </a>
+              </Link>
 
               <a
                 href="#"
@@ -206,9 +200,8 @@ export default function Home() {
               </div>
 
               <div className="mt-12">
-                <a
-                  href="#"
-                  title=""
+                <Link
+                  href="/auth/signup-email"
                   className="inline-flex items-center text-sm font-semibold text-blue-600 transition-all duration-200 group hover:text-blue-800 hover:underline"
                 >
                   Start using Bargain
@@ -224,7 +217,7 @@ export default function Home() {
                     <line x1="7" y1="17" x2="17" y2="7"></line>
                     <polyline points="7 7 17 7 17 17"></polyline>
                   </svg>
-                </a>
+                </Link>
               </div>
             </div>
 
