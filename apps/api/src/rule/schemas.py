@@ -5,9 +5,9 @@ from utils.schema import AbstractModel, ResponseModel, RoleOptions, User
 class Items(AbstractModel):
     id: str
     name: str
-    price: Optional[float]
-    url: Optional[str]
-    handle: Optional[str]
+    price: Optional[float] = None
+    url: Optional[str] = None
+    handle: Optional[str] = None
 
 class RuleCreate(AbstractModel):
     name: str
