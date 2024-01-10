@@ -2,6 +2,7 @@ from pydantic import typing, Field
 from typing import Optional, List, Union
 from utils.schema import AbstractModel, ResponseModel, RoleOptions, User
 from datetime import datetime, timezone
+from rule.schemas import RuleResponse, Items
 
 
 def current_utc_timestamp():
@@ -22,7 +23,12 @@ class Store(AbstractModel):
     slug: str
     
 class Rule(AbstractModel):
+    # id: int
     name: str
+    objective: Optional[str]
+    scope: str
+    threshold: float
+    items: Optional[List[Items]]
 
 # Session Response
 class SessionResponse(AbstractModel):
@@ -30,9 +36,9 @@ class SessionResponse(AbstractModel):
     slug: str
     truce: float    
     store: Store
-    chats: List or []
-    # rule: Rule
-
+    chats: Optional[List[ChatMessage]]
+    rule: Rule
+    
 # Session Response
 class GetAllSessionResponse(AbstractModel):
     id: int
@@ -41,6 +47,7 @@ class GetAllSessionResponse(AbstractModel):
     store: Store
     chats: Optional[List[ChatMessage]]
     date_created: datetime
+    rule: Rule
     
 # Session Response DTO
 class MessageSessionResp(ResponseModel):

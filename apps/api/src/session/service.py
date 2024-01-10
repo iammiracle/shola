@@ -29,7 +29,7 @@ class SessionService:
         
     def orm_call(self, session: RuleSession):
         _session = session.__dict__
-        # _session["creator"] = session.creator
+        _session["rule"] = session.rule
         _session["store"] = session.store
         return _session
 
@@ -94,7 +94,6 @@ class SessionService:
         for key, value in session_update_.items():
             setattr(session, key, value)
             
-        print(update_session)
         if update_session.chats:            
             chat_serialized = [{ **chat.dict() } for chat in update_session.chats]      
                             
