@@ -8,8 +8,8 @@ def current_utc_timestamp():
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S%z")
 
 class ChatMessage(AbstractModel):
-    sender: str
-    message: str
+    role: str
+    content: str
     timestamp: str = Field(default_factory=current_utc_timestamp)
 
 class SessionCreate(AbstractModel):
@@ -53,6 +53,7 @@ class MessageListSessionResp(ResponseModel):
 # Session Update
 class SessionUpdate(AbstractModel):
     truce: Optional[float] = None
+    chats: Optional[List[ChatMessage]]
     
     
 class ChatSession(AbstractModel):
