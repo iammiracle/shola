@@ -7,6 +7,7 @@ class Items(AbstractModel):
     name: str
     price: Optional[float]
     url: Optional[str]
+    handle: Optional[str]
 
 class RuleCreate(AbstractModel):
     name: str
