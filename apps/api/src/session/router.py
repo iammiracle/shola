@@ -37,6 +37,7 @@ session_router = APIRouter(prefix="/api/v1/bargain/{store_slug}/session", tags=[
 @session_router.post(
     "/create/",
     status_code=status.HTTP_201_CREATED,
+    response_model=schemas.MessageSessionResp,
 )
 def create_session(
     store_slug: str,
