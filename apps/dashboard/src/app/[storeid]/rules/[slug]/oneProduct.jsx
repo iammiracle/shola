@@ -35,7 +35,9 @@ export default function OneProduct({
                 ? product?.title?.slice(0, 50) + "..."
                 : product?.title}
             </p>
-            <p className="mt-1 text-sm font-medium text-gray-500 hidden">Golden</p>
+            <p className="mt-1 text-sm font-medium text-gray-500 hidden">
+              Golden
+            </p>
           </div>
           <div className="mt-2 w-full">
             {product?.variants?.length === 1 && (
@@ -44,7 +46,9 @@ export default function OneProduct({
               </p>
             )}
             {isVariant && (
-              <p className="text-sm font-bold text-gray-900">${product?.price}</p>
+              <p className="text-sm font-bold text-gray-900">
+                ${product?.price}
+              </p>
             )}
             {product?.variants?.length > 1 && (
               <button
@@ -91,6 +95,7 @@ export default function OneProduct({
                       name: product?.title,
                       url: product?.image?.src,
                       id: product?.variants?.[0]?.id.toString(),
+                      handle: product?.handle,
                     });
                   } else {
                     addToList({
@@ -98,6 +103,7 @@ export default function OneProduct({
                       url: "",
                       id: product?.id.toString(),
                       price: 0,
+                      handle: product?.handle,
                     });
                   }
                 }
@@ -121,6 +127,7 @@ export default function OneProduct({
                 image: product?.image,
                 price: variant?.price,
                 id: variant?.id.toString(),
+                handle: product?.handle,
               }}
               isVariant
               addToList={() => {
@@ -129,6 +136,7 @@ export default function OneProduct({
                   name: variant?.title,
                   url: product?.image?.src,
                   id: variant?.id.toString(),
+                  handle: product?.handle,
                 });
               }}
               removeFromList={() => {
