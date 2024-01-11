@@ -31,7 +31,9 @@ export default function Chat({ session, showSideProfile }) {
               </div>
               <div className="flex flex-col leading-tight">
                 <div className="text-lg mt-1 flex items-center">
-                  <span className="text-gray-900 font-semibold mr-3">Visitor</span>
+                  <span className="text-gray-900 font-semibold mr-3">
+                    Visitor
+                  </span>
                 </div>
                 <span className="text-xs text-gray-400">Visitor info</span>
               </div>
@@ -65,9 +67,9 @@ export default function Chat({ session, showSideProfile }) {
             id="messages"
             className="flex flex-col space-y-4 p-3 overflow-y-auto no-scrollbar"
           >
-            {session?.chats?.map((message, i) => (
+            {session?.chats.slice(3)?.map((message, i) => (
               <div key={i}>
-                {message?.sender === "Visitor" ? (
+                {message?.role === "user" ? (
                   <OutGoingMessage {...message} />
                 ) : (
                   <IncomingMessage {...message} />
@@ -181,21 +183,21 @@ export default function Chat({ session, showSideProfile }) {
   );
 }
 
-function OutGoingMessage({ sender, message, timestamp }) {
+function OutGoingMessage({ role, content, timestamp }) {
   return (
     <div className="chat-message">
       <div className="flex items-start justify-end gap-2">
         <div className="flex flex-col space-y-1 text-[12px] max-w-[320px] mx-2 order-1 items-end">
           <div className="flex gap-2 items-center flex-row-reverse">
-            <span className="font-semibold text-[14px] text-gray-600">
-              {sender}
+            <span className="font-semibold text-[14px] text-gray-600 capitalize">
+              {role}
             </span>
-            <span className="font-medium text-[12px] text-gray-400">
+            <span className="font-medium text-[12px] text-gray-400 hidden">
               {formatDuration(timestamp)} ago
             </span>
           </div>
           <span className="px-4 py-2 rounded-[8px] inline-block rounded-tr-none bg-blue-600 text-white ">
-            {message}
+            {content}
           </span>
         </div>
         <img
@@ -208,21 +210,21 @@ function OutGoingMessage({ sender, message, timestamp }) {
   );
 }
 
-function IncomingMessage({ sender, message, timestamp }) {
+function IncomingMessage({ role, content, timestamp }) {
   return (
     <div className="chat-message">
       <div className="flex items-start gap-2">
         <div className="flex flex-col space-y-1 text-[12px] max-w-[320px] mx-2 order-2 items-start">
           <div className="flex gap-2 items-center">
-            <span className="font-semibold text-[14px] text-gray-600">
-              {sender}
+            <span className="font-semibold text-[14px] text-gray-600 capitalize">
+              {role}
             </span>
-            <span className="font-medium text-[12px] text-gray-400">
+            <span className="font-medium text-[12px] text-gray-400 hidden">
               {formatDuration(timestamp)} ago
             </span>
           </div>
           <span className="px-4 py-2 rounded-[8px] inline-block rounded-tl-none border-gray-300 text-gray-600 border-[1px] shadow-sm">
-            {message}
+            {content}
           </span>
         </div>
         <img
