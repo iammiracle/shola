@@ -223,6 +223,7 @@ const Settings = (props) => {
                         name="email"
                         id="email"
                         value={emailAddress}
+                        readOnly
                         onChange={(e) => setEmailAddress(e.target.value)}
                         className="border block w-full px-4 py-3 placeholder-gray-500 border-gray-300 rounded-lg focus:ring-indigo-600 focus:border-indigo-600 sm:text-sm caret-indigo-600"
                       />
