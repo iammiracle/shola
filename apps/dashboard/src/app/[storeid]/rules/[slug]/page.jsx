@@ -22,8 +22,10 @@ const MoreOnRule = (props) => {
         console.log(res);
         setRule(res?.data);
         setSelectedIds([]);
+        setDeletedAllSelected(false);
       })
       .catch((error) => {
+        setDeletedAllSelected(false);
         console.log(error);
         notification({
           message: error?.message ?? "Error fetching rule. Please try again.",
@@ -98,7 +100,8 @@ const MoreOnRule = (props) => {
     const scopeWasChanged = rule?.scope.toUpperCase() !== scope.toUpperCase();
     const body = {
       items:
-        selectedIds?.length > 0
+        selectedIds?.length > 0 ||
+        (selectedIds?.length === 0 && deletedAllSelected)
           ? selectedIds
           : scopeWasChanged
           ? []
@@ -125,10 +128,14 @@ const MoreOnRule = (props) => {
       });
   };
 
+  const [deletedAllSelected, setDeletedAllSelected] = useState(false);
   const removeFromSelected = (id) => {
     setSelectedIds(
       selectedIds.filter((item) => item.id.toString() !== id.toString())
     );
+    if (selectedIds.length === 1) {
+      setDeletedAllSelected(true);
+    }
   };
 
   const [selectedIds, setSelectedIds] = useState([]);
@@ -150,6 +157,8 @@ const MoreOnRule = (props) => {
       setThreshold(rule?.threshold);
     }
   }, [rule]);
+
+  console.log(rule?.items);
 
   const validate = (evt) => {
     const theEvent = evt || window.event;
@@ -175,6 +184,7 @@ const MoreOnRule = (props) => {
                 onClick={() => addProductsAction()}
                 disabled={
                   selectedIds.length === 0 &&
+                  !deletedAllSelected &&
                   rule?.name === name &&
                   rule?.threshold === threshold &&
                   rule?.scope === scope.toLowerCase() &&
@@ -210,8 +220,9 @@ const MoreOnRule = (props) => {
 
                     <div className="flow-root mt-8">
                       <ul className="-my-7 divide-y divide-gray-200">
-                        {rule?.items?.length > 0 &&
+                        {allItems?.length > 0 &&
                           selectedIds?.length === 0 &&
+                          !deletedAllSelected &&
                           allItems?.map((item) => (
                             <OneProduct
                               key={item.id}
@@ -225,6 +236,9 @@ const MoreOnRule = (props) => {
                                         x.id.toString() !== item.id.toString()
                                     )
                                   );
+                                  if (allItems?.length === 1) {
+                                    setDeletedAllSelected(true);
+                                  }
                                 }
                               }}
                               isCategory={scope.toUpperCase() === "COLLECTIONS"}
@@ -264,7 +278,9 @@ const MoreOnRule = (props) => {
                         </div>
 
                         <div className="flex items-center justify-between py-5">
-                          <p className="text-sm font-medium text-gray-600">Tax</p>
+                          <p className="text-sm font-medium text-gray-600">
+                            Tax
+                          </p>
                           <p className="text-sm font-medium text-right text-gray-600">
                             $0
                           </p>
@@ -280,7 +296,9 @@ const MoreOnRule = (props) => {
                         </div>
 
                         <div className="flex items-center justify-between py-5">
-                          <p className="text-sm font-bold text-gray-900">Total</p>
+                          <p className="text-sm font-bold text-gray-900">
+                            Total
+                          </p>
                           <p className="text-sm font-bold text-right text-gray-900">
                             $599
                           </p>
@@ -929,7 +947,9 @@ function OneProduct({ name, price, id, url, removeThis, isCategory }) {
       <div className="flex flex-col justify-between flex-1 ml-5">
         <div className="flex-1">
           <p className="text-base font-bold text-gray-900">{name}</p>
-          <p className="mt-1 text-sm font-medium text-gray-500 hidden">Golden</p>
+          <p className="mt-1 text-sm font-medium text-gray-500 hidden">
+            Golden
+          </p>
         </div>
         {!isCategory && (
           <p className="mt-2 text-sm font-bold text-gray-900">${price}</p>
