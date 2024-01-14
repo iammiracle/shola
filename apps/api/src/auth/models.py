@@ -11,9 +11,9 @@ class User(AbstractModel):
     __tablename__ = "users"
     
     first_name = Column(String, nullable=False)
-    last_name = Column(String, nullable=False)
+    last_name = Column(String, nullable=True)
     email = Column(String, unique=True)
-    password = Column(String, nullable=False)
+    password = Column(String, nullable=True)
     is_verified = Column(Boolean, nullable=False, server_default=text("false"))
 
 class RefreshToken(AbstractModel):

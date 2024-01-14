@@ -14,11 +14,11 @@ class TokenData(AbstractModel):
 
 
 # Create new user
-class user_create(AbstractModel):
+class UserCreate(AbstractModel):
     first_name: str
-    last_name: str
+    last_name: Optional[str] = False
     email: EmailStr
-    password: str
+    # password: Optional[str] = False
     # is_verified: bool = False
 
 

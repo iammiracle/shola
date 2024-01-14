@@ -19,12 +19,14 @@ import hashlib
 from urllib.parse import urlencode, quote
 from auth.oauth import get_current_user
 from store import schemas
+from auth import schemas as UserSchema
 from dotenv import load_dotenv
 from store.service import store_service
 from store import access_right
 from utils.db_utils import get_db
 from fastapi.responses import RedirectResponse
 from sqlalchemy.orm import Session
+from auth.service import user_service
 from utils.token import auth_retrieve_token, auth_settings, auth_token
 
 load_dotenv()
@@ -41,10 +43,11 @@ shopify_router = APIRouter(prefix="/api/v1/store/shopify", tags=["Shopify Store"
 def connect_shopify_store(
     request: Request,
     shopify_store_url: schemas.ShopifyStoreConnect,
-    current_user: User = Depends(get_current_user), db:Session = Depends(get_db)
+    # current_user: User = Depends(get_current_user), 
+    db:Session = Depends(get_db)
 ):
     try:
-        # Ensure the shop URL does not include 'https://' or a trailing slash
+        # Ensure the shop URL does not include 'https://' or a trailing slash example-store.myshopify.com
         shop_url = shopify_store_url.url.strip('/').replace('https://', '')
         
         scopes = [
@@ -72,7 +75,7 @@ def connect_shopify_store(
             f"scope={scope_string}&"
             f"redirect_uri={redirect_uri}&"
             f"response_type=code&"
-            f"state={binascii.b2a_hex(os.urandom(15)).decode('utf-8')}:{current_user.email}:{origin}"
+            f"state={binascii.b2a_hex(os.urandom(15)).decode('utf-8')}:{origin}"
         )
         
     except Exception as e:
@@ -92,21 +95,21 @@ def connect_shopify_store(
 
 
 @shopify_router.get("/callback/", status_code=status.HTTP_200_OK)
-def connect_shopify_store_callback(
+async def connect_shopify_store_callback(
     shop: str, code: str, state: str, request: Request, db: Session = Depends(get_db)
 ):
     state = state = state.replace(" ", "+")
     pattern = r':(?!//|\d)'
                         
-    state_code, user_email, frontend_origin = re.split(pattern, state)
+    state_code, frontend_origin = re.split(pattern, state)
             
-    current_user_id = db.query(User).filter(User.email == user_email).first()
+    # current_user_id = db.query(User).filter(User.email == user_email).first()
             
-    if not current_user_id:
-        raise HTTPException(
-            detail="This User does not have an account",
-            status_code=status.HTTP_400_BAD_REQUEST,
-        )
+    # if not current_user_id:
+    #     raise HTTPException(
+    #         detail="This User does not have an account",
+    #         status_code=status.HTTP_400_BAD_REQUEST,
+    #     )
                 
     try:
         token_url = f"https://{shop}/admin/oauth/access_token"
@@ -118,26 +121,52 @@ def connect_shopify_store_callback(
         }
                 
         response = requests.post(token_url, data=payload)
+        
+        print(response)
+        
+        frontend_origin = frontend_origin or auth_settings.frontend_url  
             
         if response.ok:
             access_token = response.json().get('access_token')
             
-            frontend_origin = frontend_origin or auth_settings.frontend_url      
-            
             if shop := get_shop_info(shop, access_token):
-                shopify_store_vals = {
-                    'name': f"{shop.get('name')}-{str(uuid.uuid4())[:8]}",
-                    'type': 'SHOPIFY',
-                    'store_id': shop.get('id'),
-                    'url': shop.get('domain'),
-                    'access_token': response.json().get('access_token'),
-                    'timezone': shop.get('iana_timezone')
+                shop_owner = shop.get('shop_owner', '').split(' ')
+                first_name = shop_owner[0] if shop_owner else ''
+                last_name = ' '.join(shop_owner[1:]) if len(shop_owner) > 1 else ''
+                
+                user_data = {
+                    'first_name': first_name,
+                    'last_name': last_name,
+                    'email': shop.get('email'),
+                    # 'is_verified': True
                 }
-                resp = store_service(db).create_shopify_store(current_user_id.id, frontend_origin, shopify_store_vals) 
-                return resp
+                
+                print(user_data)
+                
+                user_create = UserSchema.UserCreate.parse_raw(json.dumps(user_data))
+                print(user_create)
+                
+                user = await user_service(db).register(user_create, frontend_origin)
+                
+                print("====", user)
+                
+                if user:
+                    user.is_verified = True
+                    shopify_store_vals = {
+                        'name': f"{shop.get('name')}-{str(uuid.uuid4())[:8]}",
+                        'type': 'SHOPIFY',
+                        'store_id': shop.get('id'),
+                        'url': shop.get('myshopify_domain'),
+                        'access_token': response.json().get('access_token'),
+                        'timezone': shop.get('iana_timezone'),
+                        # 'currency': shop.get('')
+                    }
+                    resp = store_service(db).create_shopify_store(user.id, frontend_origin, shopify_store_vals) 
+                    return resp
         else:
             raise Exception(f"Failed to get access token: {response.text}")
     except Exception as e:
+        print(e)
         return {
             "message": "Something went wrong, make this request again",
             "status": status.HTTP_500_INTERNAL_SERVER_ERROR,

@@ -15,27 +15,27 @@ from sqlalchemy.orm import Session
 store_router = APIRouter(prefix="/api/v1/store", tags=["Store and Store Users"])
 
 
-@store_router.post(
-    "/create/",
-    status_code=status.HTTP_201_CREATED,
-    response_model=schemas.MessageStoreResp,
-)
-def create_store(
-    create_workspace: schemas.StoreCreate,
-    current_user: User = Depends(get_current_user),db:Session = Depends(get_db)
-):
-    """Create Store
+# @store_router.post(
+#     "/create/",
+#     status_code=status.HTTP_201_CREATED,
+#     response_model=schemas.MessageStoreResp,
+# )
+# def create_store(
+#     create_workspace: schemas.StoreCreate,
+#     current_user: User = Depends(get_current_user),db:Session = Depends(get_db)
+# ):
+#     """Create Store
 
-    Args:
-        create_workspace (schemas.StoreCreate): data
-        current_user (User, optional): _description_. Defaults to Depends(access_right.premium_ulimited_Stores): Premium check.
+#     Args:
+#         create_workspace (schemas.StoreCreate): data
+#         current_user (User, optional): _description_. Defaults to Depends(access_right.premium_ulimited_Stores): Premium check.
 
-    Returns:
-        _type_: Resp
-    """
-    resp = store_service(db).create_store(current_user.id, create_workspace)
+#     Returns:
+#         _type_: Resp
+#     """
+#     resp = store_service(db).create_store(current_user.id, create_workspace)
 
-    return resp
+#     return resp
 
 
 @store_router.get(

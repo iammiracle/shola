@@ -13,29 +13,29 @@ from utils.db_utils import get_db
 user_router = APIRouter(prefix="/api/v1/auth", tags=["User Authentication"])
 
 
-@user_router.post(
-    "/register/",
-    status_code=status.HTTP_201_CREATED,
-    response_model=schemas.MessageUserResponse,
-)
-async def register(user_create: schemas.user_create, request: Request, db:Session = Depends(get_db)):
-    client_host = request.headers.get("origin")
-    """Registration of User
+# @user_router.post(
+#     "/register/",
+#     status_code=status.HTTP_201_CREATED,
+#     response_model=schemas.MessageUserResponse,
+# )
+# async def register(user_create: schemas.UserCreate, request: Request, db:Session = Depends(get_db)):
+#     client_host = request.headers.get("origin")
+#     """Registration of User
 
-    Args:
-        user_create (schemas.user_create): {
-        "first_name", "last_name","email", "password"
-        }
+#     Args:
+#         user_create (schemas.user_create): {
+#         "first_name", "last_name","email", "password"
+#         }
 
-    Returns:
-        _type_: response
-    """
-    new_user = await user_service(db).register(user_create, client_host)
-    return {
-        "message": "Registration Successful",
-        "data": new_user,
-        "status": status.HTTP_201_CREATED,
-    }
+#     Returns:
+#         _type_: response
+#     """
+#     new_user = await user_service(db).register(user_create, client_host)
+#     return {
+#         "message": "Registration Successful",
+#         "data": new_user,
+#         "status": status.HTTP_201_CREATED,
+#     }
 
 
 @user_router.post(

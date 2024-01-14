@@ -24,7 +24,7 @@ class UserService:
         self.user_repo = user_action(self.db)
         self.token_repo = token_action(self.db)
 
-    async def register(self, user: schemas.user_create, client_host: str) -> User:
+    async def register(self, user: schemas.UserCreate, frontend_origin: str) -> User:
         # checking if user exists.
         user_check = self.user_repo.get_user(user.email)
 
@@ -34,28 +34,32 @@ class UserService:
                 detail="This User has an account",
                 status_code=status.HTTP_400_BAD_REQUEST,
             )
+        print("================")
+        print(user)
+        # print(user.password)
         # password hashing
-        user.password = hash_password(user.password)
+        # if user.passowrd:
+        #     print("passwor")
+        #     user.password = hash_password(user.password)
+            
         # creating new user
+        print("//////////////////")
         new_user = self.user_repo.create(user)
         # create new access token
-        token = auth_token(new_user.email)
-        # print(token)
-        # mail data inserted in to the  template
+        # auth_token(new_user.email)
         
-        # frontend_url = "http://localhost:3000" if client_host == "localhost" else auth_settings.frontend_url
+        await self.password_reset(user_email=new_user.email, client_host=frontend_origin)
 
-        mail_data = {
-            "first_name": new_user.first_name,
-            # "url": f"{auth_settings.frontend_url}/auth/account-verification?token={token}/",
-            # "url": f"{auth_settings.frontend_url}/auth/login-email?token={token}",
-            "url": f"{client_host}/auth/login-email?token={token}",
-        }
-        # mail title
-        mail_title = "Verify your Account"
-        template_pointer = "user/verification.html"
-        # send mail
-        await send_mail([new_user.email], mail_title, mail_data, template_pointer)
+        # mail_data = {
+        #     "first_name": new_user.first_name,
+        #     "url": f"{client_host}/auth/login-email?token={token}",
+        # }
+        
+        # # mail title
+        # mail_title = "Verify your Account"
+        # template_pointer = "user/verification.html"
+        # # send mail
+        # await send_mail([new_user.email], mail_title, mail_data, template_pointer)
 
         return new_user
 
