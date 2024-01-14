@@ -26,16 +26,15 @@ class UserService:
 
     async def register(self, user: schemas.UserCreate, frontend_origin: str) -> User:
         # checking if user exists.
+        
         user_check = self.user_repo.get_user(user.email)
-
+        
         # raise an Exception if user exists.
         if user_check:
             raise HTTPException(
                 detail="This User has an account",
                 status_code=status.HTTP_400_BAD_REQUEST,
             )
-        print("================")
-        print(user)
         # print(user.password)
         # password hashing
         # if user.passowrd:
@@ -43,7 +42,6 @@ class UserService:
         #     user.password = hash_password(user.password)
             
         # creating new user
-        print("//////////////////")
         new_user = self.user_repo.create(user)
         # create new access token
         # auth_token(new_user.email)

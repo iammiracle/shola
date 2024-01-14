@@ -19,6 +19,9 @@ class StoreAction():
     # get store by slug
     def get_store(self, slug: str):
         return self.base_query().filter(Store.slug == slug).first()
+    
+    def get_shpify_store(self, shopify_store_id: str):
+        return self.base_query().filter(Store.store_id == shopify_store_id).first()
 
     # get stores  that user is a member of.
     def get_user_stores(self, user_id: int):

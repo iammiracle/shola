@@ -113,10 +113,12 @@ class StoreService:
         self.store_member_action.create_store_member(store_member_dict)
         # store orm member
         store = self.orm_call(store)
+        
+        return store
 
         # url = f"{auth_settings.frontend_url}/welcome?store-created=success"
-        url = f"{client_host}/welcome?store-created=success"
-        return RedirectResponse(url=url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
+        # url = f"{client_host}/welcome?store-created=success"
+        # return RedirectResponse(url=url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
 
     def get_store(self, slug: str) -> schemas.MessageStoreResp:
         # chek for store
@@ -135,6 +137,16 @@ class StoreService:
             "status": status.HTTP_200_OK,
         }
         return resp
+
+
+    def get_shopify_store(self, shopify_store_id: str) -> schemas.MessageStoreResp:
+        # chek for store
+        store = self.store_action.get_shpify_store(shopify_store_id)
+        if store:
+            store = self.orm_call(store)
+            return store
+        else:
+            return False
 
     def get_user_store(self, user_id: int) -> schemas.MessageListStoreResp:
         # all stores a user belongs too

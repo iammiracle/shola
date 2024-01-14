@@ -1,6 +1,7 @@
 # framework import
 from datetime import datetime, timedelta, timezone
 import shopify
+from collections import namedtuple
 import re
 import pytz
 import binascii
@@ -14,6 +15,7 @@ from fastapi import APIRouter, Depends, status, Request, HTTPException
 
 # application imports
 from auth.models import User
+from store.models import Store
 import hmac
 import hashlib
 from urllib.parse import urlencode, quote
@@ -93,6 +95,7 @@ def connect_shopify_store(
         
     return resp
 
+StoreObject = namedtuple('StoreObject', ['active', 'slug'])  # Replace with actual keys
 
 @shopify_router.get("/callback/", status_code=status.HTTP_200_OK)
 async def connect_shopify_store_callback(
@@ -129,40 +132,48 @@ async def connect_shopify_store_callback(
         if response.ok:
             access_token = response.json().get('access_token')
             
-            if shop := get_shop_info(shop, access_token):
-                shop_owner = shop.get('shop_owner', '').split(' ')
+            if shop_details := get_shop_info(shop, access_token):
+                shop_owner = shop_details.get('shop_owner', '').split(' ')
                 first_name = shop_owner[0] if shop_owner else ''
                 last_name = ' '.join(shop_owner[1:]) if len(shop_owner) > 1 else ''
                 
-                user_data = {
-                    'first_name': first_name,
-                    'last_name': last_name,
-                    'email': shop.get('email'),
-                    # 'is_verified': True
-                }
+                user = db.query(User).filter(User.email == shop_details.get('email')).first()
                 
-                print(user_data)
-                
-                user_create = UserSchema.UserCreate.parse_raw(json.dumps(user_data))
-                print(user_create)
-                
-                user = await user_service(db).register(user_create, frontend_origin)
-                
-                print("====", user)
+                if not user:                
+                    user_data = {
+                        'first_name': first_name,
+                        'last_name': last_name,
+                        'email': shop_details.get('email'),
+                        # 'is_verified': True
+                    }
+                    user_create = UserSchema.UserCreate.parse_raw(json.dumps(user_data))                  
+                    user = await user_service(db).register(user_create, frontend_origin)
                 
                 if user:
                     user.is_verified = True
                     shopify_store_vals = {
-                        'name': f"{shop.get('name')}-{str(uuid.uuid4())[:8]}",
+                        'name': f"{shop_details.get('name')}-{str(uuid.uuid4())[:8]}",
                         'type': 'SHOPIFY',
-                        'store_id': shop.get('id'),
-                        'url': shop.get('myshopify_domain'),
+                        'store_id': shop_details.get('id'),
+                        'url': shop_details.get('myshopify_domain'),
                         'access_token': response.json().get('access_token'),
-                        'timezone': shop.get('iana_timezone'),
+                        'timezone': shop_details.get('iana_timezone'),
                         # 'currency': shop.get('')
                     }
-                    resp = store_service(db).create_shopify_store(user.id, frontend_origin, shopify_store_vals) 
-                    return resp
+                    
+                    store = store_service(db).get_shopify_store(str(shop_details.get('id')))
+                    
+                    if not store:
+                        store = store_service(db).create_shopify_store(user.id, frontend_origin, shopify_store_vals) 
+                                                                                                        
+                    print("store active", store['active'])
+                    
+                    if store and not store['active']:
+                        billing_url = initiate_billing(shop, access_token, store['slug'], frontend_origin)
+                        print("billing_url", billing_url)
+                        return RedirectResponse(url=billing_url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
+            redirect_url = f"{frontend_origin}/welcome?billing_activated=success"
+            return RedirectResponse(url=redirect_url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
         else:
             raise Exception(f"Failed to get access token: {response.text}")
     except Exception as e:
@@ -185,6 +196,72 @@ def get_shop_info(shop_url, access_token):
         return response.json()["shop"]
     else:
         raise Exception(f"Failed to fetch shop information: {response.status_code}, {response.text}")
+    
+
+def initiate_billing(shopify_url, access_token, store_slug, frontend_url):    
+    headers = {
+        "Content-Type": "application/json",
+        "X-Shopify-Access-Token": access_token
+    }
+    
+    return_url = f"{os.getenv('APP_URL', 'http://127.0.0.1:8000')}/api/v1/store/shopify/{store_slug}/charge/confirm?frontend_url={frontend_url}" 
+        
+    # Define the charge details
+    # post_data = {
+    #     "recurring_application_charge": {
+    #         "name": os.getenv('STARTER_PLAN_NAME'),
+    #         "price": os.getenv('STARTER_PLAN_PRICE'),
+    #         "return_url": return_url,
+    #         "trial_days": os.getenv('TRIAL_DAYS'),
+    #         "test": os.getenv('TEST_CHARGE')   # Set to False in production 
+    #     }
+    # }
+    # Define the details of the charge
+    charge_details = {
+        "application_charge": {
+            "name": "Try Bargain Forever",
+            "price": 9.99,
+            "return_url": return_url,
+            "test": True  # Set to False in production
+        }
+    }
+    
+    try:    
+        # Create the charge
+        url = f"https://{shopify_url}/admin/api/2023-10/application_charges.json"
+        response = requests.post(
+            url,
+            # f"https://{shopify_url}/admin/api/2023-10/recurring_application_charges.json",
+            json=charge_details,
+            headers=headers
+        )
+                        
+        # Handle the response
+        if response.status_code == 201:
+            print(response.json())
+            charge = response.json()['application_charge']
+            print(charge)
+            billing_url = charge['confirmation_url']
+             # Redirect the user to confirmation_url
+            return billing_url
+            # resp = {
+            #     "message": "Shopify Billing URL",
+            #     "confirmation_url": confirmation_url,
+            #     "status": status.HTTP_201_CREATED,
+            # }
+            # return resp
+        else:
+            detail = response.json().get('errors', 'Unknown error')
+            raise HTTPException(
+                detail=f"Shopify billing error: {detail}",
+                status_code=status.HTTP_400_BAD_REQUEST,
+            )    
+    except requests.RequestException as e:
+        print(e)
+        raise HTTPException(
+            detail=f"HTTP request failed: {e}",
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+        )        
     
     
 @shopify_router.get(
@@ -241,7 +318,8 @@ def set_recurring_shopify_billing(
         
         # Handle the response
         if response.status_code == 201:
-            charge = response.json()['recurring_application_charge']
+            charge = response.json()['application_charge']
+            # charge = response.json()['recurring_application_charge']
             confirmation_url = charge['confirmation_url']
              # Redirect the user to confirmation_url
             resp = {
@@ -292,8 +370,8 @@ def confirm_recurring_shopify_billing(
             
     charge_details = get_charge_details(shop_url, access_token, charge_id)
     
-    if charge_details and charge_details['recurring_application_charge']:
-        charge_info = charge_details['recurring_application_charge']
+    if charge_details and charge_details['application_charge']:
+        charge_info = charge_details['application_charge']
         if charge_info['status'] == 'active':
             val = {'active': True}
             redirect_url = f"{frontend_url}/welcome?billing_activated=success"
@@ -302,9 +380,7 @@ def confirm_recurring_shopify_billing(
             redirect_url = f"{frontend_url}/welcome?billing_activated=failed"
         update_store = schemas.StoreUpdate.parse_raw(json.dumps(val))
         store_service(db).update_store(store_slug, update_store)
-        
-        print("==========================", redirect_url)
-                
+                        
         return RedirectResponse(url=redirect_url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
     else:
         raise HTTPException(
@@ -320,9 +396,11 @@ def get_charge_details(shop_url, access_token, charge_id):
     }
 
     response = requests.get(
-        f"https://{shop_url}/admin/api/2023-10/recurring_application_charges/{charge_id}.json",
+        f"https://{shop_url}/admin/api/2023-10/application_charges/{charge_id}.json",
         headers=headers
     )
+    
+    print(response.json())
 
     if response.status_code == 200:
         return response.json()  # Contains the charge details
