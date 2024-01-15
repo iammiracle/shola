@@ -199,6 +199,8 @@ export const useAuthStore = create(
 
       getLoggedInUser: async (token) => {
         try {
+          console.log("getting user");
+          console.log(useAuthStore.getState().user_data);
           // /api/v1/auth/me/
           const res = await axios.get(
             `${process.env.NEXT_PUBLIC_API}auth/me/`,
