@@ -24,25 +24,9 @@ export const useStoreStore = create(
             },
           });
           if (res?.data) {
-            console.log(res?.data);
-            const currentStore = localStorage.getItem("activeShop");
-            if (currentStore) {
-              const currentStoreDetails = res?.data?.data?.filter(
-                (store) => store?.url === currentStore
-              );
-              console.log("setting as", currentStoreDetails);
-              set((state) => {
-                return {
-                  storeDetails: currentStoreDetails.map((x) => x?.type),
-                };
-              });
-            } else {
-              // given array of stores, reverse it
-              const storesReverse = res?.data?.data?.reverse();
-              set((state) => {
-                return { storeDetails: storesReverse.map((x) => x?.type) };
-              });
-            }
+            set((state) => {
+              return { storeDetails: res?.data?.data };
+            });
 
             return {
               success: true,
