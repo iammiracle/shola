@@ -228,9 +228,9 @@ function IncomingMessage({ role, content, timestamp }) {
           </span>
         </div>
         <img
-          src="https://images.unsplash.com/photo-1590031905470-a1a1feacbb0b?ixlib=rb-1.2.1&amp;ixid=eyJhcHBfaWQiOjEyMDd9&amp;auto=format&amp;fit=facearea&amp;facepad=3&amp;w=144&amp;h=144"
+          src="https://ik.imagekit.io/vpmuiyu4v/android-chrome-512x512.png?updatedAt=1705051809699"
           alt="My profile"
-          className="w-[40px] h-[40px] rounded-full"
+          className="w-[40px] h-[40px] rounded-full object-contain"
         />
       </div>
     </div>
