@@ -42,7 +42,8 @@ const Login = () => {
             message: "Logged in successfully.",
             status: "success",
           });
-          router.push(`/${res?.data?.slug}`);
+          router.push("/welcome");
+          // router.push(`/${res?.data?.slug}`);
         } else {
           console.log(res);
           notification({
