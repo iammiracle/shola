@@ -7,6 +7,7 @@ import { useAuthStore } from "@/store/auth.store";
 import notification from "@/app/[storeid]/components/notification";
 import { useStoreStore } from "@/store/store.store";
 import { useRulesStore } from "@/store/rules.store";
+import StoreModal from "../[storeid]/components/store.modal";
 
 const ResetPassword = () => {
   const params = useSearchParams();
@@ -170,6 +171,12 @@ const ResetPassword = () => {
           </div>
         )}
       </div>
+
+      <StoreModal
+        storeDetails={storeDetails}
+        firstName={user_data?.data?.data?.first_name ?? ""}
+        isLoading={!storeDetails || !user_data || (user_data && storeDetails?.length === 1)}
+      />
     </section>
   );
 };
