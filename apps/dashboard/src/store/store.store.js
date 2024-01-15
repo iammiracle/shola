@@ -24,9 +24,21 @@ export const useStoreStore = create(
             },
           });
           if (res?.data) {
-            set((state) => {
-              return { storeDetails: res?.data?.data };
-            });
+            const allStores = res?.data?.data;
+            const activeStore = localStorage.getItem("activeShop");
+            if (activeStore) {
+              // find active store by url then only remain with it on state
+              const activeStoreDetails = allStores.find(
+                (store) => store?.url === activeStore
+              );
+              set((state) => {
+                return { storeDetails: [activeStoreDetails] };
+              });
+            } else {
+              set((state) => {
+                return { storeDetails: res?.data?.data };
+              });
+            }
 
             return {
               success: true,

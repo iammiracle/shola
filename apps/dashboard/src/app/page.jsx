@@ -77,7 +77,7 @@ const ResetPassword = () => {
   };
 
   useEffect(() => {
-    if (user_data && storeDetails?.map((x) => x?.type)?.length === 1) {
+    if (user_data && storeDetails?.length === 1) {
       router.replace(`/${storeDetails[0]?.slug}`);
     }
   }, [user_data, storeDetails]);
