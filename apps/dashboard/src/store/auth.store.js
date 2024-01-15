@@ -211,6 +211,15 @@ export const useAuthStore = create(
             }
           );
           console.log(res?.data?.data);
+          const userData = {
+            data: {
+              data: res?.data?.data,
+            },
+            access_token: token,
+          };
+          set((state) => {
+            return { user_data: userData };
+          });
           return {
             success: true,
             data: res?.data?.data,

@@ -23,6 +23,7 @@ const ResetPassword = () => {
   const getStore = useStoreStore((state) => state.getStore);
 
   const user_data = useAuthStore((state) => state.user_data);
+  console.log(user_data);
   const getLoggedInUser = useAuthStore((state) => state.getLoggedInUser);
 
   const resetAuth = useAuthStore((state) => state.resetAuth);
