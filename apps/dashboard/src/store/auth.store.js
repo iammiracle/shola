@@ -199,6 +199,8 @@ export const useAuthStore = create(
 
       getLoggedInUser: async (token) => {
         try {
+          if (!useAuthStore.getState().user_data?.access_token || !token)
+            throw new Error("No user found");
           // /api/v1/auth/me/
           const res = await axios.get(
             `${process.env.NEXT_PUBLIC_API}auth/me/`,

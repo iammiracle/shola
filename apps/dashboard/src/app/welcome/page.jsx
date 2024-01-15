@@ -47,9 +47,7 @@ const ResetPassword = () => {
   };
 
   useEffect(() => {
-    if (token) {
-      getLoggedInProfile();
-    }
+    getLoggedInProfile();
   }, [token]);
 
   const getStoreDetails = () => {
@@ -84,9 +82,7 @@ const ResetPassword = () => {
   }, [user_data, storeDetails]);
 
   useEffect(() => {
-    if (token) {
-      getStoreDetails();
-    }
+    getStoreDetails();
   }, [token]);
 
   if (!isReady) return null;

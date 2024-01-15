@@ -11,6 +11,8 @@ export const useStoreStore = create(
 
       getStore: async (token) => {
         try {
+          if (!useAuthStore.getState().user_data?.access_token || !token)
+            throw new Error("No user found");
           const res = await axios.get(`${process.env.NEXT_PUBLIC_API}stores/`, {
             headers: {
               Authorization: `Bearer ${

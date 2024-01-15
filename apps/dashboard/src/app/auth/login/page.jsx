@@ -5,22 +5,7 @@ import React, { useEffect, useState } from "react";
 import { useAuthStore } from "@/store/auth.store";
 
 const Login = () => {
-  const router = useRouter();
-  // const {authenticateUser} = useAuthStore();
-
-  const authenticateUser = useAuthStore((state) => state.authenticateUser);
-
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-
-  const authenticate = async (ev) => {
-    ev.preventDefault();
-    authenticateUser({ email, password }); //  Replace with your login logic
-    router.push("/1/");
-  };
-
   const [isReady, setIsReady] = React.useState(false);
-
   useEffect(() => {
     setIsReady(true);
   }, []);
