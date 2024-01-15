@@ -32,13 +32,15 @@ export const useStoreStore = create(
               );
               console.log("setting as", currentStoreDetails);
               set((state) => {
-                return { storeDetails: currentStoreDetails };
+                return {
+                  storeDetails: currentStoreDetails.map((x) => x?.type),
+                };
               });
             } else {
               // given array of stores, reverse it
               const storesReverse = res?.data?.data?.reverse();
               set((state) => {
-                return { storeDetails: storesReverse };
+                return { storeDetails: storesReverse.map((x) => x?.type) };
               });
             }
 
