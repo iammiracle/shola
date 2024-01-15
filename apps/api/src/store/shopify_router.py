@@ -59,36 +59,37 @@ def connect_shopify_store(
             print("magic_link", magic_token)
             redirect_url = f"{auth_settings.frontend_url}?token={magic_token}"
             print("redirect_url", redirect_url)
-            return RedirectResponse(url=redirect_url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
+            permission_url = redirect_uri
+            # return RedirectResponse(url=redirect_url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
+        else:
+            scopes = [
+                'read_products', 
+                'read_orders', 
+                'write_orders', 
+                'write_checkouts', 
+                'read_checkouts', 
+                'read_price_rules', 
+                'write_price_rules',
+                'read_discounts', 
+                'write_discounts'
+            ]
+
+            # Convert the list of scopes into a comma-separated string
+            scope_string = ','.join(scopes)
+            redirect_uri = f"{os.getenv('APP_URL', 'http://127.0.0.1:8000')}/api/v1/store/shopify/callback" 
             
-        scopes = [
-            'read_products', 
-            'read_orders', 
-            'write_orders', 
-            'write_checkouts', 
-            'read_checkouts', 
-            'read_price_rules', 
-            'write_price_rules',
-            'read_discounts', 
-            'write_discounts'
-        ]
+            origin = request.headers.get("origin")
 
-        # Convert the list of scopes into a comma-separated string
-        scope_string = ','.join(scopes)
-        redirect_uri = f"{os.getenv('APP_URL', 'http://127.0.0.1:8000')}/api/v1/store/shopify/callback" 
-        
-        origin = request.headers.get("origin")
-
-        # Build the permission URL
-        permission_url = (
-            f"https://{shop_url}/admin/oauth/authorize?"
-            f"client_id={os.getenv('SHOPIFY_API_KEY')}&"
-            f"scope={scope_string}&"
-            f"redirect_uri={redirect_uri}&"
-            f"response_type=code&"
-            f"state={binascii.b2a_hex(os.urandom(15)).decode('utf-8')}:{origin}"
-        )
-        
+            # Build the permission URL
+            permission_url = (
+                f"https://{shop_url}/admin/oauth/authorize?"
+                f"client_id={os.getenv('SHOPIFY_API_KEY')}&"
+                f"scope={scope_string}&"
+                f"redirect_uri={redirect_uri}&"
+                f"response_type=code&"
+                f"state={binascii.b2a_hex(os.urandom(15)).decode('utf-8')}:{origin}"
+            )
+            
     except Exception as e:
         print(e)
         raise HTTPException(
