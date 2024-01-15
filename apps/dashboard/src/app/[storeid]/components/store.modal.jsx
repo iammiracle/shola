@@ -54,7 +54,7 @@ export default function StoreModal({ storeDetails, firstName, isLoading }) {
 
   return (
     <section className="fixed inset-0 z-[200] flex h-screen w-screen items-center justify-center bg-white">
-      <div className="py-12 bg-white sm:py-16 lg:py-20 lg:pt-4 rounded-md min-w-[1200px] min-h-[400px]">
+      <div className="py-12 bg-white sm:py-16 lg:py-20 lg:pt-4 rounded-md min-w-[1000px] min-h-[400px]">
         {!isLoading && (
           <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
             <div className="max-w-4xl mx-auto">
