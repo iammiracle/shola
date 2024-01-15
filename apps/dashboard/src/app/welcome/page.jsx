@@ -91,31 +91,8 @@ const ResetPassword = () => {
   return (
     <section class="py-10 bg-white sm:py-16 lg:py-24 w-full h-full relative">
       <div class="px-4 mx-auto sm:px-6 lg:px-8 max-w-7xl">
-        <div class="max-w-2xl mx-auto text-center">
-          <svg
-            class="mx-auto w-14 h-14"
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="1"
-              d="M15 13l-3 3m0 0l-3-3m3 3V8m0 13a9 9 0 110-18 9 9 0 010 18z"
-            />
-          </svg>
-          <h2 class="mt-10 text-3xl font-bold leading-tight text-black sm:text-4xl lg:text-5xl">
-            Welcome!
-          </h2>
-          <p class="max-w-xl mx-auto mt-4 text-base leading-relaxed text-gray-600">
-            Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet
-            sint. Velit officia consequat duis.
-          </p>
-        </div>
         {(token || user_data) && !storeDetails && (
-          <>
+          <div className="hidden">
             <p class="mt-6 text-base text-center text-gray-600 italic">
               {token ? "Loggin you in..." : "Getting your stores..."}
             </p>
@@ -139,10 +116,10 @@ const ResetPassword = () => {
                 ></path>
               </svg>
             </div>
-          </>
+          </div>
         )}
         {storeDetails?.length > 1 && !token && (
-          <div className="w-full flex flex-col gap-4 items-center mt-8">
+          <div className="w-full hidden flex-col gap-4 items-center mt-8">
             {storeDetails?.map((store) => (
               <div
                 key={store?.slug}
@@ -175,7 +152,11 @@ const ResetPassword = () => {
       <StoreModal
         storeDetails={storeDetails}
         firstName={user_data?.data?.data?.first_name ?? ""}
-        isLoading={!storeDetails || !user_data || (user_data && storeDetails?.length === 1)}
+        isLoading={
+          !storeDetails ||
+          !user_data ||
+          (user_data && storeDetails?.length === 1)
+        }
       />
     </section>
   );
