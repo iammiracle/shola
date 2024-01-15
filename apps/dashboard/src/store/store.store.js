@@ -146,7 +146,6 @@ export const useStoreStore = create(
     }),
     {
       name: "store",
-      storage: createJSONStorage(() => sessionStorage),
     }
   )
 );

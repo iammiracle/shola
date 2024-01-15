@@ -242,7 +242,6 @@ export const useRulesStore = create(
     }),
     {
       name: "rules",
-      storage: createJSONStorage(() => sessionStorage),
     }
   )
 );
