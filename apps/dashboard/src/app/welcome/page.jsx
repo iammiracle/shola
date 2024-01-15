@@ -157,7 +157,7 @@ const ResetPassword = () => {
                   <p className="text-sm text-gray-500">{store?.url}</p>
                 </div>
                 <button
-                  className="text-sm text-blue-500 font-semibold hover:underline"
+                  className="text-sm text-blue-500 w-max self-start text-left font-semibold hover:underline"
                   onClick={() => {
                     localStorage.setItem("activeShop", store?.url);
                     router.replace(`/${store?.slug}`);
