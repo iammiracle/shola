@@ -11,6 +11,12 @@ export default function ConnectShopify() {
 
   const shop = params.get("shop");
 
+  useEffect(() => {
+    if (shop) {
+      localStorage.setItem("activeShop", shop);
+    }
+  }, [shop]);
+
   const connectShopifyStore = useStoreStore(
     (state) => state.connectShopifyStore
   );

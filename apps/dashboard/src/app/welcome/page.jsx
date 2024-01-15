@@ -77,11 +77,11 @@ const ResetPassword = () => {
       });
   };
 
-  useEffect(() => {
-    if (user_data && storeDetails) {
-      router.replace(`/${storeDetails[0]?.slug}`);
-    }
-  }, [user_data, storeDetails]);
+  // useEffect(() => {
+  //   if (user_data && storeDetails) {
+  //     router.replace(`/${storeDetails[0]?.slug}`);
+  //   }
+  // }, [user_data, storeDetails]);
 
   useEffect(() => {
     if (token) {
@@ -144,6 +144,27 @@ const ResetPassword = () => {
               </svg>
             </div>
           </>
+        )}
+
+        {storeDetails?.length > 0 && (
+          <div className="w-max flex flex-col gap-4">
+            {storeDetails.map((store) => (
+              <div key={store?.slug} className="flex flex-col gap-4">
+                <div className="flex flex-col gap-2">
+                  <p className="text-xl font-bold text-gray-700">
+                    {store?.name}
+                  </p>
+                  <p className="text-sm text-gray-500">{store?.url}</p>
+                </div>
+                <Link
+                  className="text-sm text-blue-500"
+                  href={`/${store?.slug}`}
+                >
+                  Go to store
+                </Link>
+              </div>
+            ))}
+          </div>
         )}
       </div>
     </section>

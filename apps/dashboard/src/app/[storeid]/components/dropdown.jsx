@@ -155,6 +155,7 @@ export default function DropDown({ closeModal }) {
               resetAuth();
               resetStore();
               resetRules();
+              localStorage.removeItem("activeShop");
               router.replace("/");
             }}
             className="flex items-center gap-2 pl-7 pr-12 text-gray-700 hover:text-blue"
