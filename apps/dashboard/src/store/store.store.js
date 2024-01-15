@@ -11,7 +11,7 @@ export const useStoreStore = create(
 
       getStore: async (token) => {
         try {
-          if (!useAuthStore.getState().user_data?.access_token || !token)
+          if (!useAuthStore.getState().user_data?.access_token && !token)
             return {
               success: true,
               data: [],

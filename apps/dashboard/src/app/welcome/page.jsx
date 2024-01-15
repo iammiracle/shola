@@ -35,7 +35,7 @@ const ResetPassword = () => {
   const getLoggedInProfile = async () => {
     getLoggedInUser(token)
       .then((res) => {
-        console.log("got profile");
+        console.log("got profile", res);
       })
       .catch((err) => {
         console.log(err);
@@ -53,7 +53,7 @@ const ResetPassword = () => {
   const getStoreDetails = () => {
     getStore(token)
       .then((res) => {
-        console.log("got store", !!res);
+        console.log("got store", res);
       })
       .catch((error) => {
         console.log("error", error);
