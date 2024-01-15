@@ -172,7 +172,9 @@ async def connect_shopify_store_callback(
                         billing_url = initiate_billing(shop, access_token, store['slug'], frontend_origin)
                         print("billing_url", billing_url)
                         return RedirectResponse(url=billing_url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
-            redirect_url = f"{frontend_origin}/welcome?billing_activated=success"
+            magic_token =  user_service(db).generate_magic_link_token(shop_details.get('email'))
+            print("magic_link", magic_token)
+            redirect_url = f"{frontend_origin}/welcome?token={magic_token}"
             return RedirectResponse(url=redirect_url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
         else:
             raise Exception(f"Failed to get access token: {response.text}")

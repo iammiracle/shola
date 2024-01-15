@@ -3,6 +3,8 @@ from fastapi import HTTPException, status
 from fastapi.encoders import jsonable_encoder
 from fastapi.security.oauth2 import OAuth2PasswordRequestForm
 
+from jose import JWTError, jwt
+
 # application imports
 from utils.db_utils import hash_password, verify_password
 from utils.mailer_util import send_mail
@@ -14,6 +16,10 @@ from auth.oauth import (
     create_access_token,
     create_refresh_token,
     credential_exception,
+    create_magic_link_token,
+    get_current_user,
+    Algorithm, 
+    access_secret_key
 )
 
 
@@ -109,6 +115,75 @@ class UserService:
             "status": status.HTTP_200_OK,
         }
         return resp
+    
+    def generate_magic_link_token(self, user_email: str) -> str:
+        # check if user exists.
+        user_check = self.user_repo.get_user(user_email)
+        print("user_check", user_check)
+        # raise exception if there is no user
+        if not user_check:
+            raise HTTPException(
+                detail="User does not exist", status_code=status.HTTP_400_BAD_REQUEST
+            )
+
+        if user_check.is_verified is False:
+            raise HTTPException(
+                detail="User Account is not verified",
+                status_code=status.HTTP_401_UNAUTHORIZED,
+            )
+        print("==================0")
+        # tokenizer= {"id": user_check.id, "email": user_check.email}
+        tokenizer= {"email": user_check.email}
+        # Create a token (could be a simple JWT or a secure random string)
+        token = create_magic_link_token(tokenizer)
+        
+        print("================== token", token)
+        
+        return token
+    
+    def validate_magic_link_and_login(self, token: str) -> schemas.LoginResponse:
+        # Decode the token and get the user's email
+        try:
+            payload = jwt.decode(token, access_secret_key, algorithms=[Algorithm])
+            user_email = payload.get("email")
+            if user_email is None:
+                raise credential_exception()
+        except JWTError:
+            raise credential_exception()
+
+        # Retrieve the user from the database
+        user_check = self.user_repo.get_user(user_email)
+        if not user_check:
+            raise credential_exception()
+
+        # Create Access and Refresh Tokens
+        tokenizer = {"id": user_check.id, "email": user_check.email}
+        access_token = create_access_token(tokenizer)
+        refresh_token = create_refresh_token(tokenizer)
+
+        # Update or create the refresh token in the repository
+        token_check = self.token_repo.get_token(user_check.id)
+        if token_check:
+            token_check.token = refresh_token
+            self.token_repo.update_token(token_check)
+        else:
+            self.token_repo.create_token(refresh_token, user_check.id)
+
+        # Prepare the response
+        refresh_token_data = {"token": refresh_token, "header": "Refresh-Tok"}
+        login_resp = schemas.LoginResponse(
+            data=user_check,
+            refresh_token=refresh_token_data,
+        )
+        resp = {
+            "message": "Login Successful",
+            "data": login_resp,
+            "access_token": access_token,
+            "token_type": "bearer",
+            "status": status.HTTP_200_OK,
+        }
+        return resp
+    
 
     def update_user(self, update_user: schemas.UserUpdate, user: User) -> User:
         # update user

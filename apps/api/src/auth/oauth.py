@@ -26,6 +26,8 @@ access_time_exp = auth_settings.access_time_exp
 refresh_time_exp = auth_settings.refresh_time_exp
 Algorithm = auth_settings.algorithm
 
+MAGIC_LINK_EXPIRATION_MINUTES = 60
+
 
 def create_access_token(data: dict) -> str:
     # Create Access Token
@@ -104,3 +106,11 @@ def get_current_user(token: str = Depends(oauth_schemes), db:Session = Depends(g
         credential_exception()
 
     return user_check
+
+def create_magic_link_token(data: dict) -> str:
+    to_encode = data.copy()
+    expire = datetime.utcnow() + timedelta(minutes=MAGIC_LINK_EXPIRATION_MINUTES)
+    to_encode.update({"exp": expire})
+    encoded_jwt = jwt.encode(to_encode, access_secret_key, algorithm=Algorithm)
+    print("encoded_jwt", encoded_jwt)
+    return encoded_jwt

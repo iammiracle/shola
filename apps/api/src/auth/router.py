@@ -47,6 +47,25 @@ def login(login_user: OAuth2PasswordRequestForm = Depends(), db: Session = Depen
     user_login = user_service(db).login(login_user)
     return user_login
 
+# @user_router.post(
+#     "/passwordless-login/",
+#     status_code=status.HTTP_200_OK,
+#     # response_model=schemas.MessageLoginResponse,
+# )
+# def passwordless_login(email: str, db: Session = Depends(get_db)):
+#     print(email)
+#     # user_login = user_service(db).validate_magic_link_and_login(email)
+#     return user_service(db).generate_magic_link_token(email)
+
+@user_router.get(
+    "/passwordless-login/{token}/",
+    status_code=status.HTTP_200_OK,
+    response_model=schemas.MessageLoginResponse,
+)
+def verify_passwordless_login(token: str, db: Session = Depends(get_db)):
+    user_login = user_service(db).validate_magic_link_and_login(token)
+    return user_login
+
 
 @user_router.get(
     "/me/", status_code=status.HTTP_200_OK, response_model=schemas.MessageUserResponse
