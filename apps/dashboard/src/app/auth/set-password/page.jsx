@@ -9,6 +9,7 @@ import notification from "@/app/[storeid]/components/notification";
 const ResetPassword = () => {
   const params = useSearchParams();
   const token = params.get("token");
+  const emailQuery = params.get("email");
   const requestPasswordReset = useAuthStore(
     (state) => state.requestPasswordReset
   );
@@ -17,12 +18,20 @@ const ResetPassword = () => {
   );
 
   const [email, setEmail] = useState("");
+  useEffect(() => {
+    if (emailQuery) {
+      const decodedEmail = decodeURIComponent(emailQuery);
+      setEmail(decodedEmail);
+      requestReset();
+    }
+  }, [emailQuery]);
+
   const [password, setPassword] = useState("");
 
   const router = useRouter();
   const requestReset = (ev) => {
-    ev.preventDefault();
-    requestPasswordReset(email)
+    ev && ev.preventDefault();
+    requestPasswordReset(emailQuery ?? email)
       .then((res) => {
         if (res?.success) {
           console.log(res);
