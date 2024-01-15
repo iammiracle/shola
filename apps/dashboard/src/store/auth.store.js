@@ -197,7 +197,7 @@ export const useAuthStore = create(
         }
       },
 
-      getLoggedInUser: async () => {
+      getLoggedInUser: async (token) => {
         try {
           // /api/v1/auth/me/
           const res = await axios.get(
@@ -205,11 +205,12 @@ export const useAuthStore = create(
             {
               headers: {
                 Authorization: `Bearer ${
-                  useAuthStore.getState().user_data?.access_token
+                  useAuthStore.getState().user_data?.access_token ?? token
                 }`,
               },
             }
           );
+          console.log(res?.data?.data);
           return {
             success: true,
             data: res?.data?.data,

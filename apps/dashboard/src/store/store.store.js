@@ -9,12 +9,12 @@ export const useStoreStore = create(
     (set) => ({
       storeDetails: null,
 
-      getStore: async () => {
+      getStore: async (token) => {
         try {
           const res = await axios.get(`${process.env.NEXT_PUBLIC_API}stores/`, {
             headers: {
               Authorization: `Bearer ${
-                useAuthStore.getState().user_data?.access_token
+                useAuthStore.getState().user_data?.access_token ?? token
               }`,
             },
           });

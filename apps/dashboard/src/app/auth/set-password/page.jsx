@@ -5,26 +5,18 @@ import { useRouter, useSearchParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { useAuthStore } from "@/store/auth.store";
 import notification from "@/app/[storeid]/components/notification";
+import { useStoreStore } from "@/store/store.store";
+import { useRulesStore } from "@/store/rules.store";
 
 const ResetPassword = () => {
   const params = useSearchParams();
   const token = params.get("token");
-  const emailQuery = params.get("email");
   const requestPasswordReset = useAuthStore(
     (state) => state.requestPasswordReset
   );
   const completeResetPassword = useAuthStore(
     (state) => state.completeResetPassword
   );
-
-  const [email, setEmail] = useState("");
-  useEffect(() => {
-    if (emailQuery) {
-      const decodedEmail = decodeURIComponent(emailQuery);
-      setEmail(decodedEmail);
-      requestReset();
-    }
-  }, [emailQuery]);
 
   const [password, setPassword] = useState("");
 
@@ -91,6 +83,68 @@ const ResetPassword = () => {
   useEffect(() => {
     setIsReady(true);
   }, []);
+
+  const getStore = useStoreStore((state) => state.getStore);
+
+  const user_data = useAuthStore((state) => state.user_data);
+  const getLoggedInUser = useAuthStore((state) => state.getLoggedInUser);
+
+  const resetAuth = useAuthStore((state) => state.resetAuth);
+  const resetStore = useStoreStore((state) => state.resetStore);
+  const resetRules = useRulesStore((state) => state.resetRules);
+
+  const getLoggedInProfile = async () => {
+    getLoggedInUser(token)
+      .then((res) => {
+        console.log("user profile");
+        console.log(res);
+      })
+      .catch((err) => {
+        console.log(err);
+        resetAuth();
+        resetStore();
+        resetRules();
+        router.replace("/");
+      });
+  };
+
+  useEffect(() => {
+    if (token) {
+      getLoggedInProfile();
+    }
+  }, [token]);
+
+  const getStoreDetails = () => {
+    getStore(token)
+      .then((res) => {
+        console.log("got store");
+        console.log(res);
+      })
+      .catch((error) => {
+        console.log("error", error);
+        if (error?.message === "Store not found") {
+          notification({
+            message: "Store not found.",
+            status: "error",
+          });
+          resetAuth();
+          resetStore();
+          resetRules();
+          router.replace("/");
+          return;
+        }
+        notification({
+          message: error?.message ?? "Error getting store. Please try again.",
+          status: "error",
+        });
+      });
+  };
+
+  useEffect(() => {
+    if (token) {
+      getStoreDetails();
+    }
+  }, [token]);
 
   if (!isReady) return null;
 
