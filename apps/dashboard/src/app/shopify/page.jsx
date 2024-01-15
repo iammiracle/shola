@@ -19,9 +19,9 @@ export default function ConnectShopify() {
     connectShopifyStore(shop)
       .then((res) => {
         if (res?.success) {
-          // console.log(res?.data?.auth_url);
-          // window.location.href = res?.data?.auth_url;
           console.log("success", res);
+          console.log(res?.data?.auth_url);
+          window.location.href = res?.data?.auth_url;
         } else {
           notification({
             message: "Error initializing your store. Please try again.",
