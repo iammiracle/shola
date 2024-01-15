@@ -48,7 +48,7 @@ export default function StoreModal({ storeDetails, firstName, isLoading }) {
   ];
 
   const getLogo = (name) => {
-    return apps.find((app) => app.name.toLowerCase() === name.toLowerCase())
+    return apps.find((app) => app?.name?.toLowerCase() === name?.toLowerCase())
       ?.image;
   };
 
@@ -73,17 +73,15 @@ export default function StoreModal({ storeDetails, firstName, isLoading }) {
 
               <div className="flow-root mt-8">
                 <div className="-my-5 divide-y divide-gray-200">
-                  {storeDetails
-                    ?.map((x) => x?.type)
-                    .map((store) => (
-                      <OneApp
-                        key={store?.slug}
-                        name={store?.name}
-                        description={`${store?.url}`}
-                        image={getLogo(store?.type)}
-                        slug={store?.slug}
-                      />
-                    ))}
+                  {storeDetails?.map((store) => (
+                    <OneApp
+                      key={store?.slug}
+                      name={store?.name}
+                      description={`${store?.url}`}
+                      image={getLogo(store?.type)}
+                      slug={store?.slug}
+                    />
+                  ))}
                 </div>
               </div>
             </div>
