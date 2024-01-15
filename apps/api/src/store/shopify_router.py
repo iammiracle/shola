@@ -57,10 +57,7 @@ def connect_shopify_store(
         if store and store['active']:
             magic_token =  user_service(db).generate_magic_link_token(store['creator'].email)
             print("magic_link", magic_token)
-            # redirect_url = f"{auth_settings.frontend_url}?token={magic_token}"
-            # print("redirect_url", redirect_url)
             permission_url = f"{auth_settings.frontend_url}?token={magic_token}"
-            # return RedirectResponse(url=redirect_url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
         else:
             scopes = [
                 'read_products', 
@@ -142,6 +139,8 @@ async def connect_shopify_store_callback(
             
         if response.ok:
             access_token = response.json().get('access_token')
+            
+            print("access_token", access_token)
             
             if shop_details := get_shop_info(shop, access_token):
                 shop_owner = shop_details.get('shop_owner', '').split(' ')
@@ -450,9 +449,12 @@ def get_shopify_products(shop_url, access_token):
         "Content-Type": "application/json",
         "X-Shopify-Access-Token": access_token
     }
+    print(shop_url)
+    print(access_token)
     # &title={query}
-    url = f"https://{shop_url}/admin/api/2023-10/products.json?limit=250&fields={fields}&published_status=published"
+    url = f"https://{shop_url}/admin/api/2024-01/products.json?limit=250&fields={fields}&published_status=published"
     response = requests.get(url, headers=headers)
+    print(response.json())
 
     while url:
         response = requests.get(url, headers=headers)
