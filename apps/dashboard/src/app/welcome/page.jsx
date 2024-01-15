@@ -77,11 +77,11 @@ const ResetPassword = () => {
       });
   };
 
-  // useEffect(() => {
-  //   if (user_data && storeDetails) {
-  //     router.replace(`/${storeDetails[0]?.slug}`);
-  //   }
-  // }, [user_data, storeDetails]);
+  useEffect(() => {
+    if (user_data && storeDetails?.length === 1) {
+      router.replace(`/${storeDetails[0]?.slug}`);
+    }
+  }, [user_data, storeDetails]);
 
   useEffect(() => {
     if (token) {
@@ -117,7 +117,7 @@ const ResetPassword = () => {
             sint. Velit officia consequat duis.
           </p>
         </div>
-        {storeDetails?.length > 0 && (
+        {storeDetails?.length > 1 && (
           <div className="w-full flex flex-col gap-4 items-center mt-8">
             {storeDetails?.map((store) => (
               <div
