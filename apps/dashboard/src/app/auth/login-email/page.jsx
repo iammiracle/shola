@@ -30,19 +30,19 @@ const Login = () => {
           console.log(res);
           if (!res?.data) {
             // no store - go to /welcome
-            router.push("/welcome");
+            router.push("/");
             return;
           }
           // check if active
           if (!res?.data?.active) {
-            router.push("/welcome?status=inactive");
+            router.push("/");
             return;
           }
           notification({
             message: "Logged in successfully.",
             status: "success",
           });
-          router.push("/welcome");
+          router.push("/");
           // router.push(`/${res?.data?.slug}`);
         } else {
           console.log(res);
