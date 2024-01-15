@@ -20,11 +20,21 @@ export const useStoreStore = create(
           });
           if (res?.data) {
             console.log(res?.data);
-            // given array of stores, reverse it
-            const storesReverse = res?.data?.data?.reverse();
-            set((state) => {
-              return { storeDetails: storesReverse };
-            });
+            const currentStore = localStorage.getItem("activeShop");
+            if (currentStore) {
+              const currentStoreDetails = res?.data?.data?.filter(
+                (store) => store?.url === currentStore
+              );
+              set((state) => {
+                return { storeDetails: currentStoreDetails };
+              });
+            } else {
+              // given array of stores, reverse it
+              const storesReverse = res?.data?.data?.reverse();
+              set((state) => {
+                return { storeDetails: storesReverse };
+              });
+            }
 
             return {
               success: true,

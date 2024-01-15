@@ -133,12 +133,15 @@ const ResetPassword = () => {
                   </p>
                   <p className="text-sm text-gray-500">{store?.url}</p>
                 </div>
-                <Link
+                <button
                   className="text-sm text-blue-500 font-semibold hover:underline"
-                  href={`/${store?.slug}`}
+                  onClick={() => {
+                    localStorage.setItem("activeShop", store?.url);
+                    router.replace(`/${store?.slug}`);
+                  }}
                 >
                   Go to store
-                </Link>
+                </button>
               </div>
             ))}
           </div>
