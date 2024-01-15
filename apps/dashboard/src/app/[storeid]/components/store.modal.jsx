@@ -7,7 +7,7 @@ export default function StoreModal({ storeDetails, firstName, isLoading }) {
     {
       id: 0,
       name: "Shopify",
-      image: "/shopify.png",
+      image: "/shopify.svg",
       description: "Lorem ipsum dolor sit amet, consectetur adipis.",
     },
     {
