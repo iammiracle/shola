@@ -118,7 +118,7 @@ const ResetPassword = () => {
           </p>
         </div>
         {storeDetails?.length > 0 && (
-          <div className="w-full flex flex-col gap-4 items-center">
+          <div className="w-full flex flex-col gap-4 items-center mt-8">
             {storeDetails?.map((store) => (
               <div
                 key={store?.slug}
