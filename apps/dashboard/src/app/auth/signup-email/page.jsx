@@ -218,10 +218,7 @@ const Signup = () => {
             <div className="mt-6 text-center">
               <p className="text-sm font-medium text-gray-900">
                 Already have an account?{" "}
-                <Link
-                  href="/auth/login-email"
-                  className="font-bold hover:underline"
-                >
+                <Link href="/auth/login" className="font-bold hover:underline">
                   Login now
                 </Link>
               </p>

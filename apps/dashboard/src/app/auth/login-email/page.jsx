@@ -233,10 +233,7 @@ const Login = () => {
             <div className="mt-6 text-center">
               <p className="text-sm font-medium text-gray-900">
                 Don&apos;t have an account?{" "}
-                <Link
-                  href="/auth/signup-email"
-                  className="font-bold hover:underline"
-                >
+                <Link href="/auth/signup" className="font-bold hover:underline">
                   Sign up now
                 </Link>
               </p>

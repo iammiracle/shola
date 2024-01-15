@@ -30,7 +30,7 @@ const ResetPassword = () => {
             message: "Password reset link sent successfully.",
             status: "success",
           });
-          router.push("/auth/login-email");
+          router.push("/auth/login");
         } else {
           notification({
             message: res?.data ?? "Error requesting link. Please try again.",
@@ -58,7 +58,7 @@ const ResetPassword = () => {
             message: "Password reset successfully.",
             status: "success",
           });
-          router.push("/auth/login-email");
+          router.push("/auth/login");
         } else {
           notification({
             message: res?.data ?? "Error resetting password. Please try again.",
@@ -178,10 +178,7 @@ const ResetPassword = () => {
             <div className="mt-6 text-center">
               <p className="text-sm font-medium text-gray-900">
                 Don&apos;t have an account?{" "}
-                <Link
-                  href="/auth/signup-email"
-                  className="font-bold hover:underline"
-                >
+                <Link href="/auth/signup" className="font-bold hover:underline">
                   Sign up now
                 </Link>
               </p>
