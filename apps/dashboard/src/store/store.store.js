@@ -20,8 +20,10 @@ export const useStoreStore = create(
           });
           if (res?.data) {
             console.log(res?.data);
+            // given array of stores, reverse it
+            const storesReverse = res?.data?.data?.reverse();
             set((state) => {
-              return { storeDetails: res?.data?.data };
+              return { storeDetails: storesReverse };
             });
 
             return {
