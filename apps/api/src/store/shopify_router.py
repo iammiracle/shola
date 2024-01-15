@@ -51,7 +51,15 @@ def connect_shopify_store(
     try:
         # Ensure the shop URL does not include 'https://' or a trailing slash example-store.myshopify.com
         shop_url = shopify_store_url.url.strip('/').replace('https://', '')
-        
+                
+        store = store_service(db).get_shopify_store_by_url(shop_url)
+                
+        if store and store['active']:
+            magic_token =  user_service(db).generate_magic_link_token(store['creator'].email)
+            print("magic_link", magic_token)
+            redirect_url = f"{auth_settings.frontend_url}/?token={magic_token}"
+            return RedirectResponse(url=redirect_url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
+            
         scopes = [
             'read_products', 
             'read_orders', 

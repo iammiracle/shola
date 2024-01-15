@@ -147,6 +147,15 @@ class StoreService:
             return store
         else:
             return False
+        
+    def get_shopify_store_by_url(self, shop_url: str) -> schemas.MessageStoreResp:
+        # chek for store
+        store = self.store_action.get_shopify_store_by_url(shop_url)
+        if store:
+            store = self.orm_call(store)
+            return store
+        else:
+            return False
 
     def get_user_store(self, user_id: int) -> schemas.MessageListStoreResp:
         # all stores a user belongs too
