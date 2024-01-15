@@ -171,7 +171,7 @@ const Login = () => {
                     </label>
 
                     <Link
-                      href="/auth/forgot-password"
+                      href="/auth/set-password"
                       className="text-sm font-medium text-indigo-600 hover:text-indigo-700"
                     >
                       Forgot Password?
