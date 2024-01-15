@@ -79,6 +79,7 @@ export const useStoreStore = create(
             };
           }
         } catch (error) {
+          console.error(error);
           console.log(error?.response ?? error?.message);
           throw new Error(error?.message ?? "Error getting store details");
         }
