@@ -48,7 +48,7 @@ const Frame = (props) => {
     if (user_data?.access_token) {
       getLoggedInProfile();
     }
-  }, [user_data]);
+  }, [pathname]);
 
   const getStore = useStoreStore((state) => state.getStore);
 
