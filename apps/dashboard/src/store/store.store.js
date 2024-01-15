@@ -72,6 +72,7 @@ export const useStoreStore = create(
               },
             }
           );
+          console.log(res?.data);
           if (res?.data) {
             return {
               success: true,
@@ -79,7 +80,7 @@ export const useStoreStore = create(
             };
           }
         } catch (error) {
-          console.error(error);
+          console.error("error -> ", error);
           console.log(error?.response ?? error?.message);
           throw new Error(error?.message ?? "Error getting store details");
         }
