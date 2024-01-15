@@ -30,7 +30,7 @@ const Frame = (props) => {
     }
   }, [user_data]);
 
-  const getLoggedInProfile = async () => {
+  const getLoggedInProfile = useCallback(async () => {
     getLoggedInUser()
       .then((res) => {
         console.log(res);
@@ -42,13 +42,13 @@ const Frame = (props) => {
         resetRules();
         router.replace("/");
       });
-  };
+  }, []);
 
   useEffect(() => {
     if (user_data?.access_token) {
       getLoggedInProfile();
     }
-  }, [pathname]);
+  }, [getLoggedInProfile, user_data?.access_token]);
 
   const getStore = useStoreStore((state) => state.getStore);
 
