@@ -48,8 +48,10 @@ export default function StoreModal({ storeDetails, firstName, isLoading }) {
   ];
 
   const getLogo = (name) => {
-    return apps.find((app) => app?.name?.toLowerCase() === name?.toLowerCase())
-      ?.image;
+    return (
+      apps.find((app) => app?.name?.toLowerCase() === name?.toLowerCase())
+        ?.image ?? "/shopify.svg"
+    );
   };
 
   console.log("storeDetails", storeDetails);
