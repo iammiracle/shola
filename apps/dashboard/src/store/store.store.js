@@ -51,7 +51,7 @@ export const useStoreStore = create(
           if (error?.response?.status === 404) {
             throw new Error("Store not found");
           }
-          throw new Error("Error getting store details");
+          throw new Error(error?.message ?? "Error getting store details");
         }
       },
 
@@ -80,7 +80,7 @@ export const useStoreStore = create(
           }
         } catch (error) {
           console.log(error?.response ?? error?.message);
-          throw new Error("Error getting store details");
+          throw new Error(error?.message ?? "Error getting store details");
         }
       },
 
