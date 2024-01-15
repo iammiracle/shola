@@ -27,11 +27,9 @@ export const useStoreStore = create(
             console.log(res?.data);
             const currentStore = localStorage.getItem("activeShop");
             if (currentStore) {
-              const currentStoreDetails = res?.data?.data?.filter(
-                (store) => store?.url === currentStore
-              );
+              const reversed = res?.data?.data?.reverse();
               set((state) => {
-                return { storeDetails: currentStoreDetails };
+                return { storeDetails: reversed };
               });
             } else {
               // given array of stores, reverse it
