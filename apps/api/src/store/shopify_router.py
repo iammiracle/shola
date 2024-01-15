@@ -57,7 +57,7 @@ def connect_shopify_store(
         if store and store['active']:
             magic_token =  user_service(db).generate_magic_link_token(store['creator'].email)
             print("magic_link", magic_token)
-            redirect_url = f"{auth_settings.frontend_url}/?token={magic_token}"
+            redirect_url = f"{auth_settings.frontend_url}?token={magic_token}"
             print("redirect_url", redirect_url)
             return RedirectResponse(url=redirect_url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
             
