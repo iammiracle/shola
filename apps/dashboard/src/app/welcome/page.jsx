@@ -23,7 +23,9 @@ const ResetPassword = () => {
   const getStore = useStoreStore((state) => state.getStore);
 
   const user_data = useAuthStore((state) => state.user_data);
-  console.log(user_data);
+  const storeDetails = useStoreStore((state) => state.storeDetails);
+  console.log("user_data", user_data);
+  console.log("storeDetails", storeDetails);
   const getLoggedInUser = useAuthStore((state) => state.getLoggedInUser);
 
   const resetAuth = useAuthStore((state) => state.resetAuth);
@@ -33,8 +35,7 @@ const ResetPassword = () => {
   const getLoggedInProfile = async () => {
     getLoggedInUser(token)
       .then((res) => {
-        console.log("user profile");
-        console.log(res);
+        console.log("got profile");
       })
       .catch((err) => {
         console.log(err);
@@ -54,8 +55,7 @@ const ResetPassword = () => {
   const getStoreDetails = () => {
     getStore(token)
       .then((res) => {
-        console.log("got store");
-        console.log(res);
+        console.log("got store", !!res);
       })
       .catch((error) => {
         console.log("error", error);
