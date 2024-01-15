@@ -86,6 +86,12 @@ const ResetPassword = () => {
     getStoreDetails();
   }, [token]);
 
+  useEffect(() => {
+    if (!user_data && !storeDetails && !token) {
+      router.replace("/");
+    }
+  }, [user_data, storeDetails, token]);
+
   if (!isReady) return null;
 
   return (
