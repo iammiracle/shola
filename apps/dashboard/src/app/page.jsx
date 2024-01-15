@@ -88,8 +88,9 @@ const ResetPassword = () => {
 
   useEffect(() => {
     if (!user_data && !storeDetails && !token) {
-      // router.replace("/auth/login-email");
-      console.log("no user data");
+      setTimeout(() => {
+        router.replace("/auth/login-email");
+      }, 1000);
     }
   }, [user_data, storeDetails, token]);
 
