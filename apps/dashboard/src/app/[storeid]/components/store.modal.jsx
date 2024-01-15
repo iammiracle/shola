@@ -52,6 +52,8 @@ export default function StoreModal({ storeDetails, firstName, isLoading }) {
       ?.image;
   };
 
+  console.log("storeDetails", storeDetails);
+
   return (
     <section className="fixed inset-0 z-[200] flex h-screen w-screen items-center justify-center bg-white">
       <div className="py-12 bg-white sm:py-16 lg:py-20 lg:pt-4 rounded-md min-w-[700px] min-h-[400px]">
@@ -71,15 +73,17 @@ export default function StoreModal({ storeDetails, firstName, isLoading }) {
 
               <div className="flow-root mt-8">
                 <div className="-my-5 divide-y divide-gray-200">
-                  {storeDetails?.map((store) => (
-                    <OneApp
-                      key={store?.slug}
-                      name={store?.name}
-                      description={`${store?.url}`}
-                      image={getLogo(store?.type)}
-                      slug={store?.slug}
-                    />
-                  ))}
+                  {storeDetails
+                    ?.map((x) => x?.type)
+                    .map((store) => (
+                      <OneApp
+                        key={store?.slug}
+                        name={store?.name}
+                        description={`${store?.url}`}
+                        image={getLogo(store?.type)}
+                        slug={store?.slug}
+                      />
+                    ))}
                 </div>
               </div>
             </div>
