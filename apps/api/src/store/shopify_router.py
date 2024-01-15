@@ -57,9 +57,9 @@ def connect_shopify_store(
         if store and store['active']:
             magic_token =  user_service(db).generate_magic_link_token(store['creator'].email)
             print("magic_link", magic_token)
-            redirect_url = f"{auth_settings.frontend_url}?token={magic_token}"
-            print("redirect_url", redirect_url)
-            permission_url = redirect_uri
+            # redirect_url = f"{auth_settings.frontend_url}?token={magic_token}"
+            # print("redirect_url", redirect_url)
+            permission_url = f"{auth_settings.frontend_url}?token={magic_token}"
             # return RedirectResponse(url=redirect_url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
         else:
             scopes = [
@@ -102,6 +102,7 @@ def connect_shopify_store(
             "auth_url": permission_url,
             "status": status.HTTP_201_CREATED,
         }
+    print(resp)
         
     return resp
 
