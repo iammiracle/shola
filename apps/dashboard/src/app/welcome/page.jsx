@@ -147,9 +147,15 @@ const ResetPassword = () => {
         )}
 
         {storeDetails?.length > 0 && (
-          <div className="w-max flex flex-col gap-4">
-            {storeDetails.map((store) => (
-              <div key={store?.slug} className="flex flex-col gap-4">
+          <div className="w-max flex flex-col gap-4 items-center">
+            {storeDetails?.map((store) => (
+              <div
+                key={store?.slug}
+                className="flex flex-col gap-4 bg-white p-4 rounded-lg shadow-md relative pr-12 pt-10"
+              >
+                <span className="px-4 py-1 rounded-full w-max h-max bg-indigo-100 text-indigo-400 text-xs font-medium absolute top-2 right-2">
+                  {store?.type}
+                </span>
                 <div className="flex flex-col gap-2">
                   <p className="text-xl font-bold text-gray-700">
                     {store?.name}
@@ -157,7 +163,7 @@ const ResetPassword = () => {
                   <p className="text-sm text-gray-500">{store?.url}</p>
                 </div>
                 <Link
-                  className="text-sm text-blue-500"
+                  className="text-sm text-blue-500 font-semibold hover:underline"
                   href={`/${store?.slug}`}
                 >
                   Go to store
