@@ -43,7 +43,7 @@ const ResetPassword = () => {
         resetAuth();
         resetStore();
         resetRules();
-        router.replace("/");
+        router.replace("/auth/login-email");
       });
   };
 
@@ -66,7 +66,7 @@ const ResetPassword = () => {
           resetAuth();
           resetStore();
           resetRules();
-          router.replace("/");
+          router.replace("/auth/login-email");
           return;
         }
         notification({
@@ -88,7 +88,7 @@ const ResetPassword = () => {
 
   useEffect(() => {
     if (!user_data && !storeDetails && !token) {
-      router.replace("/");
+      router.replace("/auth/login-email");
     }
   }, [user_data, storeDetails, token]);
 

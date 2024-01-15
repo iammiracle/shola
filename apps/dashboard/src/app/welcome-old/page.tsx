@@ -27,7 +27,7 @@ export default function WelcomePage() {
 
   useEffect(() => {
     if (!user_data?.access_token) {
-      router.replace("/");
+      router.replace("/auth/login-email");
     }
   }, [user_data]);
 

@@ -26,7 +26,7 @@ const Frame = (props) => {
 
   useEffect(() => {
     if (!user_data?.access_token) {
-      router.replace("/");
+      router.replace("/auth/login-email");
     }
   }, [user_data]);
 
@@ -40,7 +40,7 @@ const Frame = (props) => {
         resetAuth();
         resetStore();
         resetRules();
-        router.replace("/");
+        router.replace("/auth/login-email");
       });
   }, []);
 
@@ -67,7 +67,7 @@ const Frame = (props) => {
           resetAuth();
           resetStore();
           resetRules();
-          router.replace("/");
+          router.replace("/auth/login-email");
           return;
         }
         notification({
