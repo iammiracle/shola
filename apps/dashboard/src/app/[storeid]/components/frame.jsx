@@ -213,7 +213,7 @@ const Frame = (props) => {
                       </svg>
                       Bargains
                     </Link>
-                    <hr className="border-gray-200" />
+                    
 
                     <Link
                       href={`/${storeid}/rules`}
@@ -239,7 +239,8 @@ const Frame = (props) => {
                       </svg>
                       Rules
                     </Link>
-                    <Link
+                    <hr className="border-gray-200" />
+                    {/* <Link
                       href={`/${storeid}/#`}
                       className={`flex items-center px-4 py-3 text-sm font-medium transition-all duration-200  hover:bg-gray-200 group ${
                         pathname === `/${storeid}/analytics`
@@ -262,7 +263,7 @@ const Frame = (props) => {
                         />
                       </svg>
                       Performance
-                    </Link>
+                    </Link> */}
                   </nav>
                 </div>
 
@@ -295,8 +296,10 @@ const Frame = (props) => {
                           d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
                         />
                       </svg>
-                      Settings
+                      Account Settings
                     </Link>
+
+                    
                   </nav>
                 </div>
               </div>
