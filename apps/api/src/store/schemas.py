@@ -33,6 +33,7 @@ class StoreResponse(StoreCreate):
     slug: str
     type: str
     url: str
+    store_id: str
     active: Optional[bool]
     creator: User
     members: Union[List[StoreMember], None]

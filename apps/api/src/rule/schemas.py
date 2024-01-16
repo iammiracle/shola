@@ -20,6 +20,7 @@ class RuleCreate(AbstractModel):
 class Store(AbstractModel):
     name: str
     slug: str
+    store_id: str
 
 # Rule Response
 class RuleResponse(RuleCreate):
