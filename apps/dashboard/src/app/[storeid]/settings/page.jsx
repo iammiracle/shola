@@ -101,7 +101,7 @@ const Settings = (props) => {
 
                 <Link
                   href={`?tab=password`}
-                  className={`py-4 text-sm font-medium transition-all duration-200 border-b-2 hover:border-gray-300 whitespace-nowrap ${
+                  className={`py-4 text-sm hidden font-medium transition-all duration-200 border-b-2 hover:border-gray-300 whitespace-nowrap ${
                     activeTab === "password"
                       ? "border-indigo-600 text-indigo-600"
                       : "border-transparent text-gray-500"
@@ -112,7 +112,7 @@ const Settings = (props) => {
 
                 <Link
                   href={`?tab=team`}
-                  className={`py-4 text-sm font-medium transition-all duration-200 border-b-2 hover:border-gray-300 whitespace-nowrap ${
+                  className={`py-4 text-sm hidden font-medium transition-all duration-200 border-b-2 hover:border-gray-300 whitespace-nowrap ${
                     activeTab === "team"
                       ? "border-indigo-600 text-indigo-600"
                       : "border-transparent text-gray-500"
@@ -123,7 +123,7 @@ const Settings = (props) => {
 
                 <Link
                   href={`?tab=plan`}
-                  className={`py-4 text-sm font-medium transition-all duration-200 border-b-2 hover:border-gray-300 whitespace-nowrap ${
+                  className={`py-4 text-sm hidden font-medium transition-all duration-200 border-b-2 hover:border-gray-300 whitespace-nowrap ${
                     activeTab === "plan"
                       ? "border-indigo-600 text-indigo-600"
                       : "border-transparent text-gray-500"
@@ -145,7 +145,6 @@ const Settings = (props) => {
               </div>
               <form action="#" method="POST" className="max-w-3xl mt-12">
                 <div className="space-y-8">
-
                   <div className="sm:grid sm:grid-cols-3 sm:gap-5 sm:items-start">
                     <label
                       htmlFor="first_name"
