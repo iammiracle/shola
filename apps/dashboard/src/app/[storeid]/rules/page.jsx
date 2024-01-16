@@ -66,7 +66,7 @@ const Rules = (props) => {
   const [isReady, setIsReady] = React.useState(false);
 
 useEffect(() => {
-  document.title = "Bargain / Store Rules";
+  document.title = "Bargain / Rules";
 
   return () => {
     document.title = "Bargain";
