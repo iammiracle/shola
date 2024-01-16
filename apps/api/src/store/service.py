@@ -141,7 +141,7 @@ class StoreService:
 
     def get_shopify_store(self, shopify_store_id: str) -> schemas.MessageStoreResp:
         # chek for store
-        store = self.store_action.get_shpify_store(shopify_store_id)
+        store = self.store_action.get_shopify_store(shopify_store_id)
         if store:
             store = self.orm_call(store)
             return store

@@ -126,6 +126,26 @@ class RuleService:
         }
         return resp
     
+    def get_store_rules_based_on_shopify_product(self, product_id: str, variant_id: str, shopify_store_id: str) -> schemas.MessageListRuleResp:
+        store_check = self.store_action.get_shopify_store(shopify_store_id)
+        if not store_check:
+            raise HTTPException(
+                detail="Store does not exist", status_code=status.HTTP_409_CONFLICT
+            )
+            
+        rule = self.rule_action.get_rule_by_product(product_id, variant_id, store_check.id)
+        if not rule:
+            raise HTTPException(
+                detail="Rule does not exists",
+                status_code=status.HTTP_404_NOT_FOUND,
+            )
+        resp = {
+            "message": "Store Rules Retrieved Successfully",
+            "data": rule[0] if rule else [],
+            "status": status.HTTP_200_OK,
+        }
+        return resp
+    
     def get_rule(self, store_slug: str, rule_slug: int) -> schemas.MessageRuleResp:
         # chek for store
         store = self.store_action.get_store(store_slug)

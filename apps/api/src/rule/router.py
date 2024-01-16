@@ -1,6 +1,8 @@
 # framework import
 from fastapi import APIRouter, Depends, status, HTTPException
 
+from typing import Optional
+
 # application imports
 from auth.models import User
 from store.models import Store
@@ -15,6 +17,8 @@ from sqlalchemy.orm import Session
 
 # rule router
 rule_router = APIRouter(prefix="/api/v1/bargain/{store_slug}/rule", tags=["Rules"])
+
+# rule_router_2 = APIRouter(prefix="/api/v1/bargain/rule", tags=["Rules"])
 
 
 @rule_router.post(
@@ -93,3 +97,20 @@ def update_rule(
     resp = rule_service(db).update_rule(store_slug, rule_slug, update_rule)
 
     return resp
+
+
+# @rule_router_2.get(
+#     "s/shopify",
+#     status_code=status.HTTP_200_OK,
+#     response_model=schemas.MessageRuleResp,
+# )
+# def get_rule_based_product_store(
+#     shopify_id: str, # store_id: 84859683129  slug: ecfe1ed53c544b
+#     product_id: Optional[str] = None,
+#     variant_id: Optional[str] = None,
+#     # current_user: User = Depends(access_right.member_of_store),
+#     db: Session = Depends(get_db)
+# ):
+#     resp = rule_service(db).get_store_rules_based_on_shopify_product(product_id, variant_id, shopify_id)
+
+#     return resp

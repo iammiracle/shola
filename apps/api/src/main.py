@@ -43,6 +43,8 @@ app.include_router(user_router)
 app.include_router(store_router)
 app.include_router(shopify_router)
 app.include_router(rule_router)
+# app.include_router(rule_router_2)
+
 app.include_router(session_router)
 
 

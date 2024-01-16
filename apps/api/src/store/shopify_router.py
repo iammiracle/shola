@@ -15,6 +15,7 @@ from fastapi import APIRouter, Depends, status, Request, HTTPException
 
 # application imports
 from auth.models import User
+from rule.service import rule_service
 from store.models import Store
 import hmac
 import hashlib
@@ -22,6 +23,7 @@ from urllib.parse import urlencode, quote
 from auth.oauth import get_current_user
 from store import schemas
 from auth import schemas as UserSchema
+from rule import schemas as RuleSchema
 from dotenv import load_dotenv
 from store.service import store_service
 from store import access_right
@@ -609,3 +611,19 @@ def _process_collections(collections, query):
             filtered_colltions.append(filtered_colltion)
             
     return filtered_colltions
+
+@shopify_router.get(
+    "/rules",
+    status_code=status.HTTP_200_OK,
+    response_model=RuleSchema.MessageRuleResp,
+)
+def get_rule_based_product_store(
+    shopify_id: str, # store_id: 84859683129  slug: ecfe1ed53c544b varaint_id: 47526031786297
+    product_id: Optional[str] = None,
+    variant_id: Optional[str] = None,
+    # current_user: User = Depends(access_right.member_of_store),
+    db: Session = Depends(get_db)
+):
+    resp = rule_service(db).get_store_rules_based_on_shopify_product(product_id, variant_id, shopify_id)
+
+    return resp

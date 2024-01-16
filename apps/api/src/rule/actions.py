@@ -25,6 +25,19 @@ class RuleAction():
             .filter(Rule.store.has(id=store_id))
             .all()
         )
+    
+    def get_rule_by_product(self, product_id:str, variant_id:str, store_id: int):
+        store_rules = self.base_query().filter(Rule.store.has(id=store_id)).all()
+        rules_with_product = []
+        for rule in store_rules:
+            if variant_id in [item.get('id') for item in rule.items]:
+                rules_with_product.append(rule)
+        sorted_rules = sorted(rules_with_product, key=lambda rule: rule.date_updated, reverse=True)
+        print(sorted_rules)
+        return sorted_rules
+
+            # print("rule", rule.items)
+
 
     # return rule data
     def rule_data(self, rule_slug: str):
