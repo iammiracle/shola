@@ -111,11 +111,18 @@ const Login = () => {
     setIsReady(true);
   }, []);
 
-  if (!isReady) return null;
+  const user_data = useAuthStore((state) => state.user_data);
+
+  useEffect(() => {
+    if (user_data) {
+      router.replace("/");
+    }
+  }, [user_data]);
+
+  if (!isReady || user_data) return null;
 
   return (
     <React.Fragment>
-
       <section className="py-8 sm:py-10 lg:py-12 bg-white">
         <div className="px-4 mx-auto sm:px-6 lg:px-8 max-w-4xl">
           <div className="max-w-md mx-auto">

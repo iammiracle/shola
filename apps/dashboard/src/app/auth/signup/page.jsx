@@ -6,6 +6,7 @@ import { useAuthStore } from "@/store/auth.store";
 import notification from "@/app/[storeid]/components/notification";
 
 import Head from "next/head";
+import { useRouter } from "next/navigation";
 
 const Signup = () => {
   const [firstName, setFirstName] = useState("");
@@ -67,7 +68,17 @@ const Signup = () => {
     setIsReady(true);
   }, []);
 
-  if (!isReady) return null;
+  const router = useRouter();
+
+  const user_data = useAuthStore((state) => state.user_data);
+
+  useEffect(() => {
+    if (user_data) {
+      router.replace("/");
+    }
+  }, [user_data]);
+
+  if (!isReady || user_data) return null;
 
   return (
     <React.Fragment>
