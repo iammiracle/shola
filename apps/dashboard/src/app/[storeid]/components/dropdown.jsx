@@ -102,7 +102,7 @@ export default function DropDown({ closeModal }) {
               Account Settings
             </span>
           </li>
-          <li
+         <li
             onClick={() => {
               router.push(`/${storeid}/bargains`);
             }}
@@ -119,7 +119,7 @@ export default function DropDown({ closeModal }) {
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                d="M7 8h10M7 12h4m-6 6h6l-2-2H5a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v11a2 2 0 01-2 2h-3l-4 4v-4z"
+                d= "M7 8h10M7 12h4m-6 6h6l-2-2H5a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v11a2 2 0 01-2 2h-3l-4 4v-4z"
               />
             </svg>
 

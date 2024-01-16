@@ -370,10 +370,7 @@ const MoreOnRule = (props) => {
 
                               <div className="ml-4">
                                 <p className="text-base font-bold text-gray-900">
-                                  Credit Card
-                                </p>
-                                <p className="mt-1 text-sm font-medium text-gray-500">
-                                  Visa, Mastercard, American Amex
+                                  Basic Rule Settings
                                 </p>
                               </div>
                             </div>
@@ -384,7 +381,7 @@ const MoreOnRule = (props) => {
                                   for=""
                                   className="text-sm font-medium text-gray-600"
                                 >
-                                  The Rule Name
+                                  The Rule's Name
                                 </label>
                                 <div className="mt-2">
                                   <input
@@ -588,7 +585,7 @@ const MoreOnRule = (props) => {
                                   Objectives
                                 </p>
                                 <p className="mt-1 text-sm font-medium text-gray-500">
-                                  Visa, Mastercard, American Amex
+                                  What do you intend to achieve with this rule.
                                 </p>
                               </div>
                             </div>

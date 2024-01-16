@@ -115,12 +115,8 @@ const Login = () => {
                 alt=""
               />
               <h1 className="mt-12 text-3xl font-bold text-gray-900">
-                Login to Rareblocks
+                Login to Bargain
               </h1>
-              <p className="mt-4 text-sm font-medium text-gray-500">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Turpis
-                morbi pulvinar venenatis non.
-              </p>
             </div>
 
             <div className="mt-12">
@@ -229,15 +225,6 @@ const Login = () => {
                 </div>
               </div>
             </form>
-
-            <div className="mt-6 text-center">
-              <p className="text-sm font-medium text-gray-900">
-                Don&apos;t have an account?{" "}
-                <Link href="/auth/signup" className="font-bold hover:underline">
-                  Sign up now
-                </Link>
-              </p>
-            </div>
           </div>
         </div>
       </section>

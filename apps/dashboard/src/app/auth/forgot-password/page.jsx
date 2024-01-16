@@ -177,10 +177,11 @@ const ResetPassword = () => {
 
             <div className="mt-6 text-center">
               <p className="text-sm font-medium text-gray-900">
-                Don&apos;t have an account?{" "}
-                <Link href="/auth/signup" className="font-bold hover:underline">
-                  Sign up now
+                Remember Password?{" "}
+                <Link href="/auth/login" className="text-sm font-medium text-indigo-600 hover:text-indigo-700">
+                  Login
                 </Link>
+                
               </p>
             </div>
           </div>

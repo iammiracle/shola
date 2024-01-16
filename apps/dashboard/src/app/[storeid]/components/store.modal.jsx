@@ -17,34 +17,6 @@ export default function StoreModal({ storeDetails, firstName, isLoading }) {
         "https://landingfoliocom.imgix.net/store/collection/clarity-dashboard/images/table-stacked/7/mailchimp-logo.png",
       description: "Lorem ipsum dolor sit amet, consectetur adipis.",
     },
-    {
-      id: 2,
-      name: "Zapier",
-      image:
-        "https://landingfoliocom.imgix.net/store/collection/clarity-dashboard/images/table-stacked/7/zapier-logo.png",
-      description: "Lorem ipsum dolor sit amet, consectes.",
-    },
-    {
-      id: 3,
-      name: "Telegram",
-      image:
-        "https://landingfoliocom.imgix.net/store/collection/clarity-dashboard/images/table-stacked/7/telegram-logo.png",
-      description: "Lorem ipsum dolor sit amet.",
-    },
-    {
-      id: 4,
-      name: "Slack",
-      image:
-        "https://landingfoliocom.imgix.net/store/collection/clarity-dashboard/images/table-stacked/7/slack-logo.png",
-      description: "Lorem ipsum dolor sit amet, consectetur adipis.",
-    },
-    {
-      id: 5,
-      name: "Dropbox",
-      image:
-        "https://landingfoliocom.imgix.net/store/collection/clarity-dashboard/images/table-stacked/7/dropbox-logo.png",
-      description: "Lorem ipsum dolor sit amet adipis.",
-    },
   ];
 
   const getLogo = (name) => {
@@ -68,7 +40,7 @@ export default function StoreModal({ storeDetails, firstName, isLoading }) {
                     Welcome back, {firstName}
                   </p>
                   <p className="mt-1 text-sm font-medium text-gray-500">
-                    Lorem ipsum dolor sit amet, consectetur adipis.
+                    Select a store to begin your experience.
                   </p>
                 </div>
               </div>

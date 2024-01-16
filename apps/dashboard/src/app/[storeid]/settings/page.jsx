@@ -140,41 +140,11 @@ const Settings = (props) => {
               <div className="mt-6">
                 <p className="text-base font-bold text-gray-900">Profile</p>
                 <p className="mt-1 text-sm font-medium text-gray-500">
-                  Lorem ipsum dolor sit amet, consectetur adipis.
+                  Manage your personal details and settings here.
                 </p>
               </div>
               <form action="#" method="POST" className="max-w-3xl mt-12">
                 <div className="space-y-8">
-                  <div className="sm:grid sm:grid-cols-3 sm:gap-5 sm:items-start">
-                    <label
-                      htmlFor=""
-                      className="block text-sm font-bold text-gray-900 sm:mt-px sm:pt-2"
-                    >
-                      Profile Photo
-                    </label>
-                    <div className="mt-2 sm:mt-0 sm:col-span-2">
-                      <div className="flex items-center space-x-6">
-                        <img
-                          className="flex-shrink-0 object-cover w-12 h-12 rounded-lg"
-                          src="https://landingfoliocom.imgix.net/store/collection/clarity-dashboard/images/previews/settings/4/avatar-male.png"
-                          alt=""
-                        />
-                        <button
-                          type="button"
-                          className="text-sm font-semibold text-gray-400 transition-all duration-200 bg-white rounded-md hover:text-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-600"
-                        >
-                          Remove
-                        </button>
-
-                        <button
-                          type="button"
-                          className="text-sm font-semibold text-indigo-600 transition-all duration-200 bg-white rounded-md hover:text-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-600"
-                        >
-                          Update
-                        </button>
-                      </div>
-                    </div>
-                  </div>
 
                   <div className="sm:grid sm:grid-cols-3 sm:gap-5 sm:items-start">
                     <label
@@ -249,7 +219,7 @@ const Settings = (props) => {
               <div className="mt-6">
                 <p className="text-base font-bold text-gray-900">Store</p>
                 <p className="mt-1 text-sm font-medium text-gray-500">
-                  Lorem ipsum dolor sit amet, consectetur adipis.
+                  Manage your store details and settings here.
                 </p>
               </div>
               <form action="#" method="POST" className="max-w-3xl mt-12">
