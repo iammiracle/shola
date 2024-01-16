@@ -211,24 +211,24 @@ def store_delete(store_slug: str, current_user: User = Depends(access_right.chec
 #     return resp
 
 
-@store_router.get(
-    "/{store_slug}/members/",
-    status_code=status.HTTP_200_OK,
-    response_model=schemas.MessageListStoreMemResp,
-)
-def get_store_members(store_slug: str, current_user: User = Depends(access_right.member_of_store),db:Session = Depends(get_db)):
-    """Get All Store Members
+# @store_router.get(
+#     "/{store_slug}/members/",
+#     status_code=status.HTTP_200_OK,
+#     response_model=schemas.MessageListStoreMemResp,
+# )
+# def get_store_members(store_slug: str, current_user: User = Depends(access_right.member_of_store),db:Session = Depends(get_db)):
+#     """Get All Store Members
 
-    Args:
-        store_slug (str): slug
-        current_user (User, optional): _description_. Defaults to Depends(access_right.member_of_store): Logged in Member of Store.
+#     Args:
+#         store_slug (str): slug
+#         current_user (User, optional): _description_. Defaults to Depends(access_right.member_of_store): Logged in Member of Store.
 
-    Returns:
-        _type_: Resp
-    """
-    resp = store_service(db).get_all_store_member(store_slug)
+#     Returns:
+#         _type_: Resp
+#     """
+#     resp = store_service(db).get_all_store_member(store_slug)
 
-    return resp
+#     return resp
 
 
 # @store_router.patch(
