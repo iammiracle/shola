@@ -111,7 +111,7 @@ const Login = () => {
             <div className="text-center">
               <img
                 className="w-auto h-12 mx-auto"
-                src="https://landingfoliocom.imgix.net/store/collection/clarity-dashboard/images/logo-symbol.svg"
+                src="/bargain.png"
                 alt=""
               />
               <h1 className="mt-12 text-3xl font-bold text-gray-900">
@@ -126,10 +126,10 @@ const Login = () => {
               >
                 <img
                   className="w-5 h-5 mr-2"
-                  src="https://landingfoliocom.imgix.net/store/collection/clarity-dashboard/images/previews/sign-in/1/google-logo.svg"
+                  src="/shopify.svg"
                   alt=""
                 />
-                Sign in with Google
+                Sign in with Shopify
               </button>
             </div>
 

@@ -111,7 +111,7 @@ const Rules = (props) => {
 
             <ul className="mt-10 space-y-5 sm:space-y-6 lg:space-y-8">
               {storeRules?.map((rule) => (
-                <OneRule key={rule.id} {...rule} />
+                <OneRule key={rule.id} {...rule} refresh={() => fetchRules()} />
               ))}
               {storeRules?.length === 0 && hasNoRules && (
                 <div className="flex items-center justify-center mt-32">
@@ -139,7 +139,17 @@ const Rules = (props) => {
 
 export default Rules;
 
-function OneRule({ name, scope, slug, threshold, items, id }) {
+function OneRule({
+  name,
+  scope,
+  slug,
+  threshold,
+  items,
+  id,
+  objective,
+  active,
+  refresh,
+}) {
   const getNameFromScope = (scope) => {
     switch (scope) {
       case "all_products":
@@ -158,13 +168,48 @@ function OneRule({ name, scope, slug, threshold, items, id }) {
     }
   };
 
+  const getTextFromObjective = (objective) => {
+    switch (objective) {
+      case "INCREASE_CONVERSION":
+        return "Increase Conversion";
+      case "INCREASE_SALES":
+        return "Increase Sales";
+
+      default:
+        return "";
+    }
+  };
+
   const { storeid } = useParams();
+
+  const toggleActive = async (val) => {
+    const body = {
+      active: val,
+    };
+    updateRule(slug, body)
+      .then((res) => {
+        notification({
+          status: "success",
+          message: "Rule updated successfully",
+        });
+        refresh();
+      })
+      .catch((err) => {
+        console.log(err);
+        notification({
+          status: "error",
+          message: err?.messsage ?? "Something went wrong",
+        });
+      });
+  };
+
+  console.log(active);
 
   return (
     <li className="overflow-hidden border border-gray-200 divide-y divide-gray-200">
-      <div className="bg-gray-50">
-        <div className="px-4 py-4 sm:px-6">
-          <div className="inline-grid grid-cols-1 gap-y-4 sm:grid-cols-3 sm:gap-x-20">
+      <div className="bg-gray-50 w-full">
+        <div className="px-4 py-4 sm:px-6 w-full">
+          <div className="grid grid-cols-1 gap-y-4 sm:grid-cols-4 sm:gap-x-20">
             <div>
               <p className="text-sm font-medium text-gray-500 mb-3">
                 Rule Name
@@ -185,6 +230,26 @@ function OneRule({ name, scope, slug, threshold, items, id }) {
                 {threshold}%
               </p>
             </div>
+            <label
+              htmlFor={`${id}toggle`}
+              className="flex cursor-pointer items-center justify-end"
+              title="Toggle Active"
+            >
+              <div className="relative">
+                <input
+                  type="checkbox"
+                  id={`${id}toggle`}
+                  className="peer sr-only"
+                  checked={false}
+                  disabled
+                  onChange={(e) => {
+                    toggleActive(e.target.checked);
+                  }}
+                />
+                <div className="block h-8 w-14 rounded-full bg-gray-400 transition-all duration-200 ease-in peer-checked:bg-indigo-600"></div>
+                <div className="dot absolute left-1 top-1 h-6 w-6 rounded-full bg-gray-50 transition"></div>
+              </div>
+            </label>
           </div>
         </div>
       </div>
@@ -206,11 +271,11 @@ function OneRule({ name, scope, slug, threshold, items, id }) {
 
                     <div className="ml-5">
                       <p className="text-base font-bold leading-tight text-gray-900">
-                        Clarity UI Landing Kit
+                        {getTextFromObjective(objective.toUpperCase())}
                       </p>
                       <div className="flex items-center mt-1.5 space-x-3 lg:space-x-4">
                         <p className="text-xs font-medium text-gray-500 sm:text-sm">
-                          Lifetime access
+                          {getNameFromScope(scope)}
                         </p>
                         {/* <span className="text-xs text-gray-200 sm:text-sm"> | </span>
                                                                     <p className="text-xs font-medium text-red-500 sm:text-sm">Expires 17/03/22</p> */}

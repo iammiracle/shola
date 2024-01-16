@@ -33,7 +33,7 @@ const Frame = (props) => {
   const getLoggedInProfile = useCallback(async () => {
     getLoggedInUser()
       .then((res) => {
-        console.log(res);
+        console.log(!!res);
       })
       .catch((err) => {
         console.log(err);
@@ -55,7 +55,7 @@ const Frame = (props) => {
   const getStoreDetails = () => {
     getStore()
       .then((res) => {
-        console.log(res);
+        console.log(!!res);
       })
       .catch((error) => {
         console.log("error", error);
@@ -110,25 +110,24 @@ const Frame = (props) => {
               </div>
 
               <div className="flex ml-6 mr-auto lg:ml-0">
-                <div className="flex items-center flex-shrink-0">
+                <Link href="/" className="flex items-center flex-shrink-0">
                   <img
                     className="block w-auto h-8 lg:hidden"
-                    src="https://landingfoliocom.imgix.net/store/collection/clarity-dashboard/images/logo-symbol.svg"
+                    src="/icon-b.png"
                     alt=""
                   />
                   <img
                     className="hidden w-auto h-8 lg:block"
-                    src="https://landingfoliocom.imgix.net/store/collection/clarity-dashboard/images/logo.svg"
+                    src="/bargain.png"
                     alt=""
                   />
-                </div>
+                </Link>
               </div>
 
               <div className="flex items-center justify-end space-x-6 sm:ml-5">
                 <button
                   type="button"
-                  onClick={() => setShowDropdown(!showDropdown)}
-                  className="flex items-center max-w-xs rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-600"
+                  className="flex items-center max-w-xs rounded-full hover:transform-none transform-none"
                 >
                   <img
                     className="object-cover w-8 h-8 bg-gray-300 rounded-full"
@@ -139,20 +138,6 @@ const Frame = (props) => {
                     {user_data?.data?.data?.first_name ?? ""}{" "}
                     {user_data?.data?.data?.last_name ?? ""}
                   </span>
-                  <svg
-                    className="w-4 h-4 ml-3 text-gray-500"
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M19 9l-7 7-7-7"
-                    />
-                  </svg>
                 </button>
               </div>
             </div>
@@ -161,7 +146,7 @@ const Frame = (props) => {
 
         <div className="flex flex-1">
           <div className="hidden border-r fixed z-[100] left-0 top-0 pt-[13px] bottom-0 h-auto border-gray-200 md:flex md:w-64 md:flex-col">
-            <div className="flex flex-col pt-5 overflow-y-auto">
+            <div className="flex flex-col pt-5 overflow-y-auto h-full">
               <div className="flex flex-col justify-between flex-1 h-full px mt-8">
                 <div className="space-y-4">
                   <nav className="flex-1 space-y-2">
@@ -213,7 +198,6 @@ const Frame = (props) => {
                       </svg>
                       Bargains
                     </Link>
-                    
 
                     <Link
                       href={`/${storeid}/rules`}
@@ -267,11 +251,11 @@ const Frame = (props) => {
                   </nav>
                 </div>
 
-                <div className="pb-4 mt-12 bottom-0 left-0">
-                  <nav className="flex-1 space-y-1">
+                <div className="pb-4 mt-12 bottom-0 left-0 w-full">
+                  <nav className="flex-1 space-y-1 w-full">
                     <Link
                       href={`/${storeid}/settings?tab=profile`}
-                      className={`flex items-center px-4 py-3 text-sm font-medium transition-all duration-200  hover:bg-gray-200 group ${
+                      className={`flex items-center px-4 py-3 w-full text-sm font-medium transition-all duration-200  hover:bg-gray-200 group ${
                         pathname === `/${storeid}/settings`
                           ? "text-indigo-600 bg-indigo-50"
                           : "text-gray-900"
@@ -299,7 +283,34 @@ const Frame = (props) => {
                       Account Settings
                     </Link>
 
-                    
+                    <button
+                      onClick={() => {
+                        resetAuth();
+                        resetStore();
+                        resetRules();
+                        localStorage.removeItem("activeShop");
+                        router.replace("/auth/login");
+                      }}
+                      className={`flex items-center px-4 w-full py-3 text-gray-900 text-sm font-medium transition-all duration-200 hover:transform-none hover:bg-gray-200 group`}
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="flex-shrink-0 w-5 h-5 mr-4"
+                      >
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                        <polyline points="16 17 21 12 16 7" />
+                        <line x1="21" x2="9" y1="12" y2="12" />
+                      </svg>
+                      Logout
+                    </button>
                   </nav>
                 </div>
               </div>
@@ -315,8 +326,6 @@ const Frame = (props) => {
           </div>
         </div>
       </div>
-
-      {showDropdown && <DropDown closeModal={() => setShowDropdown(false)} />}
     </React.Fragment>
   );
 };

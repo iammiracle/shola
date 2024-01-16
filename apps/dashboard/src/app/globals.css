@@ -86,3 +86,8 @@ button {
 button:hover {
   transform: scale(1.05);
 }
+
+input:checked~.dot {
+  transform: translateX(100%);
+  background-color: #ffffff;
+}

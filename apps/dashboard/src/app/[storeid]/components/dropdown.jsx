@@ -102,53 +102,6 @@ export default function DropDown({ closeModal }) {
               Account Settings
             </span>
           </li>
-         <li
-            onClick={() => {
-              router.push(`/${storeid}/bargains`);
-            }}
-            className="flex items-center gap-2 pl-6 pr-12 text-gray-700 hover:text-blue"
-          >
-            <svg
-              className="flex-shrink-0 w-6 h-6"
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth="2"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d= "M7 8h10M7 12h4m-6 6h6l-2-2H5a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v11a2 2 0 01-2 2h-3l-4 4v-4z"
-              />
-            </svg>
-
-            <span className="block cursor-pointer py-3 text-sm">Bargains</span>
-          </li>
-          <li
-            onClick={() => {
-              router.push(`/${storeid}/rules`);
-            }}
-            className="flex items-center gap-2 pl-6 pr-12 text-gray-700 hover:text-blue"
-          >
-            <svg
-              className="flex-shrink-0 w-6 h-6"
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth="2"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"
-              />
-            </svg>
-
-            <span className="block cursor-pointer py-3 text-sm">Rules</span>
-          </li>
-
           <div className="bg-gray-200 mt-2 mb-2 h-[1px] min-h-[1px] w-full"></div>
           <li
             onClick={() => {

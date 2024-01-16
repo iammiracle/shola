@@ -158,8 +158,6 @@ const MoreOnRule = (props) => {
     }
   }, [rule]);
 
-  console.log(rule?.items);
-
   const validate = (evt) => {
     const theEvent = evt || window.event;
     let key = theEvent.keyCode || theEvent.which;
@@ -381,7 +379,7 @@ const MoreOnRule = (props) => {
                                   for=""
                                   className="text-sm font-medium text-gray-600"
                                 >
-                                  The Rule's Name
+                                  The Rule Name
                                 </label>
                                 <div className="mt-2">
                                   <input
@@ -930,7 +928,7 @@ const MoreOnRule = (props) => {
 
 export default MoreOnRule;
 
-function OneProduct({ name, price, id, url, removeThis, isCategory }) {
+function OneProduct({ name, price, id, url, removeThis, isCategory, objective }) {
   return (
     <li className="flex items-stretch justify-between space-x-5 py-7">
       <div className="flex-shrink-0">
