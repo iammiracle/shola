@@ -6,6 +6,8 @@ import React, { useEffect, useState } from "react";
 import notification from "../[storeid]/components/notification";
 import { useSearchParams } from "next/navigation";
 
+import Head from "next/head";
+
 export default function ConnectShopify() {
   const params = useSearchParams();
 
@@ -51,24 +53,37 @@ export default function ConnectShopify() {
     }
   }, [shop]);
 
+  useEffect(() => {
+    document.title = "Bargain / Connect Shopify";
+
+    return () => {
+      document.title = "Bargain";
+    };
+  }, []);
+
   return (
-    <section class="py-10 bg-white sm:py-16 lg:py-24 w-screen h-screen relative flex justify-center items-center">
-      <img className="w-auto h-12 mx-auto" src="/bargain.png" alt="" />
-      <svg className="w-10 h-10 text-gray-300 animate-spin" viewBox="0 0 24 24">
-        <circle
-          className="opacity-25"
-          cx="12"
-          cy="12"
-          r="10"
-          stroke="currentColor"
-          strokeWidth="4"
-        ></circle>
-        <path
-          className="opacity-75"
-          fill="currentColor"
-          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-        ></path>
-      </svg>
-    </section>
+    <>
+      <section class="py-10 bg-white sm:py-16 lg:py-24 w-screen h-screen relative flex justify-center items-center">
+        <img className="w-auto h-12 mx-auto" src="/bargain.png" alt="" />
+        <svg
+          className="w-10 h-10 text-gray-300 animate-spin"
+          viewBox="0 0 24 24"
+        >
+          <circle
+            className="opacity-25"
+            cx="12"
+            cy="12"
+            r="10"
+            stroke="currentColor"
+            strokeWidth="4"
+          ></circle>
+          <path
+            className="opacity-75"
+            fill="currentColor"
+            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+          ></path>
+        </svg>
+      </section>
+    </>
   );
 }

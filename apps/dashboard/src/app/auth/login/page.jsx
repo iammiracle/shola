@@ -6,6 +6,8 @@ import React, { useEffect, useState } from "react";
 import { useAuthStore } from "@/store/auth.store";
 import notification from "@/app/[storeid]/components/notification";
 
+import Head from "next/head";
+
 const Login = () => {
   const params = useSearchParams();
   const token = params.get("token");
@@ -95,6 +97,14 @@ const Login = () => {
     }
   }, [token]);
 
+  useEffect(() => {
+    document.title = "Bargain / Login";
+
+    return () => {
+      document.title = "Bargain";
+    };
+  }, []);
+
   const [isReady, setIsReady] = React.useState(false);
 
   useEffect(() => {
@@ -105,15 +115,12 @@ const Login = () => {
 
   return (
     <React.Fragment>
+
       <section className="py-8 sm:py-10 lg:py-12 bg-white">
         <div className="px-4 mx-auto sm:px-6 lg:px-8 max-w-4xl">
           <div className="max-w-md mx-auto">
             <div className="text-center">
-              <img
-                className="w-auto h-12 mx-auto"
-                src="/bargain.png"
-                alt=""
-              />
+              <img className="w-auto h-12 mx-auto" src="/bargain.png" alt="" />
               <h1 className="mt-12 text-3xl font-bold text-gray-900">
                 Login to Bargain
               </h1>
@@ -124,11 +131,7 @@ const Login = () => {
                 type="button"
                 className="inline-flex items-center justify-center w-full px-6 py-3 text-sm font-semibold leading-5 text-gray-600 transition-all duration-200 bg-white border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 hover:bg-gray-50 hover:text-gray-900"
               >
-                <img
-                  className="w-5 h-5 mr-2"
-                  src="/shopify.svg"
-                  alt=""
-                />
+                <img className="w-5 h-5 mr-2" src="/shopify.svg" alt="" />
                 Sign in with Shopify
               </button>
             </div>

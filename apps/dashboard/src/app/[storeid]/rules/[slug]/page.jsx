@@ -8,6 +8,7 @@ import CodeSnippet from "./codeSnippet";
 import notification from "../../components/notification";
 
 import TagProducts from "./tagProducts";
+import { Head } from "next/head";
 
 const MoreOnRule = (props) => {
   const { slug, storeid } = useParams();
@@ -168,6 +169,14 @@ const MoreOnRule = (props) => {
       if (theEvent.preventDefault) theEvent.preventDefault();
     }
   };
+
+  useEffect(() => {
+    document.title = "Bargain / View Rule";
+
+    return () => {
+      document.title = "Bargain";
+    };
+  }, []);
 
   if (!isReady) return null;
 
@@ -928,7 +937,15 @@ const MoreOnRule = (props) => {
 
 export default MoreOnRule;
 
-function OneProduct({ name, price, id, url, removeThis, isCategory, objective }) {
+function OneProduct({
+  name,
+  price,
+  id,
+  url,
+  removeThis,
+  isCategory,
+  objective,
+}) {
   return (
     <li className="flex items-stretch justify-between space-x-5 py-7">
       <div className="flex-shrink-0">

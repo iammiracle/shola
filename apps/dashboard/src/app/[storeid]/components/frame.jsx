@@ -8,6 +8,7 @@ import DropDown from "./dropdown";
 import { useStoreStore } from "@/store/store.store";
 import { useRulesStore } from "@/store/rules.store";
 import notification from "./notification";
+import { generateAvatar } from "@/app/utils/avatar";
 
 const Frame = (props) => {
   const { storeid } = useParams();
@@ -81,6 +82,14 @@ const Frame = (props) => {
     getStoreDetails();
   }, []);
 
+  const [isReady, setIsReady] = React.useState(false);
+
+  useEffect(() => {
+    setIsReady(true);
+  }, []);
+
+  if (!isReady) return null;
+
   return (
     <React.Fragment>
       <div className="flex flex-col flex-1 bg-white min-h-screen pt-[40px]">
@@ -129,11 +138,21 @@ const Frame = (props) => {
                   type="button"
                   className="flex items-center max-w-xs rounded-full hover:transform-none transform-none"
                 >
-                  <img
-                    className="object-cover w-8 h-8 bg-gray-300 rounded-full"
-                    src="https://landingfoliocom.imgix.net/store/collection/clarity-dashboard/images/vertical-menu/1/avatar-male.png"
-                    alt=""
-                  />
+                  {user_data?.data?.data?.first_name && (
+                    <img
+                      src={generateAvatar(
+                        user_data?.data?.data?.first_name +
+                          " " +
+                          user_data?.data?.data?.last_name
+                      )}
+                      className="h-8 w-8 rounded-full"
+                      alt={
+                        user_data?.data?.data?.first_name +
+                        " " +
+                        user_data?.data?.data?.last_name
+                      }
+                    />
+                  )}
                   <span className="hidden ml-2 text-sm font-medium text-gray-900 md:block">
                     {user_data?.data?.data?.first_name ?? ""}{" "}
                     {user_data?.data?.data?.last_name ?? ""}

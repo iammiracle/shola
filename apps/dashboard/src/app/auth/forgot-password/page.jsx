@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { useAuthStore } from "@/store/auth.store";
 import notification from "@/app/[storeid]/components/notification";
+import Head from "next/head";
 
 const ResetPassword = () => {
   const params = useSearchParams();
@@ -77,6 +78,14 @@ const ResetPassword = () => {
       });
   };
 
+  useEffect(() => {
+    document.title = "Bargain / Forgot Password";
+
+    return () => {
+      document.title = "Bargain";
+    };
+  }, []);
+
   const [isReady, setIsReady] = React.useState(false);
 
   useEffect(() => {
@@ -87,15 +96,14 @@ const ResetPassword = () => {
 
   return (
     <React.Fragment>
+      <Head>
+        <title>Bargains | Forgot Password</title>
+      </Head>
       <section className="py-8 sm:py-10 lg:py-12 bg-white">
         <div className="px-4 mx-auto sm:px-6 lg:px-8 max-w-4xl">
           <div className="max-w-md mx-auto">
             <div className="text-center">
-              <img
-                className="w-auto h-12 mx-auto"
-                src="https://landingfoliocom.imgix.net/store/collection/clarity-dashboard/images/logo-symbol.svg"
-                alt=""
-              />
+              <img className="w-auto h-12 mx-auto" src="/bargain.png" alt="" />
               <h1 className="mt-12 text-3xl font-bold text-gray-900">
                 Reset Password
               </h1>
@@ -178,10 +186,12 @@ const ResetPassword = () => {
             <div className="mt-6 text-center">
               <p className="text-sm font-medium text-gray-900">
                 Remember Password?{" "}
-                <Link href="/auth/login" className="text-sm font-medium text-indigo-600 hover:text-indigo-700">
+                <Link
+                  href="/auth/login"
+                  className="text-sm font-medium text-indigo-600 hover:text-indigo-700"
+                >
                   Login
                 </Link>
-                
               </p>
             </div>
           </div>

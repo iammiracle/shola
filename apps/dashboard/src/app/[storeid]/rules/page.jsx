@@ -9,6 +9,7 @@ import { useRulesStore } from "@/store/rules.store";
 import notification from "../components/notification";
 import Link from "next/link";
 import { useAuthStore } from "@/store/auth.store";
+import { Head } from "next/head";
 
 const Rules = (props) => {
   const [showQuickCreateModal, setShowQuickCreateModal] = useState(false);
@@ -64,7 +65,13 @@ const Rules = (props) => {
 
   const [isReady, setIsReady] = React.useState(false);
 
-  console.log(storeRules);
+useEffect(() => {
+  document.title = "Bargain / Store Rules";
+
+  return () => {
+    document.title = "Bargain";
+  };
+}, []);
 
   useEffect(() => {
     setIsReady(true);
@@ -74,6 +81,7 @@ const Rules = (props) => {
 
   return (
     <Frame>
+
       <section className="py-12 sm:py-16 lg:py-10">
         <div className="px-4 m-auto sm:px-6 lg:px-8 max-w-7xl">
           <div className="max-w-1xl mx-auto">

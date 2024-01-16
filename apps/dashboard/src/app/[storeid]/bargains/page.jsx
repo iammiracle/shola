@@ -12,6 +12,7 @@ import { useParams, usePathname, useRouter } from "next/navigation";
 import { get } from "http";
 import notification from "../components/notification";
 import { useRulesStore } from "@/store/rules.store";
+import { Head } from "next/head";
 
 const Bargains = () => {
   const storeDetails = useStoreStore((state) => state.storeDetails);
@@ -58,6 +59,14 @@ const Bargains = () => {
   const [activeSession, setActiveSession] = useState(null);
 
   const [showSideProfile, setShowSideProfile] = useState(false);
+
+  useEffect(() => {
+    document.title = "Bargain / Sessions";
+
+    return () => {
+      document.title = "Bargain";
+    };
+  }, []);
 
   if (!isReady) return null;
 

@@ -67,6 +67,14 @@ const Settings = (props) => {
       });
   };
 
+  useEffect(() => {
+    document.title = "Bargain / Settings";
+
+    return () => {
+      document.title = "Bargain";
+    };
+  }, []);
+
   return (
     <Frame>
       <div className="py-6">

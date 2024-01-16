@@ -6,6 +6,7 @@ import withAuth from "../utils/withAuth";
 import { useAuthStore } from "@/store/auth.store";
 import { useStoreStore } from "@/store/store.store";
 import { useParams, useRouter } from "next/navigation";
+import { Head } from "next/head";
 
 const Home = (props) => {
   const user_data = useAuthStore((state) => state.user_data);
@@ -31,6 +32,14 @@ const Home = (props) => {
     }
   }, [storeid, storeDetails]);
 
+  useEffect(() => {
+    document.title = "Bargain / Overview";
+
+    return () => {
+      document.title = "Bargain";
+    };
+  }, []);
+
   const [isReady, setIsReady] = React.useState(false);
 
   useEffect(() => {
@@ -41,6 +50,7 @@ const Home = (props) => {
 
   return (
     <Frame>
+
       <section className="py-12">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <div className="text-center lg:flex lg:text-left lg:items-start">

@@ -5,6 +5,8 @@ import React, { useEffect, useState } from "react";
 import { useAuthStore } from "@/store/auth.store";
 import notification from "@/app/[storeid]/components/notification";
 
+import Head from "next/head";
+
 const Signup = () => {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -50,6 +52,14 @@ const Signup = () => {
         });
       });
   };
+
+  useEffect(() => {
+    document.title = "Bargain / Sign up";
+
+    return () => {
+      document.title = "Bargain";
+    };
+  }, []);
 
   const [isReady, setIsReady] = React.useState(false);
 
