@@ -33,7 +33,7 @@ class RuleAction():
             # for item in rule.items:
             #     print(item)
         #     print([item.get('id') for item in rule.items])
-            if variant_id in [item.get('id') for item in rule.items]:
+            if product_id in [item.get('product_id') for item in rule.items]:
                 rules_with_product.append(rule)
         sorted_rules = sorted(rules_with_product, key=lambda rule: rule.date_updated, reverse=True)
         print(sorted_rules)
