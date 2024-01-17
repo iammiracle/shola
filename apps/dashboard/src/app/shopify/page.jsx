@@ -62,7 +62,7 @@ export default function ConnectShopify() {
 
   return (
     <>
-      <section className="py-10 bg-white sm:py-16 lg:py-24 w-screen h-screen relative flex justify-center items-center">
+      <section className="py-10 bg-white sm:py-16 lg:py-24 w-screen h-screen relative flex flex-col justify-center items-center">
         <img className="w-auto h-12 mx-auto" src="/bargain.png" alt="" />
         <svg
           className="w-10 h-10 text-gray-300 animate-spin"
