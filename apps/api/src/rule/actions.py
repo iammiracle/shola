@@ -69,5 +69,9 @@ class RuleAction():
         rule_count = self.base_query().filter(Rule.store_id == store_id).count()
         
         return store_rule, rule_count
+    
+    def delete_rule(self, rule: Rule):
+        self.db.delete(rule)
+        self.db.commit()
 
 rule_action = RuleAction

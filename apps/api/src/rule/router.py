@@ -114,3 +114,22 @@ def update_rule(
 #     resp = rule_service(db).get_store_rules_based_on_shopify_product(product_id, variant_id, shopify_id)
 
 #     return resp
+
+
+@rule_router.delete(
+    "/{rule_slug}/delete/",
+    status_code=status.HTTP_204_NO_CONTENT,
+)
+def rule_delete(store_slug: str, rule_slug: str, current_user: User = Depends(access_right.check_admin_right),db:Session = Depends(get_db)):
+    """Delete Storeanization
+
+    Args:
+        store_slug (str): Slug
+        current_user (User, optional): _description_. Defaults to Depends(access_right.check_admin_right)= Write access.
+
+    Returns:
+        _type_: 204
+    """
+    rule_service(db).delete_rule(store_slug, rule_slug)
+
+    return {"status": status.HTTP_204_NO_CONTENT}
