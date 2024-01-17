@@ -3,7 +3,8 @@ from typing import Optional, List, Union
 from utils.schema import AbstractModel, ResponseModel, RoleOptions, User
 
 class Items(AbstractModel):
-    id: str
+    product_id: str
+    variant_id: str
     name: str
     price: Optional[float] = None
     url: Optional[str] = None

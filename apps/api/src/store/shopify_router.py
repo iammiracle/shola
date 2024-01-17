@@ -451,12 +451,12 @@ def get_shopify_products(shop_url, access_token):
         "Content-Type": "application/json",
         "X-Shopify-Access-Token": access_token
     }
-    print(shop_url)
-    print(access_token)
+    # print(shop_url)
+    # print(access_token)
     # &title={query}
     url = f"https://{shop_url}/admin/api/2024-01/products.json?limit=250&fields={fields}&published_status=published"
     response = requests.get(url, headers=headers)
-    print(response.json())
+    # print(response.json())
 
     while url:
         response = requests.get(url, headers=headers)
@@ -516,6 +516,7 @@ def _process_products(all_products, query):
                 "variants": [
                     {
                         "id": variant["id"], 
+                        "product_id": variant["product_id"],
                         "title": variant["title"],
                         "price": variant["price"],
                     } for variant in product["variants"]
@@ -538,9 +539,9 @@ def fetch_shopify_products(
     url = store['data']['url']
     access_token = store['data']['access_token']
     collections = _process_collections(get_shopify_collections(url, access_token), collection_title)
-    if collections is not None:
-        for product in collections:
-            print(json.dumps(product, indent=4))  # Pretty print each product
+    # if collections is not None:
+    #     for product in collections:
+    #         print(json.dumps(product, indent=4))  # Pretty print each product
     
     return {
         "message": "Collections Returned Successfully",
