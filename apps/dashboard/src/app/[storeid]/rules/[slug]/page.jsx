@@ -141,6 +141,8 @@ const MoreOnRule = (props) => {
 
   const [selectedIds, setSelectedIds] = useState([]);
 
+  console.log(selectedIds);
+
   const [allItems, setItems] = useState([]);
 
   useEffect(() => {

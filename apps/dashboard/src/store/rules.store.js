@@ -91,13 +91,18 @@ export const useRulesStore = create(
           );
           if (res?.data) {
             console.log(res?.data?.data);
+            const rule = res?.data?.data;
+            // in array rule.items, for every item, add new property "id", value to come from property "variant_id"
+            rule.items = rule.items.map((item) => {
+              return { ...item, id: item.variant_id };
+            });
             // set((state) => {
             //   return { storeRules: [...state.storeRules, res?.data?.data] };
             // });
 
             return {
               success: true,
-              data: res?.data?.data,
+              data: rule,
             };
           }
         } catch (error) {

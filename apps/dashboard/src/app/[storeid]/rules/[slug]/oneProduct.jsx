@@ -95,22 +95,26 @@ export default function OneProduct({
                       product?.variants
                     );
                     if (product?.variants) {
-                      console.log("adding PRODUCT, has one variant")
+                      console.log("adding PRODUCT, has one variant");
                       addToList({
                         ...product?.variants?.[0],
                         name: product?.title,
                         url: product?.image?.src,
                         id: product?.variants?.[0]?.id.toString(),
                         handle: product?.handle,
+                        product_id: product?.id.toString(),
+                        variant_id: product?.variants?.[0]?.id.toString(),
                       });
                     } else {
-                      console.log("adding VARIANT")
+                      console.log("adding VARIANT");
                       addToList({
                         ...product,
                         name: product?.title,
                         url: product?.image?.src,
                         id: product?.id.toString(),
                         handle: product?.handle,
+                        product_id: product?.product_id?.toString(),
+                        variant_id: product?.id.toString(),
                       });
                     }
                   } else {
@@ -147,6 +151,7 @@ export default function OneProduct({
                 price: variant?.price,
                 id: variant?.id.toString(),
                 handle: product?.handle,
+                product_id: product?.id.toString(),
               }}
               isVariant
               addToList={() => {
@@ -156,6 +161,8 @@ export default function OneProduct({
                   url: product?.image?.src,
                   id: variant?.id.toString(),
                   handle: product?.handle,
+                  product_id: product?.id.toString(),
+                  variant_id: variant?.id.toString(),
                 });
               }}
               removeFromList={() => {

@@ -139,7 +139,7 @@ const TagProducts = (props: {
     const uniqueIds: string[] = [];
     const uniqueArr: ItemRule[] = [];
     arr.forEach((item) => {
-      if (!uniqueIds.includes(item.id.toString())) {
+      if (!uniqueIds.includes(item?.id?.toString())) {
         uniqueIds.push(item.id.toString());
         uniqueArr.push(item);
       }
@@ -265,7 +265,7 @@ const TagProducts = (props: {
                     {searchResults?.map((product: any) => (
                       <OneProduct
                         key={product?.id}
-                        product={product}
+                        product={{ ...product, product_id: product?.id }}
                         addToList={(val: any) => {
                           // if single product, remove all other products
                           if (props?.scope.toUpperCase() === "PRODUCTS") {
