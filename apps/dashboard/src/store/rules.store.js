@@ -142,6 +142,34 @@ export const useRulesStore = create(
           throw new Error(error?.response?.data?.detail ?? error?.message);
         }
       },
+      deleteRule: async (rule_id) => {
+        try {
+          // endpoint: /api/v1/bargain/{store_slug}/rule/{rule_slug}/delete/
+          const res = await axios.delete(
+            `${process.env.NEXT_PUBLIC_API}bargain/${
+              useStoreStore.getState().storeDetails[0]?.slug
+            }/rule/${rule_id}/delete/`,
+            {
+              headers: {
+                Authorization: `Bearer ${
+                  useAuthStore.getState().user_data?.access_token
+                }`,
+              },
+            }
+          );
+          if (res?.data) {
+            console.log(res?.data?.data);
+
+            return {
+              success: true,
+              data: res?.data?.data,
+            };
+          }
+        } catch (error) {
+          console.log(error?.response?.data || error);
+          throw new Error(error?.response?.data?.detail ?? error?.message);
+        }
+      },
       resetRules: () => {
         set((state) => {
           return { storeRules: [] };

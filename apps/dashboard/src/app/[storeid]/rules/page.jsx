@@ -65,13 +65,16 @@ const Rules = (props) => {
 
   const [isReady, setIsReady] = React.useState(false);
 
-useEffect(() => {
-  document.title = "Bargain / Rules";
+  useEffect(() => {
+    document.title = "Bargain / Rules";
 
-  return () => {
-    document.title = "Bargain";
-  };
-}, []);
+    return () => {
+      document.title = "Bargain";
+    };
+  }, []);
+
+  const [showDeleteModal, setShowDeleteModal] = React.useState(false);
+  const [deleteId, setDeleteId] = React.useState(null);
 
   useEffect(() => {
     setIsReady(true);
@@ -81,7 +84,6 @@ useEffect(() => {
 
   return (
     <Frame>
-
       <section className="py-12 sm:py-16 lg:py-10">
         <div className="px-4 m-auto sm:px-6 lg:px-8 max-w-7xl">
           <div className="max-w-1xl mx-auto">
@@ -119,7 +121,15 @@ useEffect(() => {
 
             <ul className="mt-10 space-y-5 sm:space-y-6 lg:space-y-8">
               {storeRules?.map((rule) => (
-                <OneRule key={rule.id} {...rule} refresh={() => fetchRules()} />
+                <OneRule
+                  key={rule.id}
+                  {...rule}
+                  refresh={() => fetchRules()}
+                  deleteMe={() => {
+                    setDeleteId(rule.slug);
+                    setShowDeleteModal(true);
+                  }}
+                />
               ))}
               {storeRules?.length === 0 && hasNoRules && (
                 <div className="flex items-center justify-center mt-32">
@@ -141,6 +151,18 @@ useEffect(() => {
           }}
         />
       )}
+
+      {showDeleteModal && deleteId && (
+        <DeleteConfirmModal
+          id={deleteId}
+          setShowConfirmModal={(val) => {
+            if (val) {
+              fetchRules();
+            }
+            setShowDeleteModal(false);
+          }}
+        />
+      )}
     </Frame>
   );
 };
@@ -157,6 +179,7 @@ function OneRule({
   objective,
   active,
   refresh,
+  deleteMe,
 }) {
   const getNameFromScope = (scope) => {
     switch (scope) {
@@ -210,8 +233,6 @@ function OneRule({
         });
       });
   };
-
-  console.log(active);
 
   return (
     <li className="overflow-hidden border border-gray-200 divide-y divide-gray-200">
@@ -291,7 +312,29 @@ function OneRule({
                     </div>
                   </div>
 
-                  <div className="mt-5 ml-auto sm:mt-0">
+                  <div className="mt-5 ml-auto sm:mt-0 flex gap-8">
+                    <button
+                      onClick={() => deleteMe()}
+                      className="
+                                                                    inline-flex
+                                                                    items-center
+                                                                    justify-center
+                                                                    px-8
+                                                                    py-2.5
+                                                                    text-sm
+                                                                    font-bold
+                                                                    text-red-500
+                                                                    transition-all
+                                                                    duration-200
+                                                                    bg-white
+                                                                    border border-red-500
+                                                                    rounded-md
+                                                                    focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500
+                                                                    hover:bg-gray-100
+                                                                "
+                    >
+                      Delete
+                    </button>
                     <Link
                       href={`/${storeid}/rules/${slug}`}
                       className="
@@ -322,5 +365,71 @@ function OneRule({
         </div>
       </div>
     </li>
+  );
+}
+
+function DeleteConfirmModal({ id, setShowConfirmModal }) {
+  const deleteRule = useRulesStore((state) => state.deleteRule);
+  const deleteHandler = async () => {
+    deleteRule(id)
+      .then(() => {
+        notification({
+          status: "success",
+          message: "Rule deleted successfully",
+        });
+        setShowConfirmModal(true);
+      })
+      .catch((error) => {
+        notification({
+          status: "error",
+          message:
+            error?.message ?? "Error deleting rule. Something went wrong",
+        });
+      });
+  };
+
+  return (
+    <div className="fixed inset-0 z-[300] flex h-full w-full items-center justify-center bg-black/50 backdrop:blur-md md:fixed">
+      <div className="w-full max-w-sm bg-white shadow-lg rounded-xl">
+        <div className="px-4 py-5 sm:p-6">
+          <svg
+            className="text-gray-900 w-9 h-9"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth="1.5"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+            />
+          </svg>
+          <p className="mt-5 text-xl font-bold text-gray-900">Delete Rule?</p>
+          <p className="mt-3 text-sm font-medium text-gray-500">
+            Please confirm if you would like to delete this rule. This action
+            cannot be undone.
+          </p>
+          <div className="flex items-center mt-8 space-x-4">
+            <button
+              type="button"
+              onClick={() => setShowConfirmModal(false)}
+              className="inline-flex items-center justify-center w-full px-6 py-3 text-sm font-semibold leading-5 text-gray-600 transition-all duration-200 bg-white border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 hover:bg-gray-50 hover:text-gray-900"
+            >
+              Cancel
+            </button>
+
+            <button
+              onClick={() => deleteHandler()}
+              type="button"
+              className="inline-flex items-center justify-center w-full px-6 py-3 text-sm font-semibold leading-5 text-white transition-all duration-200 bg-red-500 border border-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 hover:bg-red-700"
+            >
+              Delete
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
