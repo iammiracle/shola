@@ -78,6 +78,7 @@ const ResetPassword = () => {
 
   useEffect(() => {
     if (user_data && storeDetails && token) {
+      console.log("going to store ...");
       router.replace(`/${storeDetails[0]?.slug}`);
     }
   }, [user_data, storeDetails, token]);
@@ -88,11 +89,13 @@ const ResetPassword = () => {
 
   useEffect(() => {
     if (!user_data && !storeDetails && !token) {
+      console.log("going to login ...")
       setTimeout(() => {
         router.replace("/auth/login");
       }, 1000);
     }
     if (!user_data) {
+      console.log("no user. going to login ...")
       setTimeout(() => {
         router.replace("/auth/login");
       }, 1000);
