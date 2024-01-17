@@ -13,6 +13,7 @@ export default function DropDown({ closeModal }) {
   const resetAuth = useAuthStore((state) => state.resetAuth);
   const resetStore = useStoreStore((state) => state.resetStore);
   const resetRules = useRulesStore((state) => state.resetRules);
+  const resetProductsAndCollections = useRulesStore((state) => state.resetProductsAndCollections);
 
   const { storeid } = useParams();
 
@@ -108,6 +109,7 @@ export default function DropDown({ closeModal }) {
               resetAuth();
               resetStore();
               resetRules();
+              resetProductsAndCollections();
               localStorage.removeItem("activeShop");
               router.replace("/auth/login");
             }}

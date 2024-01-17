@@ -239,6 +239,11 @@ export const useRulesStore = create(
           throw new Error(error?.response?.data?.detail ?? error?.message);
         }
       },
+      resetProductsAndCollections: () => {
+        set((state) => {
+          return { storeProducts: [], storeCollections: [] };
+        });
+      },
     }),
     {
       name: "rules",

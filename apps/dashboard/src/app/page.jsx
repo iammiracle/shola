@@ -32,6 +32,13 @@ const ResetPassword = () => {
   const resetAuth = useAuthStore((state) => state.resetAuth);
   const resetStore = useStoreStore((state) => state.resetStore);
   const resetRules = useRulesStore((state) => state.resetRules);
+  const resetProductsAndCollections = useRulesStore(
+    (state) => state.resetProductsAndCollections
+  );
+
+  useEffect(() => {
+    resetProductsAndCollections();
+  }, []);
 
   const getLoggedInProfile = async () => {
     getLoggedInUser(token)
@@ -89,13 +96,13 @@ const ResetPassword = () => {
 
   useEffect(() => {
     if (!user_data && !storeDetails && !token) {
-      console.log("no user, no store, no token. going to login ...")
+      console.log("no user, no store, no token. going to login ...");
       setTimeout(() => {
         router.replace("/auth/login");
       }, 1000);
     }
     if (!user_data) {
-      console.log("no user. going to login ...")
+      console.log("no user. going to login ...");
       // setTimeout(() => {
       //   router.replace("/auth/login");
       // }, 1000);

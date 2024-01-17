@@ -23,6 +23,9 @@ const Frame = (props) => {
   const resetAuth = useAuthStore((state) => state.resetAuth);
   const resetStore = useStoreStore((state) => state.resetStore);
   const resetRules = useRulesStore((state) => state.resetRules);
+  const resetProductsAndCollections = useRulesStore(
+    (state) => state.resetProductsAndCollections
+  );
 
   const [showDropdown, setShowDropdown] = useState(false);
 
@@ -311,6 +314,7 @@ const Frame = (props) => {
                         resetAuth();
                         resetStore();
                         resetRules();
+                        resetProductsAndCollections();
                         localStorage.removeItem("activeShop");
                         router.replace("/auth/login");
                       }}
