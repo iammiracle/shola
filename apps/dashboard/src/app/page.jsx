@@ -25,8 +25,8 @@ const ResetPassword = () => {
 
   const user_data = useAuthStore((state) => state.user_data);
   const storeDetails = useStoreStore((state) => state.storeDetails);
-  console.log("user_data", user_data);
   console.log("storeDetails", storeDetails);
+  console.log("user_data", user_data);
   const getLoggedInUser = useAuthStore((state) => state.getLoggedInUser);
 
   const resetAuth = useAuthStore((state) => state.resetAuth);
@@ -36,7 +36,7 @@ const ResetPassword = () => {
   const getLoggedInProfile = async () => {
     getLoggedInUser(token)
       .then((res) => {
-        console.log("got profile", res);
+        console.log("got profile", !!res);
       })
       .catch((err) => {
         console.log(err);
@@ -54,7 +54,7 @@ const ResetPassword = () => {
   const getStoreDetails = () => {
     getStore(token)
       .then((res) => {
-        console.log("got store", res);
+        console.log("got store", !!res);
       })
       .catch((error) => {
         console.log("error", error);
@@ -87,6 +87,7 @@ const ResetPassword = () => {
   }, [token]);
 
   useEffect(() => {
+    console.log(localStorage.getItem("activeShop"));
     if (!user_data && !storeDetails && !token) {
       setTimeout(() => {
         router.replace("/auth/login");
@@ -102,7 +103,7 @@ const ResetPassword = () => {
   if (!isReady) return null;
 
   return (
-    <section class="py-10 bg-white sm:py-16 lg:py-24 w-full h-full relative">
+    <section className="py-10 bg-white sm:py-16 lg:py-24 w-full h-full relative">
       <StoreModal
         storeDetails={storeDetails}
         firstName={user_data?.data?.data?.first_name ?? ""}

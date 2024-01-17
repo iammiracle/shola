@@ -14,9 +14,9 @@ const Login = () => {
   const authenticateUser = useAuthStore((state) => state.authenticateUser);
   const activateAccount = useAuthStore((state) => state.activateAccount);
 
-  useEffect(() => {
-    localStorage.removeItem("activeShop");
-  }, []);
+  // useEffect(() => {
+  //   localStorage.removeItem("activeShop");
+  // }, []);
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");

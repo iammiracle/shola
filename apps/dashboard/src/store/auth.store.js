@@ -21,7 +21,7 @@ export const useAuthStore = create(
           );
 
           if (res?.data) {
-            console.log(res?.data);
+            console.log("setting as", res?.data);
             set((state) => {
               return { user_data: res?.data };
             });
@@ -183,6 +183,7 @@ export const useAuthStore = create(
                 data: res?.data?.data,
               },
             };
+            console.log("setting as", new_user_data);
             set((state) => {
               return { user_data: new_user_data };
             });
@@ -223,6 +224,7 @@ export const useAuthStore = create(
             access_token:
               useAuthStore.getState().user_data?.access_token ?? token,
           };
+          console.log("setting", userData);
           set((state) => {
             return { user_data: userData };
           });

@@ -17,6 +17,7 @@ const Frame = (props) => {
   const router = useRouter();
 
   const user_data = useAuthStore((state) => state.user_data);
+  console.log("user_data", user_data);
   const getLoggedInUser = useAuthStore((state) => state.getLoggedInUser);
 
   const resetAuth = useAuthStore((state) => state.resetAuth);
@@ -27,14 +28,17 @@ const Frame = (props) => {
 
   useEffect(() => {
     if (!user_data?.access_token) {
-      router.replace("/auth/login");
+      setTimeout(() => {
+        console.log("redirecting...");
+        // router.replace("/auth/login");
+      }, 1500);
     }
   }, [user_data]);
 
   const getLoggedInProfile = useCallback(async () => {
     getLoggedInUser()
       .then((res) => {
-        console.log(!!res);
+        console.log("got logged in user...");
       })
       .catch((err) => {
         console.log(err);

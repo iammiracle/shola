@@ -10,7 +10,6 @@ import { Head } from "next/head";
 
 const Home = (props) => {
   const user_data = useAuthStore((state) => state.user_data);
-  console.log(user_data);
   const storeDetails = useStoreStore((state) => state.storeDetails);
 
   const { storeid } = useParams();
@@ -19,14 +18,10 @@ const Home = (props) => {
 
   useEffect(() => {
     if (storeDetails && storeid) {
+      const storeSlugs = storeDetails.map((store) => store.slug);
       // compare storeid with storeDetails[0].slug. if not equal, we redirect to /storeDetails[0].slug
-      if (storeid !== storeDetails[0].slug) {
+      if (!storeSlugs.includes(storeid)) {
         router.replace(`/${storeDetails[0].slug}`);
-        return;
-      }
-      // check if store is active
-      if (!storeDetails[0].active) {
-        router.replace("/welcome?status=inactive");
         return;
       }
     }
@@ -50,7 +45,6 @@ const Home = (props) => {
 
   return (
     <Frame>
-
       <section className="py-12">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <div className="text-center lg:flex lg:text-left lg:items-start">

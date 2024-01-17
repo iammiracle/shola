@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import React from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 export default function StoreModal({ storeDetails, firstName, isLoading }) {
   const apps = [
@@ -59,6 +60,7 @@ export default function StoreModal({ storeDetails, firstName, isLoading }) {
                       description={`${store?.url}`}
                       image={getLogo(store?.type)}
                       slug={store?.slug}
+                      url={store?.url}
                     />
                   ))}
                 </div>
@@ -93,7 +95,8 @@ export default function StoreModal({ storeDetails, firstName, isLoading }) {
   );
 }
 
-function OneApp({ name, description, image, slug }) {
+function OneApp({ name, description, image, slug, url }) {
+  const router = useRouter();
   return (
     <div className="py-5">
       <div className="sm:flex sm:items-center sm:justify-between sm:space-x-5">
@@ -112,12 +115,15 @@ function OneApp({ name, description, image, slug }) {
         </div>
 
         <div className="flex items-center justify-between mt-4 sm:space-x-6 pl-14 sm:pl-0 sm:justify-end sm:mt-0">
-          <Link
-            href={`/${slug}`}
+          <button
+            onClick={() => {
+              localStorage.setItem("activeShop", url);
+              router.push(`/${slug}`);
+            }}
             className="text-sm font-medium text-gray-400 transition-all duration-200 hover:text-gray-900"
           >
             Select Store
-          </Link>
+          </button>
         </div>
       </div>
     </div>

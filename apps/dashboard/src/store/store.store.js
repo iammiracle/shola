@@ -31,8 +31,17 @@ export const useStoreStore = create(
               const activeStoreDetails = allStores.find(
                 (store) => store?.url === activeStore
               );
+              // make all stores and ensure index 0 is active store
+              const allStoresDetails = allStores.filter(
+                (store) => store?.url !== activeStore
+              );
+              const allStoresDetailsWithActiveStore = [
+                activeStoreDetails,
+                ...allStoresDetails,
+              ];
+              console.log("updated to ", allStoresDetailsWithActiveStore);
               set((state) => {
-                return { storeDetails: [activeStoreDetails] };
+                return { storeDetails: allStoresDetailsWithActiveStore };
               });
             } else {
               set((state) => {
