@@ -38,6 +38,7 @@ const ResetPassword = () => {
 
   useEffect(() => {
     resetProductsAndCollections();
+    resetRules();
   }, []);
 
   const getLoggedInProfile = async () => {
