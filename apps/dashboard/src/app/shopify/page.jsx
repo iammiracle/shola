@@ -6,8 +6,6 @@ import React, { useEffect, useState } from "react";
 import notification from "../[storeid]/components/notification";
 import { useSearchParams } from "next/navigation";
 
-import Head from "next/head";
-
 export default function ConnectShopify() {
   const params = useSearchParams();
 
@@ -15,6 +13,7 @@ export default function ConnectShopify() {
 
   useEffect(() => {
     if (shop) {
+      localStorage.clear();
       localStorage.setItem("activeShop", shop);
     }
   }, [shop]);
