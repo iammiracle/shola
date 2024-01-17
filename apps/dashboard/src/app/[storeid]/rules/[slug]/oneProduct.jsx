@@ -90,14 +90,33 @@ export default function OneProduct({
                   }
                 } else {
                   if (!isCategory) {
-                    addToList({
-                      ...product?.variants?.[0],
-                      name: product?.title,
-                      url: product?.image?.src,
-                      id: product?.variants?.[0]?.id.toString(),
-                      handle: product?.handle,
-                    });
+                    console.log(
+                      `NOT CATEGORY: Has variants: ${product?.variants?.length}`,
+                      product?.variants
+                    );
+                    if (product?.variants) {
+                      console.log("adding PRODUCT, has one variant")
+                      addToList({
+                        ...product?.variants?.[0],
+                        name: product?.title,
+                        url: product?.image?.src,
+                        id: product?.variants?.[0]?.id.toString(),
+                        handle: product?.handle,
+                      });
+                    } else {
+                      console.log("adding VARIANT")
+                      addToList({
+                        ...product,
+                        name: product?.title,
+                        url: product?.image?.src,
+                        id: product?.id.toString(),
+                        handle: product?.handle,
+                      });
+                    }
                   } else {
+                    console.log(
+                      `CATEGORY: Has variants: ${product?.variants?.length}`
+                    );
                     addToList({
                       name: product?.title,
                       url: "",

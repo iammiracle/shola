@@ -13,7 +13,7 @@ interface ItemRule {
   url: string;
 }
 
-const PAGE_SIZE = 10;
+const PAGE_SIZE = 20;
 
 const TagProducts = (props: {
   handleModalClose: () => void;
@@ -23,7 +23,6 @@ const TagProducts = (props: {
   scopeHasChanged: boolean;
   scope: string;
 }) => {
-  console.log(props.scope);
   const [selectedIds, setSelectedIds] = useState<ItemRule[]>([]);
 
   useEffect(() => {
@@ -160,6 +159,8 @@ const TagProducts = (props: {
     setCurrentPage(page);
     setSearchResults(allItems.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE));
   };
+
+  console.log(searchResults);
 
   return (
     <div className="fixed inset-0 z-[200] flex h-screen w-screen items-center justify-end bg-black/50 backdrop:blur-md">
