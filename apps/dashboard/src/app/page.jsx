@@ -77,17 +77,16 @@ const ResetPassword = () => {
   };
 
   useEffect(() => {
-    if (user_data && storeDetails?.length === 1) {
+    if (user_data && storeDetails && token) {
       router.replace(`/${storeDetails[0]?.slug}`);
     }
-  }, [user_data, storeDetails]);
+  }, [user_data, storeDetails, token]);
 
   useEffect(() => {
     getStoreDetails();
   }, [token]);
 
   useEffect(() => {
-    console.log(localStorage.getItem("activeShop"));
     if (!user_data && !storeDetails && !token) {
       setTimeout(() => {
         router.replace("/auth/login");
@@ -110,6 +109,7 @@ const ResetPassword = () => {
         isLoading={
           !storeDetails ||
           !user_data ||
+          token ||
           (user_data && storeDetails?.length === 1)
         }
       />
