@@ -27,13 +27,14 @@ const Frame = (props) => {
     (state) => state.resetProductsAndCollections
   );
 
-  const [showDropdown, setShowDropdown] = useState(false);
-
   useEffect(() => {
     if (!user_data?.access_token) {
       setTimeout(() => {
         console.log("redirecting...");
-        // router.replace("/auth/login");
+        resetAuth();
+        resetStore();
+        resetRules();
+        router.replace("/auth/login");
       }, 1500);
     }
   }, [user_data]);
