@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800;9..40,900&display=swap');
+
+
+.tz-widget-root {
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    font-family: 'DM Sans', sans-serif;
+}
+
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+span {
+    font-family: 'DM Sans', sans-serif;
+}
+
+.no-scrollbar {
+    scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+a:empty, ul:empty, dl:empty, div:empty, section:empty, article:empty, p:empty, h1:empty, h2:empty, h3:empty, h4:empty, h5:empty, h6:empty {
+    display: block !important;
+}
+
+html {
+    font-size: 16px !important;
+}
+
+.shadow-custom-bargain {
+    border: 1px solid #e2e8f0;
+}
+
+.input-disable-effects:focus, .input-disable-effects:active {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+@keyframes load {
+    50% {
+        transform: translateY(1.2em);
+    }
+}
+
+.loading {
+    margin: 2em auto;
+    position: relative;
+    width: 2em;
+    padding-left: 2rem;
+}
+
+.loading>div, .loading:before, .loading:after {
+    animation: load 1s ease-in-out infinite;
+    background-color: lightgrey;
+    border-radius: 50%;
+    content: "";
+    height: 1em;
+    width: 1em;
+}
+
+.loading>div {
+    animation-delay: 0.2s;
+    left: 0;
+    position: absolute;
+}
+
+.loading:before {
+    left: -2em;
+    position: absolute;
+}
+
+.loading:after {
+    animation-delay: 0.4s;
+    left: 2em;
+    position: absolute;
+}
