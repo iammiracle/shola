@@ -218,11 +218,16 @@ function IncomingMessage({ role, content, timestamp }) {
             {content}
           </span>
         </div>
-        <img
-          src="https://ik.imagekit.io/vpmuiyu4v/android-chrome-512x512.png?updatedAt=1705051809699"
-          alt="My profile"
-          className="w-[40px] h-[40px] rounded-full object-contain"
-        />
+        <div className="w-[40px] h-[40px] rounded-full flex justify-center items-center overflow-hidden border-[1px] border-[#ef32a6] bg-white">
+          <img
+            src="https://ik.imagekit.io/vpmuiyu4v/android-chrome-512x512.png?updatedAt=1705051809699"
+            alt="My profile"
+            class="w-[25px] h-[25px] object-contain ml-[5px] mb-[2px]"
+            style={{
+              backgroundSize: "contain",
+            }}
+          />
+        </div>
       </div>
     </div>
   );
