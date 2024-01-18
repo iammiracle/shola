@@ -14,7 +14,7 @@ export default function Chat({ session, showSideProfile }) {
   return (
     <div className="justify-between flex flex-col h-full w-full">
       {session && (
-        <div className="flex flex-col h-full justify-end relative">
+        <div className="flex flex-col h-full justify-end relative pt-16">
           <div className="flex sm:items-center z-30 bg-white absolute top-0 left-0 w-full justify-between py-3 border-b-[1px] border-gray-200 px-4">
             <div className="relative flex items-center space-x-4">
               <div class="flex flex-col leading-tight">
