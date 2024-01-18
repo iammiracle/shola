@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import React from "react";
+import React, { useEffect, useRef } from "react";
 
 // id: 1,
 // slug: '5572090bdb5c48',
@@ -11,6 +11,18 @@ import React from "react";
 //   },]
 
 export default function Chat({ session, showSideProfile }) {
+  useEffect(() => {
+    scrollToEndOfMessagesDiv();
+  }, [session]);
+
+  const chatRef = useRef(null);
+
+  const scrollToEndOfMessagesDiv = () => {
+    chatRef.current?.scrollTo({
+      top: chatRef.current?.scrollHeight,
+      behavior: "smooth",
+    });
+  };
   return (
     <div className="justify-between flex flex-col h-full w-full">
       {session && (
@@ -53,6 +65,7 @@ export default function Chat({ session, showSideProfile }) {
             </div>
           </div>
           <div
+            ref={chatRef}
             id="messages"
             class={`flex flex-col space-y-4 p-3 overflow-y-scroll h-max pt-8 no-scrollbar pb-8 ${
               session?.chats?.length === 0 ? "justify-start" : "justify-start"
