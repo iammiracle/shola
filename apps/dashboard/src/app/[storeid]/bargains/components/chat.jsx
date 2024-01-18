@@ -14,8 +14,8 @@ export default function Chat({ session, showSideProfile }) {
   return (
     <div className="justify-between flex flex-col h-full w-full">
       {session && (
-        <>
-          <div className="flex sm:items-center justify-between py-3 border-b-[1px] border-gray-200 px-4">
+        <div className="flex flex-col h-full justify-end relative">
+          <div className="flex sm:items-center absolute top-0 left-0 w-full justify-between py-3 border-b-[1px] border-gray-200 px-4">
             <div className="relative flex items-center space-x-4">
               <div className="relative">
                 <span className="absolute text-green-500 left-1/2 -translate-x-1/2 -bottom-2">
@@ -65,7 +65,9 @@ export default function Chat({ session, showSideProfile }) {
           </div>
           <div
             id="messages"
-            className="flex flex-col space-y-4 p-3 overflow-y-auto no-scrollbar"
+            class={`flex flex-col space-y-4 p-3 overflow-y-scroll h-max pt-8 no-scrollbar pb-8 ${
+              session?.chats?.length === 0 ? "justify-start" : "justify-start"
+            }`}
           >
             {session?.chats.slice(3)?.map((message, i) => (
               <div key={i}>
@@ -177,7 +179,7 @@ export default function Chat({ session, showSideProfile }) {
               </div>
             </div>
           </div>
-        </>
+        </div>
       )}
     </div>
   );
@@ -185,12 +187,12 @@ export default function Chat({ session, showSideProfile }) {
 
 function OutGoingMessage({ role, content, timestamp }) {
   return (
-    <div className="chat-message">
+    <div className="chat-message self-end">
       <div className="flex items-start justify-end gap-2">
         <div className="flex flex-col space-y-1 text-[12px] max-w-[320px] mx-2 order-1 items-end">
           <div className="flex gap-2 items-center flex-row-reverse">
             <span className="font-semibold text-[14px] text-gray-600 capitalize">
-              {role}
+              You
             </span>
             <span className="font-medium text-[12px] text-gray-400 hidden">
               {formatDuration(timestamp)} ago
@@ -203,7 +205,7 @@ function OutGoingMessage({ role, content, timestamp }) {
         <img
           src="https://images.unsplash.com/photo-1549078642-b2ba4bda0cdb?ixlib=rb-1.2.1&amp;ixid=eyJhcHBfaWQiOjEyMDd9&amp;auto=format&amp;fit=facearea&amp;facepad=3&amp;w=144&amp;h=144"
           alt="My profile"
-          className="w-[40px] h-[40px] rounded-full order-2"
+          className="w-[40px] h-[40px] rounded-full order-2 hidden"
         />
       </div>
     </div>
@@ -212,7 +214,7 @@ function OutGoingMessage({ role, content, timestamp }) {
 
 function IncomingMessage({ role, content, timestamp }) {
   return (
-    <div className="chat-message">
+    <div className="chat-message self-end">
       <div className="flex items-start gap-2">
         <div className="flex flex-col space-y-1 text-[12px] max-w-[320px] mx-2 order-2 items-start">
           <div className="flex gap-2 items-center">
