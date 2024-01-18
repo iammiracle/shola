@@ -40,8 +40,14 @@ const Bargains = () => {
   const fetchSessions = async () => {
     getStoreSessions(storeid)
       .then((res) => {
-        console.log(res);
-        setSessions(res?.data?.filter((x) => !!x?.chats));
+        const ses = res?.data?.filter((x) => !!x?.chats);
+        // sort sessions with field  "date_created"
+        const sorted = ses?.sort((a, b) => {
+          const dateA = new Date(a.date_created);
+          const dateB = new Date(b.date_created);
+          return dateB - dateA;
+        });
+        setSessions(sorted);
       })
       .catch((err) => {
         console.log(err);

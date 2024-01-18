@@ -15,27 +15,16 @@ export default function Chat({ session, showSideProfile }) {
     <div className="justify-between flex flex-col h-full w-full">
       {session && (
         <div className="flex flex-col h-full justify-end relative">
-          <div className="flex sm:items-center absolute top-0 left-0 w-full justify-between py-3 border-b-[1px] border-gray-200 px-4">
+          <div className="flex sm:items-center z-30 bg-white absolute top-0 left-0 w-full justify-between py-3 border-b-[1px] border-gray-200 px-4">
             <div className="relative flex items-center space-x-4">
-              <div className="relative">
-                <span className="absolute text-green-500 left-1/2 -translate-x-1/2 -bottom-2">
-                  <svg width="12" height="12">
-                    <circle cx="4" cy="4" r="4" fill="currentColor"></circle>
-                  </svg>
-                </span>
+              <div class="flex flex-col leading-tight">
                 <img
-                  src="https://images.unsplash.com/photo-1549078642-b2ba4bda0cdb?ixlib=rb-1.2.1&amp;ixid=eyJhcHBfaWQiOjEyMDd9&amp;auto=format&amp;fit=facearea&amp;facepad=3&amp;w=144&amp;h=144"
+                  className="w-auto h-8"
+                  height={32}
+                  width={92}
+                  src="https://ik.imagekit.io/vpmuiyu4v/bargain.png?updatedAt=1705056165488"
                   alt=""
-                  className="w-10 sm:w-10 h-10 sm:h-10 rounded-full"
                 />
-              </div>
-              <div className="flex flex-col leading-tight">
-                <div className="text-lg mt-1 flex items-center">
-                  <span className="text-gray-900 font-semibold mr-3">
-                    Visitor
-                  </span>
-                </div>
-                <span className="text-xs text-gray-400">Visitor info</span>
               </div>
             </div>
             <div className="flex items-center space-x-2">
@@ -192,7 +181,7 @@ function OutGoingMessage({ role, content, timestamp }) {
         <div className="flex flex-col space-y-1 text-[12px] max-w-[320px] mx-2 order-1 items-end">
           <div className="flex gap-2 items-center flex-row-reverse">
             <span className="font-semibold text-[14px] text-gray-600 capitalize">
-              You
+              Visitor
             </span>
             <span className="font-medium text-[12px] text-gray-400 hidden">
               {formatDuration(timestamp)} ago
