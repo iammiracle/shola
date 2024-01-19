@@ -88,9 +88,6 @@ export const AppContext = ({
     const [storeSlugState, setStoreSlugState] = useState(storeSlug);
     const [ruleSlugState, setRuleSlugState] = useState(ruleSlug);
 
-    console.log('Bargain - Rule slug', ruleSlugState);
-    console.log('Bargain - Store slug', storeSlugState);
-
     return (
         <ConfigContext.Provider value={config}>
             <ServiceContext.Provider value={services.current}>
