@@ -69,8 +69,8 @@ html {
 .loading {
     margin: 2em auto;
     position: relative;
-    width: 1em;
-    padding-left: 2rem;
+    width: 0.7em;
+    padding-left: 3rem;
 }
 
 .loading>div, .loading:before, .loading:after {
@@ -78,8 +78,8 @@ html {
     background-color: lightgrey;
     border-radius: 50%;
     content: "";
-    height: 0.7em;
-    width: 0.7em;
+    height: 0.8em;
+    width: 0.8em;
 }
 
 .loading>div {
