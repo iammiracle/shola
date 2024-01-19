@@ -3,7 +3,7 @@
   "scripts": {
     "build": "webpack --config webpack.config.js",
     "start": "webpack-dev-server --port 8080",
-    "postbuild": "cp ./dist/bargain-widget.js ../public/bargain-widget.js && git add . && git commit -m 'update widget' && git push && git push heroku master"
+    "postbuild": "cp ./dist/bargain-widget.js ../public/bargain-widget.js && cd .. && git add . && git commit -m 'update widget' && git push && git push heroku master"
   },
   "license": "MIT",
   "devDependencies": {
