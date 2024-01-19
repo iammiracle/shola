@@ -365,7 +365,7 @@ function OutGoingMessage({
     return (
         <div class="chat-message self-end">
             <div class="flex items-start justify-end gap-2">
-                <div class="flex flex-col space-y-1 text-[16px] max-w-[320px] mx-2 order-1 items-end">
+                <div class="flex flex-col space-y-1 text-[14px] max-w-[320px] mx-2 order-1 items-end">
                     <div className="flex gap-2 items-center flex-row-reverse">
                         <span className="font-semibold capitalize text-[14px] text-gray-600">
                             You
@@ -400,7 +400,7 @@ function IncomingMessage({
     return (
         <div class="chat-message self-end">
             <div class="flex items-start gap-2">
-                <div class="flex flex-col space-y-1 text-[16px] max-w-[320px] mx-2 order-2 items-start">
+                <div class="flex flex-col space-y-1 text-[14px] max-w-[320px] mx-2 order-2 items-start">
                     <div className="flex gap-2 items-center">
                         <span className="font-semibold capitalize text-[14px] text-gray-600">
                             {role}
@@ -432,7 +432,7 @@ function LoadingResponse() {
     return (
         <div class="chat-message mb-4 self-end">
             <div class="flex items-start gap-2">
-                <div class="flex flex-col space-y-1 text-[16px] max-w-[320px] mx-2 order-2 pb-4 items-start">
+                <div class="flex flex-col space-y-1 text-[14px] max-w-[320px] mx-2 order-2 pb-4 items-start">
                     <div className="flex gap-2 items-center">
                         <span className="font-semibold capitalize text-[14px] text-gray-600">
                             Assistant

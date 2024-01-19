@@ -78,8 +78,8 @@ html {
     background-color: lightgrey;
     border-radius: 50%;
     content: "";
-    height: 1em;
-    width: 1em;
+    height: 0.7em;
+    width: 0.7em;
 }
 
 .loading>div {
