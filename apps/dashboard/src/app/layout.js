@@ -1,7 +1,7 @@
-import { Inter } from "next/font/google";
+import { DM_Sans, Inter } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = DM_Sans({ subsets: ["latin"] });
 import { Toaster } from "react-hot-toast";
 
 export const metadata = {

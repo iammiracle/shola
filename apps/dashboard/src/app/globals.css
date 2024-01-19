@@ -6,6 +6,7 @@
 body, html {
   background-color: #ffffff;
   scroll-behavior: smooth;
+  font-family: 'DM Sans', sans-serif;
 }
 
 .no-scrollbar {

@@ -114,14 +114,6 @@ function OneSession({
     >
       <div className="flex items-center justify-between space-x-5">
         <div className="flex items-center flex-1 min-w-0">
-          <div className="relative flex-shrink-0">
-            <img
-              className="object-cover w-10 h-10 rounded-full"
-              src="https://landingfoliocom.imgix.net/store/collection/clarity-dashboard/images/table-stacked/3/avatar-female.png"
-              alt=""
-            />
-            <div className="absolute -top-px -right-px w-3.5 h-3.5 bg-green-500 border-2 border-white rounded-full"></div>
-          </div>
           <div className="flex-1 min-w-0 ml-4">
             <p className="text-sm font-bold text-gray-900">{slug}</p>
             <p className="mt-1 text-sm font-medium text-gray-500">
