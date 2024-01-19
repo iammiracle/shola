@@ -264,9 +264,9 @@ export default function Chat({ close }: { close: () => void }) {
                     </div>
                 )}
             </div>
-            <div class="border-t-[1px] border-gray-200 px-4 pt-2 mb-2 sm:mb-2">
+            <div class="border-t-[1px] border-gray-200 pt-2 mb-2 sm:mb-2">
                 {!showDealBtn ? (
-                    <form className="relative flex">
+                    <form className="relative flex px-4">
                         <input
                             type="text"
                             placeholder="Reply here..."
@@ -305,7 +305,7 @@ export default function Chat({ close }: { close: () => void }) {
                         </div>
                     </form>
                 ) : showCheckoutBtn ? (
-                    <div className="w-full justify-center gap-8 flex">
+                    <div className="w-full justify-center gap-8 px-4 flex">
                         <button
                             onClick={() => {
                                 console.log('Checkout button clicked');
@@ -317,7 +317,7 @@ export default function Chat({ close }: { close: () => void }) {
                         </button>
                     </div>
                 ) : (
-                    <div className="w-full justify-center gap-8 flex">
+                    <div className="w-full justify-center gap-8 px-4 flex">
                         <button
                             onClick={() => {
                                 console.log('Deal button clicked');
@@ -335,7 +335,7 @@ export default function Chat({ close }: { close: () => void }) {
                         </button>
                     </div>
                 )}
-                <div className="w-full flex justify-center items-center">
+                <div className="w-full border-t-[1px] border-gray-200 px-4 flex justify-center items-center">
                     <p className="text-black text-[14px] font-medium">
                         Powered by{' '}
                         <a
