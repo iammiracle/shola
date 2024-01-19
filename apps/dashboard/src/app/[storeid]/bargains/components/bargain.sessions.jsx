@@ -19,7 +19,7 @@ const BargainSessions = ({ sessions, setActiveSession, activeSessionId }) => {
 
           <div className="flex flex-col justify-between flex-1 h-full mt-6">
             <div className="space-y-4">
-              <div className="flex-1 hidden ml-auto lg:block px-2">
+              <div className="flex-1 hidden ml-auto lg:block px-4">
                 <label htmlFor="" className="sr-only">
                   {" "}
                   Search{" "}
@@ -84,15 +84,6 @@ const BargainSessions = ({ sessions, setActiveSession, activeSessionId }) => {
   );
 };
 
-// id: 1,
-// slug: '5572090bdb5c48',
-// truce: 0,
-// store: { name: 'Quickstart (3130de83)-baa0f37b', slug: '5e7822aba7a643' },chats: [{
-// sender: 'bot',
-// message: 'Hello! How can I assist you today?',
-// timestamp: '2023-12-28T14:02:29Z'
-//   },]
-
 function OneSession({
   id,
   slug,
@@ -106,7 +97,7 @@ function OneSession({
   return (
     <div
       onClick={() => setActiveSession()}
-      className={`space-y-6 px-4 py-3 cursor-pointer text-sm font-medium text-indigo-600 transition-all duration-200 group ${
+      className={`space-y-6 px-4 pl-0 py-6 cursor-pointer text-sm font-medium text-indigo-600 transition-all duration-200 group ${
         isActive
           ? "bg-indigo-100 border-[1px] border-transparent"
           : "bg-transparent border-[1px] border-gray-100"

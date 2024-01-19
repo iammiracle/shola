@@ -1,15 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import React, { useEffect, useRef } from "react";
 
-// id: 1,
-// slug: '5572090bdb5c48',
-// truce: 0,
-// store: { name: 'Quickstart (3130de83)-baa0f37b', slug: '5e7822aba7a643' },chats: [{
-// sender: 'bot',
-// message: 'Hello! How can I assist you today?',
-// timestamp: '2023-12-28T14:02:29Z'
-//   },]
-
 export default function Chat({ session, showSideProfile }) {
   useEffect(() => {
     scrollToEndOfMessagesDiv();
@@ -42,7 +33,7 @@ export default function Chat({ session, showSideProfile }) {
             <div className="flex items-center space-x-2">
               <button
                 type="button"
-                onClick={() => showSideProfile()}
+                // onClick={() => showSideProfile()}
                 className="inline-flex items-center justify-center rounded-full border h-10 w-10 transition duration-500 ease-in-out text-gray-600 focus:outline-none"
               >
                 <svg
@@ -85,16 +76,18 @@ export default function Chat({ session, showSideProfile }) {
             <div className="relative flex">
               <input
                 type="text"
-                placeholder="Type a message here..."
+                placeholder={`Negotiation between Visitor and Bot based on ${
+                  session?.rule?.name ?? ""
+                } Rule`}
                 readOnly
                 disabled
                 className="w-full focus:outline-none focus:placeholder-gray-400 text-gray-600 bg-transparent placeholder-gray-600 pl-12 rounded-md py-3"
               />
-              <div className="absolute right-0 items-center inset-y-0 hidden sm:flex">
+              <div className="absolute right-4 items-center inset-y-0 hidden sm:flex">
                 <button
                   disabled
                   type="button"
-                  className="inline-flex items-center justify-center rounded-full h-10 w-10 transition duration-500 ease-in-out text-gray-500 hover:bg-gray-300 focus:outline-none"
+                  className=" items-center hidden justify-center rounded-full h-10 w-10 transition duration-500 ease-in-out text-gray-500 hover:bg-gray-300 focus:outline-none"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -114,7 +107,7 @@ export default function Chat({ session, showSideProfile }) {
                 <button
                   disabled
                   type="button"
-                  className="inline-flex items-center justify-center rounded-full h-10 w-10 transition duration-500 ease-in-out text-gray-500 hover:bg-gray-300 focus:outline-none"
+                  className="hidden items-center justify-center rounded-full h-10 w-10 transition duration-500 ease-in-out text-gray-500 hover:bg-gray-300 focus:outline-none"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -140,7 +133,7 @@ export default function Chat({ session, showSideProfile }) {
                 <button
                   type="button"
                   disabled
-                  className="inline-flex items-center justify-center rounded-full h-10 w-10 transition duration-500 ease-in-out text-gray-500 hover:bg-gray-300 focus:outline-none"
+                  className="hidden items-center justify-center rounded-full h-10 w-10 transition duration-500 ease-in-out text-gray-500 hover:bg-gray-300 focus:outline-none"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -200,7 +193,7 @@ function OutGoingMessage({ role, content, timestamp }) {
               {formatDuration(timestamp)} ago
             </span>
           </div>
-          <span className="px-4 py-2 rounded-[8px] inline-block rounded-tr-none bg-blue-600 text-white ">
+          <span className="px-4 py-2 !leading-[160%] rounded-[8px] inline-block rounded-tr-none bg-blue-600 text-white ">
             {content}
           </span>
         </div>
@@ -227,7 +220,7 @@ function IncomingMessage({ role, content, timestamp }) {
               {formatDuration(timestamp)} ago
             </span>
           </div>
-          <span className="px-4 py-2 rounded-[8px] inline-block rounded-tl-none border-gray-300 text-gray-600 border-[1px] shadow-sm">
+          <span className="px-4 py-2 !leading-[160%] rounded-[8px] inline-block rounded-tl-none border-gray-300 text-gray-600 border-[1px] shadow-sm">
             {content}
           </span>
         </div>
