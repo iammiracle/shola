@@ -67,9 +67,9 @@ html {
 }
 
 .loading {
-    margin: 2em auto;
+    margin: 1em auto;
     position: relative;
-    width: 0.7em;
+    width: 0.5em;
     padding-left: 3rem;
 }
 
