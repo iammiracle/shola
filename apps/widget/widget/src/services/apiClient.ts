@@ -50,11 +50,8 @@ export class ApiClient implements WidgetApi {
     private readonly client: AxiosInstance;
     private readonly ruleSlug: string;
     private readonly storeSlug: string;
-    private readonly currentVariantId: string;
-    private readonly shopId: string;
 
     constructor(options: ApiClientOptions) {
-        console.log('options', options);
         this.client = axios.create({
             baseURL:
                 options.stage === 'prod'
@@ -78,13 +75,6 @@ export class ApiClient implements WidgetApi {
         if (options.storeSlug) {
             this.storeSlug = options.storeSlug;
         }
-        if (options.storeSlug) {
-            this.currentVariantId = options.currentVariantId;
-        }
-        if (options.storeSlug) {
-            this.shopId = options.shopId;
-        }
-
         if (options.authTokenFactory) {
             this.useAuth(options.authTokenFactory, options.debug);
         }

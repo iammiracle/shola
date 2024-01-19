@@ -2,13 +2,9 @@
   "name": "bargain-widget",
   "scripts": {
     "build": "webpack --config webpack.config.js",
-    "build-release": "webpack --config webpack.config.js --env.prod --display-modules",
     "start": "webpack-dev-server --port 8080",
-    "lint": "tslint --project tsconfig.json",
-    "postbuild": "cp ./dist/bargain-widget.js ../public/bargain-widget.js && git add . && git commit -m 'update widget' && git push && git push heroku master",
-    "test": "jest"
+    "postbuild": "cp ./dist/bargain-widget.js ../public/bargain-widget.js && git add . && git commit -m 'update widget' && git push && git push heroku master"
   },
-  "author": "Jenya Y.",
   "license": "MIT",
   "devDependencies": {
     "@babel/core": "^7.8.3",
@@ -39,7 +35,7 @@
     "postcss-prefix-selector": "^1.16.0"
   },
   "dependencies": {
-    "axios": "^0.21.4",
+    "axios": "^1.6.5",
     "preact": "^10.2.1"
   },
   "jest": {

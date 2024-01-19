@@ -39,7 +39,6 @@ export default function Chat({ close }: { close: () => void }) {
                 item.variant_id.toString() ===
                 globals?.currentVariantId?.toString()
         );
-        console.log('Bargain - current product', currentProduct);
         setCurrentProduct(currentProduct);
     }, [globals.ruleSlug, globals.currentVariantId]);
 
@@ -67,7 +66,6 @@ export default function Chat({ close }: { close: () => void }) {
                     globals.rule_data.store.slug
                 )
                 .then((res) => {
-                    console.log('New session created');
                     setSessionId(res?.slug);
                     setIsLoading(false);
                 })
@@ -111,13 +109,10 @@ export default function Chat({ close }: { close: () => void }) {
 
     const getCheckoutUrl = () => {
         service
-            ?.initiateShopifyCheckout(
-                currentProduct?.variant_id ?? '44527664365791'
-            )
+            ?.initiateShopifyCheckout(currentProduct?.variant_id ?? '')
             .then((res) => {
                 console.log(res);
                 window.open(res ?? '', '_blank');
-                // setShowDealBtn(false);
             })
             .catch((err) => {
                 console.log(err);
@@ -169,7 +164,6 @@ export default function Chat({ close }: { close: () => void }) {
             user_input: message,
             product_name: currentProduct?.name,
             retail_price: productPrice,
-            // formula: product_price - ((threshold/100) * product_price)
             minimum_price:
                 productPrice -
                 (globals.rule_data?.threshold / 100) * productPrice,
@@ -361,7 +355,7 @@ function OutGoingMessage({
                 <div class="flex flex-col space-y-1 text-[12px] max-w-[320px] mx-2 order-1 items-end">
                     <div className="flex gap-2 items-center flex-row-reverse">
                         <span className="font-semibold capitalize text-[14px] text-gray-600">
-                           You
+                            You
                         </span>
                         <span className="font-medium text-[12px] text-gray-400 hidden">
                             {formatDuration(timestamp)} ago

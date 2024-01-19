@@ -23,7 +23,6 @@ export default (
 
     // @ts-ignore
     win[instanceName] = function (config: Configurations) {
-        console.log("config", config);
         // Load the config
         const loadedObject = Object.assign(defaultConfig, config);
 
@@ -58,15 +57,19 @@ export default (
         }
 
         // Render the widget
-        // find element with class "product-form__buttons"
         const targetDiv = win.document.getElementById(`bargain-div-${loadedObject?.productId}`) as HTMLElement;
         if (!targetDiv) {
-            console.log("targetElement not found");
             throw new Error("targetElement not found");
         }
 
         const targetElement = targetDiv ?? win.document.body;
         render(targetElement, loadedObject);
+    }
+
+    // create function for returning API endpoint: https://bargain-api.onrender.com/api/v1
+    // @ts-ignore
+    win[instanceName].getApiEndpoint = function () {
+        return "https://bargain-api.onrender.com/api/v1";
     }
 
     return;
