@@ -184,7 +184,7 @@ function OutGoingMessage({ role, content, timestamp }) {
   return (
     <div className="chat-message self-end">
       <div className="flex items-start justify-end gap-2">
-        <div className="flex flex-col space-y-1 text-[12px] max-w-[320px] mx-2 order-1 items-end">
+        <div className="flex flex-col space-y-1 text-[16px] max-w-[500px] mx-2 order-1 items-end">
           <div className="flex gap-2 items-center flex-row-reverse">
             <span className="font-semibold text-[14px] text-gray-600 capitalize">
               Visitor
@@ -193,7 +193,7 @@ function OutGoingMessage({ role, content, timestamp }) {
               {formatDuration(timestamp)} ago
             </span>
           </div>
-          <span className="px-4 py-2 !leading-[160%] rounded-[8px] inline-block rounded-tr-none bg-blue-600 text-white ">
+          <span className="px-4 py-2 !leading-[180%] rounded-[8px] inline-block rounded-tr-none bg-blue-600 text-white ">
             {content}
           </span>
         </div>
@@ -211,7 +211,7 @@ function IncomingMessage({ role, content, timestamp }) {
   return (
     <div className="chat-message self-end">
       <div className="flex items-start gap-2">
-        <div className="flex flex-col space-y-1 text-[12px] max-w-[320px] mx-2 order-2 items-start">
+        <div className="flex flex-col space-y-1 text-[16px] max-w-[500px] mx-2 order-2 items-start">
           <div className="flex gap-2 items-center">
             <span className="font-semibold text-[14px] text-gray-600 capitalize">
               {role}
@@ -220,7 +220,7 @@ function IncomingMessage({ role, content, timestamp }) {
               {formatDuration(timestamp)} ago
             </span>
           </div>
-          <span className="px-4 py-2 !leading-[160%] rounded-[8px] inline-block rounded-tl-none border-gray-300 text-gray-600 border-[1px] shadow-sm">
+          <span className="px-4 py-2 !leading-[180%] rounded-[8px] inline-block rounded-tl-none border-gray-300 text-gray-600 border-[1px] shadow-sm">
             {content}
           </span>
         </div>
