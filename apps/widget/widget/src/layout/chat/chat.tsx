@@ -190,7 +190,7 @@ export default function Chat({ close }: { close: () => void }) {
     };
 
     return (
-        <div class="flex relative flex-col h-full justify-end w-full bg-white pt-0 shadow-custom-bargain rounded-[8px]">
+        <div class="flex relative flex-col h-full justify-end w-full bg-white pt-0 shadow-custom-bargain rounded-[8px] rounded-b-none">
             <div class="flex sm:items-center relative mb-auto justify-between py-[12px] border-b-[1px] border-gray-200 px-[16px]">
                 <div class="relative flex items-center space-x-[16px]">
                     <div class="flex flex-col leading-tight">
@@ -338,14 +338,14 @@ export default function Chat({ close }: { close: () => void }) {
                 <div className="w-full px-4 mt-1 pt-[2px] border-t-[1px] border-gray-200 flex justify-center items-center">
                     <p className="text-gray-400 text-[14px] font-medium">
                         Powered by{' '}
-                        <a
-                            href="https://trybargain.co"
-                            target="_blank"
-                            rel="noopener noreferrer"
+                        <span
                             className="text-[#ef32a6] font-semibold"
+                            onClick={() => {
+                                window.open('https://bargain.io', '_blank');
+                            }}
                         >
                             Bargain
-                        </a>
+                        </span>
                     </p>
                 </div>
             </div>
