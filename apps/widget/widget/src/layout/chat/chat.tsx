@@ -335,6 +335,19 @@ export default function Chat({ close }: { close: () => void }) {
                         </button>
                     </div>
                 )}
+                <div className="w-full flex justify-center items-center">
+                    <p className="text-black text-[14px] font-medium">
+                        Powered by{' '}
+                        <a
+                            href="http://trybargain.co/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-blue-600 font-semibold"
+                        >
+                            Bargain
+                        </a>
+                    </p>
+                </div>
             </div>
         </div>
     );
