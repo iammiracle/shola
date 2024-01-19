@@ -339,7 +339,7 @@ export default function Chat({ close }: { close: () => void }) {
                     <p className="text-gray-400 text-[14px] font-medium">
                         Powered by{' '}
                         <a
-                            href="http://trybargain.co/"
+                            href="https://trybargain.co"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="text-[#ef32a6] font-semibold"
