@@ -62,7 +62,7 @@ html {
 
 @keyframes load {
     50% {
-        transform: translateY(1.2em);
+        transform: translateY(0.8em);
     }
 }
 
