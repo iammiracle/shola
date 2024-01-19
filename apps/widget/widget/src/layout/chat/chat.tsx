@@ -341,7 +341,7 @@ export default function Chat({ close }: { close: () => void }) {
                         <span
                             className="text-[#ef32a6] font-semibold cursor-pointer"
                             onClick={() => {
-                                window.open('https://bargain.io', '_blank');
+                                window.open('https://trybargain.co', '_blank');
                             }}
                         >
                             Bargain
