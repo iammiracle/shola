@@ -278,7 +278,7 @@ export default function Chat({ close }: { close: () => void }) {
                             }
                             class="w-full focus:outline-none focus:placeholder-gray-400 text-gray-600 placeholder-gray-600 pl-2 pr-12 rounded-md py-3 input-disable-effects"
                         />
-                        <div class="absolute right-0 items-center inset-y-0 hidden sm:flex">
+                        <div class="absolute right-4 items-center inset-y-0 hidden sm:flex">
                             <button
                                 // onClick={(e) => sendMessage(e)}
                                 onClick={(e) => restSendMessage(e)}
@@ -335,14 +335,14 @@ export default function Chat({ close }: { close: () => void }) {
                         </button>
                     </div>
                 )}
-                <div className="w-full px-4 mt-1 flex justify-center items-center">
+                <div className="w-full px-4 mt-1 border-t-[1px] border-gray-200 flex justify-center items-center">
                     <p className="text-gray-400 text-[14px] font-medium">
                         Powered by{' '}
                         <a
                             href="http://trybargain.co/"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-blue-600 font-semibold"
+                            className="text-[#ef32a6] font-semibold"
                         >
                             Bargain
                         </a>
