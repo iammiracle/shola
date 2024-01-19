@@ -89,12 +89,12 @@ html {
 }
 
 .loading:before {
-    left: -2em;
+    left: -1em;
     position: absolute;
 }
 
 .loading:after {
     animation-delay: 0.4s;
-    left: 2em;
+    left: 1em;
     position: absolute;
 }
