@@ -41,29 +41,12 @@ class UserService:
                 detail="This User has an account",
                 status_code=status.HTTP_400_BAD_REQUEST,
             )
-        # print(user.password)
-        # password hashing
-        # if user.passowrd:
-        #     print("passwor")
-        #     user.password = hash_password(user.password)
             
         # creating new user
         new_user = self.user_repo.create(user)
-        # create new access token
-        # auth_token(new_user.email)
+
         
         await self.password_reset(user_email=new_user.email, client_host=frontend_origin)
-
-        # mail_data = {
-        #     "first_name": new_user.first_name,
-        #     "url": f"{client_host}/auth/login-email?token={token}",
-        # }
-        
-        # # mail title
-        # mail_title = "Verify your Account"
-        # template_pointer = "user/verification.html"
-        # # send mail
-        # await send_mail([new_user.email], mail_title, mail_data, template_pointer)
 
         return new_user
 
@@ -119,7 +102,6 @@ class UserService:
     def generate_magic_link_token(self, user_email: str) -> str:
         # check if user exists.
         user_check = self.user_repo.get_user(user_email)
-        print("user_check", user_check)
         # raise exception if there is no user
         if not user_check:
             raise HTTPException(
@@ -131,14 +113,10 @@ class UserService:
                 detail="User Account is not verified",
                 status_code=status.HTTP_401_UNAUTHORIZED,
             )
-        print("==================0")
         # tokenizer= {"id": user_check.id, "email": user_check.email}
         tokenizer= {"email": user_check.email}
         # Create a token (could be a simple JWT or a secure random string)
         token = create_magic_link_token(tokenizer)
-        
-        print("================== token", token)
-        
         return token
     
     def validate_magic_link_and_login(self, token: str) -> schemas.LoginResponse:
@@ -217,7 +195,7 @@ class UserService:
         }
         # mail subject
         mail_title = "Reset your Password"
-        template_pointer = "/user/verification.html"
+        template_pointer = "/user/reset-password.html"
         # send mail
         mail_status = await send_mail(
             [user.email], mail_title, mail_data, template_pointer
