@@ -58,9 +58,9 @@ export default (
 
         // Render the widget
         const targetDiv = win.document.getElementById(`bargain-div-${loadedObject?.productId}`) as HTMLElement;
-        if (!targetDiv) {
-            throw new Error("targetElement not found");
-        }
+        // if (!targetDiv) {
+        //     throw new Error("targetElement not found");
+        // }
 
         const targetElement = targetDiv ?? win.document.body;
         render(targetElement, loadedObject);
