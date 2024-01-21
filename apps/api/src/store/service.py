@@ -216,6 +216,19 @@ class StoreService:
             )
         # delete store
         self.store_action.delete_store(store)
+    
+    def delete_shopify_store_by_id(self, shopify_store_id: str):
+        # check store
+        store = self.store_action.get_shopify_store(shopify_store_id)
+
+        if not store:
+            raise HTTPException(
+                detail="Store does not exists",
+                status_code=status.HTTP_404_NOT_FOUND,
+            )
+        # delete store
+        self.store_action.delete_store(store)
+
 
     # raise HTTPException if not store
     def store_check(self, workspace, ):

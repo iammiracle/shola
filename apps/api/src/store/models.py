@@ -49,4 +49,5 @@ class StoreMember(AbstractModel):
     role = Column(String, nullable=False)
     member = relationship("User")
     store = relationship("Store")
+    
 

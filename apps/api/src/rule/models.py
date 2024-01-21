@@ -27,10 +27,13 @@ class Rule(AbstractModel):
     objective = Column(Enum(Objective))
     slug = Column(String, nullable=False)
     
+    
     scope = Column(Enum(Scopes))
     threshold = Column(Float)
     
     items = Column(JSONB)
+    
+    active = Column(Boolean, server_default=text("false"))
     
     store_id = Column(ForeignKey("stores.id", ondelete="CASCADE"), nullable=False)
     store = relationship("Store", passive_deletes=True)

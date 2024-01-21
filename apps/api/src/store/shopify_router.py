@@ -103,7 +103,6 @@ def connect_shopify_store(
         
     return resp
 
-StoreObject = namedtuple('StoreObject', ['active', 'slug'])  # Replace with actual keys
 
 @shopify_router.get("/callback/", status_code=status.HTTP_200_OK)
 async def connect_shopify_store_callback(
@@ -113,14 +112,6 @@ async def connect_shopify_store_callback(
     pattern = r':(?!//|\d)'
                         
     state_code, frontend_origin = re.split(pattern, state)
-            
-    # current_user_id = db.query(User).filter(User.email == user_email).first()
-            
-    # if not current_user_id:
-    #     raise HTTPException(
-    #         detail="This User does not have an account",
-    #         status_code=status.HTTP_400_BAD_REQUEST,
-    #     )
                 
     try:
         token_url = f"https://{shop}/admin/oauth/access_token"
@@ -139,6 +130,8 @@ async def connect_shopify_store_callback(
             access_token = response.json().get('access_token')
                     
             if shop_details := get_shop_info(shop, access_token):
+                subscribe_custom_webhook(shop_details.get('myshopify_domain'), access_token)
+                
                 shop_owner = shop_details.get('shop_owner', '').split(' ')
                 first_name = shop_owner[0] if shop_owner else ''
                 last_name = ' '.join(shop_owner[1:]) if len(shop_owner) > 1 else ''
@@ -150,7 +143,6 @@ async def connect_shopify_store_callback(
                         'first_name': first_name,
                         'last_name': last_name,
                         'email': shop_details.get('email'),
-                        # 'is_verified': True
                     }
                     user_create = UserSchema.UserCreate.parse_raw(json.dumps(user_data))                  
                     user = await user_service(db).register(user_create, frontend_origin)
@@ -164,7 +156,6 @@ async def connect_shopify_store_callback(
                         'url': shop_details.get('myshopify_domain'),
                         'access_token': response.json().get('access_token'),
                         'timezone': shop_details.get('iana_timezone'),
-                        # 'currency': shop.get('')
                     }
                     
                     store = store_service(db).get_shopify_store(str(shop_details.get('id')))
@@ -174,7 +165,6 @@ async def connect_shopify_store_callback(
                                                                                                                             
                     if store and not store['active']:
                         billing_url = initiate_billing(shop, access_token, store['slug'], frontend_origin)
-                        print("billing_url", billing_url)
                         return RedirectResponse(url=billing_url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
             magic_token =  user_service(db).generate_magic_link_token(shop_details.get('email'))
             redirect_url = f"{frontend_origin}/welcome?token={magic_token}"
@@ -195,7 +185,7 @@ def get_shop_info(shop_url, access_token):
         "X-Shopify-Access-Token": access_token
     }
 
-    response = requests.get(f"https://{shop_url}/admin/api/2023-10/shop.json", headers=headers)
+    response = requests.get(f"https://{shop_url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/shop.json", headers=headers)
 
     if response.ok:
         return response.json()["shop"]
@@ -223,7 +213,7 @@ def initiate_billing(shopify_url, access_token, store_slug, frontend_url):
     
     try:    
         # Create the charge
-        url = f"https://{shopify_url}/admin/api/2023-10/application_charges.json"
+        url = f"https://{shopify_url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/application_charges.json"
         response = requests.post(
             url,
             json=charge_details,
@@ -240,7 +230,7 @@ def initiate_billing(shopify_url, access_token, store_slug, frontend_url):
             raise HTTPException(
                 detail=f"Shopify billing error: {detail}",
                 status_code=status.HTTP_400_BAD_REQUEST,
-            )    
+            )  
     except requests.RequestException as e:
         print(e)
         raise HTTPException(
@@ -293,7 +283,7 @@ def set_recurring_shopify_billing(
     try:    
         # Create the charge
         response = requests.post(
-            f"https://{url}/admin/api/2023-10/application_charges.json",
+            f"https://{url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/application_charges.json",
             json=post_data,
             headers=headers
         )
@@ -376,7 +366,7 @@ def get_charge_details(shop_url, access_token, charge_id):
     }
 
     response = requests.get(
-        f"https://{shop_url}/admin/api/2023-10/application_charges/{charge_id}.json",
+        f"https://{shop_url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/application_charges/{charge_id}.json",
         headers=headers
     )
     
@@ -416,7 +406,7 @@ def get_shopify_products(shop_url, access_token):
         "X-Shopify-Access-Token": access_token
     }
 
-    url = f"https://{shop_url}/admin/api/2024-01/products.json?limit=250&fields={fields}&published_status=published"
+    url = f"https://{shop_url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/products.json?limit=250&fields={fields}&published_status=published"
     response = requests.get(url, headers=headers)
 
     while url:
@@ -542,11 +532,11 @@ def get_shopify_collections(shop_url, access_token):
                 break  # Exit the loop in case of an error
             
     # Fetch custom collections
-    custom_collections_url = f"https://{shop_url}/admin/api/2023-10/custom_collections.json?limit=250"
+    custom_collections_url = f"https://{shop_url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/custom_collections.json?limit=250"
     fetch_collections(custom_collections_url, "custom_collections")
 
     # Fetch smart collections
-    smart_collections_url = f"https://{shop_url}/admin/api/2023-10/smart_collections.json?limit=250"
+    smart_collections_url = f"https://{shop_url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/smart_collections.json?limit=250"
     fetch_collections(smart_collections_url, "smart_collections")
 
     return collections
@@ -589,3 +579,45 @@ def get_rule_based_product_store(
     resp = rule_service(db).get_store_rules_based_on_shopify_product(product_id, variant_id, shopify_id)
 
     return resp
+
+
+# @shopify_router.post("/webhooks/data_request")
+# async def user_data_request_webhook(payload: dict):
+#     # Handle the data request webhook payload here
+#     # Implement logic to process the customer data request
+#     pass
+
+# @shopify_router.post("/webhooks/redact")
+# async def user_redact_webhook(payload: dict, db: Session = Depends(get_db)):
+#     # Handle the data redaction webhook payload here
+#     # Implement logic to process the customer data redaction request
+#     pass
+
+@shopify_router.post("/shop-redact")
+async def redact_shopify_shop(payload: dict,  request: Request, db: Session = Depends(get_db)):
+    print("payload from shopify", payload)
+    print("request", request)
+    # Handle the shop data redaction webhook payload here
+    # Implement logic to process the shop data redaction request
+    shop_id = payload.get('shop_id')
+    shop_domain = payload.get('shop_domain')
+    
+    store_service(db).delete_shopify_store_by_id(shopify_store_id=shop_id)
+
+def subscribe_custom_webhook(shop_url, access_token):
+    headers = {
+        "Content-Type": "application/json",
+        "X-Shopify-Access-Token": access_token,
+    }
+
+    response = requests.get(
+        f"https://{shop_url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/webhooks.json",
+        headers=headers
+    )
+    
+    print("custom webhook", response.json())
+    
+    if response.status_code == 200:
+        return response.json()  # Contains the charge details
+    else:
+        return None

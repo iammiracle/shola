@@ -85,7 +85,7 @@ class StoreAction():
             }
         }
         response = requests.post(
-            f"https://{store.url}/admin/api/2023-10/webhooks.json",
+            f"https://{store.url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/webhooks.json",
             data=data,
             headers=headers
         )

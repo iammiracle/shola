@@ -166,14 +166,14 @@ async def _shopify_checkout(
     }
     
 async def get_product_details(shop_url, headers, product_id):
-    response = requests.get(f"https://{shop_url}/admin/api/2023-10/products/{product_id}.json", headers=headers)
+    response = requests.get(f"https://{shop_url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/products/{product_id}.json", headers=headers)
     
     if response.ok:
         return response.json()['product']
     raise HTTPException(status_code=404, detail="Product not found on shopify")
 
 async def get_variant_details(shop_url, headers, variant_id):
-    response = requests.get(f"https://{shop_url}/admin/api/2023-10/variants/{variant_id}.json", headers=headers)
+    response = requests.get(f"https://{shop_url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/variants/{variant_id}.json", headers=headers)
     
     if response.ok:
         return response.json()['variant']
@@ -181,13 +181,13 @@ async def get_variant_details(shop_url, headers, variant_id):
         
     
 async def get_or_create_checkout(shop_url, headers, data):
-    response = requests.get(f"https://{shop_url}/admin/api/2023-10/checkouts.json", headers=headers)
+    response = requests.get(f"https://{shop_url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/checkouts.json", headers=headers)
     json_response = response.json()
     
     if json_response.get('checkout'):
-        response = requests.put(f"https://{shop_url}/admin/api/2023-10/checkouts.json", headers=headers, json=data)
+        response = requests.put(f"https://{shop_url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/checkouts.json", headers=headers, json=data)
     else:
-        response = requests.post(f"https://{shop_url}/admin/api/2023-10/checkouts.json", headers=headers, json=data)
+        response = requests.post(f"https://{shop_url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/checkouts.json", headers=headers, json=data)
         
     if response.status_code not in [200, 201]:
         raise HTTPException(status_code=400, detail="Failed to create/update checkout")
