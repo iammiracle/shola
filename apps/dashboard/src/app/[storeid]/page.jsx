@@ -47,15 +47,15 @@ const Home = (props) => {
     <Frame>
       <section className="py-12">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
-          <div className="text-center lg:flex lg:text-left lg:items-start">
-            <div className="max-w-xs mx-auto lg:mx-0">
+          <div className="text-center xl:flex lg:text-left lg:items-start">
+            <div className="xl:max-w-xs mx-auto lg:mx-0 mb-4">
               <h2 className="text-2xl font-bold text-gray-900">
                 Your Widget is Ready <br />
                 Last 7 Days
               </h2>
             </div>
 
-            <div className="max-w-xs mx-auto mt-6 lg:ml-24 lg:max-w-none lg:mx-0 lg:mt-0">
+            <div className="max-w-xs xl:mx-auto mt-6 xl:ml-24 lg:max-w-none lg:mx-0 lg:mt-0">
               <p className="text-base font-medium text-gray-500">
                 We&apos;ve collected the latest NFTs for you to choose. Start
                 collecting.
@@ -74,16 +74,16 @@ const Home = (props) => {
           </div>
 
           <div className="py-12 sm:py-16 lg:py-20">
-            <div className="grid grid-cols-1 gap-y-8 lg:grid-cols-6 lg:gap-x-12 xl:gap-x-20">
-              <div className="bg-gray-100 lg:col-span-4 rounded-xl">
+            <div className="grid grid-cols-1 gap-y-8 xl:grid-cols-6 lg:gap-x-12 xl:gap-x-20">
+              <div className="bg-gray-100 xl:col-span-4 col-span-6 rounded-xl">
                 <div className="px-4 py-5 sm:p-6 h-96"></div>
               </div>
 
-              <div className="lg:col-span-2">
+              <div className="xl:col-span-2 col-span-6">
                 <div className="relative overflow-hidden text-center bg-gray-900 rounded-lg">
                   <div className="absolute inset-0">
                     <img
-                      className="object-cover w-full h-full"
+                      className="object-cover object-top w-full h-full"
                       src="https://landingfoliocom.imgix.net/store/collection/clarity-blog/images/sidebar-newsletter/4/line-pattern.svg"
                       alt=""
                     />
@@ -95,7 +95,7 @@ const Home = (props) => {
 
                   <div className="absolute inset-x-0 bottom-0">
                     <img
-                      className="object-contain w-full h-full"
+                      className="xl:object-contain object-top w-full h-full"
                       src="https://landingfoliocom.imgix.net/store/collection/clarity-blog/images/sidebar-newsletter/4/man-1.png"
                       alt=""
                     />

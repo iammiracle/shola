@@ -185,8 +185,8 @@ const MoreOnRule = (props) => {
   return (
     <Frame>
       <section className="py-12 bg-white">
-        <div className="px-4 mx-auto sm:px-6 lg:px-8 max-w-7xl">
-          <div className="max-w-7xl mx-auto">
+        <div className="px-4 mx-auto sm:px-6 lg:px-8 xl:max-w-7xl">
+          <div className="xl:max-w-7xl mx-auto">
             <div className="grid grid-cols-1 mt-8 lg:grid-cols-5 lg:items-start xl:grid-cols-6 gap-y-10 lg:gap-x-12 xl:gap-x-16 relative">
               <button
                 type="button"
@@ -409,7 +409,7 @@ const MoreOnRule = (props) => {
                                   What shall we Bargain on?
                                 </span>
 
-                                <div className="mt-2 grid grid-cols-3 gap-2 w-full">
+                                <div className="mt-2 grid xl:grid-cols-3 grid-cols-1 gap-2 w-full">
                                   <label
                                     htmlFor={`radio-two-one`}
                                     className={`relative flex gap-4 items-center w-full rounded bg-white px-4 py-3 shadow transition-all duration-300 ease-in ${
@@ -626,7 +626,7 @@ const MoreOnRule = (props) => {
                                 <span className="text-sm font-medium text-gray-600">
                                   What is your Primary Objective?
                                 </span>
-                                <div className="mt-2 grid grid-cols-2 gap-2">
+                                <div className="mt-2 grid xl:grid-cols-2 grid-cols-1 gap-2">
                                   <label
                                     htmlFor={`radio-one-one`}
                                     className={`relative flex gap-4 rounded items-center bg-white px-4 py-3 shadow transition-all duration-300 ease-in ${

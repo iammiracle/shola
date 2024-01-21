@@ -172,7 +172,7 @@ const Frame = (props) => {
         </header>
 
         <div className="flex flex-1">
-          <div className="hidden border-r fixed z-[100] left-0 top-0 pt-[13px] bottom-0 h-auto border-gray-200 md:flex md:w-64 md:flex-col">
+          <div className="hidden border-r fixed z-[100] left-0 top-0 pt-[13px] bottom-0 h-auto border-gray-200 md:flex md:w-[13rem] md:flex-col">
             <div className="flex flex-col pt-5 overflow-y-auto h-full">
               <div className="flex flex-col justify-between flex-1 h-full px mt-8">
                 <div className="space-y-4">
@@ -345,7 +345,7 @@ const Frame = (props) => {
             </div>
           </div>
 
-          <div className="flex flex-col flex-1 ml-64 mt-6">
+          <div className="flex flex-col flex-1 ml-[13rem] mt-6">
             <main>
               <div className="py-0">
                 <div className="px-0">{props.children}</div>

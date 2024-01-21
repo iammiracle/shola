@@ -81,7 +81,7 @@ export default function Chat({ session, showSideProfile }) {
                 } Rule`}
                 readOnly
                 disabled
-                className="w-full focus:outline-none focus:placeholder-gray-400 text-gray-600 bg-transparent placeholder-gray-600 pl-12 rounded-md py-3"
+                className="w-full focus:outline-none focus:placeholder-gray-400 text-gray-600 bg-transparent placeholder-gray-600 pl-12 rounded-md py-3 xl:text-base text-xs"
               />
               <div className="absolute right-4 items-center inset-y-0 hidden sm:flex">
                 <button
@@ -184,7 +184,7 @@ function OutGoingMessage({ role, content, timestamp }) {
   return (
     <div className="chat-message self-end">
       <div className="flex items-start justify-end gap-2">
-        <div className="flex flex-col space-y-1 text-[16px] max-w-[500px] mx-2 order-1 items-end">
+        <div className="flex flex-col space-y-1 xl:text-[16px] text-xs max-w-[500px] mx-2 order-1 items-end">
           <div className="flex gap-2 items-center flex-row-reverse">
             <span className="font-semibold text-[14px] text-gray-600 capitalize">
               Visitor
@@ -200,7 +200,7 @@ function OutGoingMessage({ role, content, timestamp }) {
         <img
           src="https://images.unsplash.com/photo-1549078642-b2ba4bda0cdb?ixlib=rb-1.2.1&amp;ixid=eyJhcHBfaWQiOjEyMDd9&amp;auto=format&amp;fit=facearea&amp;facepad=3&amp;w=144&amp;h=144"
           alt="My profile"
-          className="w-[40px] h-[40px] rounded-full order-2 hidden"
+          className="w-[40px] h-[40px] rounded-full order-2 hidden shrink-0"
         />
       </div>
     </div>
@@ -211,7 +211,7 @@ function IncomingMessage({ role, content, timestamp }) {
   return (
     <div className="chat-message self-end">
       <div className="flex items-start gap-2">
-        <div className="flex flex-col space-y-1 text-[16px] max-w-[500px] mx-2 order-2 items-start">
+        <div className="flex flex-col space-y-1  xl:text-[16px] text-xs max-w-[500px] mx-2 order-2 items-start">
           <div className="flex gap-2 items-center">
             <span className="font-semibold text-[14px] text-gray-600 capitalize">
               {role}
@@ -224,7 +224,7 @@ function IncomingMessage({ role, content, timestamp }) {
             {content}
           </span>
         </div>
-        <div className="w-[40px] h-[40px] rounded-full flex justify-center items-center overflow-hidden border-[1px] border-[#ef32a6] bg-white">
+        <div className="w-[40px] h-[40px] rounded-full shrink-0 flex justify-center items-center overflow-hidden border-[1px] border-[#ef32a6] bg-white">
           <img
             src="https://ik.imagekit.io/vpmuiyu4v/android-chrome-512x512.png?updatedAt=1705051809699"
             alt="My profile"
