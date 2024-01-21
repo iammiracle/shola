@@ -1,0 +1,25 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+name = "Try Bargain Chatbot"
+client_id = "5935e5aaafa153b5e8ee3b734f64a523"
+application_url = "https://bargain-dev.vercel.app/shopify/"
+embedded = false
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "read_products,write_products,write_themes,read_inventory,read_orders,write_orders,write_draft_orders,write_price_rules"
+
+[auth]
+redirect_urls = [
+  "https://bargain-api.onrender.com/api/v1/store/shopify/callback"
+]
+
+[webhooks]
+api_version = "2024-01"
+
+[pos]
+embedded = false
+
+[build]
+automatically_update_urls_on_dev = false
+dev_store_url = "quickstart-3130de83.myshopify.com"
