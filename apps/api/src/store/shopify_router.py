@@ -58,7 +58,6 @@ def connect_shopify_store(
                 
         if store and store['active']:
             magic_token =  user_service(db).generate_magic_link_token(store['creator'].email)
-            print("magic_link", magic_token)
             permission_url = f"{auth_settings.frontend_url}?token={magic_token}"
         else:
             scopes = [
@@ -101,7 +100,6 @@ def connect_shopify_store(
             "auth_url": permission_url,
             "status": status.HTTP_201_CREATED,
         }
-    print(resp)
         
     return resp
 
@@ -134,16 +132,12 @@ async def connect_shopify_store_callback(
         }
                 
         response = requests.post(token_url, data=payload)
-        
-        print(response)
-        
+                
         frontend_origin = frontend_origin or auth_settings.frontend_url  
             
         if response.ok:
             access_token = response.json().get('access_token')
-            
-            print("access_token", access_token)
-            
+                    
             if shop_details := get_shop_info(shop, access_token):
                 shop_owner = shop_details.get('shop_owner', '').split(' ')
                 first_name = shop_owner[0] if shop_owner else ''
@@ -177,15 +171,12 @@ async def connect_shopify_store_callback(
                     
                     if not store:
                         store = store_service(db).create_shopify_store(user.id, frontend_origin, shopify_store_vals) 
-                                                                                                        
-                    print("store active", store['active'])
-                    
+                                                                                                                            
                     if store and not store['active']:
                         billing_url = initiate_billing(shop, access_token, store['slug'], frontend_origin)
                         print("billing_url", billing_url)
                         return RedirectResponse(url=billing_url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
             magic_token =  user_service(db).generate_magic_link_token(shop_details.get('email'))
-            print("magic_link", magic_token)
             redirect_url = f"{frontend_origin}/welcome?token={magic_token}"
             return RedirectResponse(url=redirect_url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
         else:
@@ -220,23 +211,13 @@ def initiate_billing(shopify_url, access_token, store_slug, frontend_url):
     
     return_url = f"{os.getenv('APP_URL', 'http://127.0.0.1:8000')}/api/v1/store/shopify/{store_slug}/charge/confirm?frontend_url={frontend_url}" 
         
-    # Define the charge details
-    # post_data = {
-    #     "recurring_application_charge": {
-    #         "name": os.getenv('STARTER_PLAN_NAME'),
-    #         "price": os.getenv('STARTER_PLAN_PRICE'),
-    #         "return_url": return_url,
-    #         "trial_days": os.getenv('TRIAL_DAYS'),
-    #         "test": os.getenv('TEST_CHARGE')   # Set to False in production 
-    #     }
-    # }
     # Define the details of the charge
     charge_details = {
         "application_charge": {
-            "name": "Try Bargain Forever",
-            "price": 9.99,
+            "name": os.getenv('BARGAIN_PLAN_NAME'),
+            "price": os.getenv('BARGAIN_PLAN_NAME'),
             "return_url": return_url,
-            "test": True  # Set to False in production
+            "test": os.getenv('BARGAIN_TEST_CHARGE')  
         }
     }
     
@@ -245,25 +226,15 @@ def initiate_billing(shopify_url, access_token, store_slug, frontend_url):
         url = f"https://{shopify_url}/admin/api/2023-10/application_charges.json"
         response = requests.post(
             url,
-            # f"https://{shopify_url}/admin/api/2023-10/recurring_application_charges.json",
             json=charge_details,
             headers=headers
         )
                         
         # Handle the response
         if response.status_code == 201:
-            print(response.json())
             charge = response.json()['application_charge']
-            print(charge)
             billing_url = charge['confirmation_url']
-             # Redirect the user to confirmation_url
             return billing_url
-            # resp = {
-            #     "message": "Shopify Billing URL",
-            #     "confirmation_url": confirmation_url,
-            #     "status": status.HTTP_201_CREATED,
-            # }
-            # return resp
         else:
             detail = response.json().get('errors', 'Unknown error')
             raise HTTPException(
@@ -308,24 +279,21 @@ def set_recurring_shopify_billing(
     }
     
     return_url = f"{os.getenv('APP_URL', 'http://127.0.0.1:8000')}/api/v1/store/shopify/{slug}/charge/confirm?frontend_url={origin}" 
-    
-    print(return_url)
-    
+        
     # Define the charge details
     post_data = {
-        "recurring_application_charge": {
-            "name": os.getenv('STARTER_PLAN_NAME'),
-            "price": os.getenv('STARTER_PLAN_PRICE'),
+        "application_charge": {
+            "name": os.getenv('BARGAIN_PLAN_NAME'),
+            "price": os.getenv('BARGAIN_PLAN_NAME'),
             "return_url": return_url,
-            "trial_days": os.getenv('TRIAL_DAYS'),
-            "test": os.getenv('TEST_CHARGE')   # Set to False in production 
+            "test": os.getenv('BARGAIN_TEST_CHARGE')  
         }
     }
     
     try:    
         # Create the charge
         response = requests.post(
-            f"https://{url}/admin/api/2023-10/recurring_application_charges.json",
+            f"https://{url}/admin/api/2023-10/application_charges.json",
             json=post_data,
             headers=headers
         )
@@ -333,9 +301,7 @@ def set_recurring_shopify_billing(
         # Handle the response
         if response.status_code == 201:
             charge = response.json()['application_charge']
-            # charge = response.json()['recurring_application_charge']
             confirmation_url = charge['confirmation_url']
-             # Redirect the user to confirmation_url
             resp = {
                 "message": "Shopify Billing URL",
                 "confirmation_url": confirmation_url,
@@ -414,8 +380,6 @@ def get_charge_details(shop_url, access_token, charge_id):
         headers=headers
     )
     
-    print(response.json())
-
     if response.status_code == 200:
         return response.json()  # Contains the charge details
     else:
@@ -451,12 +415,9 @@ def get_shopify_products(shop_url, access_token):
         "Content-Type": "application/json",
         "X-Shopify-Access-Token": access_token
     }
-    print(shop_url)
-    print(access_token)
-    # &title={query}
+
     url = f"https://{shop_url}/admin/api/2024-01/products.json?limit=250&fields={fields}&published_status=published"
     response = requests.get(url, headers=headers)
-    print(response.json())
 
     while url:
         response = requests.get(url, headers=headers)
@@ -516,6 +477,7 @@ def _process_products(all_products, query):
                 "variants": [
                     {
                         "id": variant["id"], 
+                        "product_id": variant["product_id"],
                         "title": variant["title"],
                         "price": variant["price"],
                     } for variant in product["variants"]
@@ -538,9 +500,9 @@ def fetch_shopify_products(
     url = store['data']['url']
     access_token = store['data']['access_token']
     collections = _process_collections(get_shopify_collections(url, access_token), collection_title)
-    if collections is not None:
-        for product in collections:
-            print(json.dumps(product, indent=4))  # Pretty print each product
+    # if collections is not None:
+    #     for product in collections:
+    #         print(json.dumps(product, indent=4))  # Pretty print each product
     
     return {
         "message": "Collections Returned Successfully",

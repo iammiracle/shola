@@ -13,8 +13,6 @@ class DBSettings(AbstractSettings):
         AbstractSettings (_type_): inherits Core settings.
     """
     
-    # print(AbstractSettings)
-
     db_name: str = os.getenv('DB_NAME', '')
     db_username: str = os.getenv('DB_USERNAME', '')
     db_password: str = os.getenv('DB_PASSWORD', '')

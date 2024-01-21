@@ -44,10 +44,10 @@ class UserService:
             
         # creating new user
         new_user = self.user_repo.create(user)
-        # create new access token
+
         
         await self.password_reset(user_email=new_user.email, client_host=frontend_origin)
-        
+
         return new_user
 
     def login(self, user: OAuth2PasswordRequestForm) -> schemas.LoginResponse:
@@ -102,7 +102,6 @@ class UserService:
     def generate_magic_link_token(self, user_email: str) -> str:
         # check if user exists.
         user_check = self.user_repo.get_user(user_email)
-
         # raise exception if there is no user
         if not user_check:
             raise HTTPException(
@@ -114,11 +113,10 @@ class UserService:
                 detail="User Account is not verified",
                 status_code=status.HTTP_401_UNAUTHORIZED,
             )
-
+        # tokenizer= {"id": user_check.id, "email": user_check.email}
         tokenizer= {"email": user_check.email}
         # Create a token (could be a simple JWT or a secure random string)
         token = create_magic_link_token(tokenizer)
-                
         return token
     
     def validate_magic_link_and_login(self, token: str) -> schemas.LoginResponse:
@@ -197,7 +195,7 @@ class UserService:
         }
         # mail subject
         mail_title = "Reset your Password"
-        template_pointer = "/user/verification.html"
+        template_pointer = "/user/reset-password.html"
         # send mail
         mail_status = await send_mail(
             [user.email], mail_title, mail_data, template_pointer

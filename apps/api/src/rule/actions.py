@@ -30,7 +30,7 @@ class RuleAction():
         store_rules = self.base_query().filter(Rule.store.has(id=store_id)).all()
         rules_with_product = []
         for rule in store_rules:
-            if variant_id in [item.get('id') for item in rule.items]:
+            if product_id in [item.get('product_id') for item in rule.items]:
                 rules_with_product.append(rule)
         sorted_rules = sorted(rules_with_product, key=lambda rule: rule.date_updated, reverse=True)
         print(sorted_rules)
@@ -66,5 +66,9 @@ class RuleAction():
         rule_count = self.base_query().filter(Rule.store_id == store_id).count()
         
         return store_rule, rule_count
+    
+    def delete_rule(self, rule: Rule):
+        self.db.delete(rule)
+        self.db.commit()
 
 rule_action = RuleAction

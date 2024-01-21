@@ -118,7 +118,7 @@ class RuleService:
         rules = []
         for store_rule in store_rules:
             rules.append(self.orm_call(store_rule))
-
+            
         resp = {
             "message": "Store Rules Retrieved Successfully",
             "data": rules,
@@ -170,5 +170,25 @@ class RuleService:
             "status": status.HTTP_200_OK,
         }
         return resp
+    
+    def delete_rule(self, slug: str, rule_slug: str):
+        # check store
+        store = self.store_action.get_store(slug)
+        
+        if not store:
+            raise HTTPException(
+                detail="Store does not exists",
+                status_code=status.HTTP_404_NOT_FOUND,
+            )
+
+        rule = self.rule_action.get_rule(rule_slug, store.id)
+        if not rule:
+            raise HTTPException(
+                detail="Rule does not exists",
+                status_code=status.HTTP_404_NOT_FOUND,
+            )
+            
+        # delete rule
+        self.rule_action.delete_rule(rule)
     
 rule_service = RuleService
