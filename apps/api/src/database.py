@@ -20,17 +20,3 @@ Base = declarative_base()
 Base.metadata.bind = engine
 
 
-# TEST_SQLALCHEMY_DATABASE_URL = SQLALCHEMY_DATABASE_URL + "_test"
-# test_engine = create_engine(TEST_SQLALCHEMY_DATABASE_URL)
-# TestFactory = sessionmaker(autoflush=False, autocommit=False, bind=test_engine)
-# print("Database is Ready!")
-
-
-def get_test_db():
-    print("Test Database is Ready!")
-    test_db = SessionFactory()
-
-    try:
-        yield test_db
-    finally:
-        test_db.close()
