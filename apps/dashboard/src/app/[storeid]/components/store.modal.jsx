@@ -2,6 +2,9 @@
 import React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useAuthStore } from "@/store/auth.store";
+import { useStoreStore } from "@/store/store.store";
+import { useRulesStore } from "@/store/rules.store";
 
 export default function StoreModal({ storeDetails, firstName, isLoading }) {
   const apps = [
@@ -26,6 +29,15 @@ export default function StoreModal({ storeDetails, firstName, isLoading }) {
         ?.image ?? "/shopify.svg"
     );
   };
+
+  const resetAuth = useAuthStore((state) => state.resetAuth);
+  const resetStore = useStoreStore((state) => state.resetStore);
+  const resetRules = useRulesStore((state) => state.resetRules);
+  const resetProductsAndCollections = useRulesStore(
+    (state) => state.resetProductsAndCollections
+  );
+
+  const router = useRouter();
 
   return (
     <section className="fixed inset-0 z-[200] flex h-screen w-screen items-center justify-center bg-white">
@@ -65,6 +77,20 @@ export default function StoreModal({ storeDetails, firstName, isLoading }) {
                   ))}
                 </div>
               </div>
+
+              <button
+                onClick={() => {
+                  resetAuth();
+                  resetStore();
+                  resetRules();
+                  resetProductsAndCollections();
+                  localStorage.removeItem("activeShop");
+                  router.replace("/auth/login");
+                }}
+                className="mt-1 text-sm font-medium text-gray-500"
+              >
+                Logout
+              </button>
             </div>
           </div>
         )}
