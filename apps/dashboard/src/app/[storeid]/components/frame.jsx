@@ -113,20 +113,40 @@ const Frame = (props) => {
                   onClick={() => setShowMobileNav(!showMobileNav)}
                   className="inline-flex items-center justify-center p-2 text-gray-400 bg-white rounded-lg hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-600"
                 >
-                  <svg
-                    className="w-6 h-6"
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M4 6h16M4 12h16M4 18h16"
-                    ></path>
-                  </svg>
+                  {!showMobileNav ? (
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="32"
+                      height="32"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      className="lucide lucide-menu"
+                    >
+                      <line x1="4" x2="20" y1="12" y2="12" />
+                      <line x1="4" x2="20" y1="6" y2="6" />
+                      <line x1="4" x2="20" y1="18" y2="18" />
+                    </svg>
+                  ) : (
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="32"
+                      height="32"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      className="lucide lucide-x"
+                    >
+                      <path d="M18 6 6 18" />
+                      <path d="m6 6 12 12" />
+                    </svg>
+                  )}
                 </button>
               </div>
 
@@ -365,6 +385,17 @@ const Frame = (props) => {
 export default Frame;
 
 function MobileNav() {
+  const { storeid } = useParams();
+
+  const resetAuth = useAuthStore((state) => state.resetAuth);
+  const resetStore = useStoreStore((state) => state.resetStore);
+  const resetRules = useRulesStore((state) => state.resetRules);
+  const resetProductsAndCollections = useRulesStore(
+    (state) => state.resetProductsAndCollections
+  );
+
+  const router = useRouter();
+
   return (
     <motion.aside
       initial={{ width: 0, opacity: 0 }}
@@ -378,24 +409,34 @@ function MobileNav() {
       className="fixed right-0 bottom-0 top-[70px] border-t-gray-200 border-[1px] h-auto overflow-hidden w-screen z-[60] bg-white flex flex-col p-4"
     >
       <div className="flex flex-col items-center gap-4 relative z-20 h-max">
-        <OneItem text="Overview" link="/" />
-        <OneItem text="Overview" link="/" />
-        <OneItem text="Overview" link="#reviews" />
-        <OneItem text="Overview" link="#contact" />
+        <OneItem text="Overview" link={`/${storeid}`} />
+        <OneItem text="Bargains" link={`/${storeid}/bargains`} />
+        <OneItem text="Rules" link={`/${storeid}/rules`} />
+        <OneItem text="Account Settings" link={`/${storeid}/settings`} />
       </div>
       <div className="flex flex-col items-center gap-4 mt-auto min-w-[300px]">
-        <Link
-          href="/"
-          className="border-indigo-500 border-[1px] text-center  rounded-full w-full px-12 py-2.5 text-indigo-500 font-semibold hover:bg-indigo-500 hover:text-white transition-all ease-in duration-300"
-        >
-          Login
-        </Link>
-        <Link
-          href="/"
-          className="bg-indigo-500 rounded-full px-12 text-center  py-2.5 text-white w-full font-semibold hover:bg-[#004772] transition-all ease-in duration-300"
-        >
-          Get Started
-        </Link>
+        {storeid ? (
+          <button
+            onClick={() => {
+              resetAuth();
+              resetStore();
+              resetRules();
+              resetProductsAndCollections();
+              localStorage.removeItem("activeShop");
+              router.replace("/auth/login");
+            }}
+            className="text-[#334651] font-semibold text-base hover:bg-secondary/30 xs:bg-transparent xs:w-max w-full bg-indigo-500/10 px-4 py-2 xs:rounded-3xl rounded-lg transition-all ease-in duration-300"
+          >
+            Logout
+          </button>
+        ) : (
+          <Link
+            href="/auth/login"
+            className="border-indigo-500 border-[1px] text-center  rounded-full w-full px-12 py-2.5 text-indigo-500 font-semibold hover:bg-indigo-500 hover:text-white transition-all ease-in duration-300"
+          >
+            Login
+          </Link>
+        )}
       </div>
     </motion.aside>
   );
