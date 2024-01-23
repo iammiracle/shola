@@ -169,8 +169,11 @@ async def connect_shopify_store_callback(
                         store = store_service(db).create_shopify_store(user.id, frontend_origin, shopify_store_vals) 
                         
                     print("store", store)
+                    
+                    print("active", store['active'])
                                                                                                                             
                     if store and not store['active']:
+                        print("active", store['active'])
                         billing_url = initiate_billing(shop, access_token, store['slug'], frontend_origin)
                         print("billing_url", billing_url)
                         return RedirectResponse(url=billing_url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
@@ -216,7 +219,7 @@ def initiate_billing(shopify_url, access_token, store_slug, frontend_url):
     charge_details = {
         "application_charge": {
             "name": os.getenv('BARGAIN_PLAN_NAME'),
-            "price": os.getenv('BARGAIN_PLAN_NAME'),
+            "price": os.getenv('BARGAIN_PLAN_PRICE'),
             "return_url": return_url,
             "test": os.getenv('BARGAIN_TEST_CHARGE')  
         }
