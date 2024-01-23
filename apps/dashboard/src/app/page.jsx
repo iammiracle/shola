@@ -90,6 +90,13 @@ const ResetPassword = () => {
     }
   }, [user_data, storeDetails, token]);
 
+  // go to store if only has one store
+  useEffect(() => {
+    if (user_data && storeDetails && storeDetails?.length === 1) {
+      router.replace(`/${storeDetails[0]?.slug}`);
+    }
+  }, [user_data, storeDetails]);
+
   useEffect(() => {
     getStoreDetails();
   }, [token]);
