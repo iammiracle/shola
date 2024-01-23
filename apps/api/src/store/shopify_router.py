@@ -174,8 +174,9 @@ async def connect_shopify_store_callback(
     except Exception as e:
         print(e)
         return {
-            "message": "Something went wrong, make this request again",
-            "status": status.HTTP_500_INTERNAL_SERVER_ERROR,
+            "message": "Authorization failed. Please check your credentials and try again. If the issue persists, contact support.",
+            "status": status.HTTP_401_UNAUTHORIZED,
+            "retry_allowed": True,
         }
 
 
