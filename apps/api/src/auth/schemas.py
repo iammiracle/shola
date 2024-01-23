@@ -1,6 +1,6 @@
 # python imports
 from datetime import datetime
-from typing import Optional
+from typing import Optional, List
 
 # 3rd party
 from pydantic import EmailStr
@@ -11,6 +11,13 @@ from utils.schema import AbstractModel, ResponseModel
 # Email DTO (Used for token verification)
 class TokenData(AbstractModel):
     email: EmailStr
+    
+class Stores(AbstractModel):
+    slug: str
+    type: str
+    url: str
+    store_id: str
+    active: Optional[bool]
 
 
 # Create new user
@@ -28,6 +35,7 @@ class UserResponse(AbstractModel):
     last_name: str
     email: EmailStr
     date_created: datetime
+    stores: Optional[List[Stores]] = []
 
 
 # Password Data for password reset
