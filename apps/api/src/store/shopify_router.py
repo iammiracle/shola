@@ -130,6 +130,7 @@ async def connect_shopify_store_callback(
             access_token = response.json().get('access_token')
                     
             if shop_details := get_shop_info(shop, access_token):
+                print(shop_details)
                 # subscribe_custom_webhook(shop_details.get('myshopify_domain'), access_token)
                 
                 shop_owner = shop_details.get('shop_owner', '').split(' ')
@@ -146,6 +147,8 @@ async def connect_shopify_store_callback(
                     }
                     user_create = UserSchema.UserCreate.parse_raw(json.dumps(user_data))                  
                     user = await user_service(db).register(user_create, frontend_origin)
+                    
+                print("user===", user)
                 
                 if user:
                     user.is_verified = True
@@ -158,6 +161,8 @@ async def connect_shopify_store_callback(
                         'timezone': shop_details.get('iana_timezone'),
                     }
                     
+                    print("i got herr===")
+                    
                     store = store_service(db).get_shopify_store(str(shop_details.get('id')))
                     
                     if not store:
@@ -166,6 +171,7 @@ async def connect_shopify_store_callback(
                     if store and not store['active']:
                         billing_url = initiate_billing(shop, access_token, store['slug'], frontend_origin)
                         return RedirectResponse(url=billing_url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
+                    print("store===", store)
             magic_token =  user_service(db).generate_magic_link_token(shop_details.get('email'))
             redirect_url = f"{frontend_origin}/welcome?token={magic_token}"
             return RedirectResponse(url=redirect_url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
