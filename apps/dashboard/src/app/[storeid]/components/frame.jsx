@@ -9,6 +9,7 @@ import { useStoreStore } from "@/store/store.store";
 import { useRulesStore } from "@/store/rules.store";
 import notification from "./notification";
 import { generateAvatar } from "@/app/utils/avatar";
+import { motion, AnimatePresence } from "framer-motion";
 
 const Frame = (props) => {
   const { storeid } = useParams();
@@ -96,6 +97,8 @@ const Frame = (props) => {
     setIsReady(true);
   }, []);
 
+  const [showMobileNav, setShowMobileNav] = React.useState(false);
+
   if (!isReady) return null;
 
   return (
@@ -107,6 +110,7 @@ const Frame = (props) => {
               <div className="flex items-center -m-2 lg:hidden">
                 <button
                   type="button"
+                  onClick={() => setShowMobileNav(!showMobileNav)}
                   className="inline-flex items-center justify-center p-2 text-gray-400 bg-white rounded-lg hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-600"
                 >
                   <svg
@@ -345,7 +349,7 @@ const Frame = (props) => {
             </div>
           </div>
 
-          <div className="flex flex-col flex-1 ml-[13rem] mt-6">
+          <div className="flex flex-col flex-1 md:ml-[13rem] mt-6">
             <main>
               <div className="py-0">
                 <div className="px-0">{props.children}</div>
@@ -354,7 +358,56 @@ const Frame = (props) => {
           </div>
         </div>
       </div>
+      <AnimatePresence>{showMobileNav && <MobileNav />}</AnimatePresence>
     </React.Fragment>
   );
 };
 export default Frame;
+
+function MobileNav() {
+  return (
+    <motion.aside
+      initial={{ width: 0, opacity: 0 }}
+      animate={{ width: "100%", opacity: 1 }}
+      exit={{ width: 0, opacity: 0, transition: { duration: 0.3 } }}
+      transition={{
+        ease: "easeInOut",
+        duration: 0.5,
+      }}
+      style={{ originY: 0 }}
+      className="fixed right-0 bottom-0 top-[70px] border-t-gray-200 border-[1px] h-auto overflow-hidden w-screen z-[60] bg-white flex flex-col p-4"
+    >
+      <div className="flex flex-col items-center gap-4 relative z-20 h-max">
+        <OneItem text="Overview" link="/" />
+        <OneItem text="Overview" link="/" />
+        <OneItem text="Overview" link="#reviews" />
+        <OneItem text="Overview" link="#contact" />
+      </div>
+      <div className="flex flex-col items-center gap-4 mt-auto min-w-[300px]">
+        <Link
+          href="/"
+          className="border-indigo-500 border-[1px] text-center  rounded-full w-full px-12 py-2.5 text-indigo-500 font-semibold hover:bg-indigo-500 hover:text-white transition-all ease-in duration-300"
+        >
+          Login
+        </Link>
+        <Link
+          href="/"
+          className="bg-indigo-500 rounded-full px-12 text-center  py-2.5 text-white w-full font-semibold hover:bg-[#004772] transition-all ease-in duration-300"
+        >
+          Get Started
+        </Link>
+      </div>
+    </motion.aside>
+  );
+}
+
+function OneItem({ text, link }) {
+  return (
+    <Link
+      href={link}
+      className="text-[#334651] font-semibold text-base hover:bg-secondary/30 xs:bg-transparent xs:w-max w-full bg-indigo-500/10 px-4 py-2 xs:rounded-3xl rounded-lg transition-all ease-in duration-300"
+    >
+      {text}
+    </Link>
+  );
+}
