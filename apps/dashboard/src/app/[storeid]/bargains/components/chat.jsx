@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import React, { useEffect, useRef } from "react";
 
-export default function Chat({ session, showSideProfile }) {
+export default function Chat({ session, removeCurrent }) {
   useEffect(() => {
     scrollToEndOfMessagesDiv();
   }, [session]);
@@ -20,7 +20,7 @@ export default function Chat({ session, showSideProfile }) {
         <div className="flex flex-col h-full justify-end relative pt-16">
           <div className="flex sm:items-center z-30 bg-white absolute top-0 left-0 w-full justify-between py-3 border-b-[1px] border-gray-200 px-4">
             <div className="relative flex items-center space-x-4">
-              <div class="flex flex-col leading-tight">
+              <div class="md:flex hidden flex-col leading-tight">
                 <img
                   className="w-auto h-8"
                   height={32}
@@ -28,6 +28,24 @@ export default function Chat({ session, showSideProfile }) {
                   src="https://ik.imagekit.io/vpmuiyu4v/bargain.png?updatedAt=1705056165488"
                   alt=""
                 />
+              </div>
+              <div className="md:hidden flex">
+                <svg
+                  onClick={() => removeCurrent()}
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  className="lucide lucide-chevron-left-circle w-10 h-10 text-gray-500"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="m14 16-4-4 4-4" />
+                </svg>
               </div>
             </div>
             <div className="flex items-center space-x-2">

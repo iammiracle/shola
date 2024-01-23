@@ -412,7 +412,7 @@ function MobileNav() {
         <OneItem text="Overview" link={`/${storeid}`} />
         <OneItem text="Bargains" link={`/${storeid}/bargains`} />
         <OneItem text="Rules" link={`/${storeid}/rules`} />
-        <OneItem text="Account Settings" link={`/${storeid}/settings`} />
+        <OneItem text="Account Settings" link={`/${storeid}/settings?tab=profile`} />
       </div>
       <div className="flex flex-col items-center gap-4 mt-auto min-w-[300px]">
         {storeid ? (

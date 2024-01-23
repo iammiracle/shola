@@ -5,19 +5,26 @@ import React, { useEffect, useState } from "react";
 const BargainSessions = ({ sessions, setActiveSession, activeSessionId }) => {
   useEffect(() => {
     if (sessions?.length > 0) {
-      setActiveSession(sessions[0]);
+      if(window.innerWidth > 768) {
+        setActiveSession(sessions[0]);
+      }
+
     }
   }, [sessions]);
 
   return (
     <React.Fragment>
-      <div className="hidden bg-gray-50 md:flex md:!w-[300px] md:flex-col pl-0">
-        <div className="flex flex-col pt-5 overflow-y-auto no-scrollbar">
+      <div
+        className={`bg-gray-50 flex md:!w-[300px] w-full md:flex-col pl-0 ${
+          activeSessionId ? "hidden md:flex" : ""
+        }`}
+      >
+        <div className="flex flex-col pt-5 w-full overflow-y-auto no-scrollbar">
           <h1 className="px-2 text-2xl font-semibold text-gray-900 pl-4">
             Bargains
           </h1>
 
-          <div className="flex flex-col justify-between flex-1 h-full mt-6">
+          <div className="flex flex-col justify-between w-full flex-1 h-full mt-6">
             <div className="space-y-4">
               <div className="flex-1 hidden ml-auto lg:block px-4">
                 <label htmlFor="" className="sr-only">
@@ -52,7 +59,7 @@ const BargainSessions = ({ sessions, setActiveSession, activeSessionId }) => {
                 </div>
               </div>
 
-              <nav className="flex-1 space-y-0 pb-6">
+              <nav className="flex-1 space-y-0 pb-6 w-full">
                 {sessions?.map((session) => (
                   <OneSession
                     key={session?.id}
@@ -97,7 +104,7 @@ function OneSession({
   return (
     <div
       onClick={() => setActiveSession()}
-      className={`space-y-6 px-4 pl-0 py-6 cursor-pointer text-sm font-medium text-indigo-600 transition-all duration-200 group ${
+      className={`space-y-6 px-4 pl-0 py-6 w-full cursor-pointer text-sm font-medium text-indigo-600 transition-all duration-200 group ${
         isActive
           ? "bg-indigo-100 border-[1px] border-transparent"
           : "bg-transparent border-[1px] border-gray-100"
