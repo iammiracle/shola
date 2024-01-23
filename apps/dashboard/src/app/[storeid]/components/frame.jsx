@@ -378,13 +378,17 @@ const Frame = (props) => {
           </div>
         </div>
       </div>
-      <AnimatePresence>{showMobileNav && <MobileNav />}</AnimatePresence>
+      <AnimatePresence>
+        {showMobileNav && (
+          <MobileNav setShowMobileNav={() => setShowMobileNav(false)} />
+        )}
+      </AnimatePresence>
     </React.Fragment>
   );
 };
 export default Frame;
 
-function MobileNav() {
+function MobileNav({ setShowMobileNav }) {
   const { storeid } = useParams();
 
   const resetAuth = useAuthStore((state) => state.resetAuth);
@@ -406,13 +410,29 @@ function MobileNav() {
         duration: 0.5,
       }}
       style={{ originY: 0 }}
-      className="fixed right-0 bottom-0 top-[70px] border-t-gray-200 border-[1px] h-auto overflow-hidden w-screen z-[60] bg-white flex flex-col p-4"
+      className="fixed right-0 bottom-0 top-[60px] border-t-gray-200 border-[1px] h-auto overflow-hidden w-screen z-[60] bg-white flex flex-col p-4"
     >
       <div className="flex flex-col items-center gap-4 relative z-20 h-max">
-        <OneItem text="Overview" link={`/${storeid}`} />
-        <OneItem text="Bargains" link={`/${storeid}/bargains`} />
-        <OneItem text="Rules" link={`/${storeid}/rules`} />
-        <OneItem text="Account Settings" link={`/${storeid}/settings?tab=profile`} />
+        <OneItem
+          text="Overview"
+          link={`/${storeid}`}
+          close={() => setShowMobileNav()}
+        />
+        <OneItem
+          text="Bargains"
+          link={`/${storeid}/bargains`}
+          close={() => setShowMobileNav()}
+        />
+        <OneItem
+          text="Rules"
+          link={`/${storeid}/rules`}
+          close={() => setShowMobileNav()}
+        />
+        <OneItem
+          text="Account Settings"
+          link={`/${storeid}/settings?tab=profile`}
+          close={() => setShowMobileNav()}
+        />
       </div>
       <div className="flex flex-col items-center gap-4 mt-auto min-w-[300px]">
         {storeid ? (
@@ -442,10 +462,17 @@ function MobileNav() {
   );
 }
 
-function OneItem({ text, link }) {
+function OneItem({ text, link, close }) {
+  const pathname = usePathname();
   return (
     <Link
       href={link}
+      onClick={(e) => {
+        if (pathname === link) {
+          e.preventDefault();
+          close();
+        }
+      }}
       className="text-[#334651] font-semibold text-base hover:bg-secondary/30 xs:bg-transparent xs:w-max w-full bg-indigo-500/10 px-4 py-2 xs:rounded-3xl rounded-lg transition-all ease-in duration-300"
     >
       {text}
