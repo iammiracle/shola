@@ -130,7 +130,7 @@ async def connect_shopify_store_callback(
             access_token = response.json().get('access_token')
                     
             if shop_details := get_shop_info(shop, access_token):
-                subscribe_custom_webhook(shop_details.get('myshopify_domain'), access_token)
+                # subscribe_custom_webhook(shop_details.get('myshopify_domain'), access_token)
                 
                 shop_owner = shop_details.get('shop_owner', '').split(' ')
                 first_name = shop_owner[0] if shop_owner else ''
