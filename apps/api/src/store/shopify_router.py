@@ -167,12 +167,16 @@ async def connect_shopify_store_callback(
                     
                     if not store:
                         store = store_service(db).create_shopify_store(user.id, frontend_origin, shopify_store_vals) 
+                        
+                    print("store", store)
                                                                                                                             
                     if store and not store['active']:
                         billing_url = initiate_billing(shop, access_token, store['slug'], frontend_origin)
+                        print("billing_url", billing_url)
                         return RedirectResponse(url=billing_url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
                     print("store===", store)
             magic_token =  user_service(db).generate_magic_link_token(shop_details.get('email'))
+            print("magic_token", magic_token)
             redirect_url = f"{frontend_origin}/welcome?token={magic_token}"
             return RedirectResponse(url=redirect_url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
         else:
