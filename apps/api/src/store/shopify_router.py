@@ -354,6 +354,8 @@ def confirm_recurring_shopify_billing(
             
     charge_details = get_charge_details(shop_url, access_token, charge_id)
     
+    print("charge_details", charge_details)
+    
     if charge_details and charge_details['application_charge']:
         charge_info = charge_details['application_charge']
         if charge_info['status'] == 'active':
@@ -383,6 +385,10 @@ def get_charge_details(shop_url, access_token, charge_id):
         f"https://{shop_url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/application_charges/{charge_id}.json",
         headers=headers
     )
+    
+    print(response.status_code)
+    
+    print("response", response.json())
     
     if response.status_code == 200:
         return response.json()  # Contains the charge details
