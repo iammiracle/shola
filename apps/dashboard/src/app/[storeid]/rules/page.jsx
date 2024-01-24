@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import React, { useEffect, useState } from "react";
+import React, { use, useEffect, useState } from "react";
 import Frame from "../components/frame";
 import QuickCreateModal from "./component/quick.create.modal";
 import { useStoreStore } from "@/store/store.store";
@@ -199,6 +199,8 @@ function OneRule({
     }
   };
 
+  const updateRule = useRulesStore((state) => state.updateRule);
+
   const getTextFromObjective = (objective) => {
     switch (objective) {
       case "INCREASE_CONVERSION":
@@ -269,8 +271,7 @@ function OneRule({
                   type="checkbox"
                   id={`${id}toggle`}
                   className="peer sr-only"
-                  checked={false}
-                  disabled
+                  checked={active}
                   onChange={(e) => {
                     toggleActive(e.target.checked);
                   }}
