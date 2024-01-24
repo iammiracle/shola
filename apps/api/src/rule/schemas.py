@@ -34,6 +34,7 @@ class RuleResponse(RuleCreate):
     slug: str
     scope: str
     threshold: float
+    active: Optional[bool] = False
     
 
 # Rule Response DTO
@@ -51,5 +52,6 @@ class RuleUpdate(AbstractModel):
     scope: Optional[str] = None
     threshold: Optional[float] = None
     items: Optional[List[Items]] = None
+    active: Optional[bool] = False
 
 # ccf5d9a047d840 10
