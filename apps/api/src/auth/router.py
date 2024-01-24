@@ -90,7 +90,6 @@ def update_user(
         "status": status.HTTP_200_OK,
     }
 
-
 @user_router.delete("/delete/", status_code=status.HTTP_204_NO_CONTENT)
 def delete_user(current_user: dict = Depends(get_current_user),db:Session = Depends(get_db)):
     user_service(db).delete(current_user)

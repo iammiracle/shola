@@ -221,6 +221,7 @@ class UserService:
             "status": status.HTTP_200_OK,
         }
 
+
     def password_reset_complete(self, token: str, password_data: schemas.PasswordData):
         # extract data from timed token
         data = auth_retrieve_token(token)
