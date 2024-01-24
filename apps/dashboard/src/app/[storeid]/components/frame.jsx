@@ -54,11 +54,11 @@ const Frame = (props) => {
       });
   }, []);
 
-  useEffect(() => {
-    if (user_data?.access_token) {
-      getLoggedInProfile();
-    }
-  }, [getLoggedInProfile, user_data?.access_token]);
+  // useEffect(() => {
+  //   if (user_data?.access_token) {
+  //     getLoggedInProfile();
+  //   }
+  // }, [getLoggedInProfile, user_data?.access_token]);
 
   const getStore = useStoreStore((state) => state.getStore);
 
@@ -87,9 +87,9 @@ const Frame = (props) => {
       });
   };
 
-  useEffect(() => {
-    getStoreDetails();
-  }, []);
+  // useEffect(() => {
+  //   getStoreDetails();
+  // }, []);
 
   const [isReady, setIsReady] = React.useState(false);
 

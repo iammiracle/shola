@@ -2,7 +2,7 @@ import { create } from "zustand";
 import Cookies from "js-cookie";
 import axios from "axios";
 import { useStoreStore } from "./store.store";
-import { persist, createJSONStorage } from "zustand/middleware";
+import { persist } from "zustand/middleware";
 
 export const useAuthStore = create(
   persist(
@@ -26,12 +26,12 @@ export const useAuthStore = create(
               return { user_data: res?.data };
             });
 
-            const storeRes = await useStoreStore.getState().getStore();
+            // const storeRes = await useStoreStore.getState().getStore();
             console.log(storeRes?.data);
 
             return {
               success: true,
-              data: storeRes?.data[0],
+              data: res?.data?.stores[0],
             };
           }
         } catch (error) {

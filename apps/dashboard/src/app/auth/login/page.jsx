@@ -29,7 +29,7 @@ const Login = () => {
     authenticateUser({ email, password })
       .then((res) => {
         if (res?.success) {
-          console.log(res);
+          console.log(res?.data, "STORES");
           if (!res?.data) {
             // no store - go to /welcome
             router.push("/");
