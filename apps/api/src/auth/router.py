@@ -1,5 +1,5 @@
 # framework imports
-from fastapi import APIRouter, Depends, status, Request
+from fastapi import APIRouter, Depends, status, Request, BackgroundTasks
 from fastapi.security.oauth2 import OAuth2PasswordRequestForm
 
 # application imports
@@ -13,29 +13,29 @@ from utils.db_utils import get_db
 user_router = APIRouter(prefix="/api/v1/auth", tags=["User Authentication"])
 
 
-# @user_router.post(
-#     "/register/",
-#     status_code=status.HTTP_201_CREATED,
-#     response_model=schemas.MessageUserResponse,
-# )
-# async def register(user_create: schemas.UserCreate, request: Request, db:Session = Depends(get_db)):
-#     client_host = request.headers.get("origin")
-#     """Registration of User
+@user_router.post(
+    "/register/",
+    status_code=status.HTTP_201_CREATED,
+    response_model=schemas.MessageUserResponse,
+)
+async def register(user_create: schemas.UserCreate, request: Request, db:Session = Depends(get_db)):
+    client_host = request.headers.get("origin")
+    """Registration of User
 
-#     Args:
-#         user_create (schemas.user_create): {
-#         "first_name", "last_name","email", "password"
-#         }
+    Args:
+        user_create (schemas.user_create): {
+        "first_name", "last_name","email", "password"
+        }
 
-#     Returns:
-#         _type_: response
-#     """
-#     new_user = await user_service(db).register(user_create, client_host)
-#     return {
-#         "message": "Registration Successful",
-#         "data": new_user,
-#         "status": status.HTTP_201_CREATED,
-#     }
+    Returns:
+        _type_: response
+    """
+    new_user = await user_service(db).register(user_create, client_host)
+    return {
+        "message": "Registration Successful",
+        "data": new_user,
+        "status": status.HTTP_201_CREATED,
+    }
 
 
 @user_router.post(
@@ -90,7 +90,6 @@ def update_user(
         "status": status.HTTP_200_OK,
     }
 
-
 @user_router.delete("/delete/", status_code=status.HTTP_204_NO_CONTENT)
 def delete_user(current_user: dict = Depends(get_current_user),db:Session = Depends(get_db)):
     user_service(db).delete(current_user)
@@ -129,7 +128,7 @@ def password_reset_complete(token: str, password_data: schemas.PasswordData,db:S
 @user_router.post("/reset-password/", status_code=status.HTTP_200_OK)
 async def reset_password(password_data: schemas.TokenData, request: Request, db:Session = Depends(get_db)):
     client_host = request.headers.get("origin")
-    resp = await user_service(db).password_reset(password_data.email, client_host)
+    resp = await user_service(db).password_reset(password_data.email, client_host, BackgroundTasks())
     return resp
 
 
