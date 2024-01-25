@@ -46,7 +46,7 @@ export default function Chat({ close }: { close: () => void }) {
     useEffect(() => {
         // show deal button if count of messages is greater than 3
         if (sessionMessages?.length > 5) {
-            setShowDealBtn(true);
+            // setShowDealBtn(true);
         }
     }, [sessionMessages]);
 
