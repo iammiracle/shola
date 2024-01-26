@@ -58,7 +58,7 @@ async def connect_shopify_store(
                 
         if store and store['active']:
             magic_token =  user_service(db).generate_magic_link_token(store['creator'].email)
-            await subscribe_privacy_webhooks(store.url, store.access_token)
+            await subscribe_privacy_webhooks(store['url'], store['access_token'])
             permission_url = f"{auth_settings.frontend_url}?token={magic_token}"
         else:
             scopes = [
