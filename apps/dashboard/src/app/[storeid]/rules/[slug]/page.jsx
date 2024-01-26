@@ -840,7 +840,7 @@ const MoreOnRule = (props) => {
                       </div>
                     </div>
 
-                    <div className="flex flex-col py-7">
+                    <div className="hidden flex-col py-7">
                       <h3 className="text-xl font-bold text-gray-900">
                         Copy Snippet
                       </h3>
