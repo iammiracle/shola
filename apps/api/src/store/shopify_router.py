@@ -616,8 +616,8 @@ async def subscribe_privacy_webhooks(shop_url, access_token):
     
     data = {
         "webhook": {
-            "topic": "orders/create",
-            "address": "address",
+            "topic": "shop/redact",
+            "address": os.getenv('SHOPIFY_REDACT_URL'),
             "format": "json"
         }
     }
