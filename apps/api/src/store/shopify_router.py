@@ -620,16 +620,12 @@ async def subscribe_privacy_webhooks(shop_url, access_token):
             "format": "json"
         }
     }
-    print("----", data)
+    
     response = requests.post(
         f"https://{shop_url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/webhooks.json",
-        json==data,
+        json=data,
         headers=headers
     )
-    
-    print("custom webhook", response)
-    
-    print("custom webhook", response.text)
     
     print("custom webhook", response.json())
     
