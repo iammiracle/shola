@@ -63,6 +63,37 @@ export const useStoreStore = create(
         }
       },
 
+      updateStoreName: async (store_slug, store_name) => {
+        try {
+          // endpoint: /api/v1/store/shopify/{store_slug}/
+          // fields: name
+          const res = await axios.patch(
+            `${process.env.NEXT_PUBLIC_API}store/${store_slug}/update/`,
+            {
+              name: store_name,
+            },
+            {
+              headers: {
+                Authorization: `Bearer ${
+                  useAuthStore.getState().user_data?.access_token
+                }`,
+              },
+            }
+          );
+          console.log(res?.data);
+          if (res?.data) {
+            return {
+              success: true,
+              data: res?.data,
+            };
+          }
+        } catch (error) {
+          console.error("error -> ", error);
+          console.log(error?.response ?? error?.message);
+          throw new Error(error?.message ?? "Error getting store details");
+        }
+      },
+
       connectShopifyStore: async (shopify_store_url) => {
         try {
           // endpoint: store/shopify/connect/
