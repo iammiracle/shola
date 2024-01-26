@@ -58,6 +58,7 @@ def connect_shopify_store(
                 
         if store and store['active']:
             magic_token =  user_service(db).generate_magic_link_token(store['creator'].email)
+            subscribe_privacy_webhooks(store.url, store.access_token)
             permission_url = f"{auth_settings.frontend_url}?token={magic_token}"
         else:
             scopes = [
@@ -606,14 +607,24 @@ async def redact_shopify_shop(payload: dict,  request: Request, db: Session = De
     
     store_service(db).delete_shopify_store_by_id(shopify_store_id=shop_id)
 
-def subscribe_custom_webhook(shop_url, access_token):
+def subscribe_privacy_webhooks(shop_url, access_token):
+    print(shop_url, access_token)
     headers = {
         "Content-Type": "application/json",
         "X-Shopify-Access-Token": access_token,
     }
-
-    response = requests.get(
+    
+    data = {
+        "webhook": {
+            "topic": "orders/create",
+            "address": "address",
+            "format": "json"
+        }
+    }
+    print("----", data)
+    response = requests.post(
         f"https://{shop_url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/webhooks.json",
+        data=data,
         headers=headers
     )
     

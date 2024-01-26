@@ -71,26 +71,6 @@ class StoreAction():
         self.db.delete(store)
         self.db.commit()
         
-    def register_webhook(self, store_slug: str, topic, address):
-        store = self.get_store(store_slug)
-        headers = {
-            "Content-Type": "application/json",
-            "X-Shopify-Access-Token": store.access_token,
-        }
-        data = {
-            "webhook": {
-                "topic": topic,
-                "address": address,
-                "format": "json"
-            }
-        }
-        response = requests.post(
-            f"https://{store.url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/webhooks.json",
-            data=data,
-            headers=headers
-        )
-        return response
-
 
 class StoreMemberAction():
 
