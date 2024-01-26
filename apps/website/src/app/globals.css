@@ -139,3 +139,43 @@ button:hover {
     opacity: 1;
   }
 }
+
+article p {
+  margin-bottom: 1.5rem;
+}
+
+article h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+article h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+  text-decoration: underline;
+}
+
+article h4 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+article img {
+  margin-bottom: 1.5rem;
+}
+
+article ul {
+  list-style-type: none;
+  margin-left: 3rem;
+  margin-bottom: 1.5rem;
+}
+
+article ul li::before {
+  content: "-";
+  font-weight: bold;
+  display: inline-block;
+  width: 1em;
+  margin-left: -1em;
+}
