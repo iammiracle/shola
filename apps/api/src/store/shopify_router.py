@@ -44,7 +44,7 @@ shopify_router = APIRouter(prefix="/api/v1/store/shopify", tags=["Shopify Store"
     status_code=status.HTTP_201_CREATED,
     response_model=schemas.MessageShopifyStoreConnectResponse,
 )
-def connect_shopify_store(
+async def connect_shopify_store(
     request: Request,
     shopify_store_url: schemas.ShopifyStoreConnect,
     # current_user: User = Depends(get_current_user), 
@@ -58,7 +58,7 @@ def connect_shopify_store(
                 
         if store and store['active']:
             magic_token =  user_service(db).generate_magic_link_token(store['creator'].email)
-            subscribe_privacy_webhooks(store.url, store.access_token)
+            await subscribe_privacy_webhooks(store.url, store.access_token)
             permission_url = f"{auth_settings.frontend_url}?token={magic_token}"
         else:
             scopes = [
@@ -607,7 +607,7 @@ async def redact_shopify_shop(payload: dict,  request: Request, db: Session = De
     
     store_service(db).delete_shopify_store_by_id(shopify_store_id=shop_id)
 
-def subscribe_privacy_webhooks(shop_url, access_token):
+async def subscribe_privacy_webhooks(shop_url, access_token):
     print(shop_url, access_token)
     headers = {
         "Content-Type": "application/json",
