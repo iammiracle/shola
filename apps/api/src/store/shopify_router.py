@@ -628,6 +628,10 @@ async def subscribe_privacy_webhooks(shop_url, access_token):
         headers=headers
     )
     
+    print("custom webhook", response)
+    
+    print("custom webhook", response.text)
+    
     print("custom webhook", response.json())
     
     if response.status_code == 200:
