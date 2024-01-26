@@ -4,6 +4,7 @@ import shopify
 from collections import namedtuple
 import re
 import pytz
+import base64
 import binascii
 import requests
 import os
@@ -58,7 +59,7 @@ async def connect_shopify_store(
                 
         if store and store['active']:
             magic_token =  user_service(db).generate_magic_link_token(store['creator'].email)
-            await subscribe_privacy_webhooks(store['url'], store['access_token'])
+            # await subscribe_privacy_webhooks(store['url'], store['access_token'])
             permission_url = f"{auth_settings.frontend_url}?token={magic_token}"
         else:
             scopes = [
@@ -595,17 +596,30 @@ def get_rule_based_product_store(
 #     # Handle the data redaction webhook payload here
 #     # Implement logic to process the customer data redaction request
 #     pass
+def verify_webhook(data, hmac_header):
+    digest = hmac.new(os.getenv('SHOPIFY_SECRET_KEY').encode('utf-8'), data, digestmod=hashlib.sha256).digest()
+    computed_hmac = base64.b64encode(digest)
+
 
 @shopify_router.post("/shop-redact")
 async def redact_shopify_shop(payload: dict,  request: Request, db: Session = Depends(get_db)):
     print("payload from shopify", payload)
     print("request", request)
+    print("data get_data", request.get_data())
+    data = request.get_data()
+    verified = verify_webhook(data, request.headers.get('X-Shopify-Hmac-SHA256'))
+    
+    print("verified", verified)
+    
+    if not verified:
+        pass
+
     # Handle the shop data redaction webhook payload here
     # Implement logic to process the shop data redaction request
-    shop_id = payload.get('shop_id')
-    shop_domain = payload.get('shop_domain')
+    # shop_id = payload.get('shop_id')
+    # shop_domain = payload.get('shop_domain')
     
-    store_service(db).delete_shopify_store_by_id(shopify_store_id=shop_id)
+    # store_service(db).delete_shopify_store_by_id(shopify_store_id=shop_id)
 
 async def subscribe_privacy_webhooks(shop_url, access_token):
     headers = {
