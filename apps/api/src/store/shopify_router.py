@@ -608,12 +608,11 @@ async def redact_shopify_shop(payload: dict,  request: Request, db: Session = De
     store_service(db).delete_shopify_store_by_id(shopify_store_id=shop_id)
 
 async def subscribe_privacy_webhooks(shop_url, access_token):
-    print(shop_url, access_token)
     headers = {
         "Content-Type": "application/json",
         "X-Shopify-Access-Token": access_token,
     }
-    
+        
     data = {
         "webhook": {
             "topic": "shop/redact",
@@ -624,7 +623,7 @@ async def subscribe_privacy_webhooks(shop_url, access_token):
     print("----", data)
     response = requests.post(
         f"https://{shop_url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/webhooks.json",
-        data=data,
+        json==data,
         headers=headers
     )
     
