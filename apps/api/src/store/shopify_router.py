@@ -64,12 +64,16 @@ async def connect_shopify_store(
         else:
             scopes = [
                 'read_products', 
+                'write_products',
+                'write_themes',
+                'read_inventory',
                 'read_orders', 
                 'write_orders', 
+                'write_draft_orders',              
+                'write_price_rules',
+                'read_price_rules', 
                 'write_checkouts', 
                 'read_checkouts', 
-                'read_price_rules', 
-                'write_price_rules',
                 'read_discounts', 
                 'write_discounts'
             ]
@@ -174,7 +178,7 @@ async def connect_shopify_store_callback(
                                                                                                                             
                     if store and not store['active']:
                         print("billing")
-                        billing_url = initiate_billing(shop, access_token, store['slug'], frontend_origin)
+                        billing_url = initiate_billing(store, shop, access_token, store['slug'], frontend_origin)
                         return RedirectResponse(url=billing_url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
             magic_token =  user_service(db).generate_magic_link_token(shop_details.get('email'))
             redirect_url = f"{frontend_origin}/welcome?token={magic_token}"
@@ -204,7 +208,7 @@ def get_shop_info(shop_url, access_token):
         raise Exception(f"Failed to fetch shop information: {response.status_code}, {response.text}")
     
 
-def initiate_billing(shopify_url, access_token, store_slug, frontend_url):    
+def initiate_billing(store, shopify_url, access_token, store_slug, frontend_url):    
     headers = {
         "Content-Type": "application/json",
         "X-Shopify-Access-Token": access_token
@@ -233,6 +237,7 @@ def initiate_billing(shopify_url, access_token, store_slug, frontend_url):
                         
         # Handle the response
         if response.status_code == 201:
+            store.active = True
             charge = response.json()['application_charge']
             billing_url = charge['confirmation_url']
             return billing_url
