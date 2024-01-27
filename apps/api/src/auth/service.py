@@ -198,28 +198,28 @@ class UserService:
         mail_title = "Reset your Password"
         template_pointer = "/user/reset-password.html"
         # send mail
-        # mail_status = await send_mail(
-        #     [user.email], mail_title, mail_data, template_pointer
-        # )
+        mail_status = await send_mail(
+            [user.email], mail_title, mail_data, template_pointer
+        )
         # # response based on the success or failure of sending mail
-        # if mail_status:
-        #     return {
-        #         "message": "Reset Mail sent successfully",
-        #         "status": status.HTTP_200_OK,
-        #         "mail_status": mail_status,
-        #     }
-        # else:
-        #     return {
-        #         "message": "Reset Mail was not sent",
-        #         "status": status.HTTP_400_BAD_REQUEST,
-        #         "mail_status": mail_status,
-        #     }
-        background_tasks.add_task(send_mail, [user.email], mail_title, mail_data, template_pointer)
+        if mail_status:
+            return {
+                "message": "Reset Mail sent successfully",
+                "status": status.HTTP_200_OK,
+                "mail_status": mail_status,
+            }
+        else:
+            return {
+                "message": "Reset Mail was not sent",
+                "status": status.HTTP_400_BAD_REQUEST,
+                "mail_status": mail_status,
+            }
+        # background_tasks.add_task(send_mail, [user.email], mail_title, mail_data, template_pointer)
 
-        return {
-            "message": "Reset Mail task added to background",
-            "status": status.HTTP_200_OK,
-        }
+        # return {
+        #     "message": "Reset Mail task added to background",
+        #     "status": status.HTTP_200_OK,
+        # }
 
 
     def password_reset_complete(self, token: str, password_data: schemas.PasswordData):
