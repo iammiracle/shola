@@ -17,6 +17,11 @@ redirect_urls = [
 [webhooks]
 api_version = "2024-01"
 
+[webhooks.privacy_compliance]
+shop_deletion_url = "https://bargain-api.onrender.com/api/v1/store/shopify/shop-redact"
+customer_data_request_url = "https://bargain-api.onrender.com/api/v1/store/shopify/customer-data-request"
+customer_deletion_url = "https://bargain-api.onrender.com/api/v1/store/shopify/customer-data-redact"
+
 [pos]
 embedded = false
 
