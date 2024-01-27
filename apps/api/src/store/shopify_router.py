@@ -152,21 +152,28 @@ async def connect_shopify_store_callback(
                 if user:
                     user.is_verified = True
                     shopify_store_vals = {
-                        'name': f"{shop_details.get('name')}-{str(uuid.uuid4())[:8]}",
+                        'name': f"{shop_details.get('name')}",
                         'type': 'SHOPIFY',
                         'store_id': shop_details.get('id'),
                         'url': shop_details.get('myshopify_domain'),
                         'access_token': response.json().get('access_token'),
                         'timezone': shop_details.get('iana_timezone'),
                     }
+                    print("shopify_store_vals", shopify_store_vals)
                                         
                     store = store_service(db).get_shopify_store(str(shop_details.get('id')))
                     
+                    print("store", store)
+
+                    
                     if not store:
                         store = store_service(db).create_shopify_store(user.id, frontend_origin, shopify_store_vals) 
+                        
+                    print("got here", store)
                                             
                                                                                                                             
                     if store and not store['active']:
+                        print("billing")
                         billing_url = initiate_billing(shop, access_token, store['slug'], frontend_origin)
                         return RedirectResponse(url=billing_url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
             magic_token =  user_service(db).generate_magic_link_token(shop_details.get('email'))
@@ -411,6 +418,7 @@ def get_shopify_products(shop_url, access_token):
     }
 
     url = f"https://{shop_url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/products.json?limit=250&fields={fields}&published_status=published"
+    print("url", url)
     response = requests.get(url, headers=headers)
 
     while url:
