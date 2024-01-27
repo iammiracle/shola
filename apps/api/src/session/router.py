@@ -206,10 +206,12 @@ async def get_or_create_checkout(shop_url, headers, data):
     
     print("get_or_create_checkout", json_response)
     
-    if json_response.get('checkout'):
-        response = requests.put(f"https://{shop_url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/checkouts.json", headers=headers, json=data)
-    else:
-        response = requests.post(f"https://{shop_url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/checkouts.json", headers=headers, json=data)
+    # if json_response.get('checkout'):
+    #     response = requests.put(f"https://{shop_url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/checkouts.json", headers=headers, json=data)
+    # else:
+    response = requests.post(f"https://{shop_url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/checkouts.json", headers=headers, json=data)
+    
+    print("checkout response", response)
         
     if response.status_code not in [200, 201]:
         raise HTTPException(status_code=400, detail="Failed to create/update checkout")
