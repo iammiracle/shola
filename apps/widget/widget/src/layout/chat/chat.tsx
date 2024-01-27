@@ -11,7 +11,7 @@ export default function Chat({ close }: { close: () => void }) {
     const service = useContext(ServiceContext);
     const globals = useContext(GlobalsContext);
 
-    const [isLoading, setIsLoading] = useState(false);
+    const [isLoading, setIsLoading] = useState(true);
 
     const [sessionMessages, setSessionMessages] = useState<
         { role: string; content: string; timestamp: string }[]
@@ -39,6 +39,7 @@ export default function Chat({ close }: { close: () => void }) {
                 item.variant_id.toString() ===
                 globals?.currentVariantId?.toString()
         );
+        console.log('Current product', currentProduct);
         setCurrentProduct(currentProduct);
     }, [globals.ruleSlug, globals.currentVariantId]);
 
@@ -52,7 +53,7 @@ export default function Chat({ close }: { close: () => void }) {
 
     // create or fetch session
     useEffect(() => {
-        if (!globals?.rule_data) {
+        if (!globals?.rule_data || !globals?.currentVariantId) {
             console.log('Bargain - create session: Rule data not found');
             setIsLoading(false);
             return;
@@ -66,28 +67,23 @@ export default function Chat({ close }: { close: () => void }) {
                     globals.rule_data.store.slug
                 )
                 .then((res) => {
+                    console.log('Session created', res);
                     setSessionId(res?.slug);
-                    setIsLoading(false);
-                })
-                .catch((err) => {
-                    console.log(err);
-                    setIsLoading(false);
-                });
-        } else {
-            // fetch session
-            service
-                ?.getActiveSession()
-                .then((res) => {
-                    console.log('Session fetched', res);
-                    setSessionMessages(res?.chats ?? []);
-                    setIsLoading(false);
+                    initiateChat(
+                        res?.slug,
+                        globals?.rule_data?.items?.find(
+                            (item) =>
+                                item.variant_id.toString() ===
+                                globals?.currentVariantId?.toString()
+                        )
+                    );
                 })
                 .catch((err) => {
                     console.log(err);
                     setIsLoading(false);
                 });
         }
-    }, [globals.rule_data]);
+    }, [globals.rule_data, globals.currentVariantId]);
 
     useEffect(() => {
         if (!isLoading) {
@@ -135,34 +131,33 @@ export default function Chat({ close }: { close: () => void }) {
 
     const [sendingMessage, setSendingMessage] = useState(false);
 
-    const restSendMessage = (e: any) => {
-        e.preventDefault();
+    const initiateChat = (sessionId: any, item:any) => {
         if (!globals.rule_data) {
             console.error('Bargain - send message: Rule details not found');
+            setIsLoading(false);
             return;
         }
         if (globals.rule_data?.items?.length === 0) {
             console.error('Bargain - send message: No products found');
+            setIsLoading(false);
             return;
         }
-        setMessage('');
-        setSendingMessage(true);
-        // add current typed message to sessionMessages
-        setSessionMessages((prevMessages) => [
-            ...prevMessages,
-            {
-                role: 'user',
-                content: message,
-                timestamp: new Date().toISOString(),
-            },
-        ]);
-        const url = `https://bargain-model-api.onrender.com/api/v1/price-negotiator/chat`;
-        const productPrice = currentProduct?.price ?? 0;
+        if (!sessionId) {
+            console.error('Bargain - send message: Session not found');
+            setIsLoading(false);
+            return;
+        }
+        if (!item) {
+            console.error('Bargain - send message: Current product not found');
+            setIsLoading(false);
+            return;
+        }
+        const url = `https://bargain-model-api.onrender.com/api/v1/initiate-negotiation`;
+        const productPrice = item?.price ?? 0;
         const body = {
             session_slug: sessionId?.toString() ?? '',
             store_slug: globals.rule_data.store.slug ?? '',
-            user_input: message,
-            product_name: currentProduct?.name,
+            product_name: item?.name ?? '',
             retail_price: productPrice,
             minimum_price:
                 productPrice -
@@ -179,7 +174,62 @@ export default function Chat({ close }: { close: () => void }) {
         })
             .then((res) => res.json())
             .then((res) => {
-                setSessionMessages(res?.data?.conversation.slice(3) ?? []);
+                setSessionMessages(res?.data?.conversation?.slice(3) ?? []);
+                setIsLoading(false);
+            })
+            .catch((err) => {
+                setIsLoading(false);
+                console.log(err);
+            });
+    };
+
+    const restSendMessage = (e: any) => {
+        e?.preventDefault();
+        if (!globals.rule_data) {
+            console.error('Bargain - send message: Rule details not found');
+            setIsLoading(false);
+            return;
+        }
+        if (globals.rule_data?.items?.length === 0) {
+            console.error('Bargain - send message: No products found');
+            setIsLoading(false);
+            return;
+        }
+        if (!sessionId) {
+            console.error('Bargain - send message: Session not found');
+            setIsLoading(false);
+            return;
+        }
+        setMessage('');
+        setSendingMessage(true);
+        // add current typed message to sessionMessages
+
+        setSessionMessages((prevMessages) => [
+            ...prevMessages,
+            {
+                role: 'user',
+                content: message,
+                timestamp: new Date().toISOString(),
+            },
+        ]);
+        const url = `https://bargain-model-api.onrender.com/api/v1/price-negotiator/chat`;
+        const body = {
+            session_slug: sessionId?.toString() ?? '',
+            store_slug: globals.rule_data.store.slug ?? '',
+            user_input: message,
+        };
+
+        fetch(url, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Access-Control-Allow-Origin': '*',
+            },
+            body: JSON.stringify(body),
+        })
+            .then((res) => res.json())
+            .then((res) => {
+                setSessionMessages(res?.data?.conversation?.slice(3) ?? []);
                 setMessage('');
                 setSendingMessage(false);
             })
@@ -188,6 +238,8 @@ export default function Chat({ close }: { close: () => void }) {
                 console.log(err);
             });
     };
+
+    console.log(sessionMessages);
 
     return (
         <div class="flex relative flex-col h-full justify-end w-full bg-white pt-0 shadow-custom-bargain rounded-[8px] rounded-b-none">
