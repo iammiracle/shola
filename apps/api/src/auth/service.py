@@ -30,7 +30,7 @@ class UserService:
         self.user_repo = user_action(self.db)
         self.token_repo = token_action(self.db)
 
-    async def register(self, user: schemas.UserCreate, frontend_origin: str) -> User:
+    async def register(self, user: schemas.UserCreate, frontend_origin: str, background_tasks: BackgroundTasks) -> User:
         # checking if user exists.
         
         user_check = self.user_repo.get_user(user.email)
@@ -46,7 +46,7 @@ class UserService:
         new_user = self.user_repo.create(user)
 
         
-        await self.password_reset(user_email=new_user.email, client_host=frontend_origin)
+        await self.password_reset(user_email=new_user.email, client_host=frontend_origin, background_tasks=background_tasks)
 
         return new_user
 

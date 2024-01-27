@@ -12,7 +12,7 @@ from utils.slugger import slug_gen
 import json
 import uuid
 from typing import Optional, List, Union
-from fastapi import APIRouter, Depends, status, Request, HTTPException
+from fastapi import APIRouter, Depends, status, Request, HTTPException, BackgroundTasks
 
 # application imports
 from auth.models import User
@@ -147,7 +147,7 @@ async def connect_shopify_store_callback(
                         'email': shop_details.get('email'),
                     }
                     user_create = UserSchema.UserCreate.parse_raw(json.dumps(user_data))                  
-                    user = await user_service(db).register(user_create, frontend_origin)
+                    user = await user_service(db).register(user_create, frontend_origin, BackgroundTasks())
                                     
                 if user:
                     user.is_verified = True
