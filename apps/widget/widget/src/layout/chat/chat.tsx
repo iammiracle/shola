@@ -11,7 +11,7 @@ export default function Chat({ close }: { close: () => void }) {
     const service = useContext(ServiceContext);
     const globals = useContext(GlobalsContext);
 
-    const [isLoading, setIsLoading] = useState(true);
+    const [isLoading, setIsLoading] = useState(false);
 
     const [sessionMessages, setSessionMessages] = useState<
         { role: string; content: string; timestamp: string }[]
@@ -69,6 +69,7 @@ export default function Chat({ close }: { close: () => void }) {
                 .then((res) => {
                     console.log('Session created', res);
                     setSessionId(res?.slug);
+                    setIsLoading(false);
                     initiateChat(
                         res?.slug,
                         globals?.rule_data?.items?.find(
@@ -129,7 +130,7 @@ export default function Chat({ close }: { close: () => void }) {
             });
     };
 
-    const [sendingMessage, setSendingMessage] = useState(false);
+    const [sendingMessage, setSendingMessage] = useState(true);
 
     const initiateChat = (sessionId: any, item:any) => {
         if (!globals.rule_data) {
@@ -152,6 +153,7 @@ export default function Chat({ close }: { close: () => void }) {
             setIsLoading(false);
             return;
         }
+        setSendingMessage(true);
         const url = `https://bargain-model-api.onrender.com/api/v1/initiate-negotiation`;
         const productPrice = item?.price ?? 0;
         const body = {
@@ -175,10 +177,10 @@ export default function Chat({ close }: { close: () => void }) {
             .then((res) => res.json())
             .then((res) => {
                 setSessionMessages(res?.data?.conversation?.slice(3) ?? []);
-                setIsLoading(false);
+                setSendingMessage(false);
             })
             .catch((err) => {
-                setIsLoading(false);
+               setSendingMessage(false);
                 console.log(err);
             });
     };
@@ -238,8 +240,6 @@ export default function Chat({ close }: { close: () => void }) {
                 console.log(err);
             });
     };
-
-    console.log(sessionMessages);
 
     return (
         <div class="flex relative flex-col h-full justify-end w-full bg-white pt-0 shadow-custom-bargain rounded-[8px] rounded-b-none">
