@@ -141,7 +141,11 @@ async def _shopify_checkout(
     }
     # product_id: 8186949304543; variant_id: 44527664365791
     
+    print(checkout_session.variant_id)
+    
     product_id_vals = await get_variant_details(shop_url, headers, variant_id=checkout_session.variant_id)
+    
+    print("get_variant_details", product_id_vals)
         
     if product_id_vals:    
         discount_vals = await apply_discount(store, product_id=product_id_vals.get('product_id'), truce=truce)
