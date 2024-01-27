@@ -237,7 +237,7 @@ def initiate_billing(store, shopify_url, access_token, store_slug, frontend_url)
                         
         # Handle the response
         if response.status_code == 201:
-            store.active = True
+            store['active'] = True
             charge = response.json()['application_charge']
             billing_url = charge['confirmation_url']
             return billing_url
