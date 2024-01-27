@@ -106,7 +106,11 @@ export default function Chat({ close }: { close: () => void }) {
 
     const getCheckoutUrl = () => {
         service
-            ?.initiateShopifyCheckout(currentProduct?.variant_id ?? '')
+            ?.initiateShopifyCheckout(
+                currentProduct?.variant_id ?? '',
+                sessionId ?? '',
+                globals?.rule_data?.store.slug ?? ''
+            )
             .then((res) => {
                 console.log(res);
                 window.open(res ?? '', '_blank');
@@ -132,7 +136,7 @@ export default function Chat({ close }: { close: () => void }) {
 
     const [sendingMessage, setSendingMessage] = useState(true);
 
-    const initiateChat = (sessionId: any, item:any) => {
+    const initiateChat = (sessionId: any, item: any) => {
         if (!globals.rule_data) {
             console.error('Bargain - send message: Rule details not found');
             setIsLoading(false);
@@ -180,7 +184,7 @@ export default function Chat({ close }: { close: () => void }) {
                 setSendingMessage(false);
             })
             .catch((err) => {
-               setSendingMessage(false);
+                setSendingMessage(false);
                 console.log(err);
             });
     };
@@ -232,6 +236,14 @@ export default function Chat({ close }: { close: () => void }) {
             .then((res) => res.json())
             .then((res) => {
                 setSessionMessages(res?.data?.conversation?.slice(3) ?? []);
+                // check if we have finalPrice and greater than 0 in res?.data?.finalPrice
+                if (res?.data?.finalPrice > 0) {
+                    setShowCheckoutBtn(true);
+                    const productPrice = currentProduct?.price ?? 0;
+                    const discountPercentage =
+                        (1 - res?.data?.finalPrice / productPrice) * 100;
+                    console.log('Discount percentage', discountPercentage);
+                }
                 setMessage('');
                 setSendingMessage(false);
             })
@@ -317,7 +329,7 @@ export default function Chat({ close }: { close: () => void }) {
                 )}
             </div>
             <div class="border-t-[1px] border-gray-200 pt-2 mb-1 sm:mb-2">
-                {!showDealBtn ? (
+                {!showCheckoutBtn ? (
                     <form className="relative flex px-4">
                         <input
                             type="text"
@@ -356,7 +368,7 @@ export default function Chat({ close }: { close: () => void }) {
                             </button>
                         </div>
                     </form>
-                ) : showCheckoutBtn ? (
+                ) : (
                     <div className="w-full justify-center gap-8 px-4 flex">
                         <button
                             onClick={() => {
@@ -366,24 +378,6 @@ export default function Chat({ close }: { close: () => void }) {
                             className="bg-blue-600 text-white font-semibold text-[16px] px-[28px] py-[6px] rounded-[8px]"
                         >
                             Checkout
-                        </button>
-                    </div>
-                ) : (
-                    <div className="w-full justify-center gap-8 px-4 flex">
-                        <button
-                            onClick={() => {
-                                console.log('Deal button clicked');
-                                saveDealValue();
-                            }}
-                            className="bg-blue-600 text-white font-semibold text-[16px] px-[18px] py-[6px] rounded-[8px]"
-                        >
-                            Deal
-                        </button>
-                        <button
-                            onClick={() => setShowDealBtn(false)}
-                            className="text-blue-600 border-[2px] border-blue-600 bg-transparent font-semibold text-[16px] px-[18px] py-[6px] rounded-[8px]"
-                        >
-                            No Deal
                         </button>
                     </div>
                 )}

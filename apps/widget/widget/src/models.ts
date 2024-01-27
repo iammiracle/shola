@@ -58,7 +58,7 @@ export interface WidgetApi {
     sendNewMessage: (body: {
         chats: { sender: string; message: string }[];
     }) => Promise<any>;
-    initiateShopifyCheckout: (variant_id: string) => Promise<any>;
+    initiateShopifyCheckout: (variant_id: string, sessionId: string, storeSlug: string) => Promise<any>;
     saveTruceValue: (value: number) => Promise<any>;
     getRuleDetails: () => Promise<any>;
     getShopRules: (shopId: string, productId: string) => Promise<any>;

@@ -141,15 +141,14 @@ export class ApiClient implements WidgetApi {
         return data?.data?.chats;
     };
 
-    initiateShopifyCheckout = async (variant_id: string) => {
+    initiateShopifyCheckout = async (variant_id: string, sessionId: string, storeSlug:string) => {
         // endpoint: /bargain/{store_slug}/session/{sesssion_slug}/checkout/
-        const sessionId = localStorage.getItem('bargain-session-id');
         if (!sessionId) {
             console.log('no session id');
             throw new Error('no session id');
         }
         const data: any = await this.callApi<void>({
-            url: `/bargain/${this.storeSlug}/session/${sessionId}/checkout/`,
+            url: `/bargain/${storeSlug}/session/${sessionId}/checkout/`,
             method: 'POST',
             requestData: {
                 // variant_id: "44527664365791"
