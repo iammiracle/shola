@@ -21,7 +21,7 @@ class StoreAction():
         return self.base_query().filter(Store.slug == slug).first()
     
     def get_shopify_store(self, shopify_store_id: str):
-        return self.base_query().filter(Store.store_id == shopify_store_id).first()
+        return self.base_query().filter(Store.store_id == str(shopify_store_id)).first()
     
     def get_shopify_store_by_url(self, shop_url: str):
         return self.base_query().filter(Store.url == shop_url).first()

@@ -79,7 +79,7 @@ class StoreService:
         return resp
     
     def create_shopify_store(
-        self, user_id: int, client_host: str, store_create: schemas.StoreCreate
+        self, user_id: int, store_create: schemas.StoreCreate
     ) -> schemas.MessageStoreResp:
         # check store
         if isinstance(store_create, dict):
@@ -88,8 +88,8 @@ class StoreService:
             store_check = self.store_action.check_store(store_create.name)
             
         if store_check:
-            # url = f"{auth_settings.frontend_url}/welcome?store-created=fail"
-            url = f"{client_host}/welcome?store-created=fail"
+            url = f"{auth_settings.frontend_url}/welcome?store-created=fail"
+            # url = f"{client_host}/welcome?store-created=fail"
             return RedirectResponse(url=url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
 
         # data mapping
@@ -178,6 +178,24 @@ class StoreService:
             "status": status.HTTP_200_OK,
         }
         return resp
+    
+    def activate_store(self, slug: str, update_store: schemas.ActivateStore) -> schemas.MessageStoreResp:
+        # check store
+        store = self.store_action.get_store(slug)
+        if not store:
+            raise HTTPException(
+                detail="Store does not exists",
+                status_code=status.HTTP_404_NOT_FOUND,
+            )
+        # update Store
+        store_update_ = update_store.dict(exclude_unset=True)
+        for key, value in store_update_.items():
+            setattr(store, key, value)
+
+        store = self.store_action.update_store(store)
+        # orm call
+        return self.orm_call(store)
+        
 
     def update_store(
         self, slug: str, update_store: schemas.StoreUpdate

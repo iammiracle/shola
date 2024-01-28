@@ -30,7 +30,7 @@ class UserService:
         self.user_repo = user_action(self.db)
         self.token_repo = token_action(self.db)
 
-    async def register(self, user: schemas.UserCreate, frontend_origin: str, background_tasks: BackgroundTasks) -> User:
+    async def register(self, user: schemas.UserCreate, background_tasks: BackgroundTasks) -> User:
         # checking if user exists.
         
         user_check = self.user_repo.get_user(user.email)
@@ -176,7 +176,7 @@ class UserService:
         # delete user
         return self.user_repo.delete(user)
 
-    async def password_reset(self, user_email: str, client_host: str, background_tasks: BackgroundTasks):
+    async def password_reset(self, user_email: str, background_tasks: BackgroundTasks):
         # check if user exist.
         user = self.user_repo.get_user(user_email)
         # raise Exception if user does not exist.
@@ -190,7 +190,7 @@ class UserService:
         # mail data
         mail_data = {
             "first_name": user.first_name,
-            "url": f"{client_host}/auth/forgot-password?token={token}",
+            "url": f"{auth_settings.frontend_url}/auth/forgot-password?token={token}",
             # "url": f"{auth_settings.frontend_url}/auth/forgot-password?token={token}",
         }
         print(mail_data)
