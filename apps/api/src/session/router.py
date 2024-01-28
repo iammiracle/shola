@@ -237,7 +237,7 @@ async def apply_discount(store, product_id, truce):
     
     price_rule_data = {
         "price_rule": {
-            "title": f"haggle_truce_{disc_code}",
+            "title": f"bargain_truce_{disc_code}",
             "target_type": "line_item",
             "target_selection": "entitled",
             "allocation_method": "across",
@@ -263,7 +263,7 @@ async def apply_discount(store, product_id, truce):
               
         discount_code_data = {
             "discount_code": {
-                "code": f"haggle_truce_{disc_code}"
+                "code": f"bargain_truce_{disc_code}"
             }
         }
 
