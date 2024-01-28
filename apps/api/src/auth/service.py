@@ -213,8 +213,10 @@ class UserService:
             print([user.email], mail_title, mail_data, template_pointer)
             mail_status = await send_mail([user.email], mail_title, mail_data, template_pointer)
             return mail_status
+        
+        background_tasks.add_task(send_mail, [user.email], mail_title, mail_data, template_pointer)
 
-        background_tasks.add_task(send_reset_email) # Add the email-sending task to the background
+        # background_tasks.add_task(send_reset_email) # Add the email-sending task to the background
         
         return {
             "message": "Reset Mail sent successfully",
