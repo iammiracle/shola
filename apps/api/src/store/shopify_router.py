@@ -142,7 +142,7 @@ async def uninstall_webhooks(shop_url, access_token):
     data = {
         "webhook": {
             "topic": "app/uninstalled",
-            "address": "https://bc65-213-89-23-78.ngrok-free.app/api/v1/store/shopify/uninstall",
+            "address": f"{os.getenv('APP_URL', 'http://127.0.0.1:8000')}/api/v1/store/shopify/uninstall",
             "format": "json"
         }
     }
