@@ -50,5 +50,6 @@ async def send_mail(
         await fm.send_message(message, template_name=template_name)
         status = True
     except Exception as e:
+        print("====", e)
         pass
     return status

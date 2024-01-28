@@ -30,7 +30,7 @@ class UserService:
         self.user_repo = user_action(self.db)
         self.token_repo = token_action(self.db)
 
-    async def register(self, user: schemas.UserCreate, frontend_origin: str, background_tasks: BackgroundTasks) -> User:
+    async def register(self, user: schemas.UserCreate) -> User:
         # checking if user exists.
         
         user_check = self.user_repo.get_user(user.email)
@@ -46,7 +46,7 @@ class UserService:
         new_user = self.user_repo.create(user)
 
         
-        await self.password_reset(user_email=new_user.email, client_host=frontend_origin, background_tasks=background_tasks)
+        await self.password_reset(user_email=new_user.email, background_tasks=BackgroundTasks(), is_new_user=True)
 
         return new_user
 
@@ -102,6 +102,7 @@ class UserService:
     def generate_magic_link_token(self, user_email: str) -> str:
         # check if user exists.
         user_check = self.user_repo.get_user(user_email)
+        
         # raise exception if there is no user
         if not user_check:
             raise HTTPException(
@@ -176,31 +177,42 @@ class UserService:
         # delete user
         return self.user_repo.delete(user)
 
-    async def password_reset(self, user_email: str, client_host: str, background_tasks: BackgroundTasks):
-        # check if user exist.
-        user = self.user_repo.get_user(user_email)
+    async def password_reset(self, user_email: str, background_tasks: BackgroundTasks, is_new_user: bool = False):
+        user = self.user_repo.get_user(user_email) # check if user exist.
+        
+        print("user", user)
+        
         # raise Exception if user does not exist.
         if not user:
             raise HTTPException(
                 detail="User does not exist", status_code=status.HTTP_404_NOT_FOUND
             )
-        # create Timed Token
-        token = auth_token(user.email)
+        
+        token = auth_token(user.email) # create Timed Token
+        
+        print("token====", token)
         
         # mail data
         mail_data = {
             "first_name": user.first_name,
-            "url": f"{client_host}/auth/forgot-password?token={token}",
-            # "url": f"{auth_settings.frontend_url}/auth/forgot-password?token={token}",
+            "url": f"{auth_settings.frontend_url}/auth/forgot-password?token={token}",
         }
-        print(mail_data)
+        
+        print("mail_data", mail_data)
+        
         # mail subject
-        mail_title = "Reset your Password"
-        template_pointer = "/user/reset-password.html"
+        mail_title = "Welcome to Bargain" if is_new_user else "Reset your Password"
+        template_pointer = "/user/welcome.html" if is_new_user else "/user/reset-password.html"
+        
+        print("mail_title", mail_title)
+        
+        print("template_pointer", template_pointer)
+        
         # send mail
-        mail_status = await send_mail(
-            [user.email], mail_title, mail_data, template_pointer
-        )
+        mail_status = await send_mail([user.email], mail_title, mail_data, template_pointer)
+        
+        print("mail_status", mail_status)
+        
         # # response based on the success or failure of sending mail
         if mail_status:
             return {
@@ -214,10 +226,19 @@ class UserService:
                 "status": status.HTTP_400_BAD_REQUEST,
                 "mail_status": mail_status,
             }
+        
+        # Define a function to send the email
+        # async def send_reset_email():
+        #     print([user.email], mail_title, mail_data, template_pointer)
+        #     mail_status = await send_mail([user.email], mail_title, mail_data, template_pointer)
+        #     return mail_status
+        
         # background_tasks.add_task(send_mail, [user.email], mail_title, mail_data, template_pointer)
 
+        # background_tasks.add_task(send_reset_email) # Add the email-sending task to the background
+        
         # return {
-        #     "message": "Reset Mail task added to background",
+        #     "message": "Reset Mail sent successfully",
         #     "status": status.HTTP_200_OK,
         # }
 

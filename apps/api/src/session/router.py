@@ -141,7 +141,7 @@ async def _shopify_checkout(
     
     truce = ((session_rule_item.get('price') - session_data['data']['truce'])/session_rule_item.get('price')) * 100
     
-    print(truce)
+    # print(truce)
     
     store = store_service(db).get_store(store_slug) 
     shop_url = store['data']['url']
@@ -191,9 +191,7 @@ async def get_product_details(shop_url, headers, product_id):
     raise HTTPException(status_code=404, detail="Product not found on shopify")
 
 async def get_variant_details(shop_url, headers, variant_id):
-    print("======")
     response = requests.get(f"https://{shop_url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/variants/{variant_id}.json", headers=headers)
-    print("=====", response.json())
     
     if response.ok:
         return response.json()['variant']
