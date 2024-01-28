@@ -180,6 +180,8 @@ class UserService:
     async def password_reset(self, user_email: str, background_tasks: BackgroundTasks, is_new_user: bool = False):
         user = self.user_repo.get_user(user_email) # check if user exist.
         
+        print("user", user)
+        
         # raise Exception if user does not exist.
         if not user:
             raise HTTPException(
@@ -188,15 +190,23 @@ class UserService:
         
         token = auth_token(user.email) # create Timed Token
         
+        print("token====", token)
+        
         # mail data
         mail_data = {
             "first_name": user.first_name,
             "url": f"{auth_settings.frontend_url}/auth/forgot-password?token={token}",
         }
         
+        print("mail_data", mail_data)
+        
         # mail subject
         mail_title = "Welcome to Bargain" if is_new_user else "Reset your Password"
         template_pointer = "/user/welcome.html" if is_new_user else "/user/reset-password.html"
+        
+        print("mail_title", mail_title)
+        
+        print("template_pointer", template_pointer)
         
         # Define a function to send the email
         async def send_reset_email():
