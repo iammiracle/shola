@@ -44,14 +44,14 @@ export default function Header() {
 
           <div className="hidden lg:absolute lg:inset-y-0 lg:flex lg:items-center lg:justify-center lg:space-x-12 lg:-translate-x-1/2 lg:left-1/2">
             <Link
-              href="#features"
+              href="/#features"
               className="text-base font-medium text-gray-900 transition-all duration-200 rounded font-pj hover:text-opacity-50"
             >
               Features
             </Link>
 
             <Link
-              href="#pricing"
+              href="/#pricing"
               className="text-base font-medium text-gray-900 transition-all duration-200 rounded font-pj hover:text-opacity-50"
             >
               Pricing
@@ -79,7 +79,7 @@ export default function Header() {
 
           <div className="hidden lg:flex lg:items-center lg:justify-center lg:space-x-10">
             <Link
-              href="#"
+              href="/#"
               className="text-base font-medium text-gray-900 transition-all duration-200 rounded font-pj hover:text-opacity-50"
             >
               Login
