@@ -102,6 +102,7 @@ class UserService:
     def generate_magic_link_token(self, user_email: str) -> str:
         # check if user exists.
         user_check = self.user_repo.get_user(user_email)
+        # print("user_check", user_check)
         # raise exception if there is no user
         if not user_check:
             raise HTTPException(
@@ -229,6 +230,8 @@ class UserService:
         
         # Capture the email status when it's sent in the background
         email_status = await send_reset_email()
+        
+        print("email_status", email_status)
 
         # Respond with the email status
         if email_status:

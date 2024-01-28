@@ -26,7 +26,7 @@ class UserCreate(AbstractModel):
     last_name: Optional[str] = False
     email: EmailStr
     # password: Optional[str] = False
-    # is_verified: bool = False
+    is_verified: bool = False
 
 
 # ORM response

@@ -179,7 +179,7 @@ async def connect_shopify_store_callback(
         if response.ok:
             access_token = response.json().get('access_token')
             
-            print(get_shop_billing_info(query_params.get('shop'), access_token))
+            # print(get_shop_billing_info(query_params.get('shop'), access_token))
             
             await uninstall_webhooks(query_params.get('shop'), access_token)
                     
@@ -404,13 +404,17 @@ def confirm_shopify_billing(
     access_token = store['data']['access_token']
             
     charge_details = get_charge_details(shop_url, access_token, charge_id)
+    # print(charge_details)
         
     if charge_details and charge_details['application_charge']:
         charge_info = charge_details['application_charge']
         if charge_info['status'] == 'active':
+            # print("====")
             # redirect_url = f"{auth_settings.frontend_url}/welcome?billing_activated=success"
             magic_token =  user_service(db).generate_magic_link_token(store['data']['creator'].email)
+            print(magic_token)
             redirect_url = f"{auth_settings.frontend_url}/welcome?token={magic_token}"
+            print(redirect_url)
                 
             update_store = schemas.ActivateStore.parse_raw(json.dumps({'active': True}))
             store_service(db).activate_store(store_slug, update_store)
