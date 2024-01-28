@@ -133,7 +133,7 @@ async def uninstall_shopify_store(request: Request, db:Session = Depends(get_db)
         store_service(db).delete_shopify_store_by_id(shopify_store_id=data_dict.get("id"))
     
     
-async def uninstall_webhooks(shop_url, access_token):
+async def register_uninstall_webhooks(shop_url, access_token):
     headers = {
         "Content-Type": "application/json",
         "X-Shopify-Access-Token": access_token,
@@ -181,7 +181,7 @@ async def connect_shopify_store_callback(
             
             # print(get_shop_billing_info(query_params.get('shop'), access_token))
             
-            await uninstall_webhooks(query_params.get('shop'), access_token)
+            await register_uninstall_webhooks(query_params.get('shop'), access_token)
                     
             if shop_details := get_shop_info(query_params.get('shop'), access_token):
                 if user := await get_or_create_user(shop_details=shop_details, db=db):
@@ -211,7 +211,7 @@ async def get_or_create_user(shop_details, db ):
             'is_verified': True
         }
         user_create = UserSchema.UserCreate.parse_raw(json.dumps(user_data))                  
-        user = await user_service(db).register(user_create, BackgroundTasks())
+        user = await user_service(db).register(user_create)
     return user
 
 async def get_or_create_store(shop_details, db, user, access_token):

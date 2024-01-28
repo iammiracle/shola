@@ -30,7 +30,7 @@ class UserService:
         self.user_repo = user_action(self.db)
         self.token_repo = token_action(self.db)
 
-    async def register(self, user: schemas.UserCreate, background_tasks: BackgroundTasks) -> User:
+    async def register(self, user: schemas.UserCreate) -> User:
         # checking if user exists.
         
         user_check = self.user_repo.get_user(user.email)
@@ -46,7 +46,7 @@ class UserService:
         new_user = self.user_repo.create(user)
 
         
-        await self.password_reset(user_email=new_user.email, background_tasks=background_tasks)
+        await self.password_reset(user_email=new_user.email, background_tasks=BackgroundTasks(), new_user=True)
 
         return new_user
 
@@ -102,7 +102,7 @@ class UserService:
     def generate_magic_link_token(self, user_email: str) -> str:
         # check if user exists.
         user_check = self.user_repo.get_user(user_email)
-        # print("user_check", user_check)
+        
         # raise exception if there is no user
         if not user_check:
             raise HTTPException(
@@ -177,7 +177,7 @@ class UserService:
         # delete user
         return self.user_repo.delete(user)
 
-    async def password_reset(self, user_email: str, background_tasks: BackgroundTasks):
+    async def password_reset(self, user_email: str, background_tasks: BackgroundTasks, new_user: bool = False):
         user = self.user_repo.get_user(user_email) # check if user exist.
         
         # raise Exception if user does not exist.
@@ -195,57 +195,20 @@ class UserService:
         }
         
         # mail subject
-        mail_title = "Reset your Password"
-        template_pointer = "/user/reset-password.html"
+        mail_title = "Welcome to Bargain" if new_user else "Reset your Password"
+        template_pointer = "/user/welcome.html" if new_user else "/user/reset-password.html"
         
         # Define a function to send the email
         async def send_reset_email():
             mail_status = await send_mail([user.email], mail_title, mail_data, template_pointer)
             return mail_status
-    
-        # # send mail
-        # mail_status = await send_mail(
-        #     [user.email], mail_title, mail_data, template_pointer
-        # )
-        # # # response based on the success or failure of sending mail
-        # if mail_status:
-        #     return {
-        #         "message": "Reset Mail sent successfully",
-        #         "status": status.HTTP_200_OK,
-        #         "mail_status": mail_status,
-        #     }
-        # else:
-        #     return {
-        #         "message": "Reset Mail was not sent",
-        #         "status": status.HTTP_400_BAD_REQUEST,
-        #         "mail_status": mail_status,
-        #     }
+
         background_tasks.add_task(send_reset_email) # Add the email-sending task to the background
-        # background_tasks.add_task(send_mail, [user.email], mail_title, mail_data, template_pointer)
-
-        # return {
-        #     "message": "Reset Mail task added to background",
-        #     "status": status.HTTP_200_OK,
-        # }
         
-        # Capture the email status when it's sent in the background
-        email_status = await send_reset_email()
-        
-        print("email_status", email_status)
-
-        # Respond with the email status
-        if email_status:
-            return {
-                "message": "Reset Mail sent successfully",
-                "status": status.HTTP_200_OK,
-                "mail_status": email_status,
-            }
-        else:
-            return {
-                "message": "Reset Mail was not sent",
-                "status": status.HTTP_400_BAD_REQUEST,
-                "mail_status": email_status,
-            }
+        return {
+            "message": "Reset Mail sent successfully",
+            "status": status.HTTP_200_OK,
+        }
 
 
     def password_reset_complete(self, token: str, password_data: schemas.PasswordData):
