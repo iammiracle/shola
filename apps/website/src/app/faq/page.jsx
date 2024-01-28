@@ -1,9 +1,12 @@
 "use client";
 
 import React from "react";
+import Header from "../landing/header";
 
 export default function FAQs() {
-    return (
+  return (
+    <main>
+      <Header />
       <section class="py-12 bg-gray-50 sm:py-16 lg:py-20">
         <div class="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <div class="text-center">
@@ -73,5 +76,6 @@ export default function FAQs() {
           </div>
         </div>
       </section>
-    );
+    </main>
+  );
 }
