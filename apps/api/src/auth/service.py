@@ -200,6 +200,7 @@ class UserService:
         
         # Define a function to send the email
         async def send_reset_email():
+            print([user.email], mail_title, mail_data, template_pointer)
             mail_status = await send_mail([user.email], mail_title, mail_data, template_pointer)
             return mail_status
 
