@@ -59,7 +59,7 @@ def verify_hmac_header(query_params):
     return hmac.compare_digest(hmac_digest, provided_hmac) # Compare the calculated digest with the provided HMAC
 
 @shopify_router.get(
-    "/install/",
+    "/connect/",
     status_code=status.HTTP_201_CREATED,
     # response_model=schemas.MessageShopifyStoreConnectResponse,
 )
