@@ -9,8 +9,7 @@ export default function PrivacyPolicy() {
       <div class="px-4 mx-auto sm:px-6 lg:px-8 max-w-7xl">
         <div class="max-w-5xl mx-auto">
           <div class="max-w-3xl mx-auto">
-            <p class="text-base font-medium text-gray-500">January 26, 2024</p>
-            <h1 class="mt-6 text-4xl font-bold text-gray-900 sm:text-5xl">
+            <h1 class="mt-6 text-4xl font-bold w-full text-center text-gray-900 sm:text-5xl">
               Privacy Policy
             </h1>
           </div>
