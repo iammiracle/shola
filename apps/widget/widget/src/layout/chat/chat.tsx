@@ -101,10 +101,11 @@ export default function Chat({ close }: { close: () => void }) {
         });
     };
 
-    const [showDealBtn, setShowDealBtn] = useState(false);
+    const [loadingCheckout, setLoadingCheckout] = useState(false);
     const [showCheckoutBtn, setShowCheckoutBtn] = useState(false);
 
     const getCheckoutUrl = () => {
+        setLoadingCheckout(true);
         service
             ?.initiateShopifyCheckout(
                 currentProduct?.variant_id ?? '',
@@ -113,9 +114,12 @@ export default function Chat({ close }: { close: () => void }) {
             )
             .then((res) => {
                 console.log(res);
+                setLoadingCheckout(false);
                 window.open(res ?? '', '_blank');
+                close();
             })
             .catch((err) => {
+                setLoadingCheckout(false);
                 console.log(err);
             });
     };
@@ -374,9 +378,14 @@ export default function Chat({ close }: { close: () => void }) {
                             onClick={() => {
                                 getCheckoutUrl();
                             }}
-                            className="bg-[#ef32a6] text-white w-full font-semibold text-[16px] px-[28px] py-[6px] rounded-[12px]"
+                            disabled={loadingCheckout}
+                            className="bg-[#ef32a6] text-white w-full font-semibold text-[16px] px-[28px] py-[6px] rounded-[9999px] disabled:opacity-50"
                         >
-                            Proceed to Checkout
+                            {loadingCheckout ? (
+                                <span>Loading...</span>
+                            ) : (
+                                'Proceed to Checkout'
+                            )}
                         </button>
                     </div>
                 )}
