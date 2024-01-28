@@ -115,7 +115,7 @@ export default function Home() {
             </div>
 
             <p className="mt-8 text-base text-gray-500 font-inter">
-              30 Days free trial · No credit card required
+              No Subscription. One Time Payment Per Installation
             </p>
           </div>
         </div>
