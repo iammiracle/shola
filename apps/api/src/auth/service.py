@@ -46,7 +46,7 @@ class UserService:
         new_user = self.user_repo.create(user)
 
         
-        await self.password_reset(user_email=new_user.email, client_host=frontend_origin, background_tasks=background_tasks)
+        await self.password_reset(user_email=new_user.email, background_tasks=background_tasks)
 
         return new_user
 
@@ -177,49 +177,72 @@ class UserService:
         return self.user_repo.delete(user)
 
     async def password_reset(self, user_email: str, background_tasks: BackgroundTasks):
-        # check if user exist.
-        user = self.user_repo.get_user(user_email)
+        user = self.user_repo.get_user(user_email) # check if user exist.
+        
         # raise Exception if user does not exist.
         if not user:
             raise HTTPException(
                 detail="User does not exist", status_code=status.HTTP_404_NOT_FOUND
             )
-        # create Timed Token
-        token = auth_token(user.email)
+        
+        token = auth_token(user.email) # create Timed Token
         
         # mail data
         mail_data = {
             "first_name": user.first_name,
             "url": f"{auth_settings.frontend_url}/auth/forgot-password?token={token}",
-            # "url": f"{auth_settings.frontend_url}/auth/forgot-password?token={token}",
         }
-        print(mail_data)
+        
         # mail subject
         mail_title = "Reset your Password"
         template_pointer = "/user/reset-password.html"
-        # send mail
-        mail_status = await send_mail(
-            [user.email], mail_title, mail_data, template_pointer
-        )
-        # # response based on the success or failure of sending mail
-        if mail_status:
-            return {
-                "message": "Reset Mail sent successfully",
-                "status": status.HTTP_200_OK,
-                "mail_status": mail_status,
-            }
-        else:
-            return {
-                "message": "Reset Mail was not sent",
-                "status": status.HTTP_400_BAD_REQUEST,
-                "mail_status": mail_status,
-            }
+        
+        # Define a function to send the email
+        async def send_reset_email():
+            mail_status = await send_mail([user.email], mail_title, mail_data, template_pointer)
+            return mail_status
+    
+        # # send mail
+        # mail_status = await send_mail(
+        #     [user.email], mail_title, mail_data, template_pointer
+        # )
+        # # # response based on the success or failure of sending mail
+        # if mail_status:
+        #     return {
+        #         "message": "Reset Mail sent successfully",
+        #         "status": status.HTTP_200_OK,
+        #         "mail_status": mail_status,
+        #     }
+        # else:
+        #     return {
+        #         "message": "Reset Mail was not sent",
+        #         "status": status.HTTP_400_BAD_REQUEST,
+        #         "mail_status": mail_status,
+        #     }
+        background_tasks.add_task(send_reset_email) # Add the email-sending task to the background
         # background_tasks.add_task(send_mail, [user.email], mail_title, mail_data, template_pointer)
 
         # return {
         #     "message": "Reset Mail task added to background",
         #     "status": status.HTTP_200_OK,
         # }
+        
+        # Capture the email status when it's sent in the background
+        email_status = await send_reset_email()
+
+        # Respond with the email status
+        if email_status:
+            return {
+                "message": "Reset Mail sent successfully",
+                "status": status.HTTP_200_OK,
+                "mail_status": email_status,
+            }
+        else:
+            return {
+                "message": "Reset Mail was not sent",
+                "status": status.HTTP_400_BAD_REQUEST,
+                "mail_status": email_status,
+            }
 
 
     def password_reset_complete(self, token: str, password_data: schemas.PasswordData):
