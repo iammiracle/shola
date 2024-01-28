@@ -63,6 +63,18 @@ export default function Header() {
             >
               Support
             </Link>
+            <Link
+              href="/faq"
+              className="text-base font-medium text-gray-900 transition-all duration-200 rounded font-pj hover:text-opacity-50"
+            >
+              FAQs
+            </Link>
+            <Link
+              href="/privacy-policy"
+              className="text-base font-medium text-gray-900 transition-all duration-200 rounded font-pj hover:text-opacity-50"
+            >
+              Privacy Policy
+            </Link>
           </div>
 
           <div className="hidden lg:flex lg:items-center lg:justify-center lg:space-x-10">
