@@ -369,15 +369,14 @@ export default function Chat({ close }: { close: () => void }) {
                         </div>
                     </form>
                 ) : (
-                    <div className="w-full justify-center gap-8 px-4 flex">
+                    <div className="w-full justify-center gap-8 px-2 flex">
                         <button
                             onClick={() => {
-                                console.log('Checkout button clicked');
                                 getCheckoutUrl();
                             }}
-                            className="bg-blue-600 text-white font-semibold text-[16px] px-[28px] py-[6px] rounded-[8px]"
+                            className="bg-[#ef32a6] text-white w-full font-semibold text-[16px] px-[28px] py-[6px] rounded-[12px]"
                         >
-                            Checkout
+                            Proceed to Checkout
                         </button>
                     </div>
                 )}
