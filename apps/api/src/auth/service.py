@@ -46,7 +46,7 @@ class UserService:
         new_user = self.user_repo.create(user)
 
         
-        await self.password_reset(user_email=new_user.email, background_tasks=BackgroundTasks(), new_user=True)
+        await self.password_reset(user_email=new_user.email, background_tasks=BackgroundTasks(), is_new_user=True)
 
         return new_user
 
@@ -177,7 +177,7 @@ class UserService:
         # delete user
         return self.user_repo.delete(user)
 
-    async def password_reset(self, user_email: str, background_tasks: BackgroundTasks, new_user: bool = False):
+    async def password_reset(self, user_email: str, background_tasks: BackgroundTasks, is_new_user: bool = False):
         user = self.user_repo.get_user(user_email) # check if user exist.
         
         # raise Exception if user does not exist.
@@ -195,8 +195,8 @@ class UserService:
         }
         
         # mail subject
-        mail_title = "Welcome to Bargain" if new_user else "Reset your Password"
-        template_pointer = "/user/welcome.html" if new_user else "/user/reset-password.html"
+        mail_title = "Welcome to Bargain" if is_new_user else "Reset your Password"
+        template_pointer = "/user/welcome.html" if is_new_user else "/user/reset-password.html"
         
         # Define a function to send the email
         async def send_reset_email():
