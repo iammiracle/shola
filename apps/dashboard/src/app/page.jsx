@@ -27,6 +27,9 @@ const ResetPassword = () => {
   console.log("storeDetails", storeDetails);
   console.log("user_data", user_data);
   const getLoggedInUser = useAuthStore((state) => state.getLoggedInUser);
+  const getUserDetailsFromPasswordless = useAuthStore(
+    (state) => state.getUserDetailsFromPasswordless
+  );
 
   const resetAuth = useAuthStore((state) => state.resetAuth);
   const resetStore = useStoreStore((state) => state.resetStore);
@@ -54,8 +57,24 @@ const ResetPassword = () => {
       });
   };
 
+  const getUserPasswordLess = async () => {
+    if (!token) return;
+    getUserDetailsFromPasswordless(token)
+      .then((res) => {
+        console.log("got profile", !!res);
+      })
+      .catch((err) => {
+        console.log(err);
+        resetAuth();
+        resetStore();
+        resetRules();
+        router.replace("/auth/login");
+      });
+  };
+
   useEffect(() => {
-    getLoggedInProfile();
+    // getLoggedInProfile();
+    getUserPasswordLess();
   }, [token]);
 
   const getStoreDetails = () => {

@@ -11,7 +11,6 @@ export const useAuthStore = create(
 
       authenticateUser: async (login_data) => {
         try {
-          Cookies.set("login_data", JSON.stringify(login_data)); // Store in cookies
           const res = await axios.postForm(
             `${process.env.NEXT_PUBLIC_API}auth/login/`,
             {
@@ -43,6 +42,34 @@ export const useAuthStore = create(
             };
           }
           throw new Error("Invalid credentials");
+        }
+      },
+
+      getUserDetailsFromPasswordless: async (token) => {
+        try {
+          // /api/v1/auth/passwordless-login/{token}/
+          const res = await axios.get(
+            `${process.env.NEXT_PUBLIC_API}auth/passwordless/${token}/`
+          );
+          console.log(res?.data?.data);
+          const userData = {
+            data: {
+              data: res?.data?.data,
+            },
+            access_token:
+              useAuthStore.getState().user_data?.access_token ?? token,
+          };
+          console.log("setting", userData);
+          set((state) => {
+            return { user_data: userData };
+          });
+          return {
+            success: true,
+            data: res?.data?.data,
+          };
+        } catch (error) {
+          console.log(error?.response?.data || error);
+          throw new Error(error?.response?.data?.detail ?? error?.message);
         }
       },
 
