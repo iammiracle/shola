@@ -72,7 +72,6 @@ const Settings = (props) => {
   const updateStore = (e) => {
     e.preventDefault();
 
-
     updateStoreName(storeDetails[0]?.slug, storeDetails[0]?.name)
       .then((res) => {
         console.log(res);
@@ -252,83 +251,85 @@ const Settings = (props) => {
                   Manage your store details and settings here.
                 </p>
               </div>
-              <form action="#" method="POST" className="max-w-3xl mt-12">
-                <div className="space-y-8">
-                  <div className="sm:grid sm:grid-cols-3 sm:gap-5 sm:items-start">
-                    <label
-                      htmlFor="store-name"
-                      className="block text-sm font-bold text-gray-900 sm:mt-px sm:pt-2"
-                    >
-                      Store Name
-                    </label>
-                    <div className="mt-2 sm:mt-0 sm:col-span-2">
-                      <input
-                        type="text"
-                        name="store-name"
-                        id="store-name"
-                        value={storeDetails[0]?.name}
-                        readOnly
-                        disabled
-                        className="border block w-full px-4 py-3 placeholder-gray-500 border-gray-300 rounded-lg focus:ring-indigo-600 focus:border-indigo-600 sm:text-sm caret-indigo-600"
-                      />
-                    </div>
-                  </div>
-                  <div className="sm:grid sm:grid-cols-3 sm:gap-5 sm:items-start">
-                    <label
-                      htmlFor="store-name"
-                      className="block text-sm font-bold text-gray-900 sm:mt-px sm:pt-2"
-                    >
-                      Store Type
-                    </label>
-                    <div className="mt-2 sm:mt-0 sm:col-span-2">
-                      <input
-                        type="text"
-                        name="store-name"
-                        id="store-name"
-                        readOnly
-                        disabled
-                        value={storeDetails[0]?.type}
-                        className="border block w-full px-4 py-3 placeholder-gray-500 border-gray-300 rounded-lg focus:ring-indigo-600 focus:border-indigo-600 sm:text-sm caret-indigo-600"
-                      />
-                    </div>
-                  </div>
-                  <div className="sm:grid sm:grid-cols-3 sm:gap-5 sm:items-start">
-                    <label
-                      htmlFor="website"
-                      className="block text-sm font-bold text-gray-900 sm:mt-px sm:pt-2"
-                    >
-                      Website
-                    </label>
-                    <div className="mt-2 sm:mt-0 sm:col-span-2">
-                      <div className="relative flex">
-                        <div className="inline-flex items-center px-3 text-gray-900 border border-r-0 border-gray-300 rounded-l-lg bg-gray-50 sm:text-sm">
-                          https://
-                        </div>
-
+              {storeDetails && (
+                <form action="#" method="POST" className="max-w-3xl mt-12">
+                  <div className="space-y-8">
+                    <div className="sm:grid sm:grid-cols-3 sm:gap-5 sm:items-start">
+                      <label
+                        htmlFor="store-name"
+                        className="block text-sm font-bold text-gray-900 sm:mt-px sm:pt-2"
+                      >
+                        Store Name
+                      </label>
+                      <div className="mt-2 sm:mt-0 sm:col-span-2">
                         <input
-                          type="url"
-                          name="website"
-                          id="website"
+                          type="text"
+                          name="store-name"
+                          id="store-name"
+                          value={storeDetails[0]?.name}
                           readOnly
                           disabled
-                          value={storeDetails[0]?.url}
-                          className="border flex-1 block w-full min-w-0 px-4 py-3 placeholder-gray-500 border-gray-300 rounded-none rounded-r-lg focus:ring-indigo-600 focus:border-indigo-600 sm:text-sm caret-indigo-600"
+                          className="border block w-full px-4 py-3 placeholder-gray-500 border-gray-300 rounded-lg focus:ring-indigo-600 focus:border-indigo-600 sm:text-sm caret-indigo-600"
                         />
                       </div>
                     </div>
-                  </div>
-                </div>
+                    <div className="sm:grid sm:grid-cols-3 sm:gap-5 sm:items-start">
+                      <label
+                        htmlFor="store-name"
+                        className="block text-sm font-bold text-gray-900 sm:mt-px sm:pt-2"
+                      >
+                        Store Type
+                      </label>
+                      <div className="mt-2 sm:mt-0 sm:col-span-2">
+                        <input
+                          type="text"
+                          name="store-name"
+                          id="store-name"
+                          readOnly
+                          disabled
+                          value={storeDetails[0]?.type}
+                          className="border block w-full px-4 py-3 placeholder-gray-500 border-gray-300 rounded-lg focus:ring-indigo-600 focus:border-indigo-600 sm:text-sm caret-indigo-600"
+                        />
+                      </div>
+                    </div>
+                    <div className="sm:grid sm:grid-cols-3 sm:gap-5 sm:items-start">
+                      <label
+                        htmlFor="website"
+                        className="block text-sm font-bold text-gray-900 sm:mt-px sm:pt-2"
+                      >
+                        Website
+                      </label>
+                      <div className="mt-2 sm:mt-0 sm:col-span-2">
+                        <div className="relative flex">
+                          <div className="inline-flex items-center px-3 text-gray-900 border border-r-0 border-gray-300 rounded-l-lg bg-gray-50 sm:text-sm">
+                            https://
+                          </div>
 
-                <div className="mt-6 sm:mt-12">
-                  <button
-                    type="submit"
-                    onClick={updateStore}
-                    className="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold leading-5 text-white transition-all duration-200 bg-indigo-600 border border-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-600 hover:bg-indigo-500"
-                  >
-                    Update
-                  </button>
-                </div>
-              </form>
+                          <input
+                            type="url"
+                            name="website"
+                            id="website"
+                            readOnly
+                            disabled
+                            value={storeDetails[0]?.url}
+                            className="border flex-1 block w-full min-w-0 px-4 py-3 placeholder-gray-500 border-gray-300 rounded-none rounded-r-lg focus:ring-indigo-600 focus:border-indigo-600 sm:text-sm caret-indigo-600"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-6 sm:mt-12">
+                    <button
+                      type="submit"
+                      onClick={updateStore}
+                      className="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold leading-5 text-white transition-all duration-200 bg-indigo-600 border border-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-600 hover:bg-indigo-500"
+                    >
+                      Update
+                    </button>
+                  </div>
+                </form>
+              )}
             </>
           )}
           {activeTab === "team" && <div></div>}
