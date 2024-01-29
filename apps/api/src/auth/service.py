@@ -22,23 +22,6 @@ from auth.oauth import (
     access_secret_key
 )
 
-import logging
-
-import os
-
-log_file_path = os.path.join(os.getcwd(), "result.txt")
-
-print(log_file_path, "2222222222222")
-
-logging.basicConfig(filename=log_file_path, level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
-
-
-logger = logging.getLogger(__name__)
-
-def test():
-    logger.info("testtttttttttttttttt")
-
-    print("testttttttttttttttttttttttt")
 
 class UserService:
     def __init__(self, db):
@@ -216,7 +199,6 @@ class UserService:
         template_pointer = "/user/reset-password.html"
         # send mail
         try:
-            background_tasks.add_task(test)
             background_tasks.add_task(send_mail,[user.email], mail_title, mail_data, template_pointer)
         except Exception as e:
             print(e)

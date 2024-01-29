@@ -50,7 +50,6 @@ async def send_mail(
     try:
         await fm.send_message(message, template_name=template_name)
         status = True
-        logger.info("Mail sent successfully")
     except Exception as e:
-        logger.error(f"Error sending mail: {e}")
+        print(e)
     return status
