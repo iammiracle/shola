@@ -251,6 +251,7 @@ class UserService:
             "status": status.HTTP_200_OK,
         }
 
+
     def change_password(self, user: User, password_data: schemas.ChangePassword):
         # verify oldpassword is saved in the DB
         password_check = verify_password(user.password, password_data.old_password)

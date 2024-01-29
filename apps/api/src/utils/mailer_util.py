@@ -23,9 +23,6 @@ conf = ConnectionConfig(
 )
 
 
-import logging
-
-logger = logging.getLogger(__name__)
 
 async def send_mail(
     recieptients: List[EmailStr], subject: str, body: dict, template_name: str

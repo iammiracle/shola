@@ -133,6 +133,7 @@ async def reset_password(password_data: schemas.TokenData, request: Request, bac
     return resp
 
 
+
 @user_router.post("/resend-account-verification/", status_code=status.HTTP_200_OK)
 async def resend_account_verification(email_data: schemas.TokenData, request: Request, db:Session = Depends(get_db)):
     """Resend Account Verification
