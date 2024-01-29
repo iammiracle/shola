@@ -54,7 +54,7 @@ export const useAuthStore = create(
           console.log(res?.data?.data, "passwordless");
           const userData = {
             data: {
-              data: res?.data?.data,
+              data: res?.data?.data?.data,
             },
             access_token:
               useAuthStore.getState().user_data?.access_token ?? token,
