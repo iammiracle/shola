@@ -22,6 +22,23 @@ from auth.oauth import (
     access_secret_key
 )
 
+import logging
+
+import os
+
+log_file_path = os.path.join(os.getcwd(), "result.txt")
+
+print(log_file_path, "2222222222222")
+
+logging.basicConfig(filename=log_file_path, level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
+
+
+logger = logging.getLogger(__name__)
+
+def test():
+    logger.info("testtttttttttttttttt")
+
+    print("testttttttttttttttttttttttt")
 
 class UserService:
     def __init__(self, db):
@@ -198,24 +215,11 @@ class UserService:
         mail_title = "Reset your Password"
         template_pointer = "/user/reset-password.html"
         # send mail
-        # mail_status = await send_mail(
-        #     [user.email], mail_title, mail_data, template_pointer
-        # )
-        # # response based on the success or failure of sending mail
-        # if mail_status:
-        #     return {
-        #         "message": "Reset Mail sent successfully",
-        #         "status": status.HTTP_200_OK,
-        #         "mail_status": mail_status,
-        #     }
-        # else:
-        #     return {
-        #         "message": "Reset Mail was not sent",
-        #         "status": status.HTTP_400_BAD_REQUEST,
-        #         "mail_status": mail_status,
-        #     }
-        background_tasks.add_task(send_mail, [user.email], mail_title, mail_data, template_pointer)
-
+        try:
+            background_tasks.add_task(test)
+            background_tasks.add_task(send_mail,[user.email], mail_title, mail_data, template_pointer)
+        except Exception as e:
+            print(e)
         return {
             "message": "Reset Mail task added to background",
             "status": status.HTTP_200_OK,

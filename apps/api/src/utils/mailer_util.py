@@ -23,6 +23,10 @@ conf = ConnectionConfig(
 )
 
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 async def send_mail(
     recieptients: List[EmailStr], subject: str, body: dict, template_name: str
 ) -> bool:
@@ -49,6 +53,7 @@ async def send_mail(
     try:
         await fm.send_message(message, template_name=template_name)
         status = True
+        logger.info("Mail sent successfully")
     except Exception as e:
-        pass
+        logger.error(f"Error sending mail: {e}")
     return status

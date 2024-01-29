@@ -126,9 +126,10 @@ def password_reset_complete(token: str, password_data: schemas.PasswordData,db:S
 
 
 @user_router.post("/reset-password/", status_code=status.HTTP_200_OK)
-async def reset_password(password_data: schemas.TokenData, request: Request, db:Session = Depends(get_db)):
+async def reset_password(password_data: schemas.TokenData, request: Request, background_tasks: BackgroundTasks,
+                         db:Session = Depends(get_db)):
     client_host = request.headers.get("origin")
-    resp = await user_service(db).password_reset(password_data.email, client_host, BackgroundTasks())
+    resp = await user_service(db).password_reset(password_data.email, client_host, background_tasks)
     return resp
 
 
