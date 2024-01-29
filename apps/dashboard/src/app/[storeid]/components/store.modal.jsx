@@ -95,7 +95,8 @@ export default function StoreModal({ storeDetails, firstName, isLoading }) {
           </div>
         )}
         {isLoading && (
-          <div className="w-full h-[400px] flex justify-center items-center">
+          <div className="w-full h-[400px] flex justify-center items-center flex-col gap-6">
+            <img className="w-auto h-12 mx-auto" src="/bargain.png" alt="" />
             <svg
               className="w-10 h-10 text-gray-300 animate-spin"
               viewBox="0 0 24 24"

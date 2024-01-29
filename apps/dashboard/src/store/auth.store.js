@@ -26,11 +26,11 @@ export const useAuthStore = create(
             });
 
             // const storeRes = await useStoreStore.getState().getStore();
-            console.log(storeRes?.data);
-
+            // console.log(storeRes?.data);
+            console.log(res?.data?.data, "store");
             return {
               success: true,
-              data: res?.data?.stores[0],
+              data: res?.data?.data?.data?.stores[0],
             };
           }
         } catch (error) {
