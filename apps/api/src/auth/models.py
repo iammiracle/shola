@@ -15,6 +15,7 @@ class User(AbstractModel):
     email = Column(String, unique=True)
     password = Column(String, nullable=True)
     is_verified = Column(Boolean, nullable=False, server_default=text("false"))
+    stores = relationship("Store", back_populates="creator")
 
 class RefreshToken(AbstractModel):
     # Refresh Token Table

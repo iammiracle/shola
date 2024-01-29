@@ -28,7 +28,7 @@ class Store(AbstractModel):
     created_by = Column(
         Integer, ForeignKey("users.id", ondelete="SET NULL"), nullable=True
     )
-    creator = relationship("User")
+    creator = relationship("User", back_populates="stores")
     store_member = relationship(
         "StoreMember", back_populates="store", cascade="all, delete-orphan"
     )

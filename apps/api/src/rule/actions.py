@@ -30,7 +30,7 @@ class RuleAction():
         store_rules = self.base_query().filter(Rule.store.has(id=store_id)).all()
         rules_with_product = []
         for rule in store_rules:
-            if product_id in [item.get('product_id') for item in rule.items]:
+            if product_id in [item.get('product_id') for item in rule.items] and rule.active:
                 rules_with_product.append(rule)
         sorted_rules = sorted(rules_with_product, key=lambda rule: rule.date_updated, reverse=True)
         print(sorted_rules)
