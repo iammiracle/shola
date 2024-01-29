@@ -49,7 +49,7 @@ export const useAuthStore = create(
         try {
           // /api/v1/auth/passwordless-login/{token}/
           const res = await axios.get(
-            `${process.env.NEXT_PUBLIC_API}auth/passwordless/${token}/`
+            `${process.env.NEXT_PUBLIC_API}auth/passwordless-login/${token}/`
           );
           console.log(res?.data?.data);
           const userData = {
