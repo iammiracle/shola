@@ -73,6 +73,9 @@ const ResetPassword = () => {
   };
 
   useEffect(() => {
+    if (token) {
+      localStorage.clear();
+    }
     // getLoggedInProfile();
     getUserPasswordLess();
   }, [token]);
