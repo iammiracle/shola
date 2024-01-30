@@ -173,7 +173,7 @@ export default function Home() {
                   className="h-full w-full"
                 >
                   <iframe
-                    src="https://player.vimeo.com/video/907821774?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+                    src="https://player.vimeo.com/video/907821774?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479;background=1"
                     frameborder="0"
                     allow="autoplay; fullscreen; picture-in-picture"
                     style={{
