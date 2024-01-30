@@ -154,9 +154,15 @@ export default function Home() {
                   opts={{
                     width: "100%",
                     height: "100%",
+                    playerVars: {
+                      controls: 0,
+                      rel: 0,
+                      showinfo: 0,
+                    },
                   }}
                   onReady={_onReady}
                   style={{ width: "100%", height: "100%" }}
+                  title=""
                   // onReady={onPlayerReady}
                 />
               </motion.div>
