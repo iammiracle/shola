@@ -60,7 +60,7 @@ class MessageListSessionResp(ResponseModel):
 # Session Update
 class SessionUpdate(AbstractModel):
     truce: Optional[float] = None
-    chats: Optional[List[ChatMessage]]
+    chats: Optional[List[ChatMessage]] = None
     
     
 class ChatSession(AbstractModel):

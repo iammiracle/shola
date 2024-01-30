@@ -129,7 +129,19 @@ async def _shopify_checkout(
         
     # store_slug: 3120f3d4b77248, session_slug: 43c66ba182cc49
         
-    truce = session_data['data']['truce']        
+    # truce = session_data['data']['truce']  
+    
+    # print(truce)
+    
+    # print(session_data['data']['rule'].items)
+    # session_rule_items = session_data['data']['rule'].items
+    session_rule_item = list(
+        filter(lambda x: x.get('variant_id') == checkout_session.variant_id, session_data['data']['rule'].items)
+    )[-1]
+    
+    truce = ((session_rule_item.get('price') - session_data['data']['truce'])/session_rule_item.get('price')) * 100
+    
+    # print(truce)
     
     store = store_service(db).get_store(store_slug) 
     shop_url = store['data']['url']
@@ -141,10 +153,16 @@ async def _shopify_checkout(
     }
     # product_id: 8186949304543; variant_id: 44527664365791
     
+    print(checkout_session.variant_id)
+    
     product_id_vals = await get_variant_details(shop_url, headers, variant_id=checkout_session.variant_id)
+    
+    print("get_variant_details", product_id_vals)
         
     if product_id_vals:    
         discount_vals = await apply_discount(store, product_id=product_id_vals.get('product_id'), truce=truce)
+        
+        print("discount_vals", discount_vals)
                 
         data = {
             "checkout": {
@@ -181,13 +199,17 @@ async def get_variant_details(shop_url, headers, variant_id):
         
     
 async def get_or_create_checkout(shop_url, headers, data):
-    response = requests.get(f"https://{shop_url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/checkouts.json", headers=headers)
-    json_response = response.json()
+    # response = requests.get(f"https://{shop_url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/checkouts.json", headers=headers)
+    # json_response = response.json()
     
-    if json_response.get('checkout'):
-        response = requests.put(f"https://{shop_url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/checkouts.json", headers=headers, json=data)
-    else:
-        response = requests.post(f"https://{shop_url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/checkouts.json", headers=headers, json=data)
+    # print("get_or_create_checkout", json_response)
+    
+    # if json_response.get('checkout'):
+    #     response = requests.put(f"https://{shop_url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/checkouts.json", headers=headers, json=data)
+    # else:
+    response = requests.post(f"https://{shop_url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/checkouts.json", headers=headers, json=data)
+    
+    print("checkout response", response.json())
         
     if response.status_code not in [200, 201]:
         raise HTTPException(status_code=400, detail="Failed to create/update checkout")
@@ -213,7 +235,7 @@ async def apply_discount(store, product_id, truce):
     
     price_rule_data = {
         "price_rule": {
-            "title": f"haggle_truce_{disc_code}",
+            "title": f"bargain_truce_{disc_code}",
             "target_type": "line_item",
             "target_selection": "entitled",
             "allocation_method": "across",
@@ -227,15 +249,19 @@ async def apply_discount(store, product_id, truce):
             "ends_at": (datetime.now(timezone) + timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%S%z")
         }
     }
+    
+    print(price_rule_data)
         
     price_rule_response = requests.post(f"https://{shop_url}/admin/api/2023-04/price_rules.json", headers=headers, json=price_rule_data)
+    
+    print("price_rule_response", price_rule_response.json())
         
     if price_rule_response.status_code in [200, 201]:
         price_rule = price_rule_response.json()["price_rule"]  
               
         discount_code_data = {
             "discount_code": {
-                "code": f"haggle_truce_{disc_code}"
+                "code": f"bargain_truce_{disc_code}"
             }
         }
 

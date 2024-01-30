@@ -15,6 +15,8 @@ class RuleSession(AbstractModel):
     truce = Column(Float)
     active = Column(Boolean, server_default=text("false"))
     
+    discount_code = Column(String)
+    
     
     rule_id = Column(ForeignKey("rules.id", ondelete="CASCADE"), nullable=False)
     rule = relationship("Rule", passive_deletes=True)

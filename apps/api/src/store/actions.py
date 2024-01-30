@@ -21,7 +21,7 @@ class StoreAction():
         return self.base_query().filter(Store.slug == slug).first()
     
     def get_shopify_store(self, shopify_store_id: str):
-        return self.base_query().filter(Store.store_id == shopify_store_id).first()
+        return self.base_query().filter(Store.store_id == str(shopify_store_id)).first()
     
     def get_shopify_store_by_url(self, shop_url: str):
         return self.base_query().filter(Store.url == shop_url).first()
@@ -71,26 +71,6 @@ class StoreAction():
         self.db.delete(store)
         self.db.commit()
         
-    def register_webhook(self, store_slug: str, topic, address):
-        store = self.get_store(store_slug)
-        headers = {
-            "Content-Type": "application/json",
-            "X-Shopify-Access-Token": store.access_token,
-        }
-        data = {
-            "webhook": {
-                "topic": topic,
-                "address": address,
-                "format": "json"
-            }
-        }
-        response = requests.post(
-            f"https://{store.url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/webhooks.json",
-            data=data,
-            headers=headers
-        )
-        return response
-
 
 class StoreMemberAction():
 
