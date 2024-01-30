@@ -34,7 +34,7 @@ class Rule(AbstractModel):
 class SessionResponse(AbstractModel):
     id: int
     slug: str
-    truce: float    
+    truce: Optional[float] = None    
     store: Store
     chats: Optional[List[ChatMessage]]
     rule: Rule
@@ -43,7 +43,7 @@ class SessionResponse(AbstractModel):
 class GetAllSessionResponse(AbstractModel):
     id: int
     slug: str
-    truce: float    
+    truce: Optional[float] = None    
     store: Store
     chats: Optional[List[ChatMessage]]
     date_created: datetime
