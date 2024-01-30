@@ -23,6 +23,7 @@ conf = ConnectionConfig(
 )
 
 
+
 async def send_mail(
     recieptients: List[EmailStr], subject: str, body: dict, template_name: str
 ) -> bool:

@@ -12,30 +12,29 @@ from utils.db_utils import get_db
 # API Router
 user_router = APIRouter(prefix="/api/v1/auth", tags=["User Authentication"])
 
+@user_router.post(
+    "/register/",
+    status_code=status.HTTP_201_CREATED,
+    response_model=schemas.MessageUserResponse,
+)
+async def register(user_create: schemas.UserCreate, request: Request, db:Session = Depends(get_db)):
+    client_host = request.headers.get("origin")
+    """Registration of User
 
-# @user_router.post(
-#     "/register/",
-#     status_code=status.HTTP_201_CREATED,
-#     response_model=schemas.MessageUserResponse,
-# )
-# async def register(user_create: schemas.UserCreate, request: Request, db:Session = Depends(get_db)):
-#     client_host = request.headers.get("origin")
-#     """Registration of User
+    Args:
+        user_create (schemas.user_create): {
+        "first_name", "last_name","email", "password"
+        }
 
-#     Args:
-#         user_create (schemas.user_create): {
-#         "first_name", "last_name","email", "password"
-#         }
-
-#     Returns:
-#         _type_: response
-#     """
-#     new_user = await user_service(db).register(user_create, client_host)
-#     return {
-#         "message": "Registration Successful",
-#         "data": new_user,
-#         "status": status.HTTP_201_CREATED,
-#     }
+    Returns:
+        _type_: response
+    """
+    new_user = await user_service(db).register(user_create, client_host)
+    return {
+        "message": "Registration Successful",
+        "data": new_user,
+        "status": status.HTTP_201_CREATED,
+    }
 
 
 @user_router.post(
@@ -126,10 +125,11 @@ def password_reset_complete(token: str, password_data: schemas.PasswordData,db:S
 
 
 @user_router.post("/reset-password/", status_code=status.HTTP_200_OK)
-async def reset_password(password_data: schemas.TokenData, request: Request, db:Session = Depends(get_db)):
+async def reset_password(password_data: schemas.TokenData, request: Request, background_tasks: BackgroundTasks,db:Session = Depends(get_db)):
     # client_host = request.headers.get("origin")
-    resp = await user_service(db).password_reset(password_data.email, BackgroundTasks())
+    resp = await user_service(db).password_reset(password_data.email, background_tasks)
     return resp
+
 
 
 @user_router.post("/resend-account-verification/", status_code=status.HTTP_200_OK)

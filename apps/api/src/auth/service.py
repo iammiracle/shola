@@ -209,38 +209,14 @@ class UserService:
         print("template_pointer", template_pointer)
         
         # send mail
-        mail_status = await send_mail([user.email], mail_title, mail_data, template_pointer)
-        
-        print("mail_status", mail_status)
-        
-        # # response based on the success or failure of sending mail
-        if mail_status:
-            return {
-                "message": "Reset Mail sent successfully",
-                "status": status.HTTP_200_OK,
-                "mail_status": mail_status,
-            }
-        else:
-            return {
-                "message": "Reset Mail was not sent",
-                "status": status.HTTP_400_BAD_REQUEST,
-                "mail_status": mail_status,
-            }
-        
-        # Define a function to send the email
-        # async def send_reset_email():
-        #     print([user.email], mail_title, mail_data, template_pointer)
-        #     mail_status = await send_mail([user.email], mail_title, mail_data, template_pointer)
-        #     return mail_status
-        
-        # background_tasks.add_task(send_mail, [user.email], mail_title, mail_data, template_pointer)
-
-        # background_tasks.add_task(send_reset_email) # Add the email-sending task to the background
-        
-        # return {
-        #     "message": "Reset Mail sent successfully",
-        #     "status": status.HTTP_200_OK,
-        # }
+        try:
+            background_tasks.add_task(send_mail,[user.email], mail_title, mail_data, template_pointer)
+        except Exception as e:
+            print(e)
+        return {
+            "message": "Reset Mail task added to background",
+            "status": status.HTTP_200_OK,
+        }
 
 
     def password_reset_complete(self, token: str, password_data: schemas.PasswordData):
@@ -267,6 +243,7 @@ class UserService:
             "message": "User password set successfully",
             "status": status.HTTP_200_OK,
         }
+
 
     def change_password(self, user: User, password_data: schemas.ChangePassword):
         # verify oldpassword is saved in the DB
