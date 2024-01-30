@@ -7,7 +7,11 @@ import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Header from "./landing/header";
 
+import YouTube from "react-youtube";
+
 const texts = ["better deals.", "more margins.", "more sales."];
+
+let videoElement = null;
 
 export default function Home() {
   const [activeText, setActiveText] = useState(texts[0]);
@@ -40,6 +44,18 @@ export default function Home() {
       showNextText();
     }
   }, [activeText]);
+
+  const goToFrameAndPlay = () => {
+    const frameElement = document.getElementById("demo");
+    frameElement.scrollIntoView();
+    if (videoElement) {
+      videoElement.target.playVideo();
+    }
+  };
+
+  const _onReady = (event) => {
+    videoElement = event;
+  };
 
   return (
     <div className="overflow-x-hidden bg-gray-50">
@@ -92,6 +108,7 @@ export default function Home() {
               </button>
 
               <button
+                onClick={() => goToFrameAndPlay()}
                 className="inline-flex linkAsBtn items-center justify-center w-full px-6 py-3 mt-4 text-lg font-bold text-gray-900 transition-all duration-200 border-2 border-gray-400 sm:w-auto sm:mt-0 rounded-xl font-pj focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 hover:bg-gray-900 focus:bg-gray-900 hover:text-white focus:text-white hover:border-gray-900 focus:border-gray-900"
                 role="button"
               >
@@ -120,7 +137,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="pb-12 bg-white">
+        <div className="pb-0 bg-white my-16">
           <div className="relative">
             <div className="absolute inset-0 h-2/3 bg-gray-50"></div>
             <div className="relative mx-auto">
@@ -129,16 +146,18 @@ export default function Home() {
                 whileInView={{ y: 0, scale: 1.05 }}
                 transition={{ ease: "easeOut", duration: 0.5 }}
                 viewport={{ amount: 1, once: true }}
-                className="lg:max-w-6xl lg:mx-auto relative w-full px-4 mx-auto sm:px-6 lg:px-8 h-[600px]"
+                className="lg:max-w-6xl lg:mx-auto relative w-full px-4 mx-auto sm:px-6 lg:px-8 h-[650px] flex justify-center items-start"
               >
-                <Image
-                  className="object-cover object-center w-full h-full rounded-3xl"
-                  fill
-                  priority
-                  quality={100}
-                  src="https://cdn.rareblocks.xyz/collection/clarity/images/hero/2/illustration.png"
-                  alt="Bargain Hero"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                <YouTube
+                  videoId="kT8dEHHbg5I"
+                  id="demo"
+                  opts={{
+                    width: "100%",
+                    height: "100%",
+                  }}
+                  onReady={_onReady}
+                  style={{ width: "100%", height: "100%" }}
+                  // onReady={onPlayerReady}
                 />
               </motion.div>
             </div>
@@ -925,5 +944,3 @@ export default function Home() {
     </div>
   );
 }
-
-
