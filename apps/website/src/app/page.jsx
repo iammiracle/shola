@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
+import Script from "next/script";
 import Link from "next/link";
 import Image from "next/image";
 import React, { useState, useEffect } from "react";
@@ -75,6 +76,8 @@ export default function Home() {
       `}
       </style>
       <Header />
+      <Script src="https://player.vimeo.com/api/player.js" />
+
       <section className="pt-12 bg-gray-50 sm:pt-16">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <div className="max-w-2xl mx-auto text-center">
@@ -148,7 +151,7 @@ export default function Home() {
                 viewport={{ amount: 1, once: true }}
                 className="lg:max-w-6xl lg:mx-auto relative w-full px-4 mx-auto sm:px-6 lg:px-8 h-[650px] flex justify-center items-start"
               >
-                <YouTube
+                {/* <YouTube
                   videoId="kT8dEHHbg5I"
                   id="demo"
                   opts={{
@@ -164,7 +167,25 @@ export default function Home() {
                   style={{ width: "100%", height: "100%" }}
                   title=""
                   // onReady={onPlayerReady}
-                />
+                /> */}
+                <div
+                  style={{ padding: "56.25% 0 0 0", position: "relative" }}
+                  className="h-full w-full"
+                >
+                  <iframe
+                    src="https://player.vimeo.com/video/907821774?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+                    frameborder="0"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    style={{
+                      position: "absolute",
+                      top: 0,
+                      left: 0,
+                      width: "100%",
+                      height: "100%",
+                    }}
+                    title="Try Bargain"
+                  ></iframe>
+                </div>
               </motion.div>
             </div>
           </div>
