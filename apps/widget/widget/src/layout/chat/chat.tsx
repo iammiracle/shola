@@ -115,7 +115,7 @@ export default function Chat({ close }: { close: () => void }) {
             .then((res) => {
                 console.log(res);
                 setLoadingCheckout(false);
-                window.open(res ?? '', '_blank');
+                window.open(res);
                 close();
             })
             .catch((err) => {
