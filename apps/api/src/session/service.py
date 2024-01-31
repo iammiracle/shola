@@ -1,4 +1,6 @@
 # Fastapi imports
+import re
+import logging
 from datetime import datetime, timezone
 import socket
 from fastapi import HTTPException, status, WebSocket
@@ -10,6 +12,7 @@ from config import auth_settings
 from utils.slugger import slug_gen
 from utils.schema import RoleOptions
 from utils.token import gen_token, retrieve_token
+from utils.chat_bot import initialize_prompt, get_chatgpt_response
 from auth.actions import user_action
 from session import schemas
 from store.models import Store, StoreMember
@@ -33,145 +36,193 @@ class SessionService:
         _session["store"] = session.store
         return _session
 
-    def create_session(
-        self, store_slug: str, rule_slug: str
-    ) -> schemas.MessageSessionResp:
-        # check store        
-        store_check = self.store_action.get_store(store_slug)
-        if not store_check:
-            raise HTTPException(
-                detail="Store does not exist", status_code=status.HTTP_409_CONFLICT
-            )
-        # data mapping
+    def check_store_exists(self, store_slug):
+        store = self.store_action.get_store(store_slug)
+        if not store:
+            raise HTTPException(detail="Store does not exist", status_code=status.HTTP_409_CONFLICT)
+        return store
 
-        # rule check        
-        rule_check = self.rule_action.get_rule(rule_slug, store_check.id)
-        if not rule_check:
-            raise HTTPException(
-                detail="Rule does not exist in this store", status_code=status.HTTP_409_CONFLICT
-            )
-            
+    def check_rule_exists(self, rule_slug, store_id):
+        rule = self.rule_action.get_rule(rule_slug, store_id)
+        if not rule:
+            raise HTTPException(detail="Rule does not exist in this store", status_code=status.HTTP_409_CONFLICT)
+        return rule
+
+    def calculate_item_details(self, rule, product_id, variant_id):
+        rule_float_threshold = round(int(rule.threshold) / 100, 2)
+        item_details = {}
+        for item in rule.items:
+            if item['product_id'] == product_id and item['variant_id'] == variant_id:
+                item_details = {
+                    'item_name': item['name'],
+                    'item_url': item['url'],
+                    'retail_price': round(item['price'], 2),
+                    'minimum_price': round(item['price'] - (item['price'] * rule_float_threshold), 2)
+                }
+                break
+        return item_details
+
+    def create_session(self, store_slug: str, rule_slug: str, product_id: str, variant_id: str) -> schemas.MessageSessionResp:
+        store = self.check_store_exists(store_slug)
+        rule = self.check_rule_exists(rule_slug, store.id)
+
+        item_details = self.calculate_item_details(rule, product_id, variant_id)
+        if not item_details:
+            raise HTTPException(detail="Item not found in rule", status_code=status.HTTP_404_NOT_FOUND)
+
+        messages = initialize_prompt(item_details)  # Assuming this is defined elsewhere
+
         session_dict = {
-            "rule_id": rule_check.id,
-            "slug": slug_gen()[:14],
+            "rule_id": rule.id,
+            "slug": slug_gen()[:14],  # Assuming slug_gen is defined elsewhere
             "truce": 0,
-            "store_id": store_check.id   
+            "store_id": store.id,
+            "item": item_details,
+            "chats": messages,
+            "active": True
         }
 
-        # create store
-        session = self.session_action.create_session(session_dict)
-        
-        resp = {
+        session = self.session_action.create_session(session_dict)  # Assuming this is defined elsewhere
+
+        return {
             "message": "Session Created Successfully",
             "data": session,
             "status": status.HTTP_201_CREATED,
         }
 
-        return resp
+    # def update_session(
+    #     self, slug: str, session_slug: str, update_session: schemas.SessionUpdate
+    # ) -> schemas.MessageSessionResp:
+    #     # check store
+    #     store = self.store_action.get_store(slug)
+    #     if not store:
+    #         raise HTTPException(
+    #             detail="Store does not exists",
+    #             status_code=status.HTTP_404_NOT_FOUND,
+    #         )
+            
+    #     session = self.session_action.get_session(session_slug, store.id)
+    #     if not session:
+    #         raise HTTPException(
+    #             detail="Session does not exists",
+    #             status_code=status.HTTP_404_NOT_FOUND,
+    #         )
+            
+    #     # update session
+    #     session_update_ = update_session.dict(exclude={'chats'}, exclude_unset=True)
+        
+    #     # update store
+    #     for key, value in session_update_.items():
+    #         setattr(session, key, value)
+            
+    #     if update_session.chats:            
+    #         chat_serialized = [{ **chat.dict() } for chat in update_session.chats]      
+                            
+    #         if session.chats is None:
+    #             session.chats = []
+    #         session.chats.extend(chat_serialized)
+            
+    #         flag_modified(session, "chats")
+            
+    #     # if update_session.chats:
+    #         # chat_serialized = [
+    #         #     {**chat.dict(), 'timestamp': datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z')}
+    #         #     for chat in update_session.chats
+    #         # ]        
+            
+    #         # if session.chats is None:
+    #         #     session.chats = []
+    #         # session.chats.extend(chat_serialized)
+            
+    #         # flag_modified(session, "chats")
+            
+    #     session = self.session_action.update_session(session)
+                
+    #     # orm call
+    #     _session = self.orm_call(session)
+    #     resp = {
+    #         "message": "Session Updated Successfully",
+    #         "data": _session,
+    #         "status": status.HTTP_200_OK,
+    #     }
+    #     return resp
     
-    def update_session(
-        self, slug: str, session_slug: str, update_session: schemas.SessionUpdate
-    ) -> schemas.MessageSessionResp:
+    def extract_price_from_sentence(self, sentence):
+        print(f"Extracting price from sentence: {sentence}")
+
+        # Use regular expression to find the price preceded by a dollar sign
+        # This regex handles optional commas in the number and optional decimal part
+        match = re.search(r'(\d+)', sentence)
+        
+        print("match", match)
+
+        if match:
+            # Extract and convert the price to a float
+            price_str = match.group(1).replace(',', '')  # Remove commas
+            print("price_str", price_str)
+            return float(price_str)
+        else:
+            # Return None if no match is found
+            return None
+
+    
+    
+    def process_chats_and_truce(self, session, chats):
+        chat_serialized = [{**chat.dict()} for chat in chats]
+        if session.chats is None:
+            session.chats = []
+        session.chats.extend(chat_serialized)
+
+        updated_chat = get_chatgpt_response(messages=session.chats)
+
+        # Logging for debugging
+        print(f"Updated Chat: {updated_chat}")
+
+        session.chats.extend(updated_chat)
+        flag_modified(session, "chats")
+
+        deal_done_msg = 'Congratulations! Deal is done!'
+        if updated_chat and updated_chat[0].get('role') == 'assistant' and deal_done_msg in updated_chat[0].get('content'):
+            truce = self.extract_price_from_sentence(updated_chat[0].get('content'))
+            print("truce", truce)
+            if truce is not None:
+                session.truce = truce
+                flag_modified(session, "truce")
+
+        # Additional logging
+        logging.info(f"Session Truce: {session.truce}")
+
+    def update_chat_session(self, slug: str, session_slug: str, update_session: schemas.SessionUpdate):
         # check store
         store = self.store_action.get_store(slug)
         if not store:
-            raise HTTPException(
-                detail="Store does not exists",
-                status_code=status.HTTP_404_NOT_FOUND,
-            )
-            
+            raise HTTPException(detail="Store does not exist", status_code=status.HTTP_404_NOT_FOUND)
+
+        # check session
         session = self.session_action.get_session(session_slug, store.id)
         if not session:
-            raise HTTPException(
-                detail="Session does not exists",
-                status_code=status.HTTP_404_NOT_FOUND,
-            )
-            
-        # update session
+            raise HTTPException(detail="Session does not exist", status_code=status.HTTP_404_NOT_FOUND)
+
+        # update session excluding chats
         session_update_ = update_session.dict(exclude={'chats'}, exclude_unset=True)
-        
-        # update store
         for key, value in session_update_.items():
             setattr(session, key, value)
-            
-        if update_session.chats:            
-            chat_serialized = [{ **chat.dict() } for chat in update_session.chats]      
-                            
-            if session.chats is None:
-                session.chats = []
-            session.chats.extend(chat_serialized)
-            
-            flag_modified(session, "chats")
-            
-        # if update_session.chats:
-            # chat_serialized = [
-            #     {**chat.dict(), 'timestamp': datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z')}
-            #     for chat in update_session.chats
-            # ]        
-            
-            # if session.chats is None:
-            #     session.chats = []
-            # session.chats.extend(chat_serialized)
-            
-            # flag_modified(session, "chats")
-            
+
+        # process chats and truce
+        if update_session.chats:
+            self.process_chats_and_truce(session, update_session.chats)
+
+        # update session in database
         session = self.session_action.update_session(session)
-                
+
         # orm call
         _session = self.orm_call(session)
-        resp = {
+        return {
             "message": "Session Updated Successfully",
             "data": _session,
             "status": status.HTTP_200_OK,
         }
-        return resp
-    
-    def update_chat_session(
-        self, slug: str, session_slug: str, update_session: schemas.SessionUpdate
-    ) -> schemas.MessageSessionResp:
-        # check store
-        store = self.store_action.get_store(slug)
 
-        if not store:
-            raise HTTPException(
-                detail="Store does not exists",
-                status_code=status.HTTP_404_NOT_FOUND,
-            )
-            
-        session = self.session_action.get_session(session_slug, store.id)
-
-        if not session:
-            raise HTTPException(
-                detail="Session does not exists",
-                status_code=status.HTTP_404_NOT_FOUND,
-            )
-            
-        # update session
-        session_update_ = update_session.dict(exclude={'chats'}, exclude_unset=True)
-        
-        # update store
-        for key, value in session_update_.items():
-            setattr(session, key, value)
-            
-        if update_session.chats:            
-            chat_serialized = [{ **chat.dict() } for chat in update_session.chats]      
-                            
-            if session.chats is None:
-                session.chats = []
-            session.chats.extend(chat_serialized)
-            
-            flag_modified(session, "chats")
-            
-        session = self.session_action.update_session(session)
-                
-        # orm call
-        _session = self.orm_call(session)
-        resp = {
-            "message": "Session Updated Successfully",
-            "data": _session,
-            "status": status.HTTP_200_OK,
-        }
-        return resp
     
     def get_sessions(self, store_slug: str) -> schemas.MessageListSessionResp:
         

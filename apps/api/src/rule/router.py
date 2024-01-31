@@ -99,23 +99,6 @@ def update_rule(
     return resp
 
 
-# @rule_router_2.get(
-#     "s/shopify",
-#     status_code=status.HTTP_200_OK,
-#     response_model=schemas.MessageRuleResp,
-# )
-# def get_rule_based_product_store(
-#     shopify_id: str, # store_id: 84859683129  slug: ecfe1ed53c544b
-#     product_id: Optional[str] = None,
-#     variant_id: Optional[str] = None,
-#     # current_user: User = Depends(access_right.member_of_store),
-#     db: Session = Depends(get_db)
-# ):
-#     resp = rule_service(db).get_store_rules_based_on_shopify_product(product_id, variant_id, shopify_id)
-
-#     return resp
-
-
 @rule_router.delete(
     "/{rule_slug}/delete/",
     status_code=status.HTTP_204_NO_CONTENT,

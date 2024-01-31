@@ -46,8 +46,10 @@ def create_session(
 ):
     session_dict = create_session.dict()
     rule_slug = session_dict['rule_slug']
+    product_id = session_dict['product_id']
+    variant_id = session_dict['variant_id']
     
-    resp = session_service(db).create_session(store_slug, rule_slug)
+    resp = session_service(db).create_session(store_slug, rule_slug, product_id, variant_id)
     
     return resp
 
@@ -108,7 +110,7 @@ def update_session(
     update_session: schemas.SessionUpdate,
     db: Session = Depends(get_db)
 ):
-    resp = session_service(db).update_session(store_slug, session_slug, update_session)
+    resp = session_service(db).update_chat_session(store_slug, session_slug, update_session)
     return resp
 
 
