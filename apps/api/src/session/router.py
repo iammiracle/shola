@@ -142,6 +142,7 @@ async def _shopify_checkout(
                 print("update_session_discount", update_session_discount)
                 session_service(db).update_session_discount_code(store_slug, session_slug, update_session_discount)
                 checkout_data = await create_checkout(store['data']['url'], headers, discount_vals, product_id_vals)
+                print("checkout_data", checkout_data)
                 return {
                     "message": "Checkout Returned Successfully",
                     "data": checkout_data,
