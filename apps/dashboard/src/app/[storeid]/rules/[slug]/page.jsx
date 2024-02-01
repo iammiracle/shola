@@ -96,7 +96,10 @@ const MoreOnRule = (props) => {
 
   const updateRule = useRulesStore((state) => state.updateRule);
 
+  const [loading, setLoading] = useState(false);
+
   const addProductsAction = async () => {
+    setLoading(true);
     const scopeWasChanged = rule?.scope.toUpperCase() !== scope.toUpperCase();
     const body = {
       items:
@@ -125,6 +128,9 @@ const MoreOnRule = (props) => {
           status: "error",
           message: err?.messsage ?? "Something went wrong",
         });
+      })
+      .finally(() => {
+        setLoading(false);
       });
   };
 
@@ -189,14 +195,15 @@ const MoreOnRule = (props) => {
                 type="button"
                 onClick={() => addProductsAction()}
                 disabled={
-                  selectedIds.length === 0 &&
-                  !deletedAllSelected &&
-                  rule?.name === name &&
-                  rule?.threshold === threshold &&
-                  rule?.scope === scope.toLowerCase() &&
-                  rule?.objective === objective.toLowerCase()
+                  (selectedIds.length === 0 &&
+                    !deletedAllSelected &&
+                    rule?.name === name &&
+                    rule?.threshold === threshold &&
+                    rule?.scope === scope.toLowerCase() &&
+                    rule?.objective === objective.toLowerCase()) ||
+                  loading
                 }
-                className="inline-flex absolute right-0 -top-16 w-max items-center justify-center px-6 py-3 text-sm font-bold text-white transition-all duration-200 bg-gray-900 border border-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 hover:bg-gray-700 disabled:bg-gray-300 disabled:text-gray-400"
+                className="inline-flex absolute right-0 -top-16 w-max items-center justify-center px-6 py-3 text-sm font-bold text-white transition-all duration-200 bg-gray-900 border border-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 hover:bg-gray-700"
               >
                 Save Changes
               </button>

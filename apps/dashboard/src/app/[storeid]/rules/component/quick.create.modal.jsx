@@ -13,8 +13,11 @@ const QuickCreateModal = (props) => {
 
   const router = useRouter();
 
+  const [loading, setLoading] = useState(false);
+
   const create = (e) => {
     e.preventDefault();
+    setLoading(true);
     const body = {
       name,
       scope,
@@ -36,6 +39,9 @@ const QuickCreateModal = (props) => {
           message: error?.message ?? "Error creating rule. Please try again.",
           status: "error",
         });
+      })
+      .finally(() => {
+        setLoading(false);
       });
   };
 
@@ -223,7 +229,7 @@ const QuickCreateModal = (props) => {
             <div className="mt-5 space-y-3">
               <button
                 type="button"
-                disabled={!name || !scope || !threshold}
+                disabled={!name || !scope || !threshold || loading}
                 onClick={create}
                 className="inline-flex items-center justify-center w-full px-6 py-4 text-sm font-bold text-white transition-all duration-200 bg-gray-900 border border-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 hover:bg-gray-700"
               >

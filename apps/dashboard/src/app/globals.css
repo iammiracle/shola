@@ -92,3 +92,8 @@ input:checked~.dot {
   transform: translateX(100%);
   background-color: #ffffff;
 }
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}

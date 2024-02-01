@@ -20,9 +20,12 @@ const ResetPassword = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
+  const [loading, setLoading] = useState(false);
+
   const router = useRouter();
   const requestReset = (ev) => {
     ev.preventDefault();
+    setLoading(true);
     requestPasswordReset(email)
       .then((res) => {
         if (res?.success) {
@@ -44,11 +47,14 @@ const ResetPassword = () => {
           message: error?.message ?? "Error requesting link. Please try again.",
           status: "error",
         });
+      }).finally(() => {
+        setLoading(false);
       });
   };
 
   const saveNewPass = (ev) => {
     ev.preventDefault();
+    setLoading(true);
     completeResetPassword(token, password)
       .then((res) => {
         if (res?.success) {
@@ -71,6 +77,8 @@ const ResetPassword = () => {
             error?.message ?? "Error resetting password. Please try again.",
           status: "error",
         });
+      }).finally(() => {
+        setLoading(false);
       });
   };
 
@@ -135,6 +143,7 @@ const ResetPassword = () => {
                   <div>
                     <button
                       onClick={saveNewPass}
+                      disabled={loading}
                       type="submit"
                       className="inline-flex items-center justify-center w-full px-6 py-3 text-sm font-semibold leading-5 text-white transition-all duration-200 bg-indigo-600 border border-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-600 hover:bg-indigo-500"
                     >
@@ -170,6 +179,7 @@ const ResetPassword = () => {
                     <button
                       onClick={requestReset}
                       type="submit"
+                      disabled={loading}
                       className="inline-flex items-center justify-center w-full px-6 py-3 text-sm font-semibold leading-5 text-white transition-all duration-200 bg-indigo-600 border border-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-600 hover:bg-indigo-500"
                     >
                       Request Reset Password

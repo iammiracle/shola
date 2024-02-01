@@ -196,7 +196,7 @@ const TagProducts = (props: {
           </div>
           <div
             className={`${
-              totalPages > 1 && !searchTerm ? "h-[75%] " : "h-[81%] "
+              totalPages > 1 && !searchTerm ? "h-[75%] " : "h-[77%] "
             }`}
           >
             <div className="px-4 py-2 sm:px-6 pb-0 h-full">
@@ -333,7 +333,7 @@ const TagProducts = (props: {
             </div>
           </div>
 
-          <div className="px-4 py-5 pt-0 border-t border-gray-200 relative z-20 bg-white sm:p-6 sm:pt-0">
+          <div className="px-4 py-5 pt-0 border-t mt-auto border-gray-200 relative z-20 bg-white sm:p-6 sm:pt-0">
             <div className="mt-5 space-y-3">
               {totalPages > 1 && !searchTerm && (
                 <div className="w-full">

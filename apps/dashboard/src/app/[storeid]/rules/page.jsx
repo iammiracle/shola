@@ -368,7 +368,9 @@ function OneRule({
 
 function DeleteConfirmModal({ id, setShowConfirmModal }) {
   const deleteRule = useRulesStore((state) => state.deleteRule);
+  const [loading, setLoading] = useState(false);
   const deleteHandler = async () => {
+    setLoading(true);
     deleteRule(id)
       .then(() => {
         notification({
@@ -383,6 +385,8 @@ function DeleteConfirmModal({ id, setShowConfirmModal }) {
           message:
             error?.message ?? "Error deleting rule. Something went wrong",
         });
+      }).finally(() => {
+        setLoading(false);
       });
   };
 
@@ -413,6 +417,7 @@ function DeleteConfirmModal({ id, setShowConfirmModal }) {
             <button
               type="button"
               onClick={() => setShowConfirmModal(false)}
+              disabled={loading}
               className="inline-flex items-center justify-center w-full px-6 py-3 text-sm font-semibold leading-5 text-gray-600 transition-all duration-200 bg-white border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 hover:bg-gray-50 hover:text-gray-900"
             >
               Cancel
@@ -420,6 +425,7 @@ function DeleteConfirmModal({ id, setShowConfirmModal }) {
 
             <button
               onClick={() => deleteHandler()}
+              disabled={loading}
               type="button"
               className="inline-flex items-center justify-center w-full px-6 py-3 text-sm font-semibold leading-5 text-white transition-all duration-200 bg-red-500 border border-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 hover:bg-red-700"
             >

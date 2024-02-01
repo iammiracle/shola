@@ -24,8 +24,11 @@ const Login = () => {
   const [rememberMe, setRememberMe] = useState(false);
   const router = useRouter();
 
+  const [loading, setLoading] = useState(false);
+
   const authenticate = (ev) => {
     ev.preventDefault();
+    setLoading(true);
     authenticateUser({ email, password })
       .then((res) => {
         if (res?.success) {
@@ -57,6 +60,9 @@ const Login = () => {
           message: error?.message ?? "Error logging in. Please try again.",
           status: "error",
         });
+      })
+      .finally(() => {
+        setLoading(false);
       });
   };
 
@@ -220,6 +226,7 @@ const Login = () => {
                 <div>
                   <button
                     onClick={authenticate}
+                    disabled={loading}
                     type="submit"
                     className="inline-flex items-center justify-center w-full px-6 py-3 text-sm font-semibold leading-5 text-white transition-all duration-200 bg-indigo-600 border border-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-600 hover:bg-indigo-500"
                   >
