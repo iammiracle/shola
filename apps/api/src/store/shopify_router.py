@@ -303,7 +303,7 @@ def initiate_billing(store, shopify_url, access_token, store_slug):
             detail=f"HTTP request failed: {e}",
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
         )        
-    
+
     
 @shopify_router.get(
     "/{store_slug}/charge/confirm",
