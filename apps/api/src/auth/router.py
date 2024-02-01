@@ -52,7 +52,6 @@ def login(login_user: OAuth2PasswordRequestForm = Depends(), db: Session = Depen
 #     # response_model=schemas.MessageLoginResponse,
 # )
 # def passwordless_login(email: str, db: Session = Depends(get_db)):
-#     print(email)
 #     # user_login = user_service(db).validate_magic_link_and_login(email)
 #     return user_service(db).generate_magic_link_token(email)
 

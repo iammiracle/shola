@@ -148,18 +148,13 @@ class SessionService:
     #     return resp
     
     def extract_price_from_sentence(self, sentence):
-        print(f"Extracting price from sentence: {sentence}")
-
         # Use regular expression to find the price preceded by a dollar sign
         # This regex handles optional commas in the number and optional decimal part
         match = re.search(r'(\d+)', sentence)
         
-        print("match", match)
-
         if match:
             # Extract and convert the price to a float
             price_str = match.group(1).replace(',', '')  # Remove commas
-            print("price_str", price_str)
             return float(price_str)
         else:
             # Return None if no match is found
@@ -176,7 +171,6 @@ class SessionService:
         updated_chat = get_chatgpt_response(messages=session.chats)
 
         # Logging for debugging
-        print(f"Updated Chat: {updated_chat}")
 
         session.chats.extend(updated_chat)
         flag_modified(session, "chats")
@@ -184,7 +178,7 @@ class SessionService:
         deal_done_msg = 'Congratulations! Deal is done!'
         if updated_chat and updated_chat[0].get('role') == 'assistant' and deal_done_msg in updated_chat[0].get('content'):
             truce = self.extract_price_from_sentence(updated_chat[0].get('content'))
-            print("truce", truce)
+
             if truce is not None:
                 session.truce = truce
                 flag_modified(session, "truce")
@@ -227,7 +221,6 @@ class SessionService:
         }
         
     def update_session_discount_code(self, slug: str, session_slug: str, update_session: schemas.SessionUpdateDiscountCode):
-        print("update_session", update_session)
         # check store
         store = self.store_action.get_store(slug)
         if not store:
@@ -245,8 +238,6 @@ class SessionService:
             
         # update session in database
         session = self.session_action.update_session(session)
-
-        print("session======", session)
 
         # # orm call
         self.orm_call(session)
