@@ -78,19 +78,19 @@ export default function Header() {
           </div>
 
           <div className="hidden lg:flex lg:items-center lg:justify-center lg:space-x-10">
-            <Link
-              href="/#"
+            <a
+              href="https://app.trybargain.co/auth/login"
               className="text-base font-medium text-gray-900 transition-all duration-200 rounded font-pj hover:text-opacity-50"
             >
               Login
-            </Link>
+            </a>
 
-            <button
+            <a
+              href="https://app.trybargain.co/auth/login"
               className="inline-flex linkAsBtn items-center justify-center w-full px-8 py-3 text-lg font-bold text-white transition-all duration-200 bg-gray-900 border-2 border-transparent sm:w-auto rounded-xl font-pj hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900"
-              role="button"
             >
               Try for Free
-            </button>
+            </a>
           </div>
         </div>
       </div>
