@@ -103,12 +103,9 @@ export default function Home() {
             </p>
 
             <div className="px-8 sm:items-center sm:justify-center sm:px-0 sm:space-x-5 sm:flex mt-9">
-              <a
-                href="https://app.trybargain.co/auth/login"
-                className="inline-flex linkAsBtn items-center justify-center w-full px-8 py-3 text-lg font-bold text-white transition-all duration-200 bg-gray-900 border-2 border-transparent sm:w-auto rounded-xl font-pj hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900"
-              >
+              <button className="inline-flex linkAsBtn items-center justify-center w-full px-8 py-3 text-lg font-bold text-white transition-all duration-200 bg-gray-900 border-2 border-transparent sm:w-auto rounded-xl font-pj hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900">
                 Seal Bigger Deals
-              </a>
+              </button>
 
               <button
                 onClick={() => goToFrameAndPlay()}
@@ -228,10 +225,7 @@ export default function Home() {
               </div>
 
               <div className="mt-12">
-                <a
-                  href="https://app.trybargain.co/auth/login"
-                  className="inline-flex items-center text-sm font-semibold text-blue-600 transition-all duration-200 group hover:text-blue-800 hover:underline"
-                >
+                <button className="inline-flex items-center text-sm font-semibold text-blue-600 transition-all duration-200 group hover:text-blue-800 hover:underline">
                   Start using Bargain
                   <svg
                     className="w-5 h-5 ml-1 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200"
@@ -245,7 +239,7 @@ export default function Home() {
                     <line x1="7" y1="17" x2="17" y2="7"></line>
                     <polyline points="7 7 17 7 17 17"></polyline>
                   </svg>
-                </a>
+                </button>
               </div>
             </div>
 
@@ -783,12 +777,9 @@ export default function Home() {
               <p className="text-lg font-bold text-gray-500 font-pj"></p>
             </div>
 
-            <a
-              href="https://app.trybargain.co/auth/login"
-              className="relative inline-flex linkAsBtn items-center justify-center px-8 py-3.5 text-base font-bold text-white transition-all duration-200 bg-gray-900 border border-transparent mt-9 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 font-pj hover:bg-opacity-90 rounded-xl"
-            >
+            <button className="relative inline-flex linkAsBtn items-center justify-center px-8 py-3.5 text-base font-bold text-white transition-all duration-200 bg-gray-900 border border-transparent mt-9 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 font-pj hover:bg-opacity-90 rounded-xl">
               Get started for $9.99 only
-            </a>
+            </button>
 
             <p className="mt-4 text-sm font-normal text-gray-600 font-pj">
               No Subscription. One Time Payment Per Installation

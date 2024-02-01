@@ -85,12 +85,12 @@ export default function Header() {
               Login
             </a>
 
-            <a
-              href="https://app.trybargain.co/auth/login"
+            <button
+              href="#"
               className="inline-flex linkAsBtn items-center justify-center w-full px-8 py-3 text-lg font-bold text-white transition-all duration-200 bg-gray-900 border-2 border-transparent sm:w-auto rounded-xl font-pj hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900"
             >
-              Try for Free
-            </a>
+              Get Started
+            </button>
           </div>
         </div>
       </div>
