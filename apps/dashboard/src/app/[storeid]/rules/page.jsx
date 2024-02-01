@@ -213,24 +213,32 @@ function OneRule({
   const { storeid } = useParams();
 
   const toggleActive = async (val) => {
+    setIsActive(val);
     const body = {
       active: val,
     };
     updateRule(slug, body)
       .then((res) => {
-        notification({
-          status: "success",
-          message: "Rule updated successfully",
-        });
+        // notification({
+        //   status: "success",
+        //   message: "Rule updated successfully",
+        // });
         refresh();
       })
       .catch((err) => {
+        setIsActive(!val);
         notification({
           status: "error",
           message: err?.messsage ?? "Something went wrong",
         });
       });
   };
+
+  const [isActive, setIsActive] = useState(active);
+
+  useEffect(() => {
+    setIsActive(active);
+  }, [active]);
 
   return (
     <li className="overflow-hidden border border-gray-200 divide-y divide-gray-200">
@@ -268,7 +276,7 @@ function OneRule({
                   id={`${id}toggle`}
                   name={`${id}toggle`}
                   className="peer sr-only"
-                  checked={active}
+                  checked={isActive}
                   onChange={(e) => {
                     toggleActive(e.target.checked);
                   }}
