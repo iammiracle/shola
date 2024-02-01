@@ -246,8 +246,10 @@ class SessionService:
         # update session in database
         session = self.session_action.update_session(session)
 
+        print("session======", session)
+
         # # orm call
-        # re self.orm_call(session)
+        self.orm_call(session)
         # return {
         #     "message": "Session Updated Successfully",
         #     "data": _session,

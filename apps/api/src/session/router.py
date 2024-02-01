@@ -142,7 +142,9 @@ async def _shopify_checkout(
                 update_session_discount = schemas.SessionUpdateDiscountCode.parse_raw(json.dumps({'discount_code': discount_vals.get('code'), 'active': False}))
                 print("update_session_discount", update_session_discount)
                 session_service(db).update_session_discount_code(store_slug, session_slug, update_session_discount)
+                print("came back")
                 checkout_data = await create_checkout(store['data']['url'], headers, discount_vals, product_id_vals)
+                print("checkout_data", checkout_data)
                 return {
                     "message": "Checkout Returned Successfully",
                     "data": checkout_data,
@@ -173,6 +175,7 @@ async def create_checkout(shop_url, headers, discount_vals, product_id_vals):
             ]
         }
     }
+    print("create_checkout", data)
     return await get_or_create_checkout(shop_url, headers, data)
     
 async def get_product_details(shop_url, headers, product_id):
