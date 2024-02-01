@@ -227,6 +227,7 @@ class SessionService:
         }
         
     def update_session_discount_code(self, slug: str, session_slug: str, update_session: schemas.SessionUpdateDiscountCode):
+        print("update_session", update_session)
         # check store
         store = self.store_action.get_store(slug)
         if not store:
