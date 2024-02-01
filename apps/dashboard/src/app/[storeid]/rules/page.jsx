@@ -213,16 +213,17 @@ function OneRule({
   const { storeid } = useParams();
 
   const toggleActive = async (val) => {
-    setIsActive(val);
+
     const body = {
       active: val,
     };
     updateRule(slug, body)
       .then((res) => {
-        // notification({
-        //   status: "success",
-        //   message: "Rule updated successfully",
-        // });
+         notification({
+           status: "success",
+           message: "Rule updated successfully",
+         });
+         setIsActive(val);
         refresh();
       })
       .catch((err) => {
