@@ -29,7 +29,6 @@ const Login = () => {
     authenticateUser({ email, password })
       .then((res) => {
         if (res?.success) {
-          console.log(res?.data, "STORES");
           if (!res?.data) {
             // no store - go to /welcome
             router.push("/");
@@ -47,16 +46,13 @@ const Login = () => {
           router.push("/");
           // router.push(`/${res?.data?.slug}`);
         } else {
-          console.log(res);
           notification({
             message: res?.data ?? "Error logging in. Please try again.",
             status: "error",
           });
-          console.log("error", res);
         }
       })
       .catch((error) => {
-        console.log("error", error);
         notification({
           message: error?.message ?? "Error logging in. Please try again.",
           status: "error",
@@ -68,7 +64,6 @@ const Login = () => {
     activateAccount(token)
       .then((res) => {
         if (res?.success) {
-          console.log(res);
           notification({
             message: "Account activated successfully. Please login.",
             status: "success",
@@ -78,11 +73,9 @@ const Login = () => {
             message: "Error activating account. Please try again.",
             status: "error",
           });
-          console.log("error", res);
         }
       })
       .catch((error) => {
-        console.log("error", error);
         notification({
           message:
             error?.message ?? "Error activating account. Please try again.",

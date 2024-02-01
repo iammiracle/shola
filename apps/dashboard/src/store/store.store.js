@@ -39,7 +39,6 @@ export const useStoreStore = create(
                 activeStoreDetails,
                 ...allStoresDetails,
               ];
-              console.log("updated to ", allStoresDetailsWithActiveStore);
               set((state) => {
                 return { storeDetails: allStoresDetailsWithActiveStore };
               });
@@ -55,7 +54,6 @@ export const useStoreStore = create(
             };
           }
         } catch (error) {
-          console.log(error?.response?.status);
           if (error?.response?.status === 404) {
             throw new Error("Store not found");
           }
@@ -80,7 +78,6 @@ export const useStoreStore = create(
               },
             }
           );
-          console.log(res?.data);
           if (res?.data) {
             return {
               success: true,
@@ -88,8 +85,6 @@ export const useStoreStore = create(
             };
           }
         } catch (error) {
-          console.error("error -> ", error);
-          console.log(error?.response ?? error?.message);
           throw new Error(error?.message ?? "Error getting store details");
         }
       },
@@ -111,7 +106,6 @@ export const useStoreStore = create(
               },
             }
           );
-          console.log(res?.data);
           if (res?.data) {
             return {
               success: true,
@@ -119,8 +113,6 @@ export const useStoreStore = create(
             };
           }
         } catch (error) {
-          console.error("error -> ", error);
-          console.log(error?.response ?? error?.message);
           throw new Error(error?.message ?? "Error getting store details");
         }
       },
@@ -146,14 +138,12 @@ export const useStoreStore = create(
             }
           );
           if (res?.data) {
-            console.log(res?.data);
             return {
               success: true,
               data: res?.data,
             };
           }
         } catch (error) {
-          console.log(error?.response?.data || error);
           throw new Error(error?.response?.data?.detail ?? error?.message);
         }
       },
@@ -173,14 +163,12 @@ export const useStoreStore = create(
             }
           );
           if (res?.data) {
-            console.log(res?.data);
             return {
               success: true,
               data: res?.data,
             };
           }
         } catch (error) {
-          console.log(error?.response?.data || error);
           throw new Error(error?.response?.data?.detail ?? error?.message);
         }
       },

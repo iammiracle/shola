@@ -90,12 +90,8 @@ export default function OneProduct({
                   }
                 } else {
                   if (!isCategory) {
-                    console.log(
-                      `NOT CATEGORY: Has variants: ${product?.variants?.length}`,
-                      product?.variants
-                    );
+
                     if (product?.variants) {
-                      console.log("adding PRODUCT, has one variant");
                       addToList({
                         ...product?.variants?.[0],
                         name: product?.title,
@@ -106,7 +102,6 @@ export default function OneProduct({
                         variant_id: product?.variants?.[0]?.id.toString(),
                       });
                     } else {
-                      console.log("adding VARIANT");
                       addToList({
                         ...product,
                         name: product?.title,
@@ -118,9 +113,7 @@ export default function OneProduct({
                       });
                     }
                   } else {
-                    console.log(
-                      `CATEGORY: Has variants: ${product?.variants?.length}`
-                    );
+                 
                     addToList({
                       name: product?.title,
                       url: "",

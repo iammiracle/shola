@@ -18,7 +18,6 @@ const Frame = (props) => {
   const router = useRouter();
 
   const user_data = useAuthStore((state) => state.user_data);
-  console.log("user_data", user_data);
   const getLoggedInUser = useAuthStore((state) => state.getLoggedInUser);
 
   const resetAuth = useAuthStore((state) => state.resetAuth);
@@ -31,7 +30,6 @@ const Frame = (props) => {
   useEffect(() => {
     if (!user_data?.access_token) {
       setTimeout(() => {
-        console.log("redirecting...");
         resetAuth();
         resetStore();
         resetRules();
@@ -43,10 +41,10 @@ const Frame = (props) => {
   const getLoggedInProfile = useCallback(async () => {
     getLoggedInUser()
       .then((res) => {
-        console.log("got logged in user...");
+        console.log("");
       })
       .catch((err) => {
-        console.log(err);
+        console.error(err);
         resetAuth();
         resetStore();
         resetRules();
@@ -65,10 +63,10 @@ const Frame = (props) => {
   const getStoreDetails = () => {
     getStore()
       .then((res) => {
-        console.log(!!res);
+        console.log("");
       })
       .catch((error) => {
-        console.log("error", error);
+        console.error(error);
         if (error?.message === "Store not found") {
           notification({
             message: "Store not found.",

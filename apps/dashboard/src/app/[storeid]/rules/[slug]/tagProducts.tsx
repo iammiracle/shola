@@ -71,7 +71,7 @@ const TagProducts = (props: {
             setIsLoading(false);
           })
           .catch((err: any) => {
-            console.log(err);
+            console.error(err);
             notification({
               status: "error",
               message: err?.messsage ?? "Something went wrong",
@@ -83,14 +83,13 @@ const TagProducts = (props: {
       case "COLLECTIONS":
         searchCollections()
           .then((res: any) => {
-            console.log(res?.data);
             setSearchResults(res?.data.slice(0, PAGE_SIZE));
             setTotalPages(Math.ceil(res?.data?.length / PAGE_SIZE));
             setAllItems(res?.data);
             setIsLoading(false);
           })
           .catch((err: any) => {
-            console.log(err);
+            console.error(err);
             notification({
               status: "error",
               message: err?.messsage ?? "Something went wrong",
@@ -159,8 +158,6 @@ const TagProducts = (props: {
     setCurrentPage(page);
     setSearchResults(allItems.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE));
   };
-
-  console.log(searchResults);
 
   return (
     <div className="fixed inset-0 z-[200] flex h-screen w-screen items-center justify-end bg-black/50 backdrop:blur-md">

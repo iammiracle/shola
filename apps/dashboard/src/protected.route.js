@@ -7,9 +7,6 @@ const ProtectedRoute = ({ children }) => {
     const router = useRouter();
     const isAuthenticated = useAuthStore(state => state.user_data);
 
-    console.log(useAuthStore(state => state.user_data))
-
-
     useEffect(() => {
         if (!isAuthenticated) {
             // Redirect to login page
@@ -21,7 +18,7 @@ const ProtectedRoute = ({ children }) => {
         // Optionally, return a loader or null while redirecting
         return null;
       }
-    
+
     return children;
 };
 

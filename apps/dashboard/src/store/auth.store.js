@@ -20,21 +20,18 @@ export const useAuthStore = create(
           );
 
           if (res?.data) {
-            console.log("setting as", res?.data);
             set((state) => {
               return { user_data: res?.data };
             });
 
             // const storeRes = await useStoreStore.getState().getStore();
             // console.log(storeRes?.data);
-            console.log(res?.data?.data, "store");
             return {
               success: true,
               data: res?.data?.data?.data?.stores[0],
             };
           }
         } catch (error) {
-          console.log(error?.response?.status ?? error?.message);
           if (error?.message === "Store not found") {
             return {
               success: true,
@@ -51,7 +48,6 @@ export const useAuthStore = create(
           const res = await axios.get(
             `${process.env.NEXT_PUBLIC_API}auth/passwordless-login/${token}/`
           );
-          console.log(res?.data?.data, "passwordless");
           const userData = {
             data: {
               data: res?.data?.data?.data,
@@ -59,7 +55,6 @@ export const useAuthStore = create(
             access_token:
               useAuthStore.getState().user_data?.access_token ?? token,
           };
-          console.log("setting", userData);
           set((state) => {
             return { user_data: userData };
           });
@@ -68,7 +63,6 @@ export const useAuthStore = create(
             data: res?.data?.data,
           };
         } catch (error) {
-          console.log(error?.response?.data || error);
           throw new Error(error?.response?.data?.detail ?? error?.message);
         }
       },
@@ -93,7 +87,6 @@ export const useAuthStore = create(
             };
           }
         } catch (error) {
-          console.log(error?.response || error);
           throw new Error(error?.response?.data?.detail ?? error?.message);
         }
       },
@@ -111,7 +104,6 @@ export const useAuthStore = create(
             };
           }
         } catch (error) {
-          console.log(error?.response?.data || error);
           throw new Error(error?.response?.data?.detail ?? error?.message);
         }
       },
@@ -133,7 +125,6 @@ export const useAuthStore = create(
             };
           }
         } catch (error) {
-          console.log(error?.response || error);
           throw new Error(error?.response?.data?.detail ?? error?.message);
         }
       },
@@ -148,14 +139,12 @@ export const useAuthStore = create(
               email: email,
             }
           );
-          console.log(res?.status);
           if (res?.status === 200) {
             return {
               success: true,
             };
           }
         } catch (error) {
-          console.log(error?.response || error);
           throw new Error(error?.response?.data?.detail ?? error?.message);
         }
       },
@@ -177,7 +166,6 @@ export const useAuthStore = create(
             };
           }
         } catch (error) {
-          console.log(error?.response || error);
           throw new Error(error?.response?.data?.detail ?? error?.message);
         }
       },
@@ -210,7 +198,6 @@ export const useAuthStore = create(
                 data: res?.data?.data,
               },
             };
-            console.log("setting as", new_user_data);
             set((state) => {
               return { user_data: new_user_data };
             });
@@ -220,7 +207,6 @@ export const useAuthStore = create(
             };
           }
         } catch (error) {
-          console.log(error?.response || error);
           throw new Error(error?.response?.data?.detail ?? error?.message);
         }
       },
@@ -243,7 +229,6 @@ export const useAuthStore = create(
               },
             }
           );
-          console.log(res?.data?.data);
           const userData = {
             data: {
               data: res?.data?.data,
@@ -251,7 +236,6 @@ export const useAuthStore = create(
             access_token:
               useAuthStore.getState().user_data?.access_token ?? token,
           };
-          console.log("setting", userData);
           set((state) => {
             return { user_data: userData };
           });
@@ -260,7 +244,6 @@ export const useAuthStore = create(
             data: res?.data?.data,
           };
         } catch (error) {
-          console.log(error?.response || error);
           throw new Error(error?.response?.data?.detail ?? error?.message);
         }
       },

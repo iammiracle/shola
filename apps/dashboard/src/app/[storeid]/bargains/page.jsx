@@ -50,7 +50,7 @@ const Bargains = () => {
         setSessions(sorted);
       })
       .catch((err) => {
-        console.log(err);
+        console.error(err);
         notification({
           status: "error",
           message: err?.message ?? "Error fetching sessions",

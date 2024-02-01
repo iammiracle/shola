@@ -21,7 +21,6 @@ const Rules = (props) => {
   const user_data = useAuthStore((state) => state.user_data);
   const storeDetails = useStoreStore((state) => state.storeDetails);
   const storeRules = useRulesStore((state) => state.storeRules);
-  console.log(storeRules);
   const getRules = useRulesStore((state) => state.getRules);
 
   const [hasNoRules, setHasNoRules] = useState(false);
@@ -29,7 +28,6 @@ const Rules = (props) => {
   const fetchRules = () => {
     getRules()
       .then((res) => {
-        console.log(res);
         if (res?.data?.length === 0) {
           setHasNoRules(true);
         } else {
@@ -37,7 +35,7 @@ const Rules = (props) => {
         }
       })
       .catch((error) => {
-        console.log(error);
+        console.error(error);
         notification({
           message: error?.message ?? "Error fetching rules. Please try again.",
           status: "error",
@@ -67,7 +65,6 @@ const Rules = (props) => {
 
   useEffect(() => {
     document.title = "Bargain / Rules";
-
     return () => {
       document.title = "Bargain";
     };
@@ -228,7 +225,6 @@ function OneRule({
         refresh();
       })
       .catch((err) => {
-        console.log(err);
         notification({
           status: "error",
           message: err?.messsage ?? "Something went wrong",

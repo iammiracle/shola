@@ -20,14 +20,13 @@ const MoreOnRule = (props) => {
     if (!slug) return;
     getRuleById(slug)
       .then((res) => {
-        console.log(res);
         setRule(res?.data);
         setSelectedIds([]);
         setDeletedAllSelected(false);
       })
       .catch((error) => {
         setDeletedAllSelected(false);
-        console.log(error);
+        console.error(error);
         notification({
           message: error?.message ?? "Error fetching rule. Please try again.",
           status: "error",
@@ -121,7 +120,7 @@ const MoreOnRule = (props) => {
         fetchRule();
       })
       .catch((err) => {
-        console.log(err);
+        console.error(err);
         notification({
           status: "error",
           message: err?.messsage ?? "Something went wrong",
@@ -140,8 +139,6 @@ const MoreOnRule = (props) => {
   };
 
   const [selectedIds, setSelectedIds] = useState([]);
-
-  console.log(selectedIds);
 
   const [allItems, setItems] = useState([]);
 

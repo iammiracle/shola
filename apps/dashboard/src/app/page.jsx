@@ -24,8 +24,6 @@ const ResetPassword = () => {
 
   const user_data = useAuthStore((state) => state.user_data);
   const storeDetails = useStoreStore((state) => state.storeDetails);
-  console.log("storeDetails", storeDetails);
-  console.log("user_data", user_data);
   const getLoggedInUser = useAuthStore((state) => state.getLoggedInUser);
   const getUserDetailsFromPasswordless = useAuthStore(
     (state) => state.getUserDetailsFromPasswordless
@@ -46,10 +44,10 @@ const ResetPassword = () => {
   const getLoggedInProfile = async () => {
     getLoggedInUser(token)
       .then((res) => {
-        console.log("got profile", !!res);
+        console.log("");
       })
       .catch((err) => {
-        console.log(err);
+        console.error(err);
         resetAuth();
         resetStore();
         resetRules();
@@ -61,10 +59,10 @@ const ResetPassword = () => {
     if (!token) return;
     getUserDetailsFromPasswordless(token)
       .then((res) => {
-        console.log("got profile", !!res);
+        console.log("");
       })
       .catch((err) => {
-        console.log(err);
+        console.error(err);
         resetAuth();
         resetStore();
         resetRules();
@@ -83,10 +81,10 @@ const ResetPassword = () => {
   const getStoreDetails = () => {
     getStore(token)
       .then((res) => {
-        console.log("got store", !!res);
+        console.log("");
       })
       .catch((error) => {
-        console.log("error", error);
+        console.error(error);
         if (error?.message === "Store not found") {
           notification({
             message: "Store not found.",
@@ -107,7 +105,6 @@ const ResetPassword = () => {
 
   useEffect(() => {
     if (user_data && storeDetails && token) {
-      console.log("have token. going to store ...");
       router.replace(`/${storeDetails[0]?.slug}`);
     }
   }, [user_data, storeDetails, token]);
@@ -125,13 +122,11 @@ const ResetPassword = () => {
 
   useEffect(() => {
     if (!user_data && !storeDetails && !token) {
-      console.log("no user, no store, no token. going to login ...");
       setTimeout(() => {
         router.replace("/auth/login");
       }, 1000);
     }
     if (!user_data) {
-      console.log("no user. going to login ...");
       // setTimeout(() => {
       //   router.replace("/auth/login");
       // }, 1000);

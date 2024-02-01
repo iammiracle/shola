@@ -26,7 +26,6 @@ const ResetPassword = () => {
     requestPasswordReset(email)
       .then((res) => {
         if (res?.success) {
-          console.log(res);
           notification({
             message: "Password reset link sent successfully.",
             status: "success",
@@ -37,11 +36,10 @@ const ResetPassword = () => {
             message: res?.data ?? "Error requesting link. Please try again.",
             status: "error",
           });
-          console.log("error", res);
         }
       })
       .catch((error) => {
-        console.log("error", error);
+        console.error("error", error);
         notification({
           message: error?.message ?? "Error requesting link. Please try again.",
           status: "error",
@@ -54,7 +52,6 @@ const ResetPassword = () => {
     completeResetPassword(token, password)
       .then((res) => {
         if (res?.success) {
-          console.log(res);
           notification({
             message: "Password reset successfully.",
             status: "success",
@@ -65,11 +62,10 @@ const ResetPassword = () => {
             message: res?.data ?? "Error resetting password. Please try again.",
             status: "error",
           });
-          console.log("error", res);
         }
       })
       .catch((error) => {
-        console.log("error", error);
+        console.error("error", error);
         notification({
           message:
             error?.message ?? "Error resetting password. Please try again.",

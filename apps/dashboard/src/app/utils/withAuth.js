@@ -8,11 +8,8 @@ const withAuth = (WrappedComponent) => {
     };
 
     Wrapper.getServerSideProps = async (ctx) => {
-        console.log("Checking authentication in getServerSideProps");
-        
         const cookies = parseCookies(ctx);
         const user_data = cookies.user_data;
-        console.log(user_data)
 
         if (!user_data) {
             return {

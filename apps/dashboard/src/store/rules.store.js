@@ -2,7 +2,7 @@ import { create } from "zustand";
 import axios from "axios";
 import { useAuthStore } from "./auth.store";
 
-import { persist, createJSONStorage } from "zustand/middleware";
+import { persist } from "zustand/middleware";
 import { useStoreStore } from "./store.store";
 
 export const useRulesStore = create(
@@ -27,7 +27,6 @@ export const useRulesStore = create(
             }
           );
           if (res?.data) {
-            console.log(res?.data?.data);
             set((state) => {
               return { storeRules: res?.data?.data };
             });
@@ -38,7 +37,6 @@ export const useRulesStore = create(
             };
           }
         } catch (error) {
-          console.log(error);
           throw new Error("Error getting store rules");
         }
       },
@@ -59,7 +57,6 @@ export const useRulesStore = create(
             }
           );
           if (res?.data) {
-            console.log(res?.data?.data);
             // set((state) => {
             //   return { storeRules: [...state.storeRules, res?.data?.data] };
             // });
@@ -70,7 +67,6 @@ export const useRulesStore = create(
             };
           }
         } catch (error) {
-          console.log(error);
           throw new Error("Error creating store rule");
         }
       },
@@ -90,7 +86,6 @@ export const useRulesStore = create(
             }
           );
           if (res?.data) {
-            console.log(res?.data?.data);
             const rule = res?.data?.data;
             // in array rule.items, for every item, add new property "id", value to come from property "variant_id"
             rule.items = rule.items.map((item) => {
@@ -106,7 +101,6 @@ export const useRulesStore = create(
             };
           }
         } catch (error) {
-          console.log(error);
           throw new Error("Error getting store rule");
         }
       },
@@ -127,7 +121,6 @@ export const useRulesStore = create(
             }
           );
           if (res?.data) {
-            console.log(res?.data?.data);
             // set((state) => {
             //   return { storeRules: [...state.storeRules, res?.data?.data] };
             // });
@@ -138,7 +131,6 @@ export const useRulesStore = create(
             };
           }
         } catch (error) {
-          console.log(error?.response?.data || error);
           throw new Error(error?.response?.data?.detail ?? error?.message);
         }
       },
@@ -158,7 +150,6 @@ export const useRulesStore = create(
             }
           );
           if (res?.data) {
-            console.log(res?.data?.data);
 
             return {
               success: true,
@@ -166,7 +157,6 @@ export const useRulesStore = create(
             };
           }
         } catch (error) {
-          console.log(error?.response?.data || error);
           throw new Error(error?.response?.data?.detail ?? error?.message);
         }
       },
@@ -190,13 +180,11 @@ export const useRulesStore = create(
               },
             }
           );
-          console.log(res?.data);
           return {
             success: true,
             data: res?.data?.data,
           };
         } catch (error) {
-          console.log(error?.response?.data || error);
           throw new Error(error?.response?.data?.detail ?? error?.message);
         }
       },
@@ -222,7 +210,6 @@ export const useRulesStore = create(
               },
             }
           );
-          console.log(res?.data);
           // save to store
           set((state) => {
             return { storeProducts: res?.data?.data };
@@ -232,7 +219,6 @@ export const useRulesStore = create(
             data: res?.data?.data,
           };
         } catch (error) {
-          console.log(error?.response?.data || error);
           throw new Error(error?.response?.data?.detail ?? error?.message);
         }
       },
@@ -258,7 +244,6 @@ export const useRulesStore = create(
               },
             }
           );
-          console.log(res?.data);
           // save to store
           set((state) => {
             return { storeCollections: res?.data?.data };
@@ -268,7 +253,6 @@ export const useRulesStore = create(
             data: res?.data?.data,
           };
         } catch (error) {
-          console.log(error?.response?.data || error);
           throw new Error(error?.response?.data?.detail ?? error?.message);
         }
       },

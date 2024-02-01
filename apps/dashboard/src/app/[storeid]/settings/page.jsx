@@ -53,14 +53,13 @@ const Settings = (props) => {
 
     editProfile(body)
       .then((res) => {
-        console.log(res);
         notification({
           message: "Profile updated successfully.",
           status: "success",
         });
       })
       .catch((error) => {
-        console.log(error);
+        console.error(error);
         notification({
           message:
             error?.message ?? "Error updating profile. Please try again.",
@@ -74,14 +73,13 @@ const Settings = (props) => {
 
     updateStoreName(storeDetails[0]?.slug, storeDetails[0]?.name)
       .then((res) => {
-        console.log(res);
         notification({
           message: "Store updated successfully.",
           status: "success",
         });
       })
       .catch((error) => {
-        console.log(error);
+        console.error(error);
         notification({
           message: error?.message ?? "Error updating store. Please try again.",
           status: "error",
