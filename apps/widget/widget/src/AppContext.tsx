@@ -24,6 +24,7 @@ export const GlobalsContext = createContext<Globals>({
     setUserData: (o) => undefined,
     storeSlug: undefined,
     setStoreSlug: (o) => undefined,
+    stage: "prod"
 });
 
 interface Props {
@@ -33,6 +34,7 @@ interface Props {
     ruleSlug: string;
     storeSlug: string;
     productId: string;
+    stage: 'local' | 'dev' | 'prod';
     rule_data: {
         name: string;
         objective: string;
@@ -65,6 +67,7 @@ export const AppContext = ({
     currentVariantId,
     shopId,
     rule_data,
+    stage,
 }: Props) => {
     const services = useRef(
         new ApiClient({
@@ -109,6 +112,7 @@ export const AppContext = ({
                         setRuleSlug: setRuleSlugState,
                         setStoreSlug: setStoreSlugState,
                         rule_data,
+                        stage
                     }}
                 >
                     {children}

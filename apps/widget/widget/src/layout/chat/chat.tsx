@@ -64,20 +64,24 @@ export default function Chat({ close }: { close: () => void }) {
             service
                 ?.createNewSession(
                     globals.rule_data.slug,
-                    globals.rule_data.store.slug
+                    globals.rule_data.store.slug,
+                    globals.productId!,
+                    globals.currentVariantId
                 )
                 .then((res) => {
                     console.log('Session created', res);
                     setSessionId(res?.slug);
                     setIsLoading(false);
-                    initiateChat(
-                        res?.slug,
-                        globals?.rule_data?.items?.find(
-                            (item) =>
-                                item.variant_id.toString() ===
-                                globals?.currentVariantId?.toString()
-                        )
-                    );
+                    setSessionMessages(res?.chats?.slice(3) ?? []);
+                    setSendingMessage(false);
+                    // initiateChat(
+                    //     res?.slug,
+                    //     globals?.rule_data?.items?.find(
+                    //         (item) =>
+                    //             item.variant_id.toString() ===
+                    //             globals?.currentVariantId?.toString()
+                    //     )
+                    // );
                 })
                 .catch((err) => {
                     console.log(err);
@@ -115,7 +119,7 @@ export default function Chat({ close }: { close: () => void }) {
             .then((res) => {
                 console.log(res);
                 setLoadingCheckout(false);
-                window.open(res);
+                window.open(res, '_blank');
                 close();
             })
             .catch((err) => {
@@ -222,15 +226,20 @@ export default function Chat({ close }: { close: () => void }) {
                 timestamp: new Date().toISOString(),
             },
         ]);
-        const url = `https://bargain-model-api.onrender.com/api/v1/price-negotiator/chat`;
+        const url = `https://bargain-api.onrender.com/api/v1/bargain/${
+            globals.rule_data.store.slug
+        }/session/${sessionId?.toString()}/update/`;
         const body = {
-            session_slug: sessionId?.toString() ?? '',
-            store_slug: globals.rule_data.store.slug ?? '',
-            user_input: message,
+            chats: [
+                {
+                    role: 'user',
+                    content: message,
+                },
+            ],
         };
 
         fetch(url, {
-            method: 'POST',
+            method: 'PATCH',
             headers: {
                 'Content-Type': 'application/json',
                 'Access-Control-Allow-Origin': '*',
@@ -239,13 +248,13 @@ export default function Chat({ close }: { close: () => void }) {
         })
             .then((res) => res.json())
             .then((res) => {
-                setSessionMessages(res?.data?.conversation?.slice(3) ?? []);
+                setSessionMessages(res?.data?.chats?.slice(3) ?? []);
                 // check if we have finalPrice and greater than 0 in res?.data?.finalPrice
-                if (res?.data?.finalPrice > 0) {
+                if (res?.data?.truce > 0) {
                     setShowCheckoutBtn(true);
                     const productPrice = currentProduct?.price ?? 0;
                     const discountPercentage =
-                        (1 - res?.data?.finalPrice / productPrice) * 100;
+                        (1 - res?.data?.truce / productPrice) * 100;
                     console.log('Discount percentage', discountPercentage);
                 }
                 setMessage('');

@@ -113,12 +113,14 @@ export class ApiClient implements WidgetApi {
         return data?.data;
     };
 
-    public createNewSession = async (ruleSlug: string, storeSlug: string) => {
+    public createNewSession = async (ruleSlug: string, storeSlug: string, productId:string, variantId:string) => {
         const data: any = await this.callApi<void>({
             url: `/bargain/${storeSlug}/session/create/`,
             method: 'POST',
             requestData: {
                 rule_slug: ruleSlug,
+                product_id: productId,
+                variant_id: variantId,
             },
         });
         localStorage.setItem('bargain-session-id', data?.data?.slug);

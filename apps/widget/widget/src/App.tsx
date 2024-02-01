@@ -13,6 +13,7 @@ export const App = ({
     currentVariantId,
     shopId,
     rule_data,
+    stage,
     ...appSettings
 }: Props) => (
     <AppContext
@@ -24,6 +25,7 @@ export const App = ({
         currentVariantId={currentVariantId as string}
         shopId={shopId as string}
         rule_data={rule_data as any}
+        stage={stage}
     >
         <Main />
     </AppContext>

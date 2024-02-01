@@ -15,7 +15,7 @@ export default (
     defaultConfig: Configurations,
     scriptElement: Element | null,
     render: (element: HTMLElement,
-        config: Configurations) => void, setRuleId: (val: string) => void, setStoreSlug: (val: string) => void, setProductId: (val: string) => void, setVariantId: (val: string) => void, setShopId: (val: string) => void, setRuleDetails: (val: any) => void) => {
+        config: Configurations) => void, setRuleId: (val: string) => void, setStoreSlug: (val: string) => void, setProductId: (val: string) => void, setVariantId: (val: string) => void, setShopId: (val: string) => void, setRuleDetails: (val: any) => void, setStage: (val: "local" | "dev" | "prod") => void) => {
 
     // get a hold of script tag instance, which has an
     // attribute `id` with unique identifier of the widget instance
@@ -54,6 +54,13 @@ export default (
 
         if (loadedObject?.rule_data) {
             setRuleDetails(loadedObject.rule_data);
+        }
+
+        if (loadedObject?.stage) {
+            setStage(loadedObject.stage);
+        }
+        else {
+            setStage("prod");
         }
 
         // Render the widget

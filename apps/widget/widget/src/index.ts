@@ -25,13 +25,14 @@ let productId = "";
 let currentVariantId = "";
 let shopId = "";
 let rule_data:any = undefined;
+let stage: "local" | "dev" | "prod" = "prod";
 
 // main entry point - calls loader and render Preact app into supplied element
 loader(
     window,
     defaultConfig,
     window.document.currentScript,
-    (el, config) => render(h(App, { ...config, element: el, ruleSlug, storeSlug, productId, currentVariantId, shopId, rule_data }), el),
-    (val1) => ruleSlug = val1, (val2) => storeSlug = val2, (val3) => productId = val3, (val4) => currentVariantId = val4, (val5) => shopId = val5, (val6) => rule_data = val6);
+    (el, config) => render(h(App, { ...config, element: el, ruleSlug, storeSlug, productId, currentVariantId, shopId, rule_data, stage }), el),
+    (val1) => ruleSlug = val1, (val2) => storeSlug = val2, (val3) => productId = val3, (val4) => currentVariantId = val4, (val5) => shopId = val5, (val6) => rule_data = val6, (val7) => stage = val7);
 
 

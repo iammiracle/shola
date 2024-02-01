@@ -54,7 +54,7 @@ export type Configurations = InfraConfigurations & AppConfigurations;
 
 export interface WidgetApi {
     getActiveSession: () => Promise<any>;
-    createNewSession: (ruleSlug: string, storeSlug: string) => Promise<any>;
+    createNewSession: (ruleSlug: string, storeSlug: string, productId:string, variantId:string) => Promise<any>;
     sendNewMessage: (body: {
         chats: { sender: string; message: string }[];
     }) => Promise<any>;
@@ -92,6 +92,7 @@ export interface Globals {
         slug: string,
     } | undefined;
     shopId: string | undefined;
+    stage: "local" | "dev" | "prod";
     currentVariantId: string | undefined;
     isMinimized: boolean;
     setIsMinimized: (minimized: boolean) => void;
