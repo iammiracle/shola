@@ -74,14 +74,6 @@ export default function Chat({ close }: { close: () => void }) {
                     setIsLoading(false);
                     setSessionMessages(res?.chats?.slice(3) ?? []);
                     setSendingMessage(false);
-                    // initiateChat(
-                    //     res?.slug,
-                    //     globals?.rule_data?.items?.find(
-                    //         (item) =>
-                    //             item.variant_id.toString() ===
-                    //             globals?.currentVariantId?.toString()
-                    //     )
-                    // );
                 })
                 .catch((err) => {
                     console.log(err);
@@ -128,74 +120,7 @@ export default function Chat({ close }: { close: () => void }) {
             });
     };
 
-    const [truce, setTruce] = useState(75);
-
-    const saveDealValue = () => {
-        service
-            ?.saveTruceValue(truce)
-            .then((res) => {
-                console.log(res);
-                setShowCheckoutBtn(true);
-            })
-            .catch((err) => {
-                console.log(err);
-            });
-    };
-
     const [sendingMessage, setSendingMessage] = useState(true);
-
-    const initiateChat = (sessionId: any, item: any) => {
-        if (!globals.rule_data) {
-            console.error('Bargain - send message: Rule details not found');
-            setIsLoading(false);
-            return;
-        }
-        if (globals.rule_data?.items?.length === 0) {
-            console.error('Bargain - send message: No products found');
-            setIsLoading(false);
-            return;
-        }
-        if (!sessionId) {
-            console.error('Bargain - send message: Session not found');
-            setIsLoading(false);
-            return;
-        }
-        if (!item) {
-            console.error('Bargain - send message: Current product not found');
-            setIsLoading(false);
-            return;
-        }
-        setSendingMessage(true);
-        const url = `https://bargain-model-api.onrender.com/api/v1/initiate-negotiation`;
-        const productPrice = item?.price ?? 0;
-        const body = {
-            session_slug: sessionId?.toString() ?? '',
-            store_slug: globals.rule_data.store.slug ?? '',
-            product_name: item?.name ?? '',
-            retail_price: productPrice,
-            minimum_price:
-                productPrice -
-                (globals.rule_data?.threshold / 100) * productPrice,
-        };
-
-        fetch(url, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Access-Control-Allow-Origin': '*',
-            },
-            body: JSON.stringify(body),
-        })
-            .then((res) => res.json())
-            .then((res) => {
-                setSessionMessages(res?.data?.conversation?.slice(3) ?? []);
-                setSendingMessage(false);
-            })
-            .catch((err) => {
-                setSendingMessage(false);
-                console.log(err);
-            });
-    };
 
     const restSendMessage = (e: any) => {
         e?.preventDefault();
