@@ -216,7 +216,6 @@ function OneRule({
 
   const toggleActive = async (val) => {
     setIsLoading(true);
-    setIsActive(val);
     const body = {
       active: val,
     };
@@ -281,14 +280,20 @@ function OneRule({
                   type="checkbox"
                   id={`${id}toggle`}
                   name={`${id}toggle`}
-                  className="peer sr-only"
+                  className={`peer sr-only ${
+                    isLoading ? "opacity-50" : "opacity-100"
+                  }`}
                   checked={isActive}
                   disabled={isLoading}
                   onChange={(e) => {
                     toggleActive(e.target.checked);
                   }}
                 />
-                <div className="block h-8 w-14 rounded-full bg-gray-400 transition-all duration-200 ease-in peer-checked:bg-indigo-600"></div>
+                <div
+                  className={`block h-8 w-14 rounded-full bg-gray-400 transition-all duration-200 ease-in peer-checked:bg-indigo-600 ${
+                    isLoading ? "opacity-50" : "opacity-100"
+                  }`}
+                ></div>
                 <div className="dot absolute left-1 top-1 h-6 w-6 rounded-full bg-gray-50 transition"></div>
               </div>
             </label>
