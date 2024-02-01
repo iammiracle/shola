@@ -27,8 +27,11 @@ export const useRulesStore = create(
             }
           );
           if (res?.data) {
+            const sortedByDate = res?.data?.data.sort((a, b) => {
+              return b.id - a.id;
+            });
             set((state) => {
-              return { storeRules: res?.data?.data };
+              return { storeRules: sortedByDate };
             });
 
             return {
@@ -150,7 +153,6 @@ export const useRulesStore = create(
             }
           );
           if (res?.data) {
-
             return {
               success: true,
               data: res?.data?.data,
