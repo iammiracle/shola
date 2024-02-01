@@ -8,7 +8,6 @@ import CodeSnippet from "./codeSnippet";
 import notification from "../../components/notification";
 
 import TagProducts from "./tagProducts";
-import { Head } from "next/head";
 
 const MoreOnRule = (props) => {
   const { slug, storeid } = useParams();
