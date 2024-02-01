@@ -230,6 +230,7 @@ class SessionService:
 
         # check session
         session = self.session_action.get_session(session_slug, store.id)
+        print("session", session)
         if not session:
             raise HTTPException(detail="Session does not exist", status_code=status.HTTP_404_NOT_FOUND)
 
