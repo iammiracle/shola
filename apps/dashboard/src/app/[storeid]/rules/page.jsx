@@ -266,6 +266,7 @@ function OneRule({
                 <input
                   type="checkbox"
                   id={`${id}toggle`}
+                  name={`${id}toggle`}
                   className="peer sr-only"
                   checked={active}
                   onChange={(e) => {
