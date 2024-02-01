@@ -46,6 +46,8 @@ class SessionService:
         rule = self.rule_action.get_rule(rule_slug, store_id)
         if not rule:
             raise HTTPException(detail="Rule does not exist in this store", status_code=status.HTTP_409_CONFLICT)
+        if not rule.active:
+            raise HTTPException(detail="Rule is not active", status_code=status.HTTP_200_OK)
         return rule
 
     def calculate_item_details(self, rule, product_id, variant_id):
