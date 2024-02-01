@@ -178,9 +178,7 @@ async def connect_shopify_store_callback(
             
         if response.ok:
             access_token = response.json().get('access_token')
-            
-            # print(get_shop_billing_info(query_params.get('shop'), access_token))
-            
+                        
             await register_uninstall_webhooks(query_params.get('shop'), access_token)
                     
             if shop_details := get_shop_info(query_params.get('shop'), access_token):
@@ -254,9 +252,7 @@ def get_shop_billing_info(shop_url, access_token):
         f"https://{shop_url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/application_charges.json",
         headers=headers
     )
-    
-    # print("get_shop_billing_info", response.json())
-            
+                
     if response.status_code == 200:
         return response.json()  # Contains the charge details
     else:
@@ -307,78 +303,6 @@ def initiate_billing(store, shopify_url, access_token, store_slug):
             detail=f"HTTP request failed: {e}",
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
         )        
-    
-    
-# @shopify_router.get(
-#     "/{store_slug}/billing/",
-#     status_code=status.HTTP_200_OK,
-# )
-# def set_recurring_shopify_billing(
-#     store_slug: str,
-#     request: Request,
-#     current_user: User = Depends(access_right.member_of_store),
-#     db: Session = Depends(get_db)
-# ):
-#     store = store_service(db).get_store(store_slug)  
-    
-#     origin = request.headers.get("origin") or request.headers.get("host")
-    
-#     if not store:
-#         raise HTTPException(
-#             status_code=status.HTTP_404_NOT_FOUND,
-#             detail="Store not found."
-#         )
-          
-#     url = store['data']['url']
-#     slug = store['data']['slug']
-#     access_token = store['data']['access_token']
-    
-#     headers = {
-#         "Content-Type": "application/json",
-#         "X-Shopify-Access-Token": access_token
-#     }
-    
-#     return_url = f"{os.getenv('APP_URL', 'http://127.0.0.1:8000')}/api/v1/store/shopify/{slug}/charge/confirm?frontend_url={origin}" 
-        
-#     # Define the charge details
-#     post_data = {
-#         "application_charge": {
-#             "name": os.getenv('BARGAIN_PLAN_NAME'),
-#             "price": os.getenv('BARGAIN_PLAN_NAME'),
-#             "return_url": return_url,
-#             "test": os.getenv('BARGAIN_TEST_CHARGE')  
-#         }
-#     }
-    
-#     try:    
-#         # Create the charge
-#         response = requests.post(
-#             f"https://{url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/application_charges.json",
-#             json=post_data,
-#             headers=headers
-#         )
-        
-#         # Handle the response
-#         if response.status_code == 201:
-#             charge = response.json()['application_charge']
-#             confirmation_url = charge['confirmation_url']
-#             resp = {
-#                 "message": "Shopify Billing URL",
-#                 "confirmation_url": confirmation_url,
-#                 "status": status.HTTP_201_CREATED,
-#             }
-#             return resp
-#         else:
-#             detail = response.json().get('errors', 'Unknown error')
-#             raise HTTPException(
-#                 detail=f"Shopify billing error: {detail}",
-#                 status_code=status.HTTP_400_BAD_REQUEST,
-#             )    
-#     except requests.RequestException as e:
-#         raise HTTPException(
-#             detail=f"HTTP request failed: {e}",
-#             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-#         )         
     
     
 @shopify_router.get(

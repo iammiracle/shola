@@ -53,5 +53,7 @@ class SessionAction():
         session_count = self.base_query().filter(RuleSession.store_id == store_id).count()
         
         return store_session, session_count
+    
+    
 
 session_action = SessionAction

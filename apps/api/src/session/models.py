@@ -16,6 +16,7 @@ class RuleSession(AbstractModel):
     active = Column(Boolean, server_default=text("false"))
     
     discount_code = Column(String)
+    item =  Column(JSONB)
     
     
     rule_id = Column(ForeignKey("rules.id", ondelete="CASCADE"), nullable=False)

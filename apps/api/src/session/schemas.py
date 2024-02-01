@@ -11,11 +11,22 @@ def current_utc_timestamp():
 class ChatMessage(AbstractModel):
     role: str
     content: str
-    timestamp: str = Field(default_factory=current_utc_timestamp)
+    # timestamp: str = Field(default_factory=current_utc_timestamp)
+    
+
+class Item(AbstractModel):
+    item_name: str
+    item_url: Optional[str] = None
+    retail_price: Optional[float] = None
+    minimum_price: Optional[float] = None
+
 
 class SessionCreate(AbstractModel):
     # chats: Optional[List]
     rule_slug: str
+    product_id: Optional[str] = None
+    variant_id: Optional[str] = None
+    # item: Optional[Item]
     # store_id: int
     
 class Store(AbstractModel):
@@ -38,6 +49,7 @@ class SessionResponse(AbstractModel):
     store: Store
     chats: Optional[List[ChatMessage]]
     rule: Rule
+    item: Optional[Item]
     
 # Session Response
 class GetAllSessionResponse(AbstractModel):
@@ -48,6 +60,7 @@ class GetAllSessionResponse(AbstractModel):
     chats: Optional[List[ChatMessage]]
     date_created: datetime
     rule: Rule
+    item: Optional[Item]
     
 # Session Response DTO
 class MessageSessionResp(ResponseModel):
@@ -59,10 +72,13 @@ class MessageListSessionResp(ResponseModel):
 
 # Session Update
 class SessionUpdate(AbstractModel):
-    truce: Optional[float] = None
+    # truce: Optional[float] = None
     chats: Optional[List[ChatMessage]] = None
     
-    
+class SessionUpdateDiscountCode(AbstractModel):
+    discount_code: str
+    active: bool
+        
 class ChatSession(AbstractModel):
     chats: Optional[List[ChatMessage]]
 
