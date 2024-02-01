@@ -75,7 +75,10 @@ class SessionUpdate(AbstractModel):
     # truce: Optional[float] = None
     chats: Optional[List[ChatMessage]] = None
     
-    
+class SessionUpdateDiscountCode(AbstractModel):
+    discount_code: str
+    active: bool
+        
 class ChatSession(AbstractModel):
     chats: Optional[List[ChatMessage]]
 

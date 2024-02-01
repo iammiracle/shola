@@ -202,6 +202,9 @@ class SessionService:
         session = self.session_action.get_session(session_slug, store.id)
         if not session:
             raise HTTPException(detail="Session does not exist", status_code=status.HTTP_404_NOT_FOUND)
+        
+        if session.discount_code is not None or not session.active:
+            raise HTTPException(detail="Session is closed and inactive", status_code=status.HTTP_403_FORBIDDEN)
 
         # update session excluding chats
         session_update_ = update_session.dict(exclude={'chats'}, exclude_unset=True)
@@ -222,6 +225,33 @@ class SessionService:
             "data": _session,
             "status": status.HTTP_200_OK,
         }
+        
+    def update_session_discount_code(self, slug: str, session_slug: str, update_session: schemas.SessionUpdateDiscountCode):
+        # check store
+        store = self.store_action.get_store(slug)
+        if not store:
+            raise HTTPException(detail="Store does not exist", status_code=status.HTTP_404_NOT_FOUND)
+
+        # check session
+        session = self.session_action.get_session(session_slug, store.id)
+        if not session:
+            raise HTTPException(detail="Session does not exist", status_code=status.HTTP_404_NOT_FOUND)
+
+        # update session excluding chats
+        session_update_ = update_session.dict(exclude={'chats'}, exclude_unset=True)
+        for key, value in session_update_.items():
+            setattr(session, key, value)
+            
+        # update session in database
+        session = self.session_action.update_session(session)
+
+        # # orm call
+        # re self.orm_call(session)
+        # return {
+        #     "message": "Session Updated Successfully",
+        #     "data": _session,
+        #     "status": status.HTTP_200_OK,
+        # }
 
     
     def get_sessions(self, store_slug: str) -> schemas.MessageListSessionResp:
