@@ -289,8 +289,12 @@ class SessionService:
                 detail="Session does not exists",
                 status_code=status.HTTP_404_NOT_FOUND,
             )
-        print(session['acitve'])
         
+        print("session session session", session)
+        print("session session get", session.get('active'))
+        
+        print(session['acitve'])
+
         if session and not session['acitve']:
             raise HTTPException(
                 detail="Session is not active and cannot be used",
