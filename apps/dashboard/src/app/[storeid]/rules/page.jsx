@@ -212,18 +212,21 @@ function OneRule({
 
   const { storeid } = useParams();
 
-  const toggleActive = async (val) => {
+  const [isLoading, setIsLoading] = useState(false);
 
+  const toggleActive = async (val) => {
+    setIsLoading(true);
+    setIsActive(val);
     const body = {
       active: val,
     };
     updateRule(slug, body)
       .then((res) => {
-         notification({
-           status: "success",
-           message: "Rule updated successfully",
-         });
-         setIsActive(val);
+        notification({
+          status: "success",
+          message: "Rule updated successfully",
+        });
+        setIsActive(val);
         refresh();
       })
       .catch((err) => {
@@ -232,7 +235,9 @@ function OneRule({
           status: "error",
           message: err?.messsage ?? "Something went wrong",
         });
-      });
+      }).finally(() => {
+        setIsLoading(false)
+      })
   };
 
   const [isActive, setIsActive] = useState(active);
@@ -278,6 +283,7 @@ function OneRule({
                   name={`${id}toggle`}
                   className="peer sr-only"
                   checked={isActive}
+                  disabled={isLoading}
                   onChange={(e) => {
                     toggleActive(e.target.checked);
                   }}
@@ -394,7 +400,8 @@ function DeleteConfirmModal({ id, setShowConfirmModal }) {
           message:
             error?.message ?? "Error deleting rule. Something went wrong",
         });
-      }).finally(() => {
+      })
+      .finally(() => {
         setLoading(false);
       });
   };
