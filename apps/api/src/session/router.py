@@ -126,6 +126,7 @@ async def _shopify_checkout(
 ):
     try:
         session_data = session_service(db).get_session(store_slug, session_slug)
+        print("session_data", session_data)
         truce = calculate_truce(checkout_session, session_data)
         store = store_service(db).get_store(store_slug) 
         headers = {
