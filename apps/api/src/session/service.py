@@ -291,7 +291,7 @@ class SessionService:
             )
         
         print("session session session", session)
-        print("session session get", session.get('active'))
+        print("session session get", session.slug)
         
         print(session['acitve'])
 
