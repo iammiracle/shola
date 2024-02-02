@@ -311,7 +311,7 @@ def initiate_billing(store, shopify_url, access_token, store_slug):
 def shopify_billing(
     store_slug: str,
     request: Request,
-    current_user: User = Depends(access_right.member_of_store),
+    current_user: User = Depends(access_right.member_of_store_for_billing),
     db: Session = Depends(get_db)
 ):
     store = store_service(db).get_store(store_slug)  
