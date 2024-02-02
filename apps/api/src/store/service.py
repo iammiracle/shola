@@ -137,6 +137,24 @@ class StoreService:
             "status": status.HTTP_200_OK,
         }
         return resp
+    
+    def get_inactive_store(self, slug: str) -> schemas.MessageStoreResp:
+        # chek for store
+        store = self.store_action.get_inactive_store(slug)
+        if not store:
+            raise HTTPException(
+                detail="Store does not exists",
+                status_code=status.HTTP_404_NOT_FOUND,
+            )
+
+        # orm call
+        store_ = self.orm_call(store)
+        resp = {
+            "message": "Store Returned",
+            "data": store_,
+            "status": status.HTTP_200_OK,
+        }
+        return resp
 
 
     def get_shopify_store(self, shopify_store_id: str) -> schemas.MessageStoreResp:

@@ -314,7 +314,7 @@ def shopify_billing(
     current_user: User = Depends(access_right.member_of_store),
     db: Session = Depends(get_db)
 ):
-    store = store_service(db).get_store(store_slug)  
+    store = store_service(db).get_inactive_store(store_slug)  
         
     billing_url = initiate_billing(store, store['data']['url'], store['data']['access_token'], store['data']['slug'])
     return {
