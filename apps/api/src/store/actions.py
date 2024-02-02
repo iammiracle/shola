@@ -21,7 +21,7 @@ class StoreAction():
     def get_store(self, slug: str):
         store = self.base_query().filter(Store.slug == slug).first()
         if not store.active:
-            raise HTTPException(detail="Store is not active", status_code=status.HTTP_403_FORBIDDEN,)
+            raise HTTPException(detail="Store Subscription is not Activated", status_code=status.HTTP_402_PAYMENT_REQUIRED,)
         return store
     
     def get_shopify_store(self, shopify_store_id: str):
