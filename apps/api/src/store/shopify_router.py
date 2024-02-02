@@ -317,7 +317,12 @@ def shopify_billing(
     store = store_service(db).get_store(store_slug)  
         
     billing_url = initiate_billing(store, store['data']['url'], store['data']['access_token'], store['data']['slug'])
-    return RedirectResponse(url=billing_url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
+    return {
+        "message": "Billing URL",
+        "billing_url": billing_url,
+        "status": status.HTTP_201_CREATED,
+    }
+    # return RedirectResponse(url=billing_url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
     
 @shopify_router.get(
     "/{store_slug}/charge/confirm",
