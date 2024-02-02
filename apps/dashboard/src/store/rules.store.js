@@ -220,6 +220,7 @@ export const useRulesStore = create(
           if (res?.status === 402) {
             localStorage.clear();
             window.location.href = "/";
+            console.log("going to home");
             throw new Error(
               "Store is currently not active. Please view the app on Shopify"
             );

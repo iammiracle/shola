@@ -48,6 +48,7 @@ export const useAuthStore = create(
           const res = await axios.get(
             `${process.env.NEXT_PUBLIC_API}auth/passwordless-login/${token}/`
           );
+          console.log(res?.data?.data);
           const userData = {
             data: {
               data: res?.data?.data?.data,
