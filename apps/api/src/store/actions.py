@@ -2,6 +2,7 @@
 import requests
 from store.models import Store, StoreMember
 from sqlalchemy.orm import Session
+from fastapi import HTTPException, status
 
 class StoreAction():
     # store base query
@@ -18,7 +19,10 @@ class StoreAction():
 
     # get store by slug
     def get_store(self, slug: str):
-        return self.base_query().filter(Store.slug == slug).first()
+        store = self.base_query().filter(Store.slug == slug).first()
+        if not store.active:
+            raise HTTPException(detail="Store is not active", status_code=status.HTTP_403_FORBIDDEN,)
+        return store
     
     def get_shopify_store(self, shopify_store_id: str):
         return self.base_query().filter(Store.store_id == str(shopify_store_id)).first()
