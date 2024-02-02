@@ -54,29 +54,29 @@ def get_store(store_slug: str, current_user: User = Depends(access_right.member_
     return resp
 
 
-@store_router.patch(
-    "/{store_slug}/update/",
-    response_model=schemas.MessageStoreResp,
-    status_code=status.HTTP_200_OK,
-)
-def store_update(
-    store_slug: str,
-    update_Store: schemas.StoreUpdate,
-    current_user: User = Depends(access_right.check_admin_right),db:Session = Depends(get_db)
-):
-    """Store Update
+# @store_router.patch(
+#     "/{store_slug}/update/",
+#     response_model=schemas.MessageStoreResp,
+#     status_code=status.HTTP_200_OK,
+# )
+# def store_update(
+#     store_slug: str,
+#     update_Store: schemas.StoreUpdate,
+#     current_user: User = Depends(access_right.check_admin_right),db:Session = Depends(get_db)
+# ):
+#     """Store Update
 
-    Args:
-        store_slug (str): Slug
-        update_Store (schemas.StoreUpdate): Data
-        current_user (User, optional): _description_. Defaults to Depends(access_right.check_admin_right): Loggeed in user with write access.
+#     Args:
+#         store_slug (str): Slug
+#         update_Store (schemas.StoreUpdate): Data
+#         current_user (User, optional): _description_. Defaults to Depends(access_right.check_admin_right): Loggeed in user with write access.
 
-    Returns:
-        _type_: resp
-    """
-    resp = store_service(db).update_store(store_slug, update_Store)
+#     Returns:
+#         _type_: resp
+#     """
+#     resp = store_service(db).update_store(store_slug, update_Store)
 
-    return resp
+#     return resp
 
 
 @store_router.delete(
