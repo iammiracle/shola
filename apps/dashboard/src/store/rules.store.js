@@ -217,6 +217,7 @@ export const useRulesStore = create(
               },
             }
           );
+          console.log(res?.status)
           if (res?.status === 402) {
             localStorage.clear();
             window.location.href = "/";

@@ -8,12 +8,19 @@ import notification from "@/app/[storeid]/components/notification";
 
 import Head from "next/head";
 import { useStoreStore } from "@/store/store.store";
+import { useRulesStore } from "@/store/rules.store";
 
 const Login = () => {
   const params = useSearchParams();
   const token = params.get("token");
   const authenticateUser = useAuthStore((state) => state.authenticateUser);
   const activateAccount = useAuthStore((state) => state.activateAccount);
+  const resetAuth = useAuthStore((state) => state.resetAuth);
+  const resetStore = useStoreStore((state) => state.resetStore);
+  const resetRules = useRulesStore((state) => state.resetRules);
+  const resetProductsAndCollections = useRulesStore(
+    (state) => state.resetProductsAndCollections
+  );
 
   // useEffect(() => {
   //   localStorage.removeItem("activeShop");
@@ -37,6 +44,10 @@ const Login = () => {
       .then((res) => {
         if (res?.success) {
           window.location.href = res?.data?.billing_url;
+          resetAuth();
+          resetStore();
+          resetRules();
+          router.replace("/auth/login");
         } else {
           notification({
             message:
