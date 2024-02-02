@@ -33,10 +33,7 @@ class RuleAction():
             if product_id in [item.get('product_id') for item in rule.items] and rule.active:
                 rules_with_product.append(rule)
         sorted_rules = sorted(rules_with_product, key=lambda rule: rule.date_updated, reverse=True)
-        print(sorted_rules)
         return sorted_rules
-
-            # print("rule", rule.items)
 
 
     # return rule data

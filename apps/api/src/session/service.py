@@ -46,6 +46,8 @@ class SessionService:
         rule = self.rule_action.get_rule(rule_slug, store_id)
         if not rule:
             raise HTTPException(detail="Rule does not exist in this store", status_code=status.HTTP_409_CONFLICT)
+        if rule and not rule.active:
+            raise HTTPException(detail="Rule is not acitve", status_code=status.HTTP_200_OK)
         return rule
 
     def calculate_item_details(self, rule, product_id, variant_id):
@@ -148,18 +150,13 @@ class SessionService:
     #     return resp
     
     def extract_price_from_sentence(self, sentence):
-        print(f"Extracting price from sentence: {sentence}")
-
         # Use regular expression to find the price preceded by a dollar sign
         # This regex handles optional commas in the number and optional decimal part
         match = re.search(r'(\d+)', sentence)
         
-        print("match", match)
-
         if match:
             # Extract and convert the price to a float
             price_str = match.group(1).replace(',', '')  # Remove commas
-            print("price_str", price_str)
             return float(price_str)
         else:
             # Return None if no match is found
@@ -176,7 +173,6 @@ class SessionService:
         updated_chat = get_chatgpt_response(messages=session.chats)
 
         # Logging for debugging
-        print(f"Updated Chat: {updated_chat}")
 
         session.chats.extend(updated_chat)
         flag_modified(session, "chats")
@@ -184,7 +180,7 @@ class SessionService:
         deal_done_msg = 'Congratulations! Deal is done!'
         if updated_chat and updated_chat[0].get('role') == 'assistant' and deal_done_msg in updated_chat[0].get('content'):
             truce = self.extract_price_from_sentence(updated_chat[0].get('content'))
-            print("truce", truce)
+
             if truce is not None:
                 session.truce = truce
                 flag_modified(session, "truce")
@@ -234,6 +230,7 @@ class SessionService:
 
         # check session
         session = self.session_action.get_session(session_slug, store.id)
+        print("session", session)
         if not session:
             raise HTTPException(detail="Session does not exist", status_code=status.HTTP_404_NOT_FOUND)
 
@@ -246,7 +243,7 @@ class SessionService:
         session = self.session_action.update_session(session)
 
         # # orm call
-        # re self.orm_call(session)
+        self.orm_call(session)
         # return {
         #     "message": "Session Updated Successfully",
         #     "data": _session,
@@ -292,6 +289,16 @@ class SessionService:
                 detail="Session does not exists",
                 status_code=status.HTTP_404_NOT_FOUND,
             )
+        
+        print("active session", session.slug)
+        
+        print("active session", session.active)
+        
+        if session and not session.active:
+            raise HTTPException(
+                detail="Session is not active and cannot be used",
+                status_code=status.HTTP_404_NOT_FOUND,
+            )
 
         # orm call
         _session = self.orm_call(session)
@@ -300,6 +307,7 @@ class SessionService:
             "data": _session,
             "status": status.HTTP_200_OK,
         }
+        print("resp", resp)
         return resp
     
 session_service = SessionService

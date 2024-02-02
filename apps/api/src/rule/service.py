@@ -139,6 +139,7 @@ class RuleService:
                 detail="Rule does not exists",
                 status_code=status.HTTP_404_NOT_FOUND,
             )
+            
         resp = {
             "message": "Store Rules Retrieved Successfully",
             "data": rule[0] if rule else [],

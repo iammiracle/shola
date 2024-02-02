@@ -161,7 +161,7 @@ async def register_uninstall_webhooks(shop_url, access_token):
 
 @shopify_router.get("/callback/", status_code=status.HTTP_200_OK)
 async def connect_shopify_store_callback(
-    request: Request, db: Session = Depends(get_db)
+    request: Request, background_tasks: BackgroundTasks, db: Session = Depends(get_db)
 ):
     query_params = dict(request.query_params)
         
@@ -182,7 +182,7 @@ async def connect_shopify_store_callback(
             await register_uninstall_webhooks(query_params.get('shop'), access_token)
                     
             if shop_details := get_shop_info(query_params.get('shop'), access_token):
-                if user := await get_or_create_user(shop_details=shop_details, db=db):
+                if user := await get_or_create_user(shop_details=shop_details, db=db, background_tasks=background_tasks):
                     store = await get_or_create_store(shop_details, db, user, access_token)
                     
                     if store and not store['active']:
@@ -194,7 +194,7 @@ async def connect_shopify_store_callback(
                 return RedirectResponse(url=redirect_url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
                                         
         
-async def get_or_create_user(shop_details, db ):
+async def get_or_create_user(shop_details, db, background_tasks):
     shop_owner = shop_details.get('shop_owner', '').split(' ')
     first_name = shop_owner[0] if shop_owner else ''
     last_name = ' '.join(shop_owner[1:]) if len(shop_owner) > 1 else ''
@@ -209,7 +209,7 @@ async def get_or_create_user(shop_details, db ):
             'is_verified': True
         }
         user_create = UserSchema.UserCreate.parse_raw(json.dumps(user_data))                  
-        user = await user_service(db).register(user_create)
+        user = await user_service(db).register(user_create, background_tasks)
     return user
 
 async def get_or_create_store(shop_details, db, user, access_token):
@@ -303,7 +303,21 @@ def initiate_billing(store, shopify_url, access_token, store_slug):
             detail=f"HTTP request failed: {e}",
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
         )        
-    
+
+@shopify_router.get(
+    "/{store_slug}/billing/",
+    status_code=status.HTTP_200_OK,
+)
+def shopify_billing(
+    store_slug: str,
+    request: Request,
+    current_user: User = Depends(access_right.member_of_store),
+    db: Session = Depends(get_db)
+):
+    store = store_service(db).get_store(store_slug)  
+        
+    billing_url = initiate_billing(store, store['data']['url'], store['data']['access_token'], store['data']['slug'])
+    return RedirectResponse(url=billing_url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
     
 @shopify_router.get(
     "/{store_slug}/charge/confirm",
@@ -328,17 +342,13 @@ def confirm_shopify_billing(
     access_token = store['data']['access_token']
             
     charge_details = get_charge_details(shop_url, access_token, charge_id)
-    # print(charge_details)
         
     if charge_details and charge_details['application_charge']:
         charge_info = charge_details['application_charge']
         if charge_info['status'] == 'active':
-            # print("====")
             # redirect_url = f"{auth_settings.frontend_url}/welcome?billing_activated=success"
             magic_token =  user_service(db).generate_magic_link_token(store['data']['creator'].email)
-            print(magic_token)
             redirect_url = f"{auth_settings.frontend_url}/welcome?token={magic_token}"
-            print(redirect_url)
                 
             update_store = schemas.ActivateStore.parse_raw(json.dumps({'active': True}))
             store_service(db).activate_store(store_slug, update_store)

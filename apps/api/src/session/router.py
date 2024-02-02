@@ -126,6 +126,7 @@ async def _shopify_checkout(
 ):
     try:
         session_data = session_service(db).get_session(store_slug, session_slug)
+        print("session_data", session_data)
         truce = calculate_truce(checkout_session, session_data)
         store = store_service(db).get_store(store_slug) 
         headers = {
@@ -138,9 +139,11 @@ async def _shopify_checkout(
         if product_id_vals:
             discount_vals = await apply_discount(store, product_id=product_id_vals.get('product_id'), truce=truce)
             if discount_vals:
-                print("got discount vals", discount_vals)
-                session_service(db).update_session_discount_code(store_slug, session_slug, json.dumps({'discount_code': discount_vals.get('code'), 'active': False}))
+                update_session_discount = schemas.SessionUpdateDiscountCode.parse_raw(json.dumps({'discount_code': discount_vals.get('code'), 'active': False}))
+                print("update_session_discount", update_session_discount)
+                session_service(db).update_session_discount_code(store_slug, session_slug, update_session_discount)
                 checkout_data = await create_checkout(store['data']['url'], headers, discount_vals, product_id_vals)
+                print("checkout_data", checkout_data)
                 return {
                     "message": "Checkout Returned Successfully",
                     "data": checkout_data,
@@ -190,9 +193,7 @@ async def get_variant_details(shop_url, headers, variant_id):
     
 async def get_or_create_checkout(shop_url, headers, data):
     response = requests.post(f"https://{shop_url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/checkouts.json", headers=headers, json=data)
-    
-    print("checkout response", response.json())
-        
+            
     if response.status_code not in [200, 201]:
         raise HTTPException(status_code=400, detail="Failed to create/update checkout")
         
@@ -237,7 +238,7 @@ async def apply_discount(store, product_id, truce):
               
         discount_code_data = {
             "discount_code": {
-                "code": f"bargain_truce_{disc_code}"
+                "code": f"bargain_deal_{disc_code}"
             }
         }
 

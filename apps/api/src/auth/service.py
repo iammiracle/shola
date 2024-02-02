@@ -30,7 +30,7 @@ class UserService:
         self.user_repo = user_action(self.db)
         self.token_repo = token_action(self.db)
 
-    async def register(self, user: schemas.UserCreate) -> User:
+    async def register(self, user: schemas.UserCreate, background_tasks: BackgroundTasks) -> User:
         # checking if user exists.
         
         user_check = self.user_repo.get_user(user.email)
@@ -46,7 +46,7 @@ class UserService:
         new_user = self.user_repo.create(user)
 
         
-        await self.password_reset(user_email=new_user.email, background_tasks=BackgroundTasks(), is_new_user=True)
+        await self.password_reset(user_email=new_user.email, background_tasks=background_tasks, is_new_user=True)
 
         return new_user
 
@@ -179,9 +179,7 @@ class UserService:
 
     async def password_reset(self, user_email: str, background_tasks: BackgroundTasks, is_new_user: bool = False):
         user = self.user_repo.get_user(user_email) # check if user exist.
-        
-        print("user", user)
-        
+                
         # raise Exception if user does not exist.
         if not user:
             raise HTTPException(
@@ -189,9 +187,7 @@ class UserService:
             )
         
         token = auth_token(user.email) # create Timed Token
-        
-        print("token====", token)
-        
+                
         # mail data
         mail_data = {
             "first_name": user.first_name,
@@ -203,11 +199,7 @@ class UserService:
         # mail subject
         mail_title = "Welcome to Bargain" if is_new_user else "Reset your Password"
         template_pointer = "/user/welcome.html" if is_new_user else "/user/reset-password.html"
-        
-        print("mail_title", mail_title)
-        
-        print("template_pointer", template_pointer)
-        
+                        
         # send mail
         try:
             background_tasks.add_task(send_mail,[user.email], mail_title, mail_data, template_pointer)
