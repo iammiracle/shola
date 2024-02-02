@@ -29,7 +29,10 @@ const Login = () => {
 
   const subscribeToPlan = useStoreStore((state) => state.subscribeToPlan);
 
+  const [loadingChargeURL, setLoadingChargeURL] = useState(false);
+
   const getBillingLink = (slug) => {
+    setLoadingChargeURL(true);
     subscribeToPlan(slug)
       .then((res) => {
         if (res?.success) {
@@ -48,8 +51,11 @@ const Login = () => {
             error?.message ?? "Error getting billing info. Please try again.",
           status: "error",
         });
+      })
+      .finally(() => {
+        setLoadingChargeURL(false);
       });
-  }
+  };
 
   const authenticate = (ev) => {
     ev.preventDefault();
@@ -63,10 +69,10 @@ const Login = () => {
             return;
           }
           // check if active
-          if (!res?.data?.active) {
+          if (res?.data?.active) {
             notification({
-              message: "Store not activated. Redirecting..."
-            })
+              message: "Store not activated. Redirecting...",
+            });
             getBillingLink(res?.data?.slug);
             return;
           }
@@ -141,10 +147,10 @@ const Login = () => {
   const user_data = useAuthStore((state) => state.user_data);
 
   useEffect(() => {
-    if (user_data) {
+    if (user_data && !loadingChargeURL) {
       router.replace("/");
     }
-  }, [user_data]);
+  }, [user_data, loadingChargeURL]);
 
   if (!isReady || user_data) return null;
 
