@@ -55,7 +55,7 @@ export class ApiClient implements WidgetApi {
         this.client = axios.create({
             baseURL:
                 options.stage === 'prod'
-                    ? 'https://bargain-api.onrender.com/api/v1'
+                    ? 'https://api.trybargain.co/api/v1'
                     : 'https://bargain-api.onrender.com/api/v1',
         });
 

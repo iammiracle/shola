@@ -75,8 +75,8 @@ export default (
 
     // create function for returning API endpoint: https://bargain-api.onrender.com/api/v1
     // @ts-ignore
-    win[instanceName].getApiEndpoint = function () {
-        return "https://bargain-api.onrender.com/api/v1";
+    win[instanceName].getApiEndpoint = function (stage = 'prod') {
+        return stage === 'prod' ? 'https://api.trybargain.co/api/v1' : 'https://bargain-api.onrender.com/api/v1';
     }
 
     return;

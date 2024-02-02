@@ -17,6 +17,7 @@ export const App = ({
     ...appSettings
 }: Props) => (
     <AppContext
+    // @ts-ignore
         config={appSettings}
         element={element}
         ruleSlug={ruleSlug as string}
