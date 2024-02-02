@@ -23,6 +23,13 @@ export const useStoreStore = create(
               }`,
             },
           });
+          if (res?.status === 402) {
+            localStorage.clear();
+            window.location.href = "/";
+            throw new Error(
+              "Store is currently not active. Please view the app on Shopify"
+            );
+          }
           if (res?.data) {
             const allStores = res?.data?.data;
             const activeStore = localStorage.getItem("activeShop");
@@ -122,13 +129,11 @@ export const useStoreStore = create(
           return { storeDetails: null };
         });
       },
-      subscribeToPlan: async () => {
+      subscribeToPlan: async (store_slug) => {
         try {
           // endpoint: GET /api/v1/store/shopify/{store_slug}/billing/
           const res = await axios.get(
-            `${process.env.NEXT_PUBLIC_API}store/shopify/${
-              useStoreStore.getState().storeDetails[0]?.slug
-            }/billing/`,
+            `${process.env.NEXT_PUBLIC_API}store/shopify/${store_slug}/billing/`,
             {
               headers: {
                 Authorization: `Bearer ${

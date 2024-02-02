@@ -26,6 +26,13 @@ export const useRulesStore = create(
               },
             }
           );
+          if (res?.status === 402) {
+            localStorage.clear();
+            window.location.href = "/";
+            throw new Error(
+              "Store is currently not active. Please view the app on Shopify"
+            );
+          }
           if (res?.data) {
             const sortedByDate = res?.data?.data.sort((a, b) => {
               return b.id - a.id;
@@ -59,6 +66,13 @@ export const useRulesStore = create(
               },
             }
           );
+          if (res?.status === 402) {
+            localStorage.clear();
+            window.location.href = "/";
+            throw new Error(
+              "Store is currently not active. Please view the app on Shopify"
+            );
+          }
           if (res?.data) {
             // set((state) => {
             //   return { storeRules: [...state.storeRules, res?.data?.data] };
@@ -88,6 +102,13 @@ export const useRulesStore = create(
               },
             }
           );
+          if (res?.status === 402) {
+            localStorage.clear();
+            window.location.href = "/";
+            throw new Error(
+              "Store is currently not active. Please view the app on Shopify"
+            );
+          }
           if (res?.data) {
             const rule = res?.data?.data;
             // in array rule.items, for every item, add new property "id", value to come from property "variant_id"
@@ -123,6 +144,13 @@ export const useRulesStore = create(
               },
             }
           );
+          if (res?.status === 402) {
+            localStorage.clear();
+            window.location.href = "/";
+            throw new Error(
+              "Store is currently not active. Please view the app on Shopify"
+            );
+          }
           if (res?.data) {
             // set((state) => {
             //   return { storeRules: [...state.storeRules, res?.data?.data] };
@@ -152,6 +180,13 @@ export const useRulesStore = create(
               },
             }
           );
+          if (res?.status === 402) {
+            localStorage.clear();
+            window.location.href = "/";
+            throw new Error(
+              "Store is currently not active. Please view the app on Shopify"
+            );
+          }
           if (res?.data) {
             return {
               success: true,
@@ -182,6 +217,13 @@ export const useRulesStore = create(
               },
             }
           );
+          if (res?.status === 402) {
+            localStorage.clear();
+            window.location.href = "/";
+            throw new Error(
+              "Store is currently not active. Please view the app on Shopify"
+            );
+          }
           return {
             success: true,
             data: res?.data?.data,

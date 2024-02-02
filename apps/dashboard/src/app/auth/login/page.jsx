@@ -7,6 +7,7 @@ import { useAuthStore } from "@/store/auth.store";
 import notification from "@/app/[storeid]/components/notification";
 
 import Head from "next/head";
+import { useStoreStore } from "@/store/store.store";
 
 const Login = () => {
   const params = useSearchParams();
@@ -26,6 +27,30 @@ const Login = () => {
 
   const [loading, setLoading] = useState(false);
 
+  const subscribeToPlan = useStoreStore((state) => state.subscribeToPlan);
+
+  const getBillingLink = (slug) => {
+    subscribeToPlan(slug)
+      .then((res) => {
+        if (res?.success) {
+          window.location.href = res?.data?.billing_url;
+        } else {
+          notification({
+            message:
+              res?.data ?? "Error getting billing info. Please try again.",
+            status: "error",
+          });
+        }
+      })
+      .catch((error) => {
+        notification({
+          message:
+            error?.message ?? "Error getting billing info. Please try again.",
+          status: "error",
+        });
+      });
+  }
+
   const authenticate = (ev) => {
     ev.preventDefault();
     setLoading(true);
@@ -39,7 +64,10 @@ const Login = () => {
           }
           // check if active
           if (!res?.data?.active) {
-            router.push("/");
+            notification({
+              message: "Store not activated. Redirecting..."
+            })
+            getBillingLink(res?.data?.slug);
             return;
           }
           notification({
