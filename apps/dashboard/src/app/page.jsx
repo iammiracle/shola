@@ -59,7 +59,7 @@ const ResetPassword = () => {
     if (!token) return;
     getUserDetailsFromPasswordless(token)
       .then((res) => {
-        console.log(res);
+        console.log("");
       })
       .catch((err) => {
         console.error(err);

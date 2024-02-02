@@ -69,7 +69,7 @@ const Login = () => {
             return;
           }
           // check if active
-          if (res?.data?.active) {
+          if (!res?.data?.active) {
             notification({
               message: "Store not activated. Redirecting...",
             });
