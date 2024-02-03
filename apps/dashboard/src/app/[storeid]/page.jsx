@@ -105,8 +105,8 @@ const Home = (props) => {
                       Get weekly marketing tips, grow your business
                     </p>
                     <p className="mt-3 text-sm font-normal leading-6 text-gray-400">
-                      Lorem ipsum dolor sit amet, consec teta dip iscing elit.
-                      Sit quis auctor
+                      Boost sales with top negotiation tactics and smart
+                      discount strategies.
                     </p>
 
                     <form action="#" method="POST" className="mt-56 space-y-4">
