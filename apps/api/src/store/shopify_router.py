@@ -213,7 +213,6 @@ async def get_or_create_user(shop_details, db, background_tasks):
     return user
 
 async def get_or_create_store(shop_details, db, user, access_token):
-    print(shop_details)
     shopify_store_vals = {
         'name': f"{shop_details.get('name')}",
         'type': 'SHOPIFY',

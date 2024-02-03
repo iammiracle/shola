@@ -34,6 +34,7 @@ class Store(AbstractModel):
     )
     timezone = Column(String, nullable=True)
     currency = Column(String, nullable=True)
+    money_format = Column(String, nullable=True)
     active = Column(Boolean, server_default=text("false"))
     
 # Store Member Table.
