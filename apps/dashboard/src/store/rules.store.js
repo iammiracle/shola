@@ -50,7 +50,9 @@ export const useRulesStore = create(
         } catch (error) {
           if (error?.response?.status === 402) {
             localStorage.clear();
-            window.location.href = "/";
+            setTimeout(() => {
+              window.location.href = "/";
+            }, 1000);
             throw new Error(
               "Store is currently not active. Please view the app on Shopify"
             );
@@ -242,7 +244,9 @@ export const useRulesStore = create(
           // check if 402
           if (error?.response?.status === 402) {
             localStorage.clear();
-            window.location.href = "/";
+            setTimeout(() => {
+              window.location.href = "/";
+            }, 1000);
             throw new Error(
               "Store is currently not active. Please view the app on Shopify"
             );
