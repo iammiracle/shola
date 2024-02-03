@@ -193,9 +193,7 @@ class UserService:
             "first_name": user.first_name,
             "url": f"{auth_settings.frontend_url}/auth/forgot-password?token={token}",
         }
-        
-        print("mail_data", mail_data)
-        
+                
         # mail subject
         mail_title = "Welcome to Bargain" if is_new_user else "Reset your Password"
         template_pointer = "/user/welcome.html" if is_new_user else "/user/reset-password.html"

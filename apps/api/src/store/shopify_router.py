@@ -213,6 +213,7 @@ async def get_or_create_user(shop_details, db, background_tasks):
     return user
 
 async def get_or_create_store(shop_details, db, user, access_token):
+    print(shop_details)
     shopify_store_vals = {
         'name': f"{shop_details.get('name')}",
         'type': 'SHOPIFY',
@@ -220,6 +221,7 @@ async def get_or_create_store(shop_details, db, user, access_token):
         'url': shop_details.get('myshopify_domain'),
         'access_token': access_token,
         'timezone': shop_details.get('iana_timezone'),
+        'currency': shop_details.get('currency')
     }                        
     store = store_service(db).get_shopify_store(str(shop_details.get('id')))
     

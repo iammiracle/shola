@@ -33,7 +33,7 @@ class Store(AbstractModel):
         "StoreMember", back_populates="store", cascade="all, delete-orphan"
     )
     timezone = Column(String, nullable=True)
-    # currency = Column(String, nullable=True)
+    currency = Column(String, nullable=True)
     active = Column(Boolean, server_default=text("false"))
     
 # Store Member Table.
