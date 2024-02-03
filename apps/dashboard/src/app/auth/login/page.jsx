@@ -83,6 +83,7 @@ const Login = () => {
           if (!res?.data?.active) {
             notification({
               message: "Store not activated. Redirecting...",
+              status: "error",
             });
             getBillingLink(res?.data?.slug);
             return;
