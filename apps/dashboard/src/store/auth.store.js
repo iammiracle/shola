@@ -237,7 +237,6 @@ export const useAuthStore = create(
             access_token:
               useAuthStore.getState().user_data?.access_token ?? token,
           };
-          console.log(res?.data?.data, "get logged in");
           useStoreStore.getState().setStore(res?.data?.data?.stores);
           // check if no stores
           if (res?.data?.data?.stores?.length === 0) {

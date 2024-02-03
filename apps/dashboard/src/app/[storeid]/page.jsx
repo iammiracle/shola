@@ -49,10 +49,10 @@ const Home = (props) => {
     <Frame>
       <Script src="https://player.vimeo.com/api/player.js" />
       <section className="md:py-12 py-4">
-        <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
+        <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-6">
           <div className="text-center xl:flex lg:text-left lg:items-start">
-            <div className="xl:max-w-xs mx-auto lg:mx-0 mb-4">
-              <h2 className="text-2xl !leading-[150%] font-bold text-gray-900">
+            <div className="xl:max-w-xs mx-auto w-full lg:mx-0 mb-4">
+              <h2 className="text-2xl w-max text-center md:text-left mx-auto md:mx-0 !leading-[150%] font-bold text-gray-900">
                 Setup your store for <br />
                 negotiation
               </h2>
@@ -77,12 +77,12 @@ const Home = (props) => {
           <div className="py-12 sm:py-16 lg:py-20">
             <div className="grid grid-cols-1 gap-y-8 xl:grid-cols-6 lg:gap-x-12 xl:gap-x-20">
               <div className="bg-gray-100 xl:col-span-4 col-span-6 rounded-xl">
-                <div style="padding:54.63% 0 0 0;position:relative;">
+                <div style={{ padding: "54.63% 0 0 0", position: "relative" }}>
                   <iframe
                     src="https://player.vimeo.com/video/909400192?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
                     frameborder="0"
                     allow="autoplay; fullscreen; picture-in-picture"
-                    style="position:absolute;top:0;left:0;width:100%;height:100%;"
+                    style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
                     title="Bargain Setup with Shopify"
                   ></iframe>
                 </div>
