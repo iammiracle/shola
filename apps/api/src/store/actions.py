@@ -22,7 +22,7 @@ class StoreAction():
         store = self.base_query().filter(Store.slug == slug).first()
         if not store.active:
             raise HTTPException(detail="Store Subscription is not Activated", status_code=status.HTTP_402_PAYMENT_REQUIRED,)
-        # return self.base_query().filter(Store.slug == slug).first()
+        return store
     
     def get_inactive_store(self, slug: str):
         return self.base_query().filter(Store.slug == slug).first()
