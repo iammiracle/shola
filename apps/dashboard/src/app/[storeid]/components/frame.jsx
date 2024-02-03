@@ -38,10 +38,10 @@ const Frame = (props) => {
     }
   }, [user_data]);
 
-  const getLoggedInProfile = useCallback(async () => {
+  const getLoggedInProfile = () => {
     getLoggedInUser()
       .then((res) => {
-        console.log("");
+        console.log("res", res?.data);
       })
       .catch((err) => {
         console.error(err);
@@ -50,13 +50,11 @@ const Frame = (props) => {
         resetRules();
         router.replace("/auth/login");
       });
-  }, []);
+  };
 
-  // useEffect(() => {
-  //   if (user_data?.access_token) {
-  //     getLoggedInProfile();
-  //   }
-  // }, [getLoggedInProfile, user_data?.access_token]);
+  useEffect(() => {
+    getLoggedInProfile();
+  }, []);
 
   const getStore = useStoreStore((state) => state.getStore);
 
@@ -85,9 +83,9 @@ const Frame = (props) => {
       });
   };
 
-  // useEffect(() => {
-  //   getStoreDetails();
-  // }, []);
+  useEffect(() => {
+    getStoreDetails();
+  }, []);
 
   const [isReady, setIsReady] = React.useState(false);
 

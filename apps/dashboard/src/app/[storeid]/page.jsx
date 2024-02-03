@@ -8,6 +8,7 @@ import { useStoreStore } from "@/store/store.store";
 import { useParams, useRouter } from "next/navigation";
 import { Head } from "next/head";
 import Link from "next/link";
+import Script from "next/script";
 
 const Home = (props) => {
   const user_data = useAuthStore((state) => state.user_data);
@@ -46,7 +47,8 @@ const Home = (props) => {
 
   return (
     <Frame>
-      <section className="py-12">
+      <Script src="https://player.vimeo.com/api/player.js" />
+      <section className="md:py-12 py-4">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <div className="text-center xl:flex lg:text-left lg:items-start">
             <div className="xl:max-w-xs mx-auto lg:mx-0 mb-4">
@@ -56,7 +58,7 @@ const Home = (props) => {
               </h2>
             </div>
 
-            <div className="max-w-xs xl:mx-auto mt-6 xl:ml-24 lg:max-w-none lg:mx-0 lg:mt-0">
+            <div className="md:max-w-xs xl:mx-auto mt-6 xl:ml-24 lg:max-w-none lg:mx-0 lg:mt-0 w-full">
               <p className="text-base font-medium text-gray-500">
                 Negotiations on your store are guided by rules. Start creating
                 rules
@@ -75,7 +77,15 @@ const Home = (props) => {
           <div className="py-12 sm:py-16 lg:py-20">
             <div className="grid grid-cols-1 gap-y-8 xl:grid-cols-6 lg:gap-x-12 xl:gap-x-20">
               <div className="bg-gray-100 xl:col-span-4 col-span-6 rounded-xl">
-                <div className="px-4 py-5 sm:p-6 h-96"></div>
+                <div style="padding:54.63% 0 0 0;position:relative;">
+                  <iframe
+                    src="https://player.vimeo.com/video/909400192?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+                    frameborder="0"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;"
+                    title="Bargain Setup with Shopify"
+                  ></iframe>
+                </div>
               </div>
 
               <div className="xl:col-span-2 col-span-6">
@@ -109,9 +119,10 @@ const Home = (props) => {
                       discount strategies.
                     </p>
 
-                    <form action="#" method="POST" className="mt-56 space-y-4">
+                    <form className="mt-56 space-y-4">
                       <button
                         type="submit"
+                        disabled
                         className="relative flex items-center justify-center w-full px-4 py-3 text-base sm:py-3.5 border border-transparent font-semibold text-gray-900 transition-all duration-200 bg-white rounded-lg sm:text-sm focus:ring-2 focus:ring-offset-gray-900 focus:ring-offset-2 focus:outline-none hover:bg-gray-100"
                       >
                         Join Now

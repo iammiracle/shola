@@ -237,6 +237,18 @@ export const useAuthStore = create(
             access_token:
               useAuthStore.getState().user_data?.access_token ?? token,
           };
+          console.log(res?.data?.data, "get logged in");
+          useStoreStore.getState().setStore(res?.data?.data?.stores);
+          // check if no stores
+          if (res?.data?.data?.stores?.length === 0) {
+            localStorage.clear();
+            setTimeout(() => {
+              window.location.href = "/";
+            }, 1000);
+            throw new Error(
+              "No stores found. Please install the app on your Shopify store."
+            );
+          }
           set((state) => {
             return { user_data: userData };
           });
