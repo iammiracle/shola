@@ -79,7 +79,7 @@ export const AppContext = ({
             shopId,
             currentVariantId,
             rule_data,
-            stage: config.stage,
+            stage: stage,
         })
     );
 

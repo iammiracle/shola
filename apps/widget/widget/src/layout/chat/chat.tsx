@@ -11,6 +11,8 @@ export default function Chat({ close }: { close: () => void }) {
     const service = useContext(ServiceContext);
     const globals = useContext(GlobalsContext);
 
+    const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
     const [isLoading, setIsLoading] = useState(false);
 
     const [sessionMessages, setSessionMessages] = useState<
@@ -58,6 +60,7 @@ export default function Chat({ close }: { close: () => void }) {
             setIsLoading(false);
             return;
         }
+        setErrorMessage(null);
 
         if (!sessionId) {
             // create new session
@@ -78,6 +81,8 @@ export default function Chat({ close }: { close: () => void }) {
                 .catch((err) => {
                     console.log(err);
                     setIsLoading(false);
+                    setSendingMessage(false);
+                    setErrorMessage('Failed to create session');
                 });
         }
     }, [globals.rule_data, globals.currentVariantId]);
