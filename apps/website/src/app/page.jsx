@@ -137,7 +137,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="pb-0 bg-white my-16">
+        <div className="pb-0 bg-white md:my-16">
           <div className="relative">
             <div className="absolute inset-0 h-2/3 bg-gray-50"></div>
             <div className="relative mx-auto">
@@ -148,26 +148,9 @@ export default function Home() {
                 viewport={{ amount: 1, once: true }}
                 className="lg:max-w-6xl lg:mx-auto relative w-full px-4 mx-auto sm:px-6 lg:px-8 h-[650px] flex justify-center items-start"
               >
-                {/* <YouTube
-                  videoId="kT8dEHHbg5I"
-                  id="demo"
-                  opts={{
-                    width: "100%",
-                    height: "100%",
-                    playerVars: {
-                      controls: 0,
-                      rel: 0,
-                      showinfo: 0,
-                    },
-                  }}
-                  onReady={_onReady}
-                  style={{ width: "100%", height: "100%" }}
-                  title=""
-                  // onReady={onPlayerReady}
-                /> */}
                 <div
                   style={{ padding: "56.25% 0 0 0", position: "relative" }}
-                  className="h-full w-full"
+                  className="h-full w-full bg-black"
                 >
                   <iframe
                     src="https://player.vimeo.com/video/907821774?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479;background=1"
