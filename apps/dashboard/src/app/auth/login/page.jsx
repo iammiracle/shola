@@ -74,9 +74,7 @@ const Login = () => {
     authenticateUser({ email, password })
       .then((res) => {
         if (res?.success) {
-          console.log("login success", res);
           if (!res?.data) {
-            console.log("not success - go /");
             // no store - go to /welcome
             router.push("/");
             return;
@@ -106,7 +104,6 @@ const Login = () => {
             message: "Logged in successfully.",
             status: "success",
           });
-          console.log("login success");
           router.push("/");
           // router.push(`/${res?.data?.slug}`);
         } else {

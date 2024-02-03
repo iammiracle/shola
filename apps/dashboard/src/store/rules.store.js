@@ -26,7 +26,6 @@ export const useRulesStore = create(
               },
             }
           );
-          console.log(res?.status, "get rules");
           if (res?.status === 402) {
             localStorage.clear();
             window.location.href = "/";
@@ -227,11 +226,9 @@ export const useRulesStore = create(
               },
             }
           );
-          console.log(res?.status, "get sessions");
           if (res?.status === 402) {
             localStorage.clear();
             window.location.href = "/";
-            console.log("going to home");
             throw new Error(
               "Store is currently not active. Please view the app on Shopify"
             );

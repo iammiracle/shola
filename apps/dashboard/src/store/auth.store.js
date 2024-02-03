@@ -24,8 +24,6 @@ export const useAuthStore = create(
               return { user_data: res?.data };
             });
 
-            console.log("store res", res?.data?.data?.data);
-
             useStoreStore.getState().setStore(res?.data?.data?.data?.stores);
             // console.log(storeRes?.data);
             return {
@@ -50,7 +48,6 @@ export const useAuthStore = create(
           const res = await axios.get(
             `${process.env.NEXT_PUBLIC_API}auth/passwordless-login/${token}/`
           );
-          console.log(res?.data?.data);
           const userData = {
             data: {
               data: res?.data?.data?.data,
@@ -61,7 +58,6 @@ export const useAuthStore = create(
           set((state) => {
             return { user_data: userData };
           });
-          console.log("store res", res?.data?.data?.data);
           useStoreStore.getState().setStore(res?.data?.data?.data?.stores);
           return {
             success: true,

@@ -23,7 +23,6 @@ export const useStoreStore = create(
               }`,
             },
           });
-          console.log(res?.status, "get store")
           if (res?.status === 402) {
             localStorage.clear();
             window.location.href = "/";
