@@ -150,7 +150,7 @@ export default function Home() {
               >
                 <div
                   style={{ padding: "56.25% 0 0 0", position: "relative" }}
-                  className="h-full w-full bg-[#ef32a6]"
+                  className="h-full w-full"
                 >
                   <iframe
                     src="https://player.vimeo.com/video/907821774?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479;background=1"
