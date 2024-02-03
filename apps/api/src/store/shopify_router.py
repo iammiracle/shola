@@ -220,7 +220,8 @@ async def get_or_create_store(shop_details, db, user, access_token):
         'url': shop_details.get('myshopify_domain'),
         'access_token': access_token,
         'timezone': shop_details.get('iana_timezone'),
-        'currency': shop_details.get('currency')
+        'currency': shop_details.get('currency'),
+        'money_format': shop_details.get('money_format')
     }                        
     store = store_service(db).get_shopify_store(str(shop_details.get('id')))
     
