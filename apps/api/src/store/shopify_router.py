@@ -335,7 +335,7 @@ def confirm_shopify_billing(
     # current_user: User = Depends(access_right.member_of_store),
     db: Session = Depends(get_db)
 ):
-    store = store_service(db).get_store(store_slug)  
+    store = store_service(db).get_inactive_store(store_slug)  
             
     if not store:
         raise HTTPException(
