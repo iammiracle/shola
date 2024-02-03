@@ -178,6 +178,11 @@ export const useStoreStore = create(
           throw new Error(error?.response?.data?.detail ?? error?.message);
         }
       },
+      setStore: (store) => {
+        set((state) => {
+          return { storeDetails: store };
+        });
+      },
     }),
     {
       name: "store",

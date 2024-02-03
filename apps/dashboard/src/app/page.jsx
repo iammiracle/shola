@@ -73,9 +73,10 @@ const ResetPassword = () => {
   useEffect(() => {
     if (token) {
       localStorage.clear();
+      getUserPasswordLess();
+    } else {
+      getLoggedInProfile();
     }
-    // getLoggedInProfile();
-    getUserPasswordLess();
   }, [token]);
 
   const getStoreDetails = () => {
@@ -116,9 +117,9 @@ const ResetPassword = () => {
     }
   }, [user_data, storeDetails]);
 
-  useEffect(() => {
-    getStoreDetails();
-  }, [token]);
+  // useEffect(() => {
+  //   getStoreDetails();
+  // }, [token]);
 
   useEffect(() => {
     if (!user_data && !storeDetails && !token) {

@@ -74,9 +74,23 @@ const Login = () => {
     authenticateUser({ email, password })
       .then((res) => {
         if (res?.success) {
+          console.log("login success", res);
           if (!res?.data) {
+            console.log("not success - go /");
             // no store - go to /welcome
             router.push("/");
+            return;
+          }
+          // check if res.data length is 0
+          if (res?.data?.length === 0) {
+            notification({
+              message: "No stores found.",
+              status: "error",
+            });
+            resetAuth();
+            resetStore();
+            resetRules();
+            router.replace("/auth/login");
             return;
           }
           // check if active
@@ -92,6 +106,7 @@ const Login = () => {
             message: "Logged in successfully.",
             status: "success",
           });
+          console.log("login success");
           router.push("/");
           // router.push(`/${res?.data?.slug}`);
         } else {
@@ -198,10 +213,13 @@ const Login = () => {
               </div>
             </div>
 
-            <form action="#" method="POST" className="mt-4">
+            <form className="mt-4">
               <div className="space-y-4">
                 <div>
-                  <label htmlFor="" className="text-sm font-bold text-gray-900">
+                  <label
+                    htmlFor="email"
+                    className="text-sm font-bold text-gray-900"
+                  >
                     Email
                   </label>
                   <div className="mt-2">
@@ -212,6 +230,7 @@ const Login = () => {
                       id="email"
                       placeholder="Email address"
                       value={email}
+                      required
                       className="border block w-full px-4 py-3 text-gray-900 placeholder-gray-500 border-gray-300 rounded-lg focus:ring-indigo-600 focus:border-indigo-600 sm:text-sm caret-indigo-600"
                     />
                   </div>
@@ -220,7 +239,7 @@ const Login = () => {
                 <div>
                   <div className="flex items-center justify-between">
                     <label
-                      htmlFor=""
+                      htmlFor="password"
                       className="text-sm font-bold text-gray-900"
                     >
                       Password
@@ -242,6 +261,7 @@ const Login = () => {
                       minLength={8}
                       placeholder="Password (min. 8 character)"
                       value={password}
+                      required
                       className="border block w-full px-4 py-3 text-gray-900 placeholder-gray-500 border-gray-300 rounded-lg focus:ring-indigo-600 focus:border-indigo-600 sm:text-sm caret-indigo-600"
                     />
                   </div>

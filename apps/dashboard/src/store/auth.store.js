@@ -24,11 +24,13 @@ export const useAuthStore = create(
               return { user_data: res?.data };
             });
 
-            // const storeRes = await useStoreStore.getState().getStore();
+            console.log("store res", res?.data?.data?.data);
+
+            useStoreStore.getState().setStore(res?.data?.data?.data?.stores);
             // console.log(storeRes?.data);
             return {
               success: true,
-              data: res?.data?.data?.data?.stores[0],
+              data: res?.data?.data?.data?.stores,
             };
           }
         } catch (error) {
@@ -59,6 +61,8 @@ export const useAuthStore = create(
           set((state) => {
             return { user_data: userData };
           });
+          console.log("store res", res?.data?.data?.data);
+          useStoreStore.getState().setStore(res?.data?.data?.data?.stores);
           return {
             success: true,
             data: res?.data?.data,
