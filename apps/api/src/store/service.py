@@ -199,7 +199,7 @@ class StoreService:
     
     def activate_store(self, slug: str, update_store: schemas.ActivateStore) -> schemas.MessageStoreResp:
         # check store
-        store = self.store_action.get_store(slug)
+        store = self.store_action.get_inactive_store(slug)
         if not store:
             raise HTTPException(
                 detail="Store does not exists",
