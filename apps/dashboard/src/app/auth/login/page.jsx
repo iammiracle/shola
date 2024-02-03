@@ -44,10 +44,10 @@ const Login = () => {
       .then((res) => {
         if (res?.success) {
           window.location.href = res?.data?.billing_url;
-          resetAuth();
-          resetStore();
-          resetRules();
-          router.replace("/auth/login");
+          // resetAuth();
+          // resetStore();
+          // resetRules();
+          // router.replace("/auth/login");
         } else {
           notification({
             message:

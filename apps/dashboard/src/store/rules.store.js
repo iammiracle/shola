@@ -26,6 +26,7 @@ export const useRulesStore = create(
               },
             }
           );
+          console.log(res?.status, "get rules");
           if (res?.status === 402) {
             localStorage.clear();
             window.location.href = "/";
@@ -217,7 +218,7 @@ export const useRulesStore = create(
               },
             }
           );
-          console.log(res?.status)
+          console.log(res?.status, "get sessions");
           if (res?.status === 402) {
             localStorage.clear();
             window.location.href = "/";
