@@ -76,8 +76,8 @@ const Home = (props) => {
 
           <div className="py-12 sm:py-16 lg:py-20">
             <div className="grid grid-cols-1 gap-y-8 xl:grid-cols-6 lg:gap-x-12 xl:gap-x-20">
-              <div className="bg-gray-100 xl:col-span-4 col-span-6 rounded-xl">
-                <div style={{ padding: "54.63% 0 0 0", position: "relative" }}>
+              <div className="xl:col-span-4 col-span-6 rounded-xl">
+                <div style={{ padding: "54.63% 0 0 0", position: "relative" }} className="bg-black">
                   <iframe
                     src="https://player.vimeo.com/video/909400192?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
                     frameborder="0"
