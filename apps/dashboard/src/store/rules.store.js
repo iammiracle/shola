@@ -48,6 +48,13 @@ export const useRulesStore = create(
             };
           }
         } catch (error) {
+          if (error?.response?.status === 402) {
+            localStorage.clear();
+            window.location.href = "/";
+            throw new Error(
+              "Store is currently not active. Please view the app on Shopify"
+            );
+          }
           throw new Error("Error getting store rules");
         }
       },
@@ -232,6 +239,14 @@ export const useRulesStore = create(
             data: res?.data?.data,
           };
         } catch (error) {
+          // check if 402
+          if (error?.response?.status === 402) {
+            localStorage.clear();
+            window.location.href = "/";
+            throw new Error(
+              "Store is currently not active. Please view the app on Shopify"
+            );
+          }
           throw new Error(error?.response?.data?.detail ?? error?.message);
         }
       },
