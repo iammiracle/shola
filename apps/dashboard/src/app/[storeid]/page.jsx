@@ -7,6 +7,7 @@ import { useAuthStore } from "@/store/auth.store";
 import { useStoreStore } from "@/store/store.store";
 import { useParams, useRouter } from "next/navigation";
 import { Head } from "next/head";
+import Link from "next/link";
 
 const Home = (props) => {
   const user_data = useAuthStore((state) => state.user_data);
@@ -49,26 +50,24 @@ const Home = (props) => {
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <div className="text-center xl:flex lg:text-left lg:items-start">
             <div className="xl:max-w-xs mx-auto lg:mx-0 mb-4">
-              <h2 className="text-2xl font-bold text-gray-900">
-                Your Widget is Ready <br />
-                Last 7 Days
+              <h2 className="text-2xl !leading-[150%] font-bold text-gray-900">
+                Setup your store for <br />
+                negotiation
               </h2>
             </div>
 
             <div className="max-w-xs xl:mx-auto mt-6 xl:ml-24 lg:max-w-none lg:mx-0 lg:mt-0">
               <p className="text-base font-medium text-gray-500">
-                We&apos;ve collected the latest NFTs for you to choose. Start
-                collecting.
+                Negotiations on your store are guided by rules. Start creating
+                rules
               </p>
               <div className="mt-4">
-                <a
-                  href="#"
-                  title=""
+                <Link
+                  href={`/${storeid}/rules`}
                   className="pb-2 text-sm font-medium text-gray-900 transition-all duration-200 border-b border-gray-900"
                 >
-                  {" "}
-                  See All Collections{" "}
-                </a>
+                  View or Create Rules
+                </Link>
               </div>
             </div>
           </div>
