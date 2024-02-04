@@ -20,7 +20,7 @@ const Home = (props) => {
 
   useEffect(() => {
     if (storeDetails && storeid) {
-      const storeSlugs = storeDetails.map((store) => store.slug);
+      const storeSlugs = storeDetails.map((store) => store?.slug);
       // compare storeid with storeDetails[0].slug. if not equal, we redirect to /storeDetails[0].slug
       if (!storeSlugs.includes(storeid)) {
         router.replace(`/${storeDetails[0].slug}`);
@@ -79,7 +79,7 @@ const Home = (props) => {
               <div className="xl:col-span-4 col-span-6 rounded-xl">
                 <div
                   style={{ padding: "54.63% 0 0 0", position: "relative" }}
-                  className="bg-[#ef32a6]"
+                  className=""
                 >
                   <iframe
                     src="https://player.vimeo.com/video/909400192?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
