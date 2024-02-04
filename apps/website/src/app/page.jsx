@@ -8,8 +8,6 @@ import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Header from "./landing/header";
 
-import YouTube from "react-youtube";
-
 const texts = ["better deals.", "more margins.", "more sales."];
 
 let videoElement = null;
@@ -21,8 +19,6 @@ export default function Home() {
 
   useEffect(() => {
     const changingText = document.getElementById("changingText");
-
-    console.log(changingText?.textContent);
 
     const showNextText = () => {
       if (changingText && changingText.textContent === texts[0]) {
@@ -146,7 +142,7 @@ export default function Home() {
                 whileInView={{ y: 0, scale: 1.05 }}
                 transition={{ ease: "easeOut", duration: 0.5 }}
                 viewport={{ amount: 1, once: true }}
-                className="lg:max-w-6xl lg:mx-auto relative w-full px-4 mx-auto sm:px-6 lg:px-8 h-[650px] flex justify-center items-start"
+                className="lg:max-w-6xl lg:mx-auto relative w-full px-4 mx-auto sm:px-6 lg:px-8 md:h-[650px] mt-8 flex justify-center items-start"
               >
                 <div
                   style={{ padding: "56.25% 0 0 0", position: "relative" }}
