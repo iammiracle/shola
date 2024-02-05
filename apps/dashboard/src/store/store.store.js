@@ -38,7 +38,6 @@ export const useStoreStore = create(
               const activeStoreDetails = allStores.find(
                 (store) => store?.url === activeStore
               );
-              console.log("activeStoreDetails", activeStoreDetails);
               // make all stores and ensure index 0 is active store
               const allStoresDetails = allStores.filter(
                 (store) => store?.url !== activeStore
