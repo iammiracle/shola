@@ -61,6 +61,7 @@ export default (
             setStage(loadedObject.stage);
         }
         else {
+            window.localStorage.setItem("stage", "prod");
             setStage("prod");
         }
 
