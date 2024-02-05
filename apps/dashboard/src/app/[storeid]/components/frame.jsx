@@ -41,7 +41,7 @@ const Frame = (props) => {
   const getLoggedInProfile = () => {
     getLoggedInUser()
       .then((res) => {
-        console.log("res", res?.data);
+        console.log("");
       })
       .catch((err) => {
         console.error(err);
