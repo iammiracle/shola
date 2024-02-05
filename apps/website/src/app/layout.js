@@ -11,6 +11,7 @@ export const metadata = {
   description:
     "Boost your sales with AI negotiation techniques that create win-win deals for online retailers and customers",
   applicationName: "Bargain",
+  metadataBase: new URL("https://trybargain.co"),
   keywords: ["negotiation", "chatbot", "e-commerce", "b2b", "sales", "ai"],
   openGraph: {
     title:
@@ -44,17 +45,11 @@ export const metadata = {
       "https://ik.imagekit.io/vpmuiyu4v/87e83389-5142-4b74-bdd7-3f37a367a31c.jpeg?updatedAt=1704802174585",
     ],
   },
-  alternates: {
-    canonical: "/",
-  },
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <head>
-        <link rel="canonical" href="https://trybargain.co" />
-      </head>
       <body className={inter.className}>
         {children}
         <Analytics />
