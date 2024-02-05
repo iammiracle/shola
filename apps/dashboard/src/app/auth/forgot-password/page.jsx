@@ -98,8 +98,6 @@ const ResetPassword = () => {
     setIsReady(true);
   }, []);
 
-  if (!isReady) return null;
-
   return (
     <Suspense
       fallback={
