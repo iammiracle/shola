@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { useAuthStore } from "@/store/auth.store";
 import notification from "@/app/[storeid]/components/notification";
-import Head from "next/head";
+import { Suspense } from "react";
 
 const ResetPassword = () => {
   const params = useSearchParams();
@@ -47,7 +47,8 @@ const ResetPassword = () => {
           message: error?.message ?? "Error requesting link. Please try again.",
           status: "error",
         });
-      }).finally(() => {
+      })
+      .finally(() => {
         setLoading(false);
       });
   };
@@ -77,7 +78,8 @@ const ResetPassword = () => {
             error?.message ?? "Error resetting password. Please try again.",
           status: "error",
         });
-      }).finally(() => {
+      })
+      .finally(() => {
         setLoading(false);
       });
   };
@@ -99,10 +101,31 @@ const ResetPassword = () => {
   if (!isReady) return null;
 
   return (
-    <React.Fragment>
-      <Head>
-        <title>Bargains | Forgot Password</title>
-      </Head>
+    <Suspense
+      fallback={
+        <div className="w-full h-[400px] flex justify-center items-center flex-col gap-6">
+          <img className="w-auto h-12 mx-auto" src="/bargain.png" alt="" />
+          <svg
+            className="w-10 h-10 text-gray-300 animate-spin"
+            viewBox="0 0 24 24"
+          >
+            <circle
+              className="opacity-25"
+              cx="12"
+              cy="12"
+              r="10"
+              stroke="currentColor"
+              strokeWidth="4"
+            ></circle>
+            <path
+              className="opacity-75"
+              fill="currentColor"
+              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+            ></path>
+          </svg>
+        </div>
+      }
+    >
       <section className="py-8 sm:py-10 lg:py-12 bg-white">
         <div className="px-4 mx-auto sm:px-6 lg:px-8 max-w-4xl">
           <div className="max-w-md mx-auto">
@@ -203,7 +226,7 @@ const ResetPassword = () => {
           </div>
         </div>
       </section>
-    </React.Fragment>
+    </Suspense>
   );
 };
 

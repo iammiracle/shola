@@ -8,7 +8,9 @@ import { useStoreStore } from "@/store/store.store";
 import { useRulesStore } from "@/store/rules.store";
 import StoreModal from "./[storeid]/components/store.modal";
 
-const ResetPassword = () => {
+import { Suspense } from "react";
+
+const Home = () => {
   const params = useSearchParams();
   const token = params.get("token");
 
@@ -137,19 +139,45 @@ const ResetPassword = () => {
   if (!isReady) return null;
 
   return (
-    <section className="py-10 bg-white sm:py-16 lg:py-24 w-full h-full relative">
-      <StoreModal
-        storeDetails={storeDetails}
-        firstName={user_data?.data?.data?.first_name ?? ""}
-        isLoading={
-          !storeDetails ||
-          !user_data ||
-          token ||
-          (user_data && storeDetails?.length === 1)
-        }
-      />
-    </section>
+    <Suspense
+      fallback={
+        <div className="w-full h-[400px] flex justify-center items-center flex-col gap-6">
+          <img className="w-auto h-12 mx-auto" src="/bargain.png" alt="" />
+          <svg
+            className="w-10 h-10 text-gray-300 animate-spin"
+            viewBox="0 0 24 24"
+          >
+            <circle
+              className="opacity-25"
+              cx="12"
+              cy="12"
+              r="10"
+              stroke="currentColor"
+              strokeWidth="4"
+            ></circle>
+            <path
+              className="opacity-75"
+              fill="currentColor"
+              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+            ></path>
+          </svg>
+        </div>
+      }
+    >
+      <section className="py-10 bg-white sm:py-16 lg:py-24 w-full h-full relative">
+        <StoreModal
+          storeDetails={storeDetails}
+          firstName={user_data?.data?.data?.first_name ?? ""}
+          isLoading={
+            !storeDetails ||
+            !user_data ||
+            token ||
+            (user_data && storeDetails?.length === 1)
+          }
+        />
+      </section>
+    </Suspense>
   );
 };
 
-export default ResetPassword;
+export default Home;
