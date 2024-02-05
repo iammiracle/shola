@@ -57,7 +57,7 @@ export default (
         }
 
         if (loadedObject?.stage) {
-            this.localStorage.setItem("stage", loadedObject.stage);
+            window.localStorage.setItem("stage", loadedObject.stage);
             setStage(loadedObject.stage);
         }
         else {
@@ -77,7 +77,7 @@ export default (
     // create function for returning API endpoint: https://bargain-api.onrender.com/api/v1
     // @ts-ignore
     win[instanceName].getApiEndpoint = function () {
-        const stage = this.localStorage.getItem("stage");
+        const stage = window.localStorage.getItem("stage");
         return stage === 'prod' ? 'https://api.trybargain.co/api/v1' : 'https://bargain-api.onrender.com/api/v1';
     }
 
