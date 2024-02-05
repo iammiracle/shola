@@ -18,9 +18,6 @@ const Login = () => {
   const resetAuth = useAuthStore((state) => state.resetAuth);
   const resetStore = useStoreStore((state) => state.resetStore);
   const resetRules = useRulesStore((state) => state.resetRules);
-  const resetProductsAndCollections = useRulesStore(
-    (state) => state.resetProductsAndCollections
-  );
 
   // useEffect(() => {
   //   localStorage.removeItem("activeShop");
@@ -176,7 +173,7 @@ const Login = () => {
     }
   }, [user_data, loadingChargeURL]);
 
-  if (!isReady || user_data) return null;
+  // if (!isReady || user_data) return null;
 
   return (
     <Suspense
