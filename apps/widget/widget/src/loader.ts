@@ -2,7 +2,7 @@ import { Configurations } from './models';
 
 export const DEFAULT_NAME = '_bargainInit';
 
-let temp_stage = "prod";
+let temp_stage: "local" | "dev" | "prod" = "prod";
 
 /**
  * Loads widget instance.
@@ -56,15 +56,7 @@ export default (
 
         if (loadedObject?.rule_data) {
             setRuleDetails(loadedObject.rule_data);
-        }
-
-        if (loadedObject?.stage) {
-            temp_stage = loadedObject.stage;
-            setStage(loadedObject.stage);
-        }
-        else {
-            temp_stage = "prod";
-            setStage("prod");
+            setStage(temp_stage)
         }
 
         // Render the widget
@@ -79,8 +71,8 @@ export default (
 
     // create function for returning API endpoint: https://bargain-api.onrender.com/api/v1
     // @ts-ignore
-    win[instanceName].getApiEndpoint = function () {
-        const stage = temp_stage
+    win[instanceName].getApiEndpoint = function (stage = "prod") {
+        temp_stage = stage as "local" | "dev" | "prod";
         return stage === 'prod' ? 'https://api.trybargain.co/api/v1' : 'https://bargain-api.onrender.com/api/v1';
     }
 
