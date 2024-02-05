@@ -123,6 +123,7 @@ const QuickCreateModal = (props) => {
                               type="radio"
                               name="scope"
                               id="products"
+                              disabled
                               className="w-5 h-5 text-indigo-600 border-gray-300 focus:ring-0"
                               x-model="selected"
                               value="PRODUCTS"
@@ -149,6 +150,7 @@ const QuickCreateModal = (props) => {
                               type="radio"
                               name="scope"
                               id="collections"
+                              disabled
                               className="w-5 h-5 text-indigo-600 border-gray-300 focus:ring-0"
                               x-model="selected"
                               value="COLLECTIONS"
@@ -176,6 +178,7 @@ const QuickCreateModal = (props) => {
                               type="radio"
                               name="scope"
                               id="cart"
+                              disabled
                               className="w-5 h-5 text-indigo-600 border-gray-300 focus:ring-0"
                               x-model="selected"
                               value="CART"

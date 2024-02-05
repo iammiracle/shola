@@ -275,56 +275,15 @@ const MoreOnRule = (props) => {
                               </p>
                             </div>
                           )}
+                        {!rule && (
+                          <>
+                            <ProductShimmer />
+                            <ProductShimmer />
+                            <ProductShimmer />
+                            <ProductShimmer />
+                          </>
+                        )}
                       </ul>
-                    </div>
-
-                    <div className="hidden mt-5">
-                      <div className="-my-5 divide-y divide-gray-200">
-                        <div className="flex items-center justify-between py-5">
-                          <p className="text-sm font-medium text-gray-600">
-                            Subtotal
-                          </p>
-                          <p className="text-sm font-medium text-right text-gray-600">
-                            $589
-                          </p>
-                        </div>
-
-                        <div className="flex items-center justify-between py-5">
-                          <p className="text-sm font-medium text-gray-600">
-                            Tax
-                          </p>
-                          <p className="text-sm font-medium text-right text-gray-600">
-                            $0
-                          </p>
-                        </div>
-
-                        <div className="flex items-center justify-between py-5">
-                          <p className="text-sm font-medium text-gray-600">
-                            Shipping
-                          </p>
-                          <p className="text-sm font-medium text-right text-gray-600">
-                            $10
-                          </p>
-                        </div>
-
-                        <div className="flex items-center justify-between py-5">
-                          <p className="text-sm font-bold text-gray-900">
-                            Total
-                          </p>
-                          <p className="text-sm font-bold text-right text-gray-900">
-                            $599
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="mt-6 hidden">
-                      <button
-                        type="button"
-                        className="inline-flex items-center justify-center w-full px-6 py-4 text-sm font-bold text-white transition-all duration-200 bg-gray-900 border border-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 hover:bg-gray-700"
-                      >
-                        Confirm payment
-                      </button>
                     </div>
                   </div>
                 </div>
@@ -335,582 +294,440 @@ const MoreOnRule = (props) => {
                   <div className="divide-y divide-gray-200 -my-[50px]">
                     <div className="py-7">
                       <div className="mt-6 space-y-4">
-                        <div className="bg-white border-2 border-gray-900 rounded-md">
-                          <div className="px-4 py-5 sm:p-6">
-                            <div className="flex items-center">
-                              <div>
-                                <span className="hidden">
-                                  <svg
-                                    className="w-6 h-6 text-gray-300"
-                                    viewBox="0 0 22 22"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                  >
-                                    <circle
-                                      cx="11"
-                                      cy="11"
-                                      r="10.25"
-                                      strokeWidth="1.5"
-                                    />
-                                  </svg>
-                                </span>
+                        {rule && (
+                          <div className="bg-white border-2 border-gray-900 rounded-md">
+                            <div className="px-4 py-5 sm:p-6">
+                              <div className="flex items-center">
+                                <div>
+                                  <span className="hidden">
+                                    <svg
+                                      className="w-6 h-6 text-gray-300"
+                                      viewBox="0 0 22 22"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      xmlns="http://www.w3.org/2000/svg"
+                                    >
+                                      <circle
+                                        cx="11"
+                                        cy="11"
+                                        r="10.25"
+                                        strokeWidth="1.5"
+                                      />
+                                    </svg>
+                                  </span>
 
-                                <span>
-                                  <svg
-                                    className="w-6 h-6"
-                                    viewBox="0 0 22 22"
-                                    fill="none"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                  >
-                                    <circle
-                                      cx="11"
-                                      cy="11"
-                                      r="11"
-                                      fill="#18181B"
-                                    />
-                                    <path
-                                      d="M6.91699 11.5833L9.25033 13.9166L15.0837 8.08331"
-                                      stroke="white"
-                                      strokeWidth="2"
-                                      strokeLinecap="round"
-                                      strokeLinejoin="round"
-                                    />
-                                  </svg>
-                                </span>
-                              </div>
+                                  <span>
+                                    <svg
+                                      className="w-6 h-6"
+                                      viewBox="0 0 22 22"
+                                      fill="none"
+                                      xmlns="http://www.w3.org/2000/svg"
+                                    >
+                                      <circle
+                                        cx="11"
+                                        cy="11"
+                                        r="11"
+                                        fill="#18181B"
+                                      />
+                                      <path
+                                        d="M6.91699 11.5833L9.25033 13.9166L15.0837 8.08331"
+                                        stroke="white"
+                                        strokeWidth="2"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                      />
+                                    </svg>
+                                  </span>
+                                </div>
 
-                              <div className="ml-4">
-                                <p className="text-base font-bold text-gray-900">
-                                  Basic Rule Settings
-                                </p>
-                              </div>
-                            </div>
-
-                            <div className="grid grid-cols-2 mt-5 sm:grid-cols-4 gap-x-6 gap-y-5 w-full">
-                              <div className="col-span-2 sm:col-span-4">
-                                <label
-                                  for=""
-                                  className="text-sm font-medium text-gray-600"
-                                >
-                                  The Rule Name
-                                </label>
-                                <div className="mt-2">
-                                  <input
-                                    type="text"
-                                    name="name"
-                                    id="name"
-                                    value={name}
-                                    onChange={(e) => setName(e.target.value)}
-                                    className="block w-full px-4 py-3 text-sm font-normal text-gray-900 placeholder-gray-500 bg-white border border-gray-300 rounded-md caret-gray-900 focus:ring-gray-900 focus:border-gray-900"
-                                  />
+                                <div className="ml-4">
+                                  <p className="text-base font-bold text-gray-900">
+                                    Basic Rule Settings
+                                  </p>
                                 </div>
                               </div>
 
-                              <div className="col-span-4 w-full">
-                                <span className="text-sm font-medium text-gray-600">
-                                  What shall we Bargain on?
-                                </span>
-
-                                <div className="mt-2 grid xl:grid-cols-3 grid-cols-1 gap-2 w-full">
+                              <div className="grid grid-cols-2 mt-5 sm:grid-cols-4 gap-x-6 gap-y-5 w-full">
+                                <div className="col-span-2 sm:col-span-4">
                                   <label
-                                    htmlFor={`radio-two-one`}
-                                    className={`relative flex gap-4 items-center w-full rounded bg-white px-4 py-3 shadow transition-all duration-300 ease-in ${
-                                      scope === "PRODUCTS"
-                                        ? "border-[2px] border-[#134653]"
-                                        : "shop-border"
-                                    }`}
+                                    for=""
+                                    className="text-sm font-medium text-gray-600"
                                   >
-                                    <input
-                                      type="radio"
-                                      id={`radio-two-one`}
-                                      name="scope"
-                                      className="!hidden"
-                                      checked={scope === "PRODUCTS"}
-                                      onChange={() => {
-                                        setScope("PRODUCTS");
-                                        // check if current scope was collections and if we have items, we clear allItems
-                                        if (
-                                          rule?.scope.toUpperCase() ===
-                                            "COLLECTIONS" &&
-                                          rule?.items?.length > 0
-                                        ) {
-                                          setItems([]);
-                                        }
-                                        // if they are going back to saved scope, we set items to rule.items
-                                        if (
-                                          rule?.scope.toUpperCase() ===
-                                            "PRODUCTS" &&
-                                          rule?.items?.length > 0
-                                        ) {
-                                          setItems(rule?.items);
-                                        }
-                                      }}
-                                    />
-
-                                    <div className="pl-8 w-max text-sm">
-                                      <span
-                                        className={`flex-no-shrink absolute text-sm left-3 top-1/2 mr-2 inline-block h-6 w-6 -translate-y-1/2 rounded-full border-[2px] transition-all duration-300 ease-in ${
-                                          scope === "PRODUCTS"
-                                            ? "border-[#134653]"
-                                            : "border-[#9CA3AF]"
-                                        }`}
-                                      ></span>
-                                      Products
-                                    </div>
+                                    The Rule Name
                                   </label>
-
-                                  <label
-                                    htmlFor={`radio-two-two`}
-                                    className={`relative flex gap-4 rounded items-center w-full bg-white px-4 py-3 shadow transition-all duration-300 ease-in ${
-                                      scope === "COLLECTIONS"
-                                        ? "border-[2px] border-[#134653]"
-                                        : "shop-border"
-                                    }`}
-                                  >
+                                  <div className="mt-2">
                                     <input
-                                      type="radio"
-                                      id={`radio-two-two`}
-                                      name="scope"
-                                      className="!hidden"
-                                      checked={scope === "COLLECTIONS"}
-                                      onChange={() => {
-                                        setScope("COLLECTIONS");
-                                        // check if current scope was products and if we have items, we clear allItems
-                                        if (
-                                          rule?.scope.toUpperCase() ===
-                                            "PRODUCTS" &&
-                                          rule?.items?.length > 0
-                                        ) {
-                                          setItems([]);
-                                        }
-                                        // if they are going back to saved scope, we set items to rule.items
-                                        if (
-                                          rule?.scope.toUpperCase() ===
-                                            "COLLECTIONS" &&
-                                          rule?.items?.length > 0
-                                        ) {
-                                          setItems(rule?.items);
-                                        }
-                                      }}
+                                      type="text"
+                                      name="name"
+                                      id="name"
+                                      value={name}
+                                      onChange={(e) => setName(e.target.value)}
+                                      className="block w-full px-4 py-3 text-sm font-normal text-gray-900 placeholder-gray-500 bg-white border border-gray-300 rounded-md caret-gray-900 focus:ring-gray-900 focus:border-gray-900"
                                     />
+                                  </div>
+                                </div>
 
-                                    <div className="pl-8 w-max text-sm">
-                                      <span
-                                        className={`flex-no-shrink absolute left-3 text-sm top-1/2 mr-2 inline-block h-6 w-6 -translate-y-1/2 rounded-full border-[2px] transition-all duration-300 ease-in ${
-                                          scope === "COLLECTIONS"
-                                            ? "border-[#134653]"
-                                            : "border-[#9CA3AF]"
-                                        }`}
-                                      ></span>
-                                      Product Collections
-                                    </div>
-                                  </label>
+                                <div className="col-span-4 w-full">
+                                  <span className="text-sm font-medium text-gray-600">
+                                    What shall we Bargain on?
+                                  </span>
 
-                                  <label
-                                    htmlFor={`radio-two-three`}
-                                    className={`relative flex gap-4 w-full rounded items-center bg-white px-4 py-3 shadow transition-all duration-300 ease-in ${
-                                      scope === "CART"
-                                        ? "border-[2px] border-[#134653]"
-                                        : "shop-border"
-                                    }`}
-                                  >
-                                    <input
-                                      type="radio"
-                                      id={`radio-two-three`}
-                                      name="scope"
-                                      className="!hidden"
-                                      checked={scope === "CART"}
-                                      onChange={() => {
-                                        setScope("CART");
-                                      }}
-                                    />
+                                  <div className="mt-2 grid xl:grid-cols-3 grid-cols-1 gap-2 w-full">
+                                    <label
+                                      htmlFor={`radio-two-one`}
+                                      className={`relative flex gap-4 items-center w-full rounded bg-white px-4 py-3 shadow transition-all duration-300 ease-in ${
+                                        scope === "PRODUCTS"
+                                          ? "border-[2px] border-[#134653]"
+                                          : "shop-border"
+                                      }`}
+                                    >
+                                      <input
+                                        type="radio"
+                                        id={`radio-two-one`}
+                                        name="scope"
+                                        disabled
+                                        className="!hidden"
+                                        checked={scope === "PRODUCTS"}
+                                        onChange={() => {
+                                          setScope("PRODUCTS");
+                                          // check if current scope was collections and if we have items, we clear allItems
+                                          if (
+                                            rule?.scope.toUpperCase() ===
+                                              "COLLECTIONS" &&
+                                            rule?.items?.length > 0
+                                          ) {
+                                            setItems([]);
+                                          }
+                                          // if they are going back to saved scope, we set items to rule.items
+                                          if (
+                                            rule?.scope.toUpperCase() ===
+                                              "PRODUCTS" &&
+                                            rule?.items?.length > 0
+                                          ) {
+                                            setItems(rule?.items);
+                                          }
+                                        }}
+                                      />
 
-                                    <div className="pl-8 w-max text-sm">
-                                      <span
-                                        className={`flex-no-shrink absolute left-3 text-sm top-1/2 mr-2 inline-block h-6 w-6 -translate-y-1/2 rounded-full border-[2px] transition-all duration-300 ease-in ${
-                                          scope === "CART"
-                                            ? "border-[#134653]"
-                                            : "border-[#9CA3AF]"
-                                        }`}
-                                      ></span>
-                                      Cart
-                                    </div>
-                                  </label>
+                                      <div className="pl-8 w-max text-sm">
+                                        <span
+                                          className={`flex-no-shrink absolute text-sm left-3 top-1/2 mr-2 inline-block h-6 w-6 -translate-y-1/2 rounded-full border-[2px] transition-all duration-300 ease-in ${
+                                            scope === "PRODUCTS"
+                                              ? "border-[#134653]"
+                                              : "border-[#9CA3AF]"
+                                          }`}
+                                        ></span>
+                                        Products
+                                      </div>
+                                    </label>
+
+                                    <label
+                                      htmlFor={`radio-two-two`}
+                                      className={`relative flex gap-4 rounded items-center w-full bg-white px-4 py-3 shadow transition-all duration-300 ease-in ${
+                                        scope === "COLLECTIONS"
+                                          ? "border-[2px] border-[#134653]"
+                                          : "shop-border"
+                                      }`}
+                                    >
+                                      <input
+                                        type="radio"
+                                        id={`radio-two-two`}
+                                        name="scope"
+                                        disabled
+                                        className="!hidden"
+                                        checked={scope === "COLLECTIONS"}
+                                        onChange={() => {
+                                          setScope("COLLECTIONS");
+                                          // check if current scope was products and if we have items, we clear allItems
+                                          if (
+                                            rule?.scope.toUpperCase() ===
+                                              "PRODUCTS" &&
+                                            rule?.items?.length > 0
+                                          ) {
+                                            setItems([]);
+                                          }
+                                          // if they are going back to saved scope, we set items to rule.items
+                                          if (
+                                            rule?.scope.toUpperCase() ===
+                                              "COLLECTIONS" &&
+                                            rule?.items?.length > 0
+                                          ) {
+                                            setItems(rule?.items);
+                                          }
+                                        }}
+                                      />
+
+                                      <div className="pl-8 w-max text-sm">
+                                        <span
+                                          className={`flex-no-shrink absolute left-3 text-sm top-1/2 mr-2 inline-block h-6 w-6 -translate-y-1/2 rounded-full border-[2px] transition-all duration-300 ease-in ${
+                                            scope === "COLLECTIONS"
+                                              ? "border-[#134653]"
+                                              : "border-[#9CA3AF]"
+                                          }`}
+                                        ></span>
+                                        Product Collections
+                                      </div>
+                                    </label>
+
+                                    <label
+                                      htmlFor={`radio-two-three`}
+                                      className={`relative flex gap-4 w-full rounded items-center bg-white px-4 py-3 shadow transition-all duration-300 ease-in ${
+                                        scope === "CART"
+                                          ? "border-[2px] border-[#134653]"
+                                          : "shop-border"
+                                      }`}
+                                    >
+                                      <input
+                                        type="radio"
+                                        disabled
+                                        id={`radio-two-three`}
+                                        name="scope"
+                                        className="!hidden"
+                                        checked={scope === "CART"}
+                                        onChange={() => {
+                                          setScope("CART");
+                                        }}
+                                      />
+
+                                      <div className="pl-8 w-max text-sm">
+                                        <span
+                                          className={`flex-no-shrink absolute left-3 text-sm top-1/2 mr-2 inline-block h-6 w-6 -translate-y-1/2 rounded-full border-[2px] transition-all duration-300 ease-in ${
+                                            scope === "CART"
+                                              ? "border-[#134653]"
+                                              : "border-[#9CA3AF]"
+                                          }`}
+                                        ></span>
+                                        Cart
+                                      </div>
+                                    </label>
+                                  </div>
                                 </div>
                               </div>
                             </div>
                           </div>
-                        </div>
+                        )}
+                        {!rule && (
+                          <div className="bg-white border-2 border-gray-900 rounded-md">
+                            <div className="px-4 py-5 sm:p-6">
+                              <div className="flex items-center">
+                                <div className="">
+                                  <div className="bg-gray-300 animate-pulse w-[150px] rounded-md h-[20px]"></div>
+                                </div>
+                              </div>
+
+                              <div className="grid grid-cols-2 mt-5 sm:grid-cols-4 gap-x-6 gap-y-5 w-full">
+                                <div className="col-span-2 sm:col-span-4">
+                                  <div className="bg-gray-300 animate-pulse w-[100px] rounded-md h-[20px]"></div>
+                                  <div className="mt-2">
+                                    <div className="bg-gray-300 animate-pulse w-full rounded-md h-[50px]"></div>
+                                  </div>
+                                </div>
+
+                                <div className="col-span-4 w-full">
+                                  <div className="bg-gray-300 animate-pulse w-[150px] rounded-md h-[20px]"></div>
+
+                                  <div className="mt-2 grid xl:grid-cols-3 grid-cols-1 gap-2 w-full">
+                                    <div className="bg-gray-300 animate-pulse w-full rounded-md h-[40px]"></div>
+                                    <div className="bg-gray-300 animate-pulse w-full rounded-md h-[40px]"></div>
+                                    <div className="bg-gray-300 animate-pulse w-full rounded-md h-[40px]"></div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        )}
                       </div>
                     </div>
 
                     <div className="py-7">
                       <div className="mt-1 space-y-4">
-                        <div className="bg-white border-2 border-gray-900 rounded-md">
-                          <div className="px-4 py-5 sm:p-6">
-                            <div className="flex items-center">
-                              <div>
-                                <span className="hidden">
-                                  <svg
-                                    className="w-6 h-6 text-gray-300"
-                                    viewBox="0 0 22 22"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                  >
-                                    <circle
-                                      cx="11"
-                                      cy="11"
-                                      r="10.25"
-                                      strokeWidth="1.5"
-                                    />
-                                  </svg>
-                                </span>
+                        {rule && (
+                          <div className="bg-white border-2 border-gray-900 rounded-md">
+                            <div className="px-4 py-5 sm:p-6">
+                              <div className="flex items-center">
+                                <div>
+                                  <span className="hidden">
+                                    <svg
+                                      className="w-6 h-6 text-gray-300"
+                                      viewBox="0 0 22 22"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      xmlns="http://www.w3.org/2000/svg"
+                                    >
+                                      <circle
+                                        cx="11"
+                                        cy="11"
+                                        r="10.25"
+                                        strokeWidth="1.5"
+                                      />
+                                    </svg>
+                                  </span>
 
-                                <span>
-                                  <svg
-                                    className="w-6 h-6"
-                                    viewBox="0 0 22 22"
-                                    fill="none"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                  >
-                                    <circle
-                                      cx="11"
-                                      cy="11"
-                                      r="11"
-                                      fill="#18181B"
-                                    />
-                                    <path
-                                      d="M6.91699 11.5833L9.25033 13.9166L15.0837 8.08331"
-                                      stroke="white"
-                                      strokeWidth="2"
-                                      strokeLinecap="round"
-                                      strokeLinejoin="round"
-                                    />
-                                  </svg>
-                                </span>
-                              </div>
+                                  <span>
+                                    <svg
+                                      className="w-6 h-6"
+                                      viewBox="0 0 22 22"
+                                      fill="none"
+                                      xmlns="http://www.w3.org/2000/svg"
+                                    >
+                                      <circle
+                                        cx="11"
+                                        cy="11"
+                                        r="11"
+                                        fill="#18181B"
+                                      />
+                                      <path
+                                        d="M6.91699 11.5833L9.25033 13.9166L15.0837 8.08331"
+                                        stroke="white"
+                                        strokeWidth="2"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                      />
+                                    </svg>
+                                  </span>
+                                </div>
 
-                              <div className="ml-4">
-                                <p className="text-base font-bold text-gray-900">
-                                  Objectives
-                                </p>
-                                <p className="mt-1 text-sm font-medium text-gray-500">
-                                  What do you intend to achieve with this rule.
-                                </p>
-                              </div>
-                            </div>
-
-                            <div className="grid grid-cols-2 mt-5 sm:grid-cols-4 gap-x-6 gap-y-5 w-full">
-                              <div className="col-span-2 sm:col-span-4">
-                                <label
-                                  for=""
-                                  className="text-sm font-medium text-gray-600"
-                                >
-                                  What is your Discount Threshold?
-                                </label>
-                                <div className="mt-2">
-                                  <input
-                                    type="number"
-                                    name="threshold"
-                                    id="threshold"
-                                    value={threshold}
-                                    onKeyPress={(e) => validate(e)}
-                                    onChange={(e) => {
-                                      setThreshold(e.target.value);
-                                    }}
-                                    className="block w-full px-4 py-3 text-sm font-normal text-gray-900 placeholder-gray-500 bg-white border border-gray-300 rounded-md caret-gray-900 focus:ring-gray-900 focus:border-gray-900"
-                                  />
+                                <div className="ml-4">
+                                  <p className="text-base font-bold text-gray-900">
+                                    Objectives
+                                  </p>
+                                  <p className="mt-1 text-sm font-medium text-gray-500">
+                                    What do you intend to achieve with this
+                                    rule.
+                                  </p>
                                 </div>
                               </div>
 
-                              <div className="col-span-4">
-                                <span className="text-sm font-medium text-gray-600">
-                                  What is your Primary Objective?
-                                </span>
-                                <div className="mt-2 grid xl:grid-cols-2 grid-cols-1 gap-2">
+                              <div className="grid grid-cols-2 mt-5 sm:grid-cols-4 gap-x-6 gap-y-5 w-full">
+                                <div className="col-span-2 sm:col-span-4">
                                   <label
-                                    htmlFor={`radio-one-one`}
-                                    className={`relative flex gap-4 rounded items-center bg-white px-4 py-3 shadow transition-all duration-300 ease-in ${
-                                      objective === "INCREASE_CONVERSION"
-                                        ? "border-[2px] border-[#134653]"
-                                        : "shop-border"
-                                    }`}
+                                    for=""
+                                    className="text-sm font-medium text-gray-600"
                                   >
+                                    What is your Discount Threshold?
+                                  </label>
+                                  <div className="mt-2">
                                     <input
-                                      type="radio"
-                                      id={`radio-one-one`}
-                                      name="objective"
-                                      disabled
-                                      className="!hidden"
-                                      checked={
+                                      type="number"
+                                      name="threshold"
+                                      id="threshold"
+                                      value={threshold}
+                                      onKeyPress={(e) => validate(e)}
+                                      onChange={(e) => {
+                                        setThreshold(e.target.value);
+                                      }}
+                                      className="block w-full px-4 py-3 text-sm font-normal text-gray-900 placeholder-gray-500 bg-white border border-gray-300 rounded-md caret-gray-900 focus:ring-gray-900 focus:border-gray-900"
+                                    />
+                                  </div>
+                                </div>
+
+                                <div className="col-span-4">
+                                  <span className="text-sm font-medium text-gray-600">
+                                    What is your Primary Objective?
+                                  </span>
+                                  <div className="mt-2 grid xl:grid-cols-2 grid-cols-1 gap-2">
+                                    <label
+                                      htmlFor={`radio-one-one`}
+                                      className={`relative flex gap-4 rounded items-center bg-white px-4 py-3 shadow transition-all duration-300 ease-in ${
                                         objective === "INCREASE_CONVERSION"
-                                      }
-                                      onChange={() => {
-                                        setObjective("INCREASE_CONVERSION");
-                                      }}
-                                    />
-
-                                    <div className="pl-8 w-max text-sm">
-                                      <span
-                                        className={`flex-no-shrink absolute left-3 top-1/2 mr-2 inline-block h-6 w-6 -translate-y-1/2 rounded-full border-[2px] transition-all duration-300 ease-in ${
+                                          ? "border-[2px] border-[#134653]"
+                                          : "shop-border"
+                                      }`}
+                                    >
+                                      <input
+                                        type="radio"
+                                        id={`radio-one-one`}
+                                        name="objective"
+                                        disabled
+                                        className="!hidden"
+                                        checked={
                                           objective === "INCREASE_CONVERSION"
-                                            ? "border-[#134653]"
-                                            : "border-[#9CA3AF]"
-                                        }`}
-                                      ></span>
-                                      Increase Conversion
-                                    </div>
-                                  </label>
-                                  <label
-                                    htmlFor={`radio-one-two`}
-                                    className={`relative flex gap-4 rounded items-center bg-white px-4 py-3 shadow transition-all duration-300 ease-in ${
-                                      objective === "INCREASE_SALES"
-                                        ? "border-[2px] border-[#134653]"
-                                        : "shop-border"
-                                    }`}
-                                  >
-                                    <input
-                                      type="radio"
-                                      id={`radio-one-two`}
-                                      name="objective"
-                                      className="!hidden"
-                                      disabled
-                                      checked={objective === "INCREASE_SALES"}
-                                      onChange={() => {
-                                        setObjective("INCREASE_SALES");
-                                      }}
-                                    />
+                                        }
+                                        onChange={() => {
+                                          setObjective("INCREASE_CONVERSION");
+                                        }}
+                                      />
 
-                                    <div className="pl-8 w-max text-sm">
-                                      <span
-                                        className={`flex-no-shrink absolute left-3 top-1/2 mr-2 inline-block h-6 w-6 -translate-y-1/2 rounded-full border-[2px] transition-all duration-300 ease-in ${
-                                          objective === "INCREASE_SALES"
-                                            ? "border-[#134653]"
-                                            : "border-[#9CA3AF]"
-                                        }`}
-                                      ></span>
-                                      Generate More Sales
-                                    </div>
-                                  </label>
+                                      <div className="pl-8 w-max text-sm">
+                                        <span
+                                          className={`flex-no-shrink absolute left-3 top-1/2 mr-2 inline-block h-6 w-6 -translate-y-1/2 rounded-full border-[2px] transition-all duration-300 ease-in ${
+                                            objective === "INCREASE_CONVERSION"
+                                              ? "border-[#134653]"
+                                              : "border-[#9CA3AF]"
+                                          }`}
+                                        ></span>
+                                        Increase Conversion
+                                      </div>
+                                    </label>
+                                    <label
+                                      htmlFor={`radio-one-two`}
+                                      className={`relative flex gap-4 rounded items-center bg-white px-4 py-3 shadow transition-all duration-300 ease-in ${
+                                        objective === "INCREASE_SALES"
+                                          ? "border-[2px] border-[#134653]"
+                                          : "shop-border"
+                                      }`}
+                                    >
+                                      <input
+                                        type="radio"
+                                        id={`radio-one-two`}
+                                        name="objective"
+                                        className="!hidden"
+                                        disabled
+                                        checked={objective === "INCREASE_SALES"}
+                                        onChange={() => {
+                                          setObjective("INCREASE_SALES");
+                                        }}
+                                      />
+
+                                      <div className="pl-8 w-max text-sm">
+                                        <span
+                                          className={`flex-no-shrink absolute left-3 top-1/2 mr-2 inline-block h-6 w-6 -translate-y-1/2 rounded-full border-[2px] transition-all duration-300 ease-in ${
+                                            objective === "INCREASE_SALES"
+                                              ? "border-[#134653]"
+                                              : "border-[#9CA3AF]"
+                                          }`}
+                                        ></span>
+                                        Generate More Sales
+                                      </div>
+                                    </label>
+                                  </div>
                                 </div>
                               </div>
                             </div>
                           </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="py-7 hidden">
-                      {/* <h2 className="text-base font-bold text-gray-900">Payment</h2> */}
-
-                      <div className="mt-1 space-y-4">
-                        <div className="bg-white border-2 border-gray-900 rounded-md">
-                          <div className="px-4 py-5 sm:p-6">
-                            <div className="flex items-center">
-                              <div>
-                                <span className="hidden">
-                                  <svg
-                                    className="w-6 h-6 text-gray-300"
-                                    viewBox="0 0 22 22"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                  >
-                                    <circle
-                                      cx="11"
-                                      cy="11"
-                                      r="10.25"
-                                      strokeWidth="1.5"
-                                    />
-                                  </svg>
-                                </span>
-
-                                <span>
-                                  <svg
-                                    className="w-6 h-6"
-                                    viewBox="0 0 22 22"
-                                    fill="none"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                  >
-                                    <circle
-                                      cx="11"
-                                      cy="11"
-                                      r="11"
-                                      fill="#18181B"
-                                    />
-                                    <path
-                                      d="M6.91699 11.5833L9.25033 13.9166L15.0837 8.08331"
-                                      stroke="white"
-                                      strokeWidth="2"
-                                      strokeLinecap="round"
-                                      strokeLinejoin="round"
-                                    />
-                                  </svg>
-                                </span>
-                              </div>
-
-                              <div className="ml-4">
-                                <p className="text-base font-bold text-gray-900">
-                                  Credit Cards
-                                </p>
-                                <p className="mt-1 text-sm font-medium text-gray-500">
-                                  Visa, Mastercard, American Amex
-                                </p>
-                              </div>
-                            </div>
-
-                            <div className="grid grid-cols-2 mt-5 sm:grid-cols-4 gap-x-6 gap-y-5">
-                              <div className="col-span-2 sm:col-span-4">
-                                <label
-                                  for=""
-                                  className="text-sm font-medium text-gray-600"
-                                >
-                                  {" "}
-                                  The Rule Name{" "}
-                                </label>
-                                <div className="mt-2">
-                                  <input
-                                    type="text"
-                                    name=""
-                                    id=""
-                                    placeholder="XXXX XXXX XXXX XXXX"
-                                    className="block w-full px-4 py-3 text-sm font-normal text-gray-900 placeholder-gray-500 bg-white border border-gray-300 rounded-md caret-gray-900 focus:ring-gray-900 focus:border-gray-900"
-                                  />
+                        )}
+                        {!rule && (
+                          <div className="bg-white border-2 border-gray-900 rounded-md">
+                            <div className="px-4 py-5 sm:p-6">
+                              <div className="flex items-center">
+                                <div className="">
+                                  <div className="flex flex-col gap-1">
+                                    <div className="bg-gray-300 animate-pulse w-[150px] rounded-md h-[20px]"></div>
+                                    <div className="bg-gray-300 animate-pulse w-[250px] rounded-md h-[20px]"></div>
+                                  </div>
                                 </div>
                               </div>
 
-                              <div className="col-span-2">
-                                <label
-                                  for=""
-                                  className="text-sm font-medium text-gray-600"
-                                >
-                                  {" "}
-                                  Name on the card{" "}
-                                </label>
-                                <div className="mt-2">
-                                  <input
-                                    type="text"
-                                    name=""
-                                    id=""
-                                    placeholder="ex: John Doe"
-                                    className="block w-full px-4 py-3 text-sm font-normal text-gray-900 placeholder-gray-500 bg-white border border-gray-300 rounded-md caret-gray-900 focus:ring-gray-900 focus:border-gray-900"
-                                  />
+                              <div className="grid grid-cols-2 mt-5 sm:grid-cols-4 gap-x-6 gap-y-5 w-full">
+                                <div className="col-span-2 sm:col-span-4">
+                                  <div className="bg-gray-300 animate-pulse w-[100px] rounded-md h-[20px]"></div>
+                                  <div className="mt-2">
+                                    <div className="bg-gray-300 animate-pulse w-full rounded-md h-[50px]"></div>
+                                  </div>
                                 </div>
-                              </div>
 
-                              <div>
-                                <label
-                                  for=""
-                                  className="text-sm font-medium text-gray-600"
-                                >
-                                  {" "}
-                                  Expiry date{" "}
-                                </label>
-                                <div className="mt-2">
-                                  <input
-                                    type="text"
-                                    name=""
-                                    id=""
-                                    placeholder="MM/YYYY"
-                                    className="block w-full px-4 py-3 text-sm font-normal text-gray-900 placeholder-gray-500 bg-white border border-gray-300 rounded-md caret-gray-900 focus:ring-gray-900 focus:border-gray-900"
-                                  />
-                                </div>
-                              </div>
-
-                              <div>
-                                <label
-                                  for=""
-                                  className="text-sm font-medium text-gray-600"
-                                >
-                                  {" "}
-                                  CSV{" "}
-                                </label>
-                                <div className="mt-2">
-                                  <input
-                                    type="text"
-                                    name=""
-                                    id=""
-                                    placeholder="XXX"
-                                    className="block w-full px-4 py-3 text-sm font-normal text-gray-900 placeholder-gray-500 bg-white border border-gray-300 rounded-md caret-gray-900 focus:ring-gray-900 focus:border-gray-900"
-                                  />
+                                <div className="col-span-4 w-full">
+                                  <div className="bg-gray-300 animate-pulse w-[150px] rounded-md h-[20px]"></div>
+                                  <div className="mt-2 grid xl:grid-cols-2 grid-cols-1 gap-2 w-full">
+                                    <div className="bg-gray-300 animate-pulse w-full rounded-md h-[40px]"></div>
+                                    <div className="bg-gray-300 animate-pulse w-full rounded-md h-[40px]"></div>
+                                  </div>
                                 </div>
                               </div>
                             </div>
                           </div>
-                        </div>
+                        )}
                       </div>
-                    </div>
-
-                    <div className="hidden flex-col py-7">
-                      <h3 className="text-xl font-bold text-gray-900">
-                        Copy Snippet
-                      </h3>
-                      <p className="text-gray-400 text-sm font-medium">
-                        Copy and paste below snippet where to render the Bargain
-                        button
-                      </p>
-                      <code className="relative w-full mt-2 rounded-xl p-0 font-mono text-white">
-                        <CodeSnippet
-                          language="javascript"
-                          code={getCopyText()}
-                        />
-                        <span
-                          onClick={() => copySnippet()}
-                          className="absolute top-4 right-4 flex w-max cursor-pointer gap-2 self-end rounded bg-gray-400 px-4 py-2 text-base font-semibold text-white transition-all duration-200 ease-in"
-                        >
-                          {hasCopied ? (
-                            <svg
-                              xmlns="http://www.w3.org/2000/svg"
-                              width="24"
-                              height="24"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="2"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              className="lucide lucide-copy-check text-white"
-                            >
-                              <path d="m12 15 2 2 4-4" />
-                              <rect
-                                width="14"
-                                height="14"
-                                x="8"
-                                y="8"
-                                rx="2"
-                                ry="2"
-                              />
-                              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-                            </svg>
-                          ) : (
-                            <svg
-                              xmlns="http://www.w3.org/2000/svg"
-                              width="24"
-                              height="24"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="2"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              className="lucide lucide-copy text-white"
-                            >
-                              <rect
-                                width="14"
-                                height="14"
-                                x="8"
-                                y="8"
-                                rx="2"
-                                ry="2"
-                              />
-                              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-                            </svg>
-                          )}
-                          {hasCopied ? "Copied!" : "Copy"}
-                        </span>
-                      </code>
                     </div>
                   </div>
                 </div>
@@ -994,6 +811,28 @@ function OneProduct({
             />
           </svg>
         </button>
+      </div>
+    </li>
+  );
+}
+
+function ProductShimmer() {
+  return (
+    <li className="flex items-stretch justify-between space-x-5 py-7">
+      <div className="flex-shrink-0">
+        <div className="w-[120px] h-[70px] rounded-md bg-gray-300 animate-pulse"></div>
+      </div>
+
+      <div className="flex flex-col justify-between flex-1 ml-5">
+        <div className="flex-1 flex flex-col gap-2">
+          <div className="h-[20px] w-full rounded-md bg-gray-300 animate-pulse"></div>
+          <div className="h-[20px] w-3/4 rounded-md bg-gray-300 animate-pulse"></div>
+          <div className="h-[20px] w-1/2 rounded-md bg-gray-300 animate-pulse"></div>
+        </div>
+      </div>
+
+      <div className="ml-auto">
+        <div className="w-6 h-6 rounded-md bg-gray-300 animate-pulse"></div>
       </div>
     </li>
   );

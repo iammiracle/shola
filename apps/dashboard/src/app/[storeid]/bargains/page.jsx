@@ -19,10 +19,12 @@ const Bargains = () => {
   const { storeid } = useParams();
   const router = useRouter();
 
+  console.log(storeDetails);
+
   useEffect(() => {
     if (storeDetails && storeid) {
       // compare storeid with storeDetails[0].slug. if not equal, we redirect to /storeDetails[0].slug
-      if (storeid !== storeDetails[0].slug) {
+      if (storeid !== storeDetails[0]?.slug) {
         router.replace(`/${storeDetails[0].slug}`);
       }
     }

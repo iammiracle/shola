@@ -202,9 +202,9 @@ function OutGoingMessage({ role, content, timestamp }) {
   return (
     <div className="chat-message self-end">
       <div className="flex items-start justify-end gap-2">
-        <div className="flex flex-col space-y-1 xl:text-[16px] text-xs max-w-[500px] mx-2 order-1 items-end">
+        <div className="flex flex-col space-y-1 xl:text-[14px] text-xs max-w-[500px] mx-2 order-1 items-end">
           <div className="flex gap-2 items-center flex-row-reverse">
-            <span className="font-semibold text-[14px] text-gray-600 capitalize">
+            <span className="font-semibold text-[12px] text-gray-600 capitalize">
               Visitor
             </span>
             <span className="font-medium text-[12px] text-gray-400 hidden">
@@ -229,9 +229,9 @@ function IncomingMessage({ role, content, timestamp }) {
   return (
     <div className="chat-message self-end">
       <div className="flex items-start gap-2">
-        <div className="flex flex-col space-y-1  xl:text-[16px] text-xs max-w-[500px] mx-2 order-2 items-start">
+        <div className="flex flex-col space-y-1  xl:text-[14px] text-xs max-w-[500px] mx-2 order-2 items-start">
           <div className="flex gap-2 items-center">
-            <span className="font-semibold text-[14px] text-gray-600 capitalize">
+            <span className="font-semibold text-[12px] text-gray-600 capitalize">
               {role}
             </span>
             <span className="font-medium text-[12px] text-gray-400 hidden">

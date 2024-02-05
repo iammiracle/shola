@@ -11,7 +11,6 @@ import Link from "next/link";
 import Script from "next/script";
 
 const Home = (props) => {
-  const user_data = useAuthStore((state) => state.user_data);
   const storeDetails = useStoreStore((state) => state.storeDetails);
 
   const { storeid } = useParams();

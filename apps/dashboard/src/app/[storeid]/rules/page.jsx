@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 import Image from "next/image";
 import React, { use, useEffect, useState } from "react";
@@ -25,7 +26,10 @@ const Rules = (props) => {
 
   const [hasNoRules, setHasNoRules] = useState(false);
 
+  const [loading, setLoading] = useState(false);
+
   const fetchRules = () => {
+    setLoading(true);
     getRules()
       .then((res) => {
         if (res?.data?.length === 0) {
@@ -40,14 +44,15 @@ const Rules = (props) => {
           message: error?.message ?? "Error fetching rules. Please try again.",
           status: "error",
         });
+      })
+      .finally(() => {
+        setLoading(false);
       });
   };
 
   useEffect(() => {
-    if (storeDetails && storeDetails[0] && user_data?.access_token) {
-      fetchRules();
-    }
-  }, [storeDetails, user_data]);
+    fetchRules();
+  }, []);
 
   const { storeid } = useParams();
   const router = useRouter();
@@ -117,23 +122,32 @@ const Rules = (props) => {
             </div>
 
             <ul className="mt-10 space-y-5 sm:space-y-6 lg:space-y-8">
-              {storeRules?.map((rule) => (
-                <OneRule
-                  key={rule.id}
-                  {...rule}
-                  refresh={() => fetchRules()}
-                  deleteMe={() => {
-                    setDeleteId(rule.slug);
-                    setShowDeleteModal(true);
-                  }}
-                />
-              ))}
+              {!loading &&
+                storeRules?.map((rule) => (
+                  <OneRule
+                    key={rule.id}
+                    {...rule}
+                    refresh={() => fetchRules()}
+                    deleteMe={() => {
+                      setDeleteId(rule.slug);
+                      setShowDeleteModal(true);
+                    }}
+                  />
+                ))}
               {storeRules?.length === 0 && hasNoRules && (
                 <div className="flex items-center justify-center mt-32">
                   <p className="text-base font-bold text-gray-600">
                     No rules yet. Click Quick Create to get started.
                   </p>
                 </div>
+              )}
+              {loading && (
+                <>
+                  <ShimmerRule />
+                  <ShimmerRule />
+                  <ShimmerRule />
+                  <ShimmerRule />
+                </>
               )}
             </ul>
           </div>
@@ -234,9 +248,10 @@ function OneRule({
           status: "error",
           message: err?.messsage ?? "Something went wrong",
         });
-      }).finally(() => {
-        setIsLoading(false)
       })
+      .finally(() => {
+        setIsLoading(false);
+      });
   };
 
   const [isActive, setIsActive] = useState(active);
@@ -380,6 +395,39 @@ function OneRule({
               </li>
             </ul>
           </div>
+        </div>
+      </div>
+    </li>
+  );
+}
+
+function ShimmerRule() {
+  return (
+    <li className="border border-gray-200 divide-y divide-gray-200">
+      <div className="bg-gray-50 w-full">
+        <div className="px-4 py-4 sm:px-6 w-full">
+          <div className="grid grid-cols-1 gap-y-4 sm:grid-cols-4 sm:gap-x-20">
+            <div className="w-[70px] h-[30px] rounded-md bg-gray-300 animate-pulse"></div>
+            <div className="w-[100px] h-[30px] rounded-md bg-gray-300 animate-pulse"></div>
+            <div className="w-[50px] h-[30px] rounded-md bg-gray-300 animate-pulse"></div>
+            <div className="w-full justify-end flex">
+              <div className="w-[70px] h-[30px] rounded-md bg-gray-300 animate-pulse self-end"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="bg-white w-full flex justify-between px-6 py-6">
+        <div className="flex items-center gap-8">
+          <div className="w-[70px] h-[70px] rounded-md bg-gray-300 animate-pulse"></div>
+          <div className="flex flex-col gap-3">
+            <div className="w-[120px] h-[30px] rounded-md bg-gray-300 animate-pulse"></div>
+            <div className="w-[70px] h-[20px] rounded-md bg-gray-300 animate-pulse"></div>
+          </div>
+        </div>
+        <div className="flex items-center gap-4">
+          <div className="w-[120px] h-[40px] rounded-md bg-gray-300 animate-pulse"></div>
+          <div className="w-[120px] h-[40px] rounded-md bg-gray-300 animate-pulse"></div>
         </div>
       </div>
     </li>

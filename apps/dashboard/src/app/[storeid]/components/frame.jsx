@@ -249,7 +249,8 @@ const Frame = (props) => {
                     <Link
                       href={`/${storeid}/rules`}
                       className={`flex items-center px-4 py-3 text-sm font-medium transition-all duration-200  hover:bg-gray-200 group ${
-                        pathname === `/${storeid}/rules`
+                        pathname === `/${storeid}/rules` ||
+                        pathname?.includes("rules")
                           ? "text-indigo-600 bg-indigo-50"
                           : "text-gray-900"
                       }`}
