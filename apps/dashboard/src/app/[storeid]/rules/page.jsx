@@ -122,18 +122,17 @@ const Rules = (props) => {
             </div>
 
             <ul className="mt-10 space-y-5 sm:space-y-6 lg:space-y-8">
-              {!loading &&
-                storeRules?.map((rule) => (
-                  <OneRule
-                    key={rule.id}
-                    {...rule}
-                    refresh={() => fetchRules()}
-                    deleteMe={() => {
-                      setDeleteId(rule.slug);
-                      setShowDeleteModal(true);
-                    }}
-                  />
-                ))}
+              {storeRules?.map((rule) => (
+                <OneRule
+                  key={rule.id}
+                  {...rule}
+                  refresh={() => fetchRules()}
+                  deleteMe={() => {
+                    setDeleteId(rule.slug);
+                    setShowDeleteModal(true);
+                  }}
+                />
+              ))}
               {storeRules?.length === 0 && hasNoRules && (
                 <div className="flex items-center justify-center mt-32">
                   <p className="text-base font-bold text-gray-600">
@@ -141,7 +140,7 @@ const Rules = (props) => {
                   </p>
                 </div>
               )}
-              {loading && (
+              {loading && storeRules?.length === 0 && (
                 <>
                   <ShimmerRule />
                   <ShimmerRule />
