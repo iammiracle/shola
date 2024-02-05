@@ -50,6 +50,7 @@ export class ApiClient implements WidgetApi {
     private readonly client: AxiosInstance;
     private readonly ruleSlug: string;
     private readonly storeSlug: string;
+    private readonly stage: 'local' | 'dev' | 'prod';
 
     constructor(options: ApiClientOptions) {
         this.client = axios.create({
@@ -65,6 +66,10 @@ export class ApiClient implements WidgetApi {
                 return Promise.reject(error);
             }
         );
+        console.log('options', options);
+        if (options.stage) {
+            this.stage = options.stage;
+        }
         if (options.debug) {
             this.useDebugLogs();
         }
@@ -113,7 +118,8 @@ export class ApiClient implements WidgetApi {
         return data?.data;
     };
 
-    public createNewSession = async (ruleSlug: string, storeSlug: string, productId:string, variantId:string) => {
+    public createNewSession = async (ruleSlug: string, storeSlug: string, productId: string, variantId: string) => {
+        console.log('option stage', this.stage);
         const data: any = await this.callApi<void>({
             url: `/bargain/${storeSlug}/session/create/`,
             method: 'POST',
@@ -143,7 +149,7 @@ export class ApiClient implements WidgetApi {
         return data?.data?.chats;
     };
 
-    initiateShopifyCheckout = async (variant_id: string, sessionId: string, storeSlug:string) => {
+    initiateShopifyCheckout = async (variant_id: string, sessionId: string, storeSlug: string) => {
         // endpoint: /bargain/{store_slug}/session/{sesssion_slug}/checkout/
         if (!sessionId) {
             console.log('no session id');
