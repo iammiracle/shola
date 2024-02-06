@@ -66,7 +66,6 @@ export class ApiClient implements WidgetApi {
                 return Promise.reject(error);
             }
         );
-        console.log('options', options);
         if (options.stage) {
             this.stage = options.stage;
         }
@@ -88,7 +87,6 @@ export class ApiClient implements WidgetApi {
     public getActiveSession = async () => {
         const sessionId = localStorage.getItem('bargain-session-id');
         if (!sessionId) {
-            console.log('no session id');
             throw new Error('no session id');
         }
         const data: any = await this.callApi<void>({
@@ -104,22 +102,18 @@ export class ApiClient implements WidgetApi {
             url: `/bargain/${this.storeSlug}/rule/${this.ruleSlug}/`,
             method: 'GET',
         });
-        console.log('data', data);
         return data?.data;
     };
 
     public getShopRules = async (shopId: string, productId: string) => {
-        console.log(this)
         const data: any = await this.callApi<void>({
             url: `/store/shopify/rules?shopify_id=${shopId}&product_id=${productId}`,
             method: 'GET',
         });
-        console.log('data', data);
         return data?.data;
     };
 
     public createNewSession = async (ruleSlug: string, storeSlug: string, productId: string, variantId: string) => {
-        console.log('option stage', this.stage);
         const data: any = await this.callApi<void>({
             url: `/bargain/${storeSlug}/session/create/`,
             method: 'POST',
@@ -138,7 +132,6 @@ export class ApiClient implements WidgetApi {
     }) => {
         const sessionId = localStorage.getItem('bargain-session-id');
         if (!sessionId) {
-            console.log('no session id');
             throw new Error('no session id');
         }
         const data: any = await this.callApi<void>({
@@ -152,7 +145,6 @@ export class ApiClient implements WidgetApi {
     initiateShopifyCheckout = async (variant_id: string, sessionId: string, storeSlug: string) => {
         // endpoint: /bargain/{store_slug}/session/{sesssion_slug}/checkout/
         if (!sessionId) {
-            console.log('no session id');
             throw new Error('no session id');
         }
         const data: any = await this.callApi<void>({
@@ -163,7 +155,6 @@ export class ApiClient implements WidgetApi {
                 variant_id
             }
         });
-        console.log('data', data?.data);
         return data?.data?.web_url;
     };
 
@@ -171,7 +162,6 @@ export class ApiClient implements WidgetApi {
         // endpoint: /bargain/{store_slug}/session/{session_slug}/update/
         const sessionId = localStorage.getItem('bargain-session-id');
         if (!sessionId) {
-            console.log('no session id');
             throw new Error('no session id');
         }
         const data: any = await this.callApi<void>({
@@ -181,7 +171,6 @@ export class ApiClient implements WidgetApi {
                 truce: truceValue,
             },
         });
-        console.log('data', data);
         return data?.data;
     }
 
@@ -250,7 +239,7 @@ export class ApiClient implements WidgetApi {
                 config.headers.Authorization = `Bearer ${token}`;
             } else if (debug) {
                 console.log(
-                    'No token returned by factory, skipping Authorization header'
+                    ''
                 );
             }
 

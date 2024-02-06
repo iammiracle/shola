@@ -30,9 +30,6 @@ export default function Chat({ close }: { close: () => void }) {
 
     useEffect(() => {
         if (!globals.rule_data || !globals.currentVariantId) {
-            console.log(
-                'Bargain - getting current product: Rule data not found'
-            );
             setIsLoading(false);
             return;
         }
@@ -41,7 +38,6 @@ export default function Chat({ close }: { close: () => void }) {
                 item.variant_id.toString() ===
                 globals?.currentVariantId?.toString()
         );
-        console.log('Current product', currentProduct);
         setCurrentProduct(currentProduct);
     }, [globals.ruleSlug, globals.currentVariantId]);
 
@@ -56,7 +52,6 @@ export default function Chat({ close }: { close: () => void }) {
     // create or fetch session
     useEffect(() => {
         if (!globals?.rule_data || !globals?.currentVariantId) {
-            console.log('Bargain - create session: Rule data not found');
             setIsLoading(false);
             return;
         }
@@ -72,14 +67,12 @@ export default function Chat({ close }: { close: () => void }) {
                     globals.currentVariantId
                 )
                 .then((res) => {
-                    console.log('Session created', res);
                     setSessionId(res?.slug);
                     setIsLoading(false);
                     setSessionMessages(res?.chats?.slice(3) ?? []);
                     setSendingMessage(false);
                 })
                 .catch((err) => {
-                    console.log(err);
                     setIsLoading(false);
                     setSendingMessage(false);
                     setErrorMessage('Failed to create session');
@@ -114,14 +107,12 @@ export default function Chat({ close }: { close: () => void }) {
                 globals?.rule_data?.store.slug ?? ''
             )
             .then((res) => {
-                console.log(res);
                 setLoadingCheckout(false);
                 window.open(res, '_blank');
                 close();
             })
             .catch((err) => {
                 setLoadingCheckout(false);
-                console.log(err);
             });
     };
 
@@ -185,14 +176,12 @@ export default function Chat({ close }: { close: () => void }) {
                     const productPrice = currentProduct?.price ?? 0;
                     const discountPercentage =
                         (1 - res?.data?.truce / productPrice) * 100;
-                    console.log('Discount percentage', discountPercentage);
                 }
                 setMessage('');
                 setSendingMessage(false);
             })
             .catch((err) => {
                 setSendingMessage(false);
-                console.log(err);
             });
     };
 
