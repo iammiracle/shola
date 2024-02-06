@@ -305,7 +305,6 @@ class SessionService:
             "data": _session,
             "status": status.HTTP_200_OK,
         }
-        print("resp", resp)
         return resp
     
 session_service = SessionService
