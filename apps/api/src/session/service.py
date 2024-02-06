@@ -294,11 +294,11 @@ class SessionService:
         
         print("active session", session.active)
         
-        if session and not session.active:
-            raise HTTPException(
-                detail="Session is not active and cannot be used",
-                status_code=status.HTTP_404_NOT_FOUND,
-            )
+        # if session and not session.active:
+        #     raise HTTPException(
+        #         detail="Session is not active and cannot be used",
+        #         status_code=status.HTTP_404_NOT_FOUND,
+        #     )
 
         # orm call
         _session = self.orm_call(session)
