@@ -44,7 +44,7 @@ const Home = () => {
   }, []);
 
   const getLoggedInProfile = async () => {
-    getLoggedInUser(token)
+    getLoggedInUser()
       .then((res) => {
         console.log("");
       })
@@ -76,13 +76,11 @@ const Home = () => {
     if (token) {
       localStorage.clear();
       getUserPasswordLess();
-    } else {
-      getLoggedInProfile();
     }
   }, [token]);
 
   const getStoreDetails = () => {
-    getStore(token)
+    getStore()
       .then((res) => {
         console.log("");
       })
