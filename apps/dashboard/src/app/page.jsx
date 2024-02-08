@@ -49,7 +49,7 @@ const Home = () => {
         console.log("");
       })
       .catch((err) => {
-        console.error(err);
+        console.log(err);
         resetAuth();
         resetStore();
         resetRules();
@@ -64,7 +64,7 @@ const Home = () => {
         console.log("");
       })
       .catch((err) => {
-        console.error(err);
+        console.log(err);
         resetAuth();
         resetStore();
         resetRules();
@@ -126,7 +126,8 @@ const Home = () => {
   useEffect(() => {
     if (!user_data && !storeDetails && !token) {
       setTimeout(() => {
-        router.replace("/auth/login");
+        // router.replace("/auth/login");
+        console.log("go to login");
       }, 1000);
     }
     if (!user_data) {
