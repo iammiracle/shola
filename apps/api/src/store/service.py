@@ -88,9 +88,9 @@ class StoreService:
             store_check = self.store_action.check_store(store_create.name)
             
         if store_check:
-            url = f"{auth_settings.frontend_url}/welcome?store-created=fail"
-            # url = f"{client_host}/welcome?store-created=fail"
-            return RedirectResponse(url=url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
+            raise HTTPException(
+                detail="Store exist", status_code=status.HTTP_409_CONFLICT
+            )
 
         # data mapping
         if isinstance(store_create, dict):
@@ -115,10 +115,6 @@ class StoreService:
         store = self.orm_call(store)
         
         return store
-
-        # url = f"{auth_settings.frontend_url}/welcome?store-created=success"
-        # url = f"{client_host}/welcome?store-created=success"
-        # return RedirectResponse(url=url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
 
     def get_store(self, slug: str) -> schemas.MessageStoreResp:
         # chek for store

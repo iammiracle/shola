@@ -358,9 +358,6 @@ def confirm_shopify_billing(
                 
             update_store = schemas.ActivateStore.parse_raw(json.dumps({'active': True}))
             store_service(db).activate_store(store_slug, update_store)
-            
-        else:
-            redirect_url = f"{auth_settings.frontend_url}/welcome?billing_activated=failed"
                         
         return RedirectResponse(url=redirect_url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
     else:
