@@ -19,7 +19,7 @@ const Home = (props) => {
 
   useEffect(() => {
     console.log("storeDetails", storeDetails);
-    if (storeDetails && storeid) {
+    if (storeDetails && storeDetails[0] && storeid) {
       const storeSlugs = storeDetails.map((store) => store?.slug);
       // compare storeid with storeDetails[0].slug. if not equal, we redirect to /storeDetails[0].slug
       if (!storeSlugs.includes(storeid)) {
