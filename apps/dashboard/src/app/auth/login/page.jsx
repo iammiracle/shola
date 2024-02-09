@@ -78,7 +78,7 @@ const Login = () => {
           // }
           console.log("stores after login", res?.data);
           // check if res.data length is 0
-          if (res?.data?.length === 0) {
+          if (res?.data?.length === 0 || !res?.data) {
             notification({
               message: "No stores found.",
               status: "error",
