@@ -124,14 +124,14 @@ const Home = () => {
   useEffect(() => {
     if (!user_data && !storeDetails && !token) {
       setTimeout(() => {
-        // router.replace("/auth/login");
+        router.replace("/auth/login");
         console.log("go to login");
       }, 1000);
     }
     if (!user_data) {
-      // setTimeout(() => {
-      //   router.replace("/auth/login");
-      // }, 1000);
+      setTimeout(() => {
+        router.replace("/auth/login");
+      }, 1000);
     }
   }, [user_data, storeDetails, token]);
 
