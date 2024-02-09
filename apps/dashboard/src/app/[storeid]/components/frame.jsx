@@ -29,7 +29,6 @@ const Frame = (props) => {
 
   useEffect(() => {
     if (!user_data?.access_token) {
-      console.log("No user data");
       setTimeout(() => {
         resetAuth();
         resetStore();

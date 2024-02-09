@@ -124,13 +124,11 @@ const Home = () => {
   useEffect(() => {
     if (!user_data && !storeDetails && !token) {
       setTimeout(() => {
-        console.log("go to login - no user, no store, no token");
         router.replace("/auth/login");
       }, 2000);
     }
     if (!user_data) {
       setTimeout(() => {
-        console.log("go to login - no user");
         router.replace("/auth/login");
       }, 2000);
     }

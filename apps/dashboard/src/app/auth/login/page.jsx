@@ -71,12 +71,6 @@ const Login = () => {
     authenticateUser({ email, password })
       .then((res) => {
         if (res?.success) {
-          // if (!res?.data) {
-          //   // no store - go to /welcome
-          //   router.push("/");
-          //   return;
-          // }
-          console.log("stores after login", res?.data);
           // check if res.data length is 0
           if (res?.data?.length === 0 || !res?.data) {
             notification({
