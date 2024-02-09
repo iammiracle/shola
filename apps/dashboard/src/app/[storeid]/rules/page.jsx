@@ -58,10 +58,10 @@ const Rules = (props) => {
   const router = useRouter();
 
   useEffect(() => {
-    if (storeDetails && storeid) {
+    if (storeDetails && storeid && storeDetails[0]) {
       // compare storeid with storeDetails[0].slug. if not equal, we redirect to /storeDetails[0].slug
-      if (storeid !== storeDetails[0].slug) {
-        router.replace(`/${storeDetails[0].slug}`);
+      if (storeid !== storeDetails[0]?.slug) {
+        router.replace(`/${storeDetails[0]?.slug}`);
       }
     }
   }, [storeid, storeDetails]);
