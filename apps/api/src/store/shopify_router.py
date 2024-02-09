@@ -190,7 +190,7 @@ async def connect_shopify_store_callback(
                         return RedirectResponse(url=billing_url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
                     
                 magic_token =  user_service(db).generate_magic_link_token(shop_details.get('email'))
-                redirect_url = f"{auth_settings.frontend_url}/welcome?token={magic_token}"
+                redirect_url = f"{auth_settings.frontend_url}/?token={magic_token}"
                 return RedirectResponse(url=redirect_url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
                                         
         
@@ -353,9 +353,8 @@ def confirm_shopify_billing(
     if charge_details and charge_details['application_charge']:
         charge_info = charge_details['application_charge']
         if charge_info['status'] == 'active':
-            # redirect_url = f"{auth_settings.frontend_url}/welcome?billing_activated=success"
             magic_token =  user_service(db).generate_magic_link_token(store['data']['creator'].email)
-            redirect_url = f"{auth_settings.frontend_url}/welcome?token={magic_token}"
+            redirect_url = f"{auth_settings.frontend_url}/?token={magic_token}"
                 
             update_store = schemas.ActivateStore.parse_raw(json.dumps({'active': True}))
             store_service(db).activate_store(store_slug, update_store)
