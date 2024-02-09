@@ -76,6 +76,7 @@ const Login = () => {
             router.push("/");
             return;
           }
+          console.log("stores after login", res?.data);
           // check if res.data length is 0
           if (res?.data?.length === 0) {
             notification({
