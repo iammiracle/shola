@@ -488,7 +488,7 @@ def _process_products(all_products, query):
     "/{store_slug}/collections/",
     status_code=status.HTTP_200_OK,
 )
-def fetch_shopify_products(
+def fetch_shopify_collection(
     store_slug: str,
     collection_title: Optional[str] = None,
     current_user: User = Depends(access_right.member_of_store),
@@ -585,3 +585,32 @@ def get_rule_based_product_store(
 
     return resp
 
+
+@shopify_router.get(
+    "/{store_slug}/checkout/",
+    status_code=status.HTTP_200_OK,
+)
+def fetch_shopify_checkout(
+    store_slug: str,
+    checkout_token: Optional[str],
+    current_user: User = Depends(access_right.member_of_store),
+    db: Session = Depends(get_db)
+):
+    store = store_service(db).get_store(store_slug)    
+    shop_url = store['data']['url']
+    access_token = store['data']['access_token']
+    
+    headers = {
+        "Content-Type": "application/json",
+        "X-Shopify-Access-Token": access_token
+    }
+
+    checkout_url = f"https://{shop_url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/checkouts/{checkout_token}.json"
+    response = requests.get(checkout_url, headers=headers)
+    
+    if response.status_code == 200:    
+        return {
+            "message": "Checkout Details",
+            "data": response.json()['checkout'],
+            "status": status.HTTP_201_CREATED,
+        }
