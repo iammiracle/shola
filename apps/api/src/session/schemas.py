@@ -78,6 +78,7 @@ class SessionUpdate(AbstractModel):
 class SessionUpdateDiscountCode(AbstractModel):
     discount_code: str
     active: bool
+    checkout_token: str
         
 class ChatSession(AbstractModel):
     chats: Optional[List[ChatMessage]]
