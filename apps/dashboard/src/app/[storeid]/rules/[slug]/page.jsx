@@ -769,8 +769,31 @@ function OneProduct({
   isCategory,
   objective,
 }) {
-
   const storeDetails = useStoreStore((state) => state.storeDetails);
+
+  const formatPrice = (price) => {
+    // "money_format": "{{amount_no_decimals}} kr"  => 1000kr,
+    // "money_format": "kr {{amount_no_decimals}}"  => kr1000
+
+    const moneyFormat = storeDetails[0]?.money_format;
+    const amount = price;
+    let currency = "";
+    let isMoneyFirst = false;
+
+    const formatItems = moneyFormat.split("");
+    if (formatItems[0].length > formatItems[1].length) {
+      isMoneyFirst = true;
+    }
+
+    if (isMoneyFirst) {
+      currency = moneyFormat.split(" ")[0];
+    } else {
+      currency = moneyFormat.split(" ")[1];
+    }
+
+    return isMoneyFirst ? `${currency}${amount}` : `${amount}${currency}`;
+  };
+
   return (
     <li className="flex items-stretch justify-between space-x-5 py-7">
       <div className="flex-shrink-0">
@@ -790,8 +813,7 @@ function OneProduct({
         </div>
         {!isCategory && (
           <p className="mt-2 text-sm font-bold text-gray-900">
-            {storeDetails[0]?.currency ?? "$"}
-            {price}
+            {formatPrice(price)}
           </p>
         )}
       </div>

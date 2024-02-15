@@ -15,6 +15,30 @@ export default function OneProduct({
 
   const storeDetails = useStoreStore((state) => state.storeDetails);
 
+  const formatPrice = (price) => {
+    // "money_format": "{{amount_no_decimals}} kr"  => 1000kr,
+    // "money_format": "kr {{amount_no_decimals}}"  => kr1000
+
+    const moneyFormat = storeDetails[0]?.money_format;
+    const amount = price;
+    let currency = "";
+    let isMoneyFirst = false;
+
+    const formatItems = moneyFormat.split("");
+    if (formatItems[0].length > formatItems[1].length) {
+      isMoneyFirst = true;
+    }
+
+    if (isMoneyFirst) {
+      currency = moneyFormat.split(" ")[0];
+    } else {
+      currency = moneyFormat.split(" ")[1];
+    }
+
+    return isMoneyFirst ? `${currency}${amount}` : `${amount}${currency}`;
+  };
+
+
   return (
     <label
       className={`flex items-stretch justify-between relative z-10 flex-col space-x-5 light-border rounded-md p-2 w-full ${
@@ -45,14 +69,12 @@ export default function OneProduct({
           <div className="mt-2 w-full">
             {product?.variants?.length === 1 && (
               <p className="text-sm font-bold text-gray-900">
-                {storeDetails[0]?.currency ?? "$"}
-                {product?.variants?.[0]?.price}
+                {formatPrice(product?.variants?.[0]?.price)}
               </p>
             )}
             {isVariant && (
               <p className="text-sm font-bold text-gray-900">
-                {storeDetails[0]?.currency ?? "$"}
-                {product?.price}
+                {formatPrice(product?.price)}
               </p>
             )}
             {product?.variants?.length > 1 && (
