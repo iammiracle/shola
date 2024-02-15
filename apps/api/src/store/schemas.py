@@ -34,6 +34,9 @@ class StoreResponse(StoreCreate):
     type: str
     url: str
     store_id: str
+    currency: str
+    money_format: str
+    timezone: str
     active: Optional[bool]
     creator: User
     members: Union[List[StoreMember], None]
