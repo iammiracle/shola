@@ -8,6 +8,7 @@ import CodeSnippet from "./codeSnippet";
 import notification from "../../components/notification";
 
 import TagProducts from "./tagProducts";
+import { useStoreStore } from "@/store/store.store";
 
 const MoreOnRule = (props) => {
   const { slug, storeid } = useParams();
@@ -768,6 +769,8 @@ function OneProduct({
   isCategory,
   objective,
 }) {
+
+  const storeDetails = useStoreStore((state) => state.storeDetails);
   return (
     <li className="flex items-stretch justify-between space-x-5 py-7">
       <div className="flex-shrink-0">
@@ -786,7 +789,10 @@ function OneProduct({
           </p>
         </div>
         {!isCategory && (
-          <p className="mt-2 text-sm font-bold text-gray-900">${price}</p>
+          <p className="mt-2 text-sm font-bold text-gray-900">
+            {storeDetails[0]?.currency ?? "$"}
+            {price}
+          </p>
         )}
       </div>
 

@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { useStoreStore } from "@/store/store.store";
 import React, { useEffect } from "react";
 
 export default function OneProduct({
@@ -11,6 +12,8 @@ export default function OneProduct({
   isCategory,
 }) {
   const [showvariants, setShowVariants] = React.useState(false);
+
+  const storeDetails = useStoreStore((state) => state.storeDetails);
 
   return (
     <label
@@ -42,12 +45,14 @@ export default function OneProduct({
           <div className="mt-2 w-full">
             {product?.variants?.length === 1 && (
               <p className="text-sm font-bold text-gray-900">
-                ${product?.variants?.[0]?.price}
+                {storeDetails[0]?.currency ?? "$"}
+                {product?.variants?.[0]?.price}
               </p>
             )}
             {isVariant && (
               <p className="text-sm font-bold text-gray-900">
-                ${product?.price}
+                {storeDetails[0]?.currency ?? "$"}
+                {product?.price}
               </p>
             )}
             {product?.variants?.length > 1 && (
@@ -90,7 +95,6 @@ export default function OneProduct({
                   }
                 } else {
                   if (!isCategory) {
-
                     if (product?.variants) {
                       addToList({
                         ...product?.variants?.[0],
@@ -113,7 +117,6 @@ export default function OneProduct({
                       });
                     }
                   } else {
-                 
                     addToList({
                       name: product?.title,
                       url: "",
