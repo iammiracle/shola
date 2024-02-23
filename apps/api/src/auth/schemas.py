@@ -17,6 +17,9 @@ class Stores(AbstractModel):
     type: str
     url: str
     store_id: str
+    currency: str
+    money_format: str
+    timezone: str
     active: Optional[bool]
 
 
