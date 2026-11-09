@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+body, html {
+  background-color: #ffffff;
+  scroll-behavior: smooth;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+.shop-border {
+  border: 2px solid #ffffff;
+}
+
+.shop-border:focus {
+  border: 2px solid #ffffff;
+}
+
+.shop-border-active {
+  border: 2px solid #134653;
+}
+
+.light-border {
+  border: 1px solid rgb(229 231 235);
+}
+
+
+input[type="radio"]+label span {
+  transition: background .2s,
+    transform .2s;
+}
+
+input[type="radio"]:checked+label span {
+  background-color: #134653;
+  box-shadow: 0px 0px 0px 3px #ffffff inset;
+}
+
+input[type="radio"]+div span {
+  transition: background .2s,
+    transform .2s;
+}
+
+input[type="radio"]:checked+div span {
+  background-color: #134653;
+  box-shadow: 0px 0px 0px 3px #ffffff inset;
+}
+
+.second-last:nth-last-child(2) {
+  border-top: 0px;
+  border-left: 0px;
+}
+
+.second-child:nth-child(2) {
+  border-right: 0px;
+}
+
+.second-child-three:nth-child(2) {
+  border-right: 0px;
+  border-bottom: 0px;
+}
+
+.second-last-three:nth-last-child(2) {
+  border-top: 0px;
+  border-bottom: 0px;
+}
+
+button {
+  transition: all 3s ease-in;
+}
+
+button:hover {
+  transform: scale(1.03);
+}
+
+
+.typing {
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.hpc-underlined__text {
+  /* background-image: linear-gradient(to right, #7AC262, #E5B00F); */
+  background-size: 100% .3em, 0 0;
+  background-position: 60% .8em, 0 100%;
+  background-repeat: no-repeat;
+  padding: 0 .1em;
+  margin: 0 -.1em;
+  animation-duration: .5s;
+  animation-name: grow;
+  animation-iteration-count: 1;
+  white-space: nowrap;
+  animation: typing 2s steps(25, end) forwards;
+}
+
+@keyframes grow {
+  0% {
+    background-size: 100% .1em, 0 0;
+    background-position: 100% 100%, 0 100%;
+  }
+
+  100% {
+    background-size: 100% .3em, 0 0;
+    background-position: 100% .8em, 0 100%;
+  }
+}
+
+.hpc-caret--blink {
+  animation-name: hpc-caret-blink;
+  animation-iteration-count: infinite;
+  animation-duration: 1s;
+  border-right: 5px solid rgb(17 24 39 / var(--tw-text-opacity));
+}
+
+@keyframes hpc-caret-blink {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+article p {
+  margin-bottom: 1.5rem;
+}
+
+article h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+article h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+  text-decoration: underline;
+}
+
+article h4 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+article img {
+  margin-bottom: 1.5rem;
+}
+
+article ul {
+  list-style-type: none;
+  margin-left: 3rem;
+  margin-bottom: 1.5rem;
+}
+
+article ul li::before {
+  content: "-";
+  font-weight: bold;
+  display: inline-block;
+  width: 1em;
+  margin-left: -1em;
+}
