@@ -84,7 +84,8 @@ def client():
 def make_store():
     creator = User(id=7, first_name="Mira", last_name="Owner", email="owner@example.com")
     return Store(id=1, name="Demo Store", slug="demo-store", store_id="555", url="demo.myshopify.com",
-                 active=True, currency="USD", money_format="${{amount}}", creator=creator, created_by=7)
+                 active=True, currency="USD", money_format="${{amount}}", creator=creator, created_by=7,
+                 access_token="dummy-token", timezone="Europe/Stockholm")
 
 
 def make_rule(store):
@@ -205,6 +206,7 @@ def test_rest_session_create_get_update_have_no_floor(client, known):
     assert floor_leaks(created.json()) == []
     assert created.json()["data"]["item"] == {"item_name": "Trail Shoe", "item_url": "https://demo.example/shoe", "retail_price": LIST_PRICE}
     assert created.json()["data"]["rule"]["items"][0]["price"] == LIST_PRICE
+    assert created.json()["data"]["currency"] == "USD"   # the REST fallback widget formats prices with it
     slug = created.json()["data"]["slug"]
 
     fetched = client.get(f"/api/v1/bargain/demo-store/session/{slug}/")

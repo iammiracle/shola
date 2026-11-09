@@ -18,6 +18,7 @@ SESSION_COLUMNS = {
     "final_price": "DOUBLE PRECISION",
     "negotiation": "JSONB",
     "completed_at": "TIMESTAMP WITH TIME ZONE",
+    "checkout_url": "VARCHAR",
 }
 
 

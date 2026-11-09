@@ -47,6 +47,7 @@ class NegotiationFields(AbstractModel):
     current_offer: Optional[float] = None
     negotiation_round: Optional[int] = None
     final_price: Optional[float] = None
+    currency: Optional[str] = None   # the store's currency, else DEFAULT_CURRENCY
 
 
 class SessionCreate(AbstractModel):
@@ -115,6 +116,7 @@ class SessionUpdateDiscountCode(AbstractModel):
     discount_code: str
     active: bool
     checkout_token: str
+    checkout_url: Optional[str] = None
         
 class ChatSession(AbstractModel):
     chats: Optional[List[ChatMessage]]

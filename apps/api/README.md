@@ -20,6 +20,19 @@ cd src && ../.venv/bin/uvicorn main:app --reload
 - No LLM key? Set `LLM_PROVIDER=fake` for an offline, deterministic negotiator.
 - Try the chat: `examples/socket_client.py` (CLI) or open `examples/widget-client.html?api=http://localhost:8000&store=<slug>&product=<id>`.
 
+Whole flow with the widget, checkout included, no LLM key and no Shopify store:
+
+```bash
+docker run -d --rm --name bargain-pg -e POSTGRES_USER=bargain -e POSTGRES_PASSWORD=bargain -p 5432:5432 postgres:17
+cd apps/api/src
+LLM_PROVIDER=fake ../.venv/bin/python ../examples/run_with_fake_shopify.py   # API on :8471, Shopify stubbed
+../.venv/bin/python ../examples/seed_demo.py                                 # in another shell: store + rule
+cd ../../widget/widget && npm start   # then open http://localhost:8080/?api=http://127.0.0.1:8471&debug=1
+```
+
+(`DB_*` in `.env` must point at that Postgres.) The seeded store and rule match the products in the
+widget's `dev/index.html`.
+
 Tests (no database, no LLM; the HTTP tests use fakes for the database):
 
 ```bash
@@ -105,6 +118,9 @@ guard simple. LangChain chat models are still used for the provider abstraction 
 
 ## Real-time chat (Socket.IO, contract v1)
 
+The full contract between the API and the widget (events, order, checkout, REST fallback, what is never
+sent to shoppers) is in [`docs/chat-contract.md`](docs/chat-contract.md). In short:
+
 Socket.IO server (`python-socketio`, ASGI) mounted in the FastAPI app at `/socket.io`
 (`src/session/chat_socket.py`). Any origin, no cookies. `sessionId` is the Bargain session slug.
 
@@ -146,9 +162,11 @@ Implementation notes: `product.imageUrl` is never sent (pricing rules store no i
 store's Shopify currency, else `DEFAULT_CURRENCY`. Turns on one session are serialised per process; with
 several API processes, run Socket.IO with sticky sessions.
 
-After `session_ended` with `agreed`, the widget calls the unchanged
+After `session_ended` with `agreed`, the widget calls
 `POST /api/v1/bargain/{store_slug}/session/{session_slug}/checkout/`, which creates the Shopify discount
-from `truce`.
+from `truce`. It answers `409` for a session without an agreed deal, `400` for another variant, and
+returns the same checkout when called again (stored in `checkout_url`) instead of creating a second
+discount.
 
 ## REST sessions
 
@@ -160,7 +178,7 @@ engine (not streamed) and returns the same shape as before:
 - `truce` stays `0` until the deal is agreed, then equals the agreed price (the old widget treats
   `truce > 0` as "deal done").
 - New optional fields: `negotiation_status`, `current_offer`, `negotiation_round`, `final_price`,
-  `product_id`, `variant_id`.
+  `product_id`, `variant_id`, `currency`.
 - Shopper-facing session responses (create/get/update) never carry the floor: `item` has no
   `minimum_price`, `rule` has no `threshold`, and system messages are blanked (sessions created by the
   old bot stored the floor in their system prompt). The merchant list (`GET .../sessions/`) is unchanged.
@@ -175,7 +193,7 @@ engine (not streamed) and returns the same shape as before:
 
 All additive, on `sessions`: `product_id`, `variant_id`, `customer_id`, `negotiation_status`,
 `current_offer`, `previous_offer`, `last_customer_offer`, `negotiation_round`, `final_price`,
-`negotiation` (JSONB: last analysis + per-turn log), `completed_at`. The app still uses `create_all`
+`negotiation` (JSONB: last analysis + per-turn log), `completed_at`, `checkout_url`. The app still uses `create_all`
 (no Alembic); `src/utils/schema_updates.py` runs `ALTER TABLE sessions ADD COLUMN IF NOT EXISTS ...` on
 startup so existing databases get the columns.
 
