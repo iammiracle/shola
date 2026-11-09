@@ -2,7 +2,8 @@
 
 AI price negotiation for online stores. A shopper chats with a widget on a product page, and an AI negotiator haggles with them. It never goes below the floor price the merchant set. When both sides agree, the shopper gets that price at checkout.
 
-This repo combines the old Bargain repos, which lived separately on Bitbucket and GitHub, and keeps their commit history.
+## History
+
 
 ## How it fits together
 
