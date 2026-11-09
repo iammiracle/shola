@@ -1,9 +1,9 @@
 {
   "name": "bargain-shopifi-app",
   "private": true,
+  "type": "module",
   "scripts": {
-    "build": "remix build",
-    "predev": "prisma generate && prisma migrate deploy",
+    "build": "react-router build",
     "dev": "shopify app dev",
     "config:link": "shopify app config link",
     "config:push": "shopify app config push",
@@ -11,43 +11,58 @@
     "deploy": "shopify app deploy",
     "config:use": "shopify app config use",
     "env": "shopify app env",
-    "start": "remix-serve build/index.js",
+    "start": "react-router-serve ./build/server/index.js",
     "docker-start": "npm run setup && npm run start",
     "setup": "prisma generate && prisma migrate deploy",
     "lint": "eslint --cache --cache-location ./node_modules/.cache/eslint .",
+    "typecheck": "react-router typegen && tsc --noEmit",
     "shopify": "shopify",
     "prisma": "prisma",
-    "graphql-codegen": "graphql-codegen"
+    "graphql-codegen": "graphql-codegen",
+    "vite": "vite"
+  },
+  "engines": {
+    "node": ">=22.12"
   },
   "dependencies": {
-    "@prisma/client": "^4.13.0",
-    "@remix-run/dev": "^2.0.0",
-    "@remix-run/node": "^2.0.0",
-    "@remix-run/react": "^2.0.0",
-    "@remix-run/serve": "^2.0.0",
-    "@shopify/app": "3.53.1",
-    "@shopify/cli": "3.53.1",
-    "@shopify/polaris": "^12.0.0",
-    "@shopify/shopify-api": "^9.0.1",
-    "@shopify/shopify-app-remix": "^2.3.0",
-    "@shopify/shopify-app-session-storage-prisma": "^2.0.3",
-    "isbot": "^4.1.0",
-    "prisma": "^4.13.0",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "@prisma/client": "^6.19.3",
+    "@react-router/dev": "7.18.2",
+    "@react-router/fs-routes": "7.18.2",
+    "@react-router/node": "7.18.2",
+    "@react-router/serve": "7.18.2",
+    "@shopify/app-bridge-react": "^4.2.15",
+    "@shopify/shopify-app-react-router": "^4.0.2",
+    "@shopify/shopify-app-session-storage-prisma": "^11.0.3",
+    "isbot": "^5.2.2",
+    "prisma": "^6.19.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "7.18.2"
   },
   "devDependencies": {
-    "@remix-run/eslint-config": "^2.0.0",
-    "@shopify/api-codegen-preset": "^0.0.1",
-    "@shopify/app-bridge-types": "^0.0.3",
-    "@types/eslint": "^8.40.0",
-    "@types/node": "^20.6.3",
-    "@types/react": "^18.2.31",
-    "@types/react-dom": "^18.2.14",
-    "eslint": "^8.42.0",
-    "eslint-config-prettier": "^8.8.0",
-    "prettier": "^2.8.8",
-    "typescript": "^5.2.2"
+    "@eslint-react/eslint-plugin": "^5.28.8",
+    "@eslint/js": "^10.0.1",
+    "@shopify/api-codegen-preset": "^3.0.1",
+    "@shopify/app-bridge-types": "^0.7.4",
+    "@shopify/cli": "^5.0.1",
+    "@shopify/polaris-types": "^2.0.0",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@typescript-eslint/parser": "^8.72.1",
+    "eslint": "^10.14.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-import-resolver-typescript": "^4.4.5",
+    "eslint-plugin-import-x": "^4.18.1",
+    "eslint-plugin-jsx-a11y-x": "^0.2.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.14.0",
+    "graphql": "^16.15.0",
+    "graphql-config": "^6.0.0",
+    "prettier": "^3.9.10",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.72.1",
+    "vite": "^8.3.7"
   },
   "workspaces": [
     "extensions/*"
@@ -55,5 +70,9 @@
   "trustedDependencies": [
     "@shopify/plugin-cloudflare"
   ],
+  "overrides": {
+    "p-map": "^4.0.0",
+    "qs": "^6.16.0"
+  },
   "author": "iammiracle"
 }
