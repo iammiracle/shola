@@ -1,5 +1,7 @@
-import { io, Socket, ManagerOptions, SocketOptions } from 'socket.io-client';
-import { ApiClient, RestChat, RestSession } from '../services/apiClient';
+import { io } from 'socket.io-client';
+import type { Socket, ManagerOptions, SocketOptions } from 'socket.io-client';
+import { ApiClient } from '../services/apiClient';
+import type { RestChat, RestSession } from '../services/apiClient';
 import type { BargainWidgetEvent } from '../models';
 
 /**
@@ -92,6 +94,17 @@ export interface ChatOptions {
 }
 
 const TERMINAL: SessionStatus[] = ['agreed', 'failed', 'cancelled'];
+const STATUSES: SessionStatus[] = [
+    'negotiating',
+    'pending_confirmation',
+    'deal_rejected',
+    ...TERMINAL,
+];
+/** The API truncates longer messages (contract v1). */
+export const MAX_MESSAGE_LENGTH = 1000;
+/** What Accept / Keep negotiating send in REST mode (the API reads a typed yes / no on a pending offer). */
+export const REST_ACCEPT_MESSAGE = 'Yes, I accept.';
+export const REST_REJECT_MESSAGE = "No, let's keep negotiating.";
 const isTerminal = (s: SessionStatus | null) => !!s && TERMINAL.indexOf(s) !== -1;
 /** Connect failures (before ever connecting) before falling back to REST. */
 const FALLBACK_AFTER_FAILURES = 2;
@@ -270,7 +283,7 @@ export class ChatController {
     // ---- shopper actions ----------------------------------------------
 
     send(text: string) {
-        const message = text.trim();
+        const message = text.trim().slice(0, MAX_MESSAGE_LENGTH);
         const { sessionId, status } = this.state;
         if (!message || !sessionId || isTerminal(status)) {
             return false;
@@ -299,6 +312,12 @@ export class ChatController {
     confirmDeal() {
         const { sessionId, pendingDeal } = this.state;
         if (!sessionId || !pendingDeal) return;
+        if (this.state.mode === 'rest') {
+            // no deal endpoint in REST: a typed acceptance confirms the pending offer
+            this.set({ pendingDeal: null });
+            this.send(REST_ACCEPT_MESSAGE);
+            return;
+        }
         this.socketEmit('bargain:confirm_deal', { sessionId });
         this.set({ awaitingReply: true });
     }
@@ -314,6 +333,11 @@ export class ChatController {
     rejectDeal() {
         const { sessionId } = this.state;
         if (!sessionId) return;
+        if (this.state.mode === 'rest') {
+            this.set({ pendingDeal: null, status: 'deal_rejected' });
+            this.send(REST_REJECT_MESSAGE);
+            return;
+        }
         this.socketEmit('bargain:reject_deal', { sessionId });
         // Shola's follow-up arrives as typing / ai_chunk / ai_response_complete
         this.set({
@@ -741,16 +765,37 @@ export class ChatController {
                 timestamp: c.timestamp,
             }));
         const truce = Number(session.truce) || 0;
+        const currency = session.currency || this.state.currency || '';
+        const product: Product | null = session.item
+            ? {
+                  id: String(session.product_id ?? this.opts.productId),
+                  title: session.item.item_name,
+                  listPrice: Number(session.item.retail_price),
+                  currency,
+              }
+            : this.state.product;
+        // sessions from before the negotiation engine have no status: truce > 0 means agreed
+        const raw = session.negotiation_status as SessionStatus | undefined;
+        const status: SessionStatus =
+            raw && STATUSES.indexOf(raw) !== -1 ? raw : truce > 0 ? 'agreed' : 'negotiating';
+        const currentOffer = toPrice(session.current_offer) ?? this.state.currentOffer;
         this.set({
             sessionId: session.slug,
+            product,
+            currency: currency || null,
             messages,
-            status: truce > 0 ? 'agreed' : 'negotiating',
+            status,
+            currentOffer,
+            pendingDeal:
+                status === 'pending_confirmation' && currentOffer !== null
+                    ? { price: currentOffer, currency }
+                    : null,
             starting: false,
             awaitingReply: false,
         });
         this.store(session.slug);
-        if (truce > 0) {
-            this.ended('agreed', truce);
+        if (isTerminal(status)) {
+            this.ended(status, toPrice(session.final_price) ?? (truce > 0 ? truce : null));
         }
     }
 

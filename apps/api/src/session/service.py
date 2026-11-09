@@ -13,6 +13,7 @@ from utils.slugger import slug_gen
 from utils.schema import RoleOptions
 from utils.token import gen_token, retrieve_token
 from negotiator import engine
+from negotiator.state import AGREED
 from session import negotiation
 from auth.actions import user_action
 from session import schemas
@@ -35,12 +36,31 @@ class SessionService:
         _session = session.__dict__
         _session["rule"] = session.rule
         _session["store"] = session.store
+        _session["currency"] = session.currency
         return _session
+
+    def get_checkout_session(self, store_slug: str, session_slug: str) -> RuleSession:
+        """The session to check out: it must exist in this store and have an agreed deal.
+
+        Unlike `get_session`, a session that already has a checkout is returned (it is inactive by then),
+        so the checkout endpoint can hand back the same checkout instead of failing.
+        """
+        store = self.store_action.get_store(store_slug)
+        session = self.session_action.get_session(session_slug, store.id)
+        if not session:
+            raise HTTPException(detail="Session does not exist", status_code=status.HTTP_404_NOT_FOUND)
+        if session.discount_code and session.checkout_url:
+            return session
+        if not session.active:
+            raise HTTPException(detail="Session is not active and cannot be used", status_code=status.HTTP_404_NOT_FOUND)
+        if not (session.truce and session.truce > 0) or negotiation.load_state(session).status != AGREED:
+            raise HTTPException(detail="No agreed deal for this session", status_code=status.HTTP_409_CONFLICT)
+        return session
 
     def check_store_exists(self, store_slug):
         store = self.store_action.get_store(store_slug)
         if not store:
-            raise HTTPException(detail="Store does not exist", status_code=status.HTTP_409_CONFLICT)
+            raise HTTPException(detail="Store does not exist", status_code=status.HTTP_404_NOT_FOUND)
         return store
 
     def check_rule_exists(self, rule_slug, store_id):

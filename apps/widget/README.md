@@ -76,7 +76,7 @@ You can also skip the JS and use attributes on the script tag:
         data-variant-id="47526031950137" data-target="#bargain-widget" defer></script>
 ```
 
-The merchant dashboard's copy-paste snippet (`apps/merchant/.../code-snippet.tsx`) uses the queued `_bargainInit('init', { ruleSlug, storeSlug, element })` form. It also has to pass `productId` (and `currentVariantId` for checkout). Without them the widget logs an error and renders nothing.
+The merchant app's rule page ("Add Bargain to your site") generates this generic embed for each product of the rule, with `apiUrl`, `storeSlug`, `productId`, `variantId` and `ruleSlug` filled in (`apps/merchant/src/features/merchant/rules/embed-snippet.ts`). Shopify stores don't need it: the theme extension embeds the widget.
 
 ## Configuration
 
@@ -89,13 +89,13 @@ The merchant dashboard's copy-paste snippet (`apps/merchant/.../code-snippet.tsx
 
 ## Chat
 
-The widget implements the shared Bargain real-time chat contract (v1), the same one `apps/api` serves:
+The widget implements the Bargain chat contract (v1) that `apps/api` serves. The full contract (event order, checkout, REST fallback, what is never sent to shoppers) is in [`apps/api/docs/chat-contract.md`](../api/docs/chat-contract.md). In short:
 
 | client → server | when |
 |---|---|
 | `bargain:start { storeSlug, productId, variantId?, customerId? }` | the chat opens and no session is stored |
 | `bargain:resume { storeSlug, sessionId }` | the chat opens, or the socket reconnects, with a stored session |
-| `bargain:message { sessionId, message }` | the shopper sends a message |
+| `bargain:message { sessionId, message }` | the shopper sends a message (at most 1000 characters, the API's limit) |
 | `bargain:confirm_deal` / `bargain:reject_deal { sessionId }` | **Accept** / **Keep negotiating** on an offer |
 | `bargain:cancel { sessionId }` | **End** → **End** in the header |
 
@@ -112,8 +112,8 @@ The widget implements the shared Bargain real-time chat contract (v1), the same 
 
 - **Sessions** are stored per store and product in `localStorage` (`bargain:session:<storeSlug>:<productId>`). Closing the chat disconnects the socket but keeps the session. Reopening it or reloading the page resumes the session. A failed or cancelled negotiation, or opening checkout, clears it.
 - **Reconnect**: Socket.IO reconnects automatically (1–5 s backoff) and the widget sends `resume`. The header shows Online, Connecting… or Offline. The transport is WebSocket first, with long-polling where WebSockets are blocked.
-- **Checkout**: on `session_ended` `agreed`, the widget calls `POST /api/v1/bargain/<store>/session/<session>/checkout/ { variant_id }`. This endpoint is unchanged. **Proceed to checkout** then opens the returned Shopify `web_url` in a new tab. It's a real link, so popup blockers don't stop it.
-- **REST fallback**: if the socket can't connect at all (two failed attempts before it ever connected) and `ruleSlug` and `variantId` are known, the widget switches to the old REST flow, which isn't streamed. That flow is `session/create/`, then `PATCH .../update/` with `chats`, and the deal happens when `truce > 0`. Without them the widget shows "We can't reach Bargain right now" and keeps retrying.
+- **Checkout**: on `session_ended` `agreed` (and when a reload resumes an agreed session), the widget calls `POST /api/v1/bargain/<store>/session/<session>/checkout/ { variant_id }`. The API returns the same checkout on repeat calls. **Proceed to checkout** then opens the returned Shopify `web_url` in a new tab. It's a real link, so popup blockers don't stop it.
+- **REST fallback**: if the socket can't connect at all (two failed attempts before it ever connected) and `ruleSlug` and `variantId` are known, the widget switches to the old REST flow, which isn't streamed. That flow is `session/create/`, then `PATCH .../update/` with `chats`. It shows the same product strip, current offer and offer card, from the session's `item`, `currency`, `current_offer` and `negotiation_status`. **Accept** and **Keep negotiating** send "Yes, I accept." / "No, let's keep negotiating." as messages, which the API reads as a typed answer to the pending offer. Without them the widget shows "We can't reach Bargain right now" and keeps retrying.
 
 ## Events
 
@@ -154,6 +154,7 @@ npm start            # webpack dev server on http://localhost:8080 with dev/inde
 
 ```sh
 npm run typecheck    # tsc --noEmit
+npm test             # controller tests against the contract (node --test, no browser, no API)
 npm run build:dev    # unminified build with source maps into dist/ (no copy)
 ```
 

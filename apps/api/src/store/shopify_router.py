@@ -595,7 +595,7 @@ def _process_collections(collections, query):
 @shopify_router.get(
     "/rules",
     status_code=status.HTTP_200_OK,
-    response_model=RuleSchema.MessageRuleResp,
+    response_model=RuleSchema.MessagePublicRuleResp,  # public: no threshold (the floor), no creator
 )
 def get_rule_based_product_store(
     shopify_id: str, # store_id: 84859683129  slug: ecfe1ed53c544b varaint_id: 47526031786297

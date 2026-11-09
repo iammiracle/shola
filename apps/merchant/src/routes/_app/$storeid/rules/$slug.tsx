@@ -25,6 +25,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { Spinner } from "@/components/ui/spinner"
 import notification from "@/features/merchant/components/notification"
 import { formatPrice } from "@/features/merchant/rules/format-price"
+import { EmbedSnippetCard } from "@/features/merchant/rules/embed-snippet-card"
 import { allowDecimalKeys } from "@/features/merchant/rules/labels"
 import { TagProductsSheet } from "@/features/merchant/rules/tag-products-sheet"
 import { useRulesStore } from "@/features/merchant/store/rules.store"
@@ -49,7 +50,15 @@ const objectiveOptions = [
 ]
 
 function MoreOnRule() {
-  const { slug } = Route.useParams()
+  const { slug, storeid } = Route.useParams()
+  // "shopify" (older api builds and cached store lists say "StoreType.SHOPIFY")
+  const isShopifyStore = useStoreStore((state) =>
+    String(
+      state.storeDetails?.find((store) => store?.slug === storeid)?.type ?? ""
+    )
+      .toLowerCase()
+      .includes("shopify")
+  )
   const getRuleById = useRulesStore((state) => state.getRuleById)
   const updateRule = useRulesStore((state) => state.updateRule)
 
@@ -340,6 +349,12 @@ function MoreOnRule() {
                     </FieldGroup>
                   </CardContent>
                 </Card>
+
+                <EmbedSnippetCard
+                  rule={rule}
+                  storeSlug={storeid}
+                  isShopify={isShopifyStore}
+                />
               </>
             ) : (
               <>

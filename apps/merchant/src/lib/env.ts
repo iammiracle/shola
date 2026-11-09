@@ -6,6 +6,8 @@ declare global {
     readonly VITE_SENTRY_DSN?: string
     /** The marketing site (terms, privacy, "back to site" links). */
     readonly VITE_SITE_URL?: string
+    /** The widget script merchants embed on non-Shopify sites (apps/widget's public/bargain-widget.js). */
+    readonly VITE_WIDGET_URL?: string
   }
 }
 
@@ -16,4 +18,14 @@ export const env = {
     /\/+$/,
     ""
   ),
+  widgetUrl:
+    import.meta.env.VITE_WIDGET_URL ||
+    "https://bargain-widget-d6a7fad478ab.herokuapp.com/bargain-widget.js",
 } as const
+
+/** The api's origin (VITE_API_URL without the trailing `/api/v1/`), or "" when unset. */
+export const apiOrigin = (apiUrl: string = env.apiUrl) =>
+  apiUrl
+    .trim()
+    .replace(/\/+$/, "")
+    .replace(/\/api\/v1$/, "")

@@ -12,6 +12,7 @@ from auth.actions import user_action
 from store import schemas
 from store.models import Store, StoreMember
 from store.actions import store_action, store_member_action
+import enum
 import json
 from scripts.redis import RedisClient
 
@@ -194,7 +195,9 @@ class StoreService:
             for user_store in user_stores:
                 store_data = user_store.__dict__.copy()  # Make a copy of the dictionary
                 for key, value in store_data.items():
-                    if not isinstance(value, str):
+                    if isinstance(value, enum.Enum):
+                        store_data[key] = value.value  # "shopify", not "StoreType.SHOPIFY"
+                    elif not isinstance(value, str):
                         store_data[key] = str(value)
 
                 # Remove unnecessary attributes or manipulate them if needed

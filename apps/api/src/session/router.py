@@ -124,10 +124,22 @@ async def _shopify_checkout(
     checkout_session: schemas.SessionCheckout,
     db: Session = Depends(get_db)
 ):
+    """Shopify checkout with a one-time discount for the agreed price.
+
+    Only for a session with an agreed deal (409 otherwise). Calling it again returns the same checkout
+    (the widget asks again after a reload) instead of creating another discount.
+    """
     try:
-        session_data = session_service(db).get_session(store_slug, session_slug)
-        truce = calculate_truce(checkout_session, session_data)
-        store = store_service(db).get_store(store_slug) 
+        session = session_service(db).get_checkout_session(store_slug, session_slug)
+        if session.discount_code and session.checkout_url:
+            return {
+                "message": "Checkout Returned Successfully",
+                "data": {"web_url": session.checkout_url, "token": session.checkout_token,
+                         "discount_code": session.discount_code},
+                "status": status.HTTP_201_CREATED,
+            }
+        truce = calculate_truce(checkout_session, session)
+        store = store_service(db).get_store(store_slug)
         headers = {
             "Content-Type": "application/json",
             "Accept": "application/json",
@@ -138,14 +150,11 @@ async def _shopify_checkout(
         if product_id_vals:
             discount_vals = await apply_discount(store, product_id=product_id_vals.get('product_id'), truce=truce)
             if discount_vals:
-                # session_service(db).update_session_discount_code(store_slug, session_slug, update_session_discount)
                 checkout_data = await create_checkout(store['data']['url'], headers, discount_vals, product_id_vals)
-                update_session_discount = schemas.SessionUpdateDiscountCode.parse_raw(
-                    json.dumps(
-                        {'discount_code': discount_vals.get('code'), 'active': False, 'checkout_token': checkout_data.get('token')}
-                    )
+                update_session_discount = schemas.SessionUpdateDiscountCode(
+                    discount_code=discount_vals.get('code'), active=False,
+                    checkout_token=checkout_data.get('token'), checkout_url=checkout_data.get('web_url'),
                 )
-                print("update_session_discount", update_session_discount)
                 session_service(db).update_session_discount_code(store_slug, session_slug, update_session_discount)
                 return {
                     "message": "Checkout Returned Successfully",
@@ -155,14 +164,20 @@ async def _shopify_checkout(
 
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Checkout Failed")
 
+    except HTTPException:
+        raise  # keep 404 (unknown store/session), 409 (no deal), 400, ... instead of turning them into 500
     except Exception as e:
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(e))
-    
-def calculate_truce(checkout_session, session_data):
-    session_rule_item = list(
-        filter(lambda x: x.get('variant_id') == checkout_session.variant_id, session_data['data']['rule'].items)
-    )[-1]
-    return ((session_rule_item.get('price') - session_data['data']['truce'])/session_rule_item.get('price')) * 100
+
+
+def calculate_truce(checkout_session, session):
+    """Discount in percent off the variant's list price that brings it down to the agreed price."""
+    variant_id = str(checkout_session.variant_id)
+    items = [x for x in (session.rule.items or []) if str(x.get('variant_id')) == variant_id]
+    if (session.variant_id and session.variant_id != variant_id) or not items or not items[-1].get('price'):
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="This variant is not part of the deal")
+    price = items[-1].get('price')
+    return ((price - session.truce) / price) * 100
 
 
 async def create_checkout(shop_url, headers, discount_vals, product_id_vals):

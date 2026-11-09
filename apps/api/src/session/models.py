@@ -18,6 +18,7 @@ class RuleSession(AbstractModel):
     discount_code = Column(String)
     item =  Column(JSONB)
     checkout_token = Column(String)
+    checkout_url = Column(String)            # Shopify checkout web_url, so a repeated checkout call returns it
 
     # Negotiation state, written by the engine (session/negotiation.py). Added for the Shola engine;
     # utils/schema_updates.py adds these columns to an existing `sessions` table at startup.
@@ -38,3 +39,9 @@ class RuleSession(AbstractModel):
     
     store_id = Column(ForeignKey("stores.id", ondelete="CASCADE"), nullable=False)
     store = relationship("Store", passive_deletes=True)
+
+    @property
+    def currency(self) -> str:
+        """The store's currency, else DEFAULT_CURRENCY (shopper-facing responses carry it)."""
+        from negotiator.prompt import default_currency
+        return (self.store.currency if self.store else None) or default_currency()

@@ -4,6 +4,7 @@
     "build": "webpack --config webpack.config.js --env prod",
     "build:dev": "webpack --config webpack.config.js",
     "typecheck": "tsc --noEmit -p .",
+    "test": "node --import ./test/register.mjs --test test/*.test.ts",
     "start": "webpack serve --port 8080",
     "postbuild": "cp ./dist/bargain-widget.js ../public/bargain-widget.js"
   },

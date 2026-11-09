@@ -30,12 +30,12 @@ class PublicChatMessage(ChatMessage):
         return "" if self.role == "system" else content
 
 
-class PublicItem(Item):
-    """Shopper-facing item. The minimum price is the merchant's floor and is never sent to shoppers."""
+class PublicItem(AbstractModel):
+    """Shopper-facing item. No minimum price: that is the merchant's floor and is never sent to shoppers."""
 
-    @field_serializer("minimum_price")
-    def _hide_minimum_price(self, value: Optional[float]) -> None:
-        return None
+    item_name: str
+    item_url: Optional[str] = None
+    retail_price: Optional[float] = None
 
 
 class NegotiationFields(AbstractModel):
@@ -47,6 +47,7 @@ class NegotiationFields(AbstractModel):
     current_offer: Optional[float] = None
     negotiation_round: Optional[int] = None
     final_price: Optional[float] = None
+    currency: Optional[str] = None   # the store's currency, else DEFAULT_CURRENCY
 
 
 class SessionCreate(AbstractModel):
@@ -69,6 +70,14 @@ class Rule(AbstractModel):
     threshold: float
     items: Optional[List[Items]]
 
+
+class PublicRule(AbstractModel):
+    """Shopper-facing rule: no threshold (the threshold sets the floor price)."""
+
+    name: str
+    scope: str
+    items: Optional[List[Items]]
+
 # Session Response (public: the widget reads it)
 class SessionResponse(NegotiationFields):
     id: int
@@ -76,7 +85,7 @@ class SessionResponse(NegotiationFields):
     truce: Optional[float] = None    
     store: Store
     chats: Optional[List[PublicChatMessage]]
-    rule: Rule
+    rule: PublicRule
     item: Optional[PublicItem]
     
 # Session Response (merchant: store members only)
@@ -107,6 +116,7 @@ class SessionUpdateDiscountCode(AbstractModel):
     discount_code: str
     active: bool
     checkout_token: str
+    checkout_url: Optional[str] = None
         
 class ChatSession(AbstractModel):
     chats: Optional[List[ChatMessage]]
