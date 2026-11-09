@@ -6,6 +6,12 @@ const bundleOutputDir = "./dist";
 module.exports = (env) => {
   const isDevBuild = !(env && env.prod);
 
+  // Build-time default API origin; pages can still override it at runtime
+  // (Bargain.init({ apiUrl }), window.BargainConfig.apiUrl, data-api-url).
+  const define = new webpack.DefinePlugin({
+    __BARGAIN_API_URL__: JSON.stringify(process.env.BARGAIN_API_URL || ""),
+  });
+
   return [
     {
       entry: "./src/index.ts",
@@ -18,10 +24,11 @@ module.exports = (env) => {
       },
       plugins: isDevBuild
         ? [
+            define,
             new webpack.SourceMapDevToolPlugin(),
             new CopyWebpackPlugin({ patterns: [{ from: "dev/" }] }),
           ]
-        : [],
+        : [define],
       optimization: {
         minimize: !isDevBuild,
       },
