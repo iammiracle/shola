@@ -1,107 +1,90 @@
-interface InfraConfigurations {
-    element?: HTMLElement;
-}
+import type { Stage } from './config';
 
-/**
- * A model representing all possible configurations
- * that can be done from embedded script. Those settings
- * are passed around in application via Context.
- */
-export interface AppConfigurations {
-    debug: boolean;
-    stage: "local" | "dev" | "prod";
-    serviceBaseUrl: string;
-    minimized: boolean;
-    disableDarkMode: boolean;
-    text: {
-        minimizedTitle?: string;
-        formTitle?: string;
-        formSubTitle?: string;
-        thankYouTitle?: string;
-        thankYouBody?: string;
-        faqTitle?: string;
-    };
-    styles: {
-        classNameContainer?: string;
-    };
-    ruleSlug?: string;
-    storeSlug?: string;
-    productId?: string;
-    currentVariantId?: string;
-    shopId?: string;
-    rule_data?: {
-        name: string,
-        objective: string,
-        scope: string,
-        threshold: number,
-        items: {
-            product_id: string,
-            variant_id: string,
-            name: string,
-            price: number,
-            url: string,
-            handle: string,
-        }[],
-        id: number,
-        store: {
-            slug: string;
-        }
-        slug: string,
-    }
-}
-
-export type Configurations = InfraConfigurations & AppConfigurations;
-
-export interface WidgetApi {
-    getActiveSession: () => Promise<any>;
-    createNewSession: (ruleSlug: string, storeSlug: string, productId:string, variantId:string) => Promise<any>;
-    sendNewMessage: (body: {
-        chats: { sender: string; message: string }[];
-    }) => Promise<any>;
-    initiateShopifyCheckout: (variant_id: string, sessionId: string, storeSlug: string) => Promise<any>;
-    saveTruceValue: (value: number) => Promise<any>;
-    getRuleDetails: () => Promise<any>;
-    getShopRules: (shopId: string, productId: string) => Promise<any>;
-}
-
-export interface Globals {
-    widgetOpen: boolean;
-    setWidgetOpen: (open: boolean) => void;
-    showShow: boolean;
-    setShowShow: (show: boolean) => void;
-    ruleSlug: string | undefined;
-    setRuleSlug: (ruleSlug: string) => void;
-    productId: string | undefined;
-    rule_data: {
-        name: string,
-        objective: string,
-        scope: string,
-        threshold: number,
-        items: {
-            product_id: string,
-            variant_id: string,
-            name: string,
-            price: number,
-            url: string,
-            handle: string,
-        }[],
-        id: number,
-        store: {
-            slug: string;
-        }
-        slug: string,
-    } | undefined;
-    shopId: string | undefined;
-    stage: "local" | "dev" | "prod";
-    currentVariantId: string | undefined;
-    isMinimized: boolean;
-    setIsMinimized: (minimized: boolean) => void;
-    userData: {
+/** Rule payload the Shopify theme extension passes to `_bargainInit` (from `/store/shopify/rules`). */
+export interface RuleData {
+    name: string;
+    objective: string;
+    scope: string;
+    threshold: number;
+    items: {
+        product_id: string;
+        variant_id: string;
         name: string;
-        email: string;
-        token: string;
-    } | null;
-    setUserData: (userData: any) => void;
-    storeSlug: string | undefined;
-    setStoreSlug: (storeSlug: string) => void;
+        price: number;
+        url: string;
+        handle: string;
+    }[];
+    id: number;
+    store: { slug: string; name?: string; store_id?: string };
+    slug: string;
+}
+
+/** Options for `window.Bargain.init()` (generic embed, any website). */
+export interface BargainInitOptions {
+    /** Bargain store slug (from the merchant dashboard). */
+    storeSlug: string;
+    /** Product being negotiated (the id the store's rule lists). */
+    productId: string | number;
+    /** Variant to negotiate / check out. */
+    variantId?: string | number;
+    /** Optional shopper id, passed through to the session. */
+    customerId?: string;
+    /** Rule slug. Only needed for the REST fallback when the socket can't connect. */
+    ruleSlug?: string;
+    /** API origin, e.g. https://api.trybargain.co. See config.ts for defaults. */
+    apiUrl?: string;
+    stage?: Stage;
+    /** Where the "Try Bargain" button goes: element, element id, or CSS selector. */
+    target?: string | HTMLElement | null;
+    /** Button label / subtitle overrides. */
+    buttonText?: string;
+    subtitle?: string;
+    /** Log socket traffic to the console. */
+    debug?: boolean;
+    /** Lifecycle callback; the same events are dispatched on `window` as `bargain-widget:<type>`. */
+    onEvent?: (event: BargainWidgetEvent) => void;
+}
+
+/** Legacy `_bargainInit(config)` shape (Shopify theme extension, dev page, merchant snippet). */
+export interface LegacyInitConfig {
+    productId?: string | number;
+    currentVariantId?: string | number;
+    shopId?: string | number;
+    storeSlug?: string;
+    ruleSlug?: string;
+    rule_id?: string;
+    store_id?: string;
+    button_element?: string;
+    rule_data?: RuleData;
+    stage?: Stage;
+    apiUrl?: string;
+    debug?: boolean;
+    element?: HTMLElement;
+    customerId?: string;
+}
+
+export type BargainWidgetEventType =
+    | 'open'
+    | 'close'
+    | 'session'
+    | 'deal'
+    | 'ended'
+    | 'checkout'
+    | 'error';
+
+export interface BargainWidgetEvent {
+    type: BargainWidgetEventType;
+    productId: string;
+    sessionId?: string | null;
+    price?: number;
+    currency?: string;
+    status?: string;
+    url?: string;
+    error?: string;
+}
+
+export interface BargainInstance {
+    open: () => void;
+    close: () => void;
+    destroy: () => void;
 }

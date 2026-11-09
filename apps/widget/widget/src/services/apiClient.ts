@@ -1,249 +1,112 @@
-import axios, { AxiosError, AxiosInstance } from 'axios';
-import { WidgetApi } from '../models';
+import { restBase } from '../config';
 
-interface ApiClientOptions {
-    baseUrl: string;
-    /**
-     * An optional factory, that should supply bearer token which will
-     * be attached to authorization header when making requests.
-     */
-    authTokenFactory?: () => Promise<string | undefined>;
-    /**
-     * Write more logs into console.
-     */
-    debug?: boolean;
-    ruleSlug: string;
-    storeSlug: string;
-    productId: string;
-    currentVariantId: string;
-    shopId: string;
-    rule_data: {
-        name: string,
-        objective: string,
-        scope: string,
-        threshold: number,
-        items: {
-            product_id: string,
-            variant_id: string,
-            name: string,
-            price: number,
-            url: string,
-            handle: string,
-        }[],
-        id: number,
-        store: {
-            slug: string;
-        }
-        slug: string,
-    };
-    stage: 'local' | 'dev' | 'prod';
+/** A chat entry as stored by the REST API (`session.chats`). */
+export interface RestChat {
+    role: string;
+    content: string;
+    timestamp?: string;
 }
 
-interface ApiRequest<TRequest = any> {
-    readonly url: string;
-    readonly method?: 'GET' | 'DELETE' | 'POST' | 'PUT' | 'PATCH';
-    readonly requestData?: TRequest;
-    readonly token?: string;
+export interface RestSession {
+    slug: string;
+    chats?: RestChat[];
+    truce?: number;
 }
 
-export class ApiClient implements WidgetApi {
-    private readonly client: AxiosInstance;
-    private readonly ruleSlug: string;
-    private readonly storeSlug: string;
-    private readonly stage: 'local' | 'dev' | 'prod';
+export class ApiError extends Error {
+    status?: number;
 
-    constructor(options: ApiClientOptions) {
-        this.client = axios.create({
-            baseURL:
-                options.stage === 'prod'
-                    ? 'https://api.trybargain.co/api/v1'
-                    : 'https://bargain-api.onrender.com/api/v1',
-        });
+    constructor(message: string, status?: number) {
+        super(message);
+        this.status = status;
+    }
+}
 
-        this.client.interceptors.response.use(
-            undefined,
-            (error: AxiosError) => {
-                return Promise.reject(error);
-            }
-        );
-        if (options.stage) {
-            this.stage = options.stage;
-        }
-        if (options.debug) {
-            this.useDebugLogs();
-        }
+/**
+ * Bargain REST API (`/api/v1/bargain/{store_slug}/session/...`).
+ *
+ * Used for checkout after a deal (always), and for the whole chat only when
+ * the Socket.IO connection can't be established (fallback, non-streaming).
+ */
+export class ApiClient {
+    private readonly base: string;
+    private readonly debug: boolean;
 
-        if (options.ruleSlug) {
-            this.ruleSlug = options.ruleSlug;
-        }
-        if (options.storeSlug) {
-            this.storeSlug = options.storeSlug;
-        }
-        if (options.authTokenFactory) {
-            this.useAuth(options.authTokenFactory, options.debug);
-        }
+    constructor(apiUrl: string, debug = false) {
+        this.base = restBase(apiUrl);
+        this.debug = debug;
     }
 
-    public getActiveSession = async () => {
-        const sessionId = localStorage.getItem('bargain-session-id');
-        if (!sessionId) {
-            throw new Error('no session id');
-        }
-        const data: any = await this.callApi<void>({
-            url: `/bargain/${this.storeSlug}/session/${sessionId}/`,
-            method: 'GET',
-        });
-        return data?.data;
-    };
-
-    public getRuleDetails = async () => {
-        // /api/v1/bargain/{store_slug}/rule/{rule_slug}/
-        const data: any = await this.callApi<void>({
-            url: `/bargain/${this.storeSlug}/rule/${this.ruleSlug}/`,
-            method: 'GET',
-        });
-        return data?.data;
-    };
-
-    public getShopRules = async (shopId: string, productId: string) => {
-        const data: any = await this.callApi<void>({
-            url: `/store/shopify/rules?shopify_id=${shopId}&product_id=${productId}`,
-            method: 'GET',
-        });
-        return data?.data;
-    };
-
-    public createNewSession = async (ruleSlug: string, storeSlug: string, productId: string, variantId: string) => {
-        const data: any = await this.callApi<void>({
-            url: `/bargain/${storeSlug}/session/create/`,
-            method: 'POST',
-            requestData: {
-                rule_slug: ruleSlug,
-                product_id: productId,
-                variant_id: variantId,
-            },
-        });
-        localStorage.setItem('bargain-session-id', data?.data?.slug);
-        return data?.data;
-    };
-
-    public sendNewMessage = async (body: {
-        chats: { sender: string; message: string }[];
-    }) => {
-        const sessionId = localStorage.getItem('bargain-session-id');
-        if (!sessionId) {
-            throw new Error('no session id');
-        }
-        const data: any = await this.callApi<void>({
-            url: `/bargain/${this.storeSlug}/session/${sessionId}/update/`,
-            method: 'PATCH',
-            requestData: body,
-        });
-        return data?.data?.chats;
-    };
-
-    initiateShopifyCheckout = async (variant_id: string, sessionId: string, storeSlug: string) => {
-        // endpoint: /bargain/{store_slug}/session/{sesssion_slug}/checkout/
-        if (!sessionId) {
-            throw new Error('no session id');
-        }
-        const data: any = await this.callApi<void>({
-            url: `/bargain/${storeSlug}/session/${sessionId}/checkout/`,
-            method: 'POST',
-            requestData: {
-                // variant_id: "44527664365791"
-                variant_id
-            }
-        });
-        return data?.data?.web_url;
-    };
-
-    saveTruceValue = async (truceValue: number) => {
-        // endpoint: /bargain/{store_slug}/session/{session_slug}/update/
-        const sessionId = localStorage.getItem('bargain-session-id');
-        if (!sessionId) {
-            throw new Error('no session id');
-        }
-        const data: any = await this.callApi<void>({
-            url: `/bargain/${this.storeSlug}/session/${sessionId}/update/`,
-            method: 'PATCH',
-            requestData: {
-                truce: truceValue,
-            },
-        });
-        return data?.data;
-    }
-
-    /**
-     * Helper with saint defaults to perform an HTTP call.
-     * @param request A request to perform.
-     */
-    private callApi<TResponse = any, TRequest = any>(
-        request: ApiRequest<TRequest>
-    ): Promise<TResponse> {
-        return new Promise((resolve, reject) => {
-            this.client
-                .request<TResponse>({
-                    url: request.url,
-                    method: request.method ?? 'GET',
-                    data: request.requestData,
-                    headers: {
-                        'Content-Type': 'application/json',
-                        authorization: request?.token
-                            ? `Bearer ${request?.token}`
-                            : undefined,
-                        'Access-Control-Allow-Origin': '*',
-                    },
-                })
-                .then((response) =>
-                    response?.status &&
-                        response.status >= 200 &&
-                        response.status < 400
-                        ? resolve(response?.data)
-                        : reject(response?.data)
-                )
-                .catch((error: AxiosError) =>
-                    reject(error.response ?? error.message)
-                );
-        });
-    }
-
-    private useDebugLogs() {
-        this.client.interceptors.request.use((config) => {
-            return config;
-        });
-
-        this.client.interceptors.response.use(
-            (response) => {
-                return response;
-            },
-            (error: AxiosError) => {
-                console.info(
-                    'There was an error calling API',
-                    error.request?.url,
-                    error.response?.status,
-                    error.message
-                );
-                return Promise.reject(error);
-            }
-        );
-    }
-
-    private useAuth(
-        tokenFactory: () => Promise<string | undefined>,
-        debug?: boolean
+    createSession(
+        storeSlug: string,
+        ruleSlug: string,
+        productId: string,
+        variantId: string
     ) {
-        this.client.interceptors.request.use(async (config) => {
-            const token = await tokenFactory();
-            if (token) {
-                config.headers.Authorization = `Bearer ${token}`;
-            } else if (debug) {
-                console.log(
-                    ''
-                );
-            }
+        return this.call<RestSession>(
+            `/bargain/${storeSlug}/session/create/`,
+            'POST',
+            { rule_slug: ruleSlug, product_id: productId, variant_id: variantId }
+        );
+    }
 
-            return config;
+    getSession(storeSlug: string, sessionId: string) {
+        return this.call<RestSession>(
+            `/bargain/${storeSlug}/session/${sessionId}/`,
+            'GET'
+        );
+    }
+
+    sendMessage(storeSlug: string, sessionId: string, content: string) {
+        return this.call<RestSession>(
+            `/bargain/${storeSlug}/session/${sessionId}/update/`,
+            'PATCH',
+            { chats: [{ role: 'user', content }] }
+        );
+    }
+
+    /** Creates the Shopify checkout with the agreed discount; returns its URL. */
+    async checkout(
+        storeSlug: string,
+        sessionId: string,
+        variantId: string
+    ): Promise<string> {
+        const data = await this.call<{ web_url?: string }>(
+            `/bargain/${storeSlug}/session/${sessionId}/checkout/`,
+            'POST',
+            { variant_id: variantId }
+        );
+        if (!data?.web_url) {
+            throw new ApiError('Checkout URL missing from response');
+        }
+        return data.web_url;
+    }
+
+    private async call<T>(
+        path: string,
+        method: 'GET' | 'POST' | 'PATCH',
+        body?: unknown
+    ): Promise<T> {
+        const res = await fetch(this.base + path, {
+            method,
+            headers: body ? { 'Content-Type': 'application/json' } : {},
+            body: body ? JSON.stringify(body) : undefined,
         });
+        let json: any = null;
+        try {
+            json = await res.json();
+        } catch (e) {
+            // empty / non-JSON body
+        }
+        if (!res.ok) {
+            if (this.debug) {
+                console.info('[Bargain] API error', method, path, res.status, json);
+            }
+            throw new ApiError(
+                json?.detail || json?.message || `Request failed (${res.status})`,
+                res.status
+            );
+        }
+        return json?.data as T;
     }
 }
