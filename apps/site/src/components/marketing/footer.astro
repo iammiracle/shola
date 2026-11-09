@@ -1,5 +1,13 @@
 ---
 import { Hatch } from "./hatch"
+
+// Footer links (getshola.com had Privacy Policy, Terms of Service and Support
+// as "#" placeholders; these are the pages that exist).
+const links = [
+  { label: "Meet Shola", href: "/shola" },
+  { label: "FAQs", href: "/faq" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
+]
 ---
 
 <footer class="bg-background py-12 sm:py-16 lg:py-20 lg:pb-4">
@@ -14,7 +22,20 @@ import { Hatch } from "./hatch"
       />
     </a>
 
-    <div class="mt-4 text-muted-foreground/40">
+    <ul class="mt-8 flex flex-wrap items-center justify-center gap-x-10 gap-y-3">
+      {links.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            class="text-base font-medium underline-offset-4 hover:underline"
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-8 text-muted-foreground/40">
       <Hatch orientation="horizontal" className="mx-auto h-4 w-auto" />
     </div>
 

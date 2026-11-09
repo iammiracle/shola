@@ -1,0 +1,168 @@
+---
+import { HeartIcon } from "@phosphor-icons/react"
+
+import { buttonVariants } from "@/components/ui/button"
+import { Card, CardContent } from "@/components/ui/card"
+import { cn } from "@/lib/utils"
+import { SHOLA_DEMO } from "@/lib/site"
+
+// The getshola.com product demo: a sample product page with Shola's
+// "negotiate" button. The widget renders that button into
+// #shola-bargain-btn (the id is fixed in the widget) and opens its chat when
+// it is clicked.
+//
+// The widget is loaded only when PUBLIC_SHOLA_WIDGET_URL,
+// PUBLIC_SHOLA_DEMO_STORE_URL and PUBLIC_SHOLA_DEMO_PUBLIC_KEY are set at
+// build time. Otherwise no widget script is requested and the slot keeps a
+// link to the example conversation.
+const live = Boolean(
+  SHOLA_DEMO.widgetUrl && SHOLA_DEMO.storeUrl && SHOLA_DEMO.publicKey
+)
+
+const details = [
+  { label: "Color", value: "White" },
+  { label: "Size", value: "US 10" },
+]
+---
+
+<Card className="relative py-0">
+  <CardContent className="p-6 sm:p-8 lg:p-10">
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
+      <img
+        class="h-auto w-full object-cover"
+        src="/images/shola/airmax.webp"
+        width="992"
+        height="1290"
+        loading="lazy"
+        decoding="async"
+        alt="Air Max 270 React sneakers"
+      />
+
+      <div class="flex flex-col justify-start">
+        <h3 class="font-heading text-2xl font-bold sm:text-3xl">
+          Air Max 270 React
+        </h3>
+        <p class="mt-4 text-sm leading-7 text-muted-foreground">
+          Experience unparalleled comfort with the Air Max 270 React technology.
+          These premium running shoes feature responsive cushioning, breathable
+          mesh upper, and a lightweight design perfect for both casual wear and
+          athletic performance. Available in multiple colorways to match your
+          style.
+        </p>
+
+        <div class="mt-6 flex flex-wrap gap-4">
+          {details.map((detail) => (
+            <div class="min-w-[100px] flex-1 bg-muted px-4 py-3">
+              <p class="text-xs font-medium tracking-widest text-muted-foreground uppercase">
+                {detail.label}
+              </p>
+              <p class="mt-1 font-medium">{detail.value}</p>
+            </div>
+          ))}
+          <div class="flex min-w-[120px] items-center justify-center bg-muted px-4 py-3">
+            <p class="font-heading text-2xl font-bold">
+              ${SHOLA_DEMO.productPrice}
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-5 flex flex-col gap-3 sm:flex-row">
+          {/* Sample store buttons: part of the mock product page, inert. */}
+          <button
+            type="button"
+            data-slot="button"
+            class={cn(buttonVariants({ size: "lg", className: "flex-1" }))}
+          >
+            Add to cart
+          </button>
+          <button
+            type="button"
+            data-slot="button"
+            class={cn(
+              buttonVariants({
+                size: "lg",
+                variant: "outline",
+                className: "flex-1",
+              })
+            )}
+          >
+            <HeartIcon data-icon="inline-start" />
+            Add to wishlist
+          </button>
+        </div>
+
+        <div class="mt-3 flex w-full flex-col items-center justify-center">
+          <div
+            id="shola-bargain-btn"
+            class="w-full"
+            data-widget-url={live ? SHOLA_DEMO.widgetUrl : undefined}
+            data-store-url={live ? SHOLA_DEMO.storeUrl : undefined}
+            data-public-key={live ? SHOLA_DEMO.publicKey : undefined}
+            data-product-id={SHOLA_DEMO.productId}
+            data-product-price={SHOLA_DEMO.productPrice}
+          >
+            {!live && (
+              <a
+                href="#shola-conversation"
+                data-slot="button"
+                class={cn(
+                  buttonVariants({
+                    size: "lg",
+                    variant: "outline",
+                    className:
+                      "w-full border-shola text-shola hover:bg-shola/10 hover:text-shola",
+                  })
+                )}
+              >
+                Negotiate price with Shola
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  </CardContent>
+</Card>
+
+<script>
+  // Load the Shola widget for the live demo (only when configured, see the
+  // frontmatter). Same flow as getshola.com's ProductDemo: inject
+  // `${widgetUrl}/bargain.js` as a module, then call Shola.bargain.init.
+  type SholaWidget = {
+    bargain: {
+      init: (config: {
+        storeUrl: string
+        publicKey: string
+        productId: string
+        productPrice: string
+      }) => void
+    }
+  }
+
+  const target = document.getElementById("shola-bargain-btn")
+  const { widgetUrl, storeUrl, publicKey, productId, productPrice } =
+    target?.dataset ?? {}
+
+  if (
+    target &&
+    widgetUrl &&
+    storeUrl &&
+    publicKey &&
+    !document.getElementById("shola-widget")
+  ) {
+    const script = document.createElement("script")
+    script.id = "shola-widget"
+    script.type = "module"
+    script.src = `${widgetUrl}/bargain.js`
+    script.addEventListener("load", () => {
+      const shola = (window as Window & { Shola?: SholaWidget }).Shola
+      shola?.bargain.init({
+        storeUrl,
+        publicKey,
+        productId: productId ?? "",
+        productPrice: productPrice ?? "",
+      })
+    })
+    document.head.appendChild(script)
+  }
+</script>

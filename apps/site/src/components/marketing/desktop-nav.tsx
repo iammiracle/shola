@@ -14,7 +14,7 @@ export function DesktopNav({
 }) {
   return (
     <NavigationMenu className="hidden lg:absolute lg:inset-y-0 lg:start-1/2 lg:flex lg:-translate-x-1/2">
-      <NavigationMenuList className="gap-6">
+      <NavigationMenuList className="gap-1 xl:gap-6">
         {links.map((link) => (
           <NavigationMenuItem key={link.label}>
             <NavigationMenuLink

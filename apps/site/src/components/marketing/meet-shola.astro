@@ -1,0 +1,78 @@
+---
+import { ArrowRightIcon } from "@phosphor-icons/react"
+
+import { badgeVariants } from "@/components/ui/badge"
+import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
+import SholaConversation from "./shola-conversation.astro"
+
+// Home page introduction to Shola, Bargain's AI negotiator, linking to the
+// full Shola page (/shola). Static HTML, no JavaScript.
+---
+
+<section
+  id="shola"
+  class="border-t bg-background py-12 sm:py-16 lg:py-20 xl:py-24"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 items-center gap-y-12 lg:grid-cols-2 lg:gap-x-16 xl:gap-x-24">
+      <div class="max-w-lg lg:max-w-none">
+        <span
+          data-slot="badge"
+          class={cn(badgeVariants({ variant: "secondary" }))}
+        >
+          YOUR AI SALES AGENT
+        </span>
+        <h2 class="mt-6 font-heading text-3xl font-semibold tracking-tight sm:text-4xl lg:mt-8 lg:text-5xl">
+          Meet{" "}
+          <span class="font-semibold text-shola italic">Shola</span>,
+          the negotiator inside Bargain.
+        </h2>
+        <p class="mt-4 text-base leading-7 text-muted-foreground lg:mt-6 lg:text-lg lg:leading-8">
+          When customers ask 'can you do better on price?' Shola negotiates the
+          right price that gets them to buy while protecting your margins.
+        </p>
+        <p class="mt-4 text-base leading-7 text-muted-foreground lg:text-lg lg:leading-8">
+          Shola chats with shoppers in real-time, offers personalized discounts,
+          and helps you recover abandoned carts.
+        </p>
+
+        <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+          <a
+            href="/shola"
+            data-slot="button"
+            class={cn(
+              buttonVariants({
+                size: "lg",
+                className: "h-12 px-6 text-base font-bold",
+              })
+            )}
+          >
+            Meet Shola
+            <ArrowRightIcon data-icon="inline-end" />
+          </a>
+          <a
+            href="/shola#product-demo"
+            data-slot="button"
+            class={cn(
+              buttonVariants({
+                size: "lg",
+                variant: "outline",
+                className: "h-12 px-6 text-base font-bold",
+              })
+            )}
+          >
+            Watch Shola in Action
+          </a>
+        </div>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-md">
+        <div class="absolute -inset-4">
+          <div class="shola-gradient mx-auto size-full opacity-20 blur-lg"></div>
+        </div>
+        <SholaConversation class="relative" />
+      </div>
+    </div>
+  </div>
+</section>

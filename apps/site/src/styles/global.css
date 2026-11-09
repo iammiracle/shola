@@ -78,6 +78,8 @@
 @theme inline {
     --font-mono: 'JetBrains Mono Variable', monospace;
     --font-heading: 'Oxanium Variable', sans-serif;
+    /* Shola's sage green (getshola.com logo), for the Shola persona only. */
+    --color-shola: #639585;
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -204,5 +206,43 @@ html {
   }
   & a {
     text-decoration: underline;
+  }
+}
+
+/*
+ * Shola's animated gradient (the getshola.com "Get Shola Now" button), used
+ * as a blurred glow behind the Shola demo and conversation. Still when the
+ * visitor prefers reduced motion.
+ */
+.shola-gradient {
+  background: linear-gradient(
+    60deg,
+    #90b5a9,
+    #639585,
+    #a166ab,
+    #5073b8,
+    #1098ad,
+    #07b39b,
+    #6fba82
+  );
+  background-size: 300% 300%;
+  animation: shola-gradient 3s ease infinite alternate;
+}
+
+@keyframes shola-gradient {
+  0% {
+    background-position: 0 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shola-gradient {
+    animation: none;
   }
 }

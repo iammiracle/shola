@@ -14,6 +14,7 @@ import {
 interface Props {
   title?: string
   description?: string
+  keywords?: ReadonlyArray<string>
   /** Keep the page out of search results (the 404 page). */
   noindex?: boolean
 }
@@ -21,6 +22,7 @@ interface Props {
 const {
   title = SITE_TITLE,
   description = SITE_DESCRIPTION,
+  keywords = SITE_KEYWORDS,
   noindex = false,
 } = Astro.props
 
@@ -36,11 +38,11 @@ const canonical = `${SITE_URL}${path}`
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="application-name" content={SITE_NAME} />
-    <meta name="keywords" content={SITE_KEYWORDS.join(",")} />
+    <meta name="keywords" content={keywords.join(",")} />
     {noindex && <meta name="robots" content="noindex" />}
     {!noindex && <link rel="canonical" href={canonical} />}
 
-    <meta property="og:title" content={SITE_TITLE} />
+    <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={SITE_NAME} />
@@ -50,7 +52,7 @@ const canonical = `${SITE_URL}${path}`
     <meta property="og:image:height" content="600" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={SITE_TITLE} />
+    <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={SITE_IMAGE} />
 

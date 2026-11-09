@@ -28,8 +28,42 @@ export const SIGNUP_URL = `${APP_URL}/auth/signup`
 
 export const NAV_LINKS = [
   { label: "Features", href: "/#features" },
+  { label: "Shola", href: "/shola" },
   { label: "Pricing", href: "/#pricing" },
   { label: "Support", href: "/" },
   { label: "FAQs", href: "/faq" },
   { label: "Privacy Policy", href: "/privacy-policy" },
 ] as const
+
+// Shola: Bargain's AI sales agent, the negotiator persona that talks to
+// shoppers. Copy and SEO carried over from the getshola.com landing page.
+export const SHOLA_TITLE =
+  "Meet Shola: Bargain's AI negotiator that closes more sales"
+export const SHOLA_DESCRIPTION =
+  "Shola is Bargain's AI sales agent, an AI that closes more sales for your online store: it negotiates with shoppers in real time, offers personalized discounts and helps you recover abandoned carts."
+export const SHOLA_KEYWORDS = [
+  "shola",
+  "ai sales agent",
+  "ai negotiator",
+  "price negotiation",
+  "personalized discounts",
+  "abandoned cart recovery",
+  "shopify",
+  ...SITE_KEYWORDS,
+]
+
+/**
+ * Live demo on /shola: the Shola widget (`window.Shola.bargain.init`) is
+ * loaded only when all three are set at build time. Otherwise the demo shows
+ * the product card and an example conversation, with no widget script.
+ */
+export const SHOLA_DEMO = {
+  widgetUrl: (import.meta.env.PUBLIC_SHOLA_WIDGET_URL || "").replace(
+    /\/+$/,
+    ""
+  ),
+  storeUrl: import.meta.env.PUBLIC_SHOLA_DEMO_STORE_URL || "",
+  publicKey: import.meta.env.PUBLIC_SHOLA_DEMO_PUBLIC_KEY || "",
+  productId: "air-max-270-react",
+  productPrice: "89.99",
+}
