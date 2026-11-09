@@ -16,4 +16,4 @@ This repo contains both the widget and the widget server. The widget is a preact
 
 ## Build and Deploy
 
-Run `npm run build` to build and automatically deploy the widget to the widget server
+Run `npm run build` in `widget/`. It builds the widget and copies `dist/bargain-widget.js` to `../public/`, which the Express server in this folder serves. Commit and deploy yourself; the build no longer runs git or pushes to Heroku.

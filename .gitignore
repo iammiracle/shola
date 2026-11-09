@@ -1,0 +1,28 @@
+# Secrets: each app has a .env.example to copy
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+.next/
+dist/
+build/
+.cache/
+.turbo/
+
+# Python
+__pycache__/
+*.py[cod]
+env/
+venv/
+.venv/
+*.db
+*.sqlite3
+
+# Editors and OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+*.log
