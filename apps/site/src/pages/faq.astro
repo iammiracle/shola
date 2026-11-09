@@ -1,0 +1,89 @@
+---
+import { CaretDownIcon, CaretUpIcon } from "@phosphor-icons/react"
+
+import Layout from "@/layouts/main.astro"
+import Header from "@/components/marketing/header.astro"
+
+// Answers are HTML so the first one can keep its emphasised "demo".
+const faqs = [
+  {
+    question: "01. What is Bargain & How does it negotiate?",
+    answer:
+      'Bargain is a negotiation chatbot. It uses a smart AI algorithm to engage users in a one-on-one discussion about price on the product page. The quickest way to see what bargain is capable of is negotiating on our <span class="font-medium">demo</span> page for yourself.',
+  },
+  {
+    question: "02. How much does Bargain cost?",
+    answer:
+      "Bargain is not free, and we have created a one time plan which is cheap for you to try it out and it is non-refundable.",
+  },
+  {
+    question: "03. Why would I use Bargain?",
+    answer:
+      "Bargain is a personalised negotiation, a back-and-forth between customers and the user. As well as users getting a personalised deal in a fun and creative way.",
+  },
+  {
+    question: "04. Does Bargain have to appear on all of my products?",
+    answer:
+      "No, it only shows on the product which has a rule defined and the rule is active.",
+  },
+  {
+    question: "05. Is there any risk when using Bargain?",
+    answer: "No risk all",
+  },
+]
+---
+
+<Layout>
+  <main>
+    <Header />
+    <section class="bg-muted py-12 sm:py-16 lg:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <h2 class="font-heading text-3xl font-bold sm:text-4xl xl:text-5xl">
+            Frequently Asked Questions
+          </h2>
+        </div>
+
+        <div class="mx-auto mt-10 max-w-5xl sm:mt-20">
+          {/*
+           * The shadcn Accordion (lyra) markup and classes on native
+           * <details>/<summary>: same look, open/close without JavaScript.
+           * Every answer starts open, like the old page.
+           */}
+          <div data-slot="accordion" class="flex w-full flex-col">
+            {faqs.map((faq) => (
+              <details
+                open
+                data-slot="accordion-item"
+                class="group/accordion-item not-last:border-b"
+              >
+                <summary
+                  data-slot="accordion-trigger"
+                  class="group/accordion-trigger relative flex flex-1 cursor-pointer list-none items-start justify-between rounded-none border border-transparent py-6 text-start font-heading text-2xl font-bold transition-all outline-none hover:underline focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden **:data-[slot=accordion-trigger-icon]:ms-auto **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-foreground"
+                >
+                  <h3>{faq.question}</h3>
+                  <CaretDownIcon
+                    data-slot="accordion-trigger-icon"
+                    className="pointer-events-none shrink-0 group-open/accordion-item:hidden"
+                  />
+                  <CaretUpIcon
+                    data-slot="accordion-trigger-icon"
+                    className="pointer-events-none hidden shrink-0 group-open/accordion-item:inline"
+                  />
+                </summary>
+                <div
+                  data-slot="accordion-content"
+                  class="overflow-hidden text-xs"
+                >
+                  <div class="pt-0 pb-2.5 text-lg text-muted-foreground">
+                    <Fragment set:html={faq.answer} />
+                  </div>
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

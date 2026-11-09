@@ -1,0 +1,117 @@
+---
+import { PlayIcon } from "@phosphor-icons/react"
+
+import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
+import { SIGNUP_URL } from "@/lib/site"
+
+// The rotating words; the script below cycles through them.
+const texts = ["better deals.", "more margins.", "more sales."]
+---
+
+<section class="bg-muted pt-12 sm:pt-16">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <h1 class="mt-5 font-heading text-4xl leading-tight font-bold sm:text-5xl sm:leading-tight lg:text-6xl lg:leading-tight">
+        Win-Win Negotiation for{" "}
+        <span class="relative inline-flex">
+          <span class="absolute inset-0 size-full bg-gradient-to-r from-[#44BCFF] via-[#FF44EC] to-[#FF675E] opacity-30 blur-lg"></span>
+          <span
+            class="typing hpc-underlined__text block text-center"
+            id="changingText"
+            data-texts={JSON.stringify(texts)}
+          >
+            {texts[0]}
+          </span>
+          <span
+            class="hpc-caret hpc-caret--blink ms-1 hidden md:block"
+            id="hpc_caret"
+          ></span>
+        </span>
+      </h1>
+
+      <div class="mt-9 flex flex-col gap-4 px-8 sm:flex-row sm:items-center sm:justify-center sm:px-0">
+        <a
+          href={SIGNUP_URL}
+          data-slot="button"
+          class={cn(
+            buttonVariants({
+              size: "lg",
+              className: "h-12 px-8 text-lg font-bold",
+            })
+          )}
+        >
+          Seal Bigger Deals
+        </a>
+
+        <button
+          type="button"
+          id="watch-demo"
+          data-slot="button"
+          class={cn(
+            buttonVariants({
+              size: "lg",
+              variant: "outline",
+              className: "h-12 px-6 text-lg font-bold",
+            })
+          )}
+        >
+          <PlayIcon data-icon="inline-start" />
+          Watch bargain demo
+        </button>
+      </div>
+
+      <p class="mt-8 text-base text-muted-foreground">
+        No Subscription. One Time Payment Per Installation
+      </p>
+    </div>
+  </div>
+
+  <div class="bg-background pb-0 md:my-16">
+    <div class="relative">
+      <div class="absolute inset-0 h-2/3 bg-muted"></div>
+      <div class="relative mx-auto">
+        <div
+          id="demo"
+          class="relative mx-auto mt-8 flex w-full animate-in items-start justify-center px-4 duration-500 fade-in slide-in-from-bottom-8 sm:px-6 md:h-[650px] lg:mx-auto lg:max-w-6xl lg:px-8"
+        >
+          <div class="relative size-full pt-[56.25%]">
+            <iframe
+              src="https://player.vimeo.com/video/907821774?badge=0&autopause=0&player_id=0&app_id=58479;background=1"
+              allow="autoplay; fullscreen; picture-in-picture"
+              class="absolute inset-0 size-full border-0"
+              title="Try Bargain"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Cycle the headline word every 5s, three rounds, like the old page. The
+  // element is replaced on each change so the CSS typing animation replays
+  // (the React version did this with a `key`).
+  let el = document.getElementById("changingText")
+  const texts: string[] = JSON.parse(el?.dataset.texts ?? "[]")
+  let index = 0
+  let iterationsDone = 0
+
+  function tick() {
+    if (!el || iterationsDone >= 3) return
+    index = (index + 1) % texts.length
+    if (index === texts.length - 1) iterationsDone += 1
+    const next = el.cloneNode(false) as HTMLElement
+    next.textContent = texts[index]
+    el.replaceWith(next)
+    el = next
+    setTimeout(tick, 5000)
+  }
+
+  if (texts.length > 1) setTimeout(tick, 5000)
+
+  document.getElementById("watch-demo")?.addEventListener("click", () => {
+    document.getElementById("demo")?.scrollIntoView()
+  })
+</script>

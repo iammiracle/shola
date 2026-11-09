@@ -1,0 +1,53 @@
+---
+import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
+import { LOGIN_URL, NAV_LINKS, SIGNUP_URL } from "@/lib/site"
+import { DesktopNav } from "./desktop-nav"
+import { MobileMenu } from "./mobile-menu"
+---
+
+<header class="relative py-4 md:py-6">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="relative flex items-center justify-between">
+      <div class="shrink-0">
+        <a href="/" class="flex rounded outline-none" title="Go home">
+          <img
+            class="h-8 w-auto"
+            height="32"
+            width="92"
+            src="/bargain.png"
+            alt=""
+          />
+        </a>
+      </div>
+
+      <div class="flex lg:hidden">
+        <MobileMenu
+          client:media="(max-width: 1023.98px)"
+          links={NAV_LINKS}
+          loginUrl={LOGIN_URL}
+          signupUrl={SIGNUP_URL}
+        />
+      </div>
+
+      <DesktopNav links={NAV_LINKS} />
+
+      <div class="hidden lg:flex lg:items-center lg:justify-center lg:gap-6">
+        <a
+          href={LOGIN_URL}
+          data-slot="button"
+          class={cn(buttonVariants({ variant: "ghost", size: "lg" }))}
+        >
+          Login
+        </a>
+        <a
+          href={SIGNUP_URL}
+          data-slot="button"
+          class={cn(buttonVariants({ size: "lg" }))}
+        >
+          Get Started
+        </a>
+      </div>
+    </div>
+  </div>
+</header>

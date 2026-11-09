@@ -1,0 +1,65 @@
+---
+import { ArrowUpRightIcon } from "@phosphor-icons/react"
+
+import { badgeVariants } from "@/components/ui/badge"
+import { buttonVariants } from "@/components/ui/button"
+import { Separator } from "@/components/ui/separator"
+import { cn } from "@/lib/utils"
+import { SIGNUP_URL } from "@/lib/site"
+---
+
+<section id="features" class="bg-background py-12 sm:py-16 lg:py-20 xl:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-y-12 lg:grid-cols-8 lg:gap-x-16 xl:gap-x-24">
+      <div class="lg:col-span-5 xl:pe-24">
+        <div class="max-w-lg lg:max-w-none">
+          <span
+            data-slot="badge"
+            class={cn(badgeVariants({ variant: "secondary" }))}
+          >
+            CLOSE MORE DEALS FASTER
+          </span>
+          <h2 class="mt-6 font-heading text-3xl font-semibold tracking-tight sm:text-4xl lg:mt-8 lg:text-5xl">
+            Control Discounting and increase Conversion!
+          </h2>
+          <p class="mt-4 text-base leading-7 text-muted-foreground lg:mt-6 lg:pe-24 lg:text-lg lg:leading-8">
+            Bargain empowers you to provide personalized e-commerce negotiations
+            for each customer, creating a memorable and engaging shopping
+            experience.
+          </p>
+        </div>
+
+        <Separator className="mt-8 md:mt-16 xl:mt-24" />
+        <div class="grid grid-cols-1 gap-x-16 gap-y-8 pt-8 sm:grid-cols-2">
+          <h3 class="text-lg font-medium">
+            Take control of discounting, increase conversions and clear stock.
+          </h3>
+
+          <h3 class="text-lg font-medium">
+            Close more deals faster, with better margins and higher conversion
+            rates.
+          </h3>
+        </div>
+
+        <div class="mt-12">
+          <a
+            href={SIGNUP_URL}
+            data-slot="button"
+            class={cn(buttonVariants({ variant: "link", className: "px-0" }))}
+          >
+            Start using Bargain
+            <ArrowUpRightIcon data-icon="inline-end" />
+          </a>
+        </div>
+      </div>
+
+      <div class="relative overflow-hidden rounded-3xl lg:col-span-3">
+        <img
+          class="size-full rounded-3xl object-cover transition-all duration-300 ease-in hover:scale-105"
+          src="https://landingfoliocom.imgix.net/store/collection/saasui/images/features/2/feature-2.svg"
+          alt=""
+        />
+      </div>
+    </div>
+  </div>
+</section>
