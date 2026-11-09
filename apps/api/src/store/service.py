@@ -12,7 +12,6 @@ from auth.actions import user_action
 from store import schemas
 from store.models import Store, StoreMember
 from store.actions import store_action, store_member_action
-import redis
 import json
 from scripts.redis import RedisClient
 
@@ -22,7 +21,6 @@ class StoreService:
         self.db = db
         self.store_action = store_action(self.db)
         self.store_member_action = store_member_action(self.db)
-        self.redis_client = redis.StrictRedis(host='localhost', port=6379, db=0)
 
     # orm call store
     def orm_call(self, store: Store):

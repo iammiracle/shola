@@ -1,20 +1,47 @@
-import redis
 import json
-            
+import logging
+import os
+
+import redis
+
+logger = logging.getLogger(__name__)
+
+CACHE_TTL_SECONDS = 3600
+
+
 class RedisClient:
+    """Optional cache.
+
+    Caching is off unless REDIS_URL is set (for example redis://localhost:6379/0).
+    Any Redis error is logged and treated as a cache miss, so requests still
+    succeed when Redis is down.
+    """
+
+    _client = None
+    _initialised = False
+
     def __init__(self):
-        self.redis_client = redis.StrictRedis(host='localhost', port=6379, db=0)
+        if not RedisClient._initialised:
+            url = os.getenv("REDIS_URL")
+            RedisClient._client = redis.Redis.from_url(url) if url else None
+            RedisClient._initialised = True
+        self.redis_client = RedisClient._client
 
     def get_data(self, redis_key):
-        cached_data = self.redis_client.get(redis_key)
-        if cached_data:
-            # Data found in cache, return it
-            cached_data = json.loads(cached_data)
-            return cached_data
-        else:
+        if self.redis_client is None:
             return None
+        try:
+            cached_data = self.redis_client.get(redis_key)
+        except redis.RedisError as e:
+            logger.warning("Redis get failed, skipping cache: %s", e)
+            return None
+        return json.loads(cached_data) if cached_data else None
 
     def set_data(self, redis_key, data):
-        self.redis_client.set(redis_key, data)
-        self.redis_client.expire(redis_key, 3600)
+        if self.redis_client is None:
+            return None
+        try:
+            self.redis_client.set(redis_key, data, ex=CACHE_TTL_SECONDS)
+        except redis.RedisError as e:
+            logger.warning("Redis set failed, skipping cache: %s", e)
         return None
