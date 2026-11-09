@@ -4,6 +4,7 @@ import {
   stringifySearchWith,
 } from "@tanstack/react-router"
 import { routeTree } from "./routeTree.gen"
+import { NotFound } from "@/components/not-found"
 import { initSentry } from "@/lib/sentry"
 
 export function getRouter() {
@@ -13,6 +14,7 @@ export function getRouter() {
     scrollRestoration: true,
     defaultPreload: "intent",
     defaultPreloadStaleTime: 0,
+    defaultNotFoundComponent: NotFound,
 
     // Keep query values as plain strings (like Next's useSearchParams), so a
     // numeric-looking `?token=` is never turned into a number.

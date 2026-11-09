@@ -1,15 +1,11 @@
 import { useEffect } from "react"
-import {
-  HeadContent,
-  Link,
-  Scripts,
-  createRootRoute,
-} from "@tanstack/react-router"
+import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router"
 import type { ErrorComponentProps } from "@tanstack/react-router"
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools"
 import { TanStackDevtools } from "@tanstack/react-devtools"
 
 import appCss from "../styles.css?url"
+import { NotFound } from "@/components/not-found"
 import { DirectionProvider } from "@/components/ui/direction"
 import { Button } from "@/components/ui/button"
 import {
@@ -33,6 +29,10 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { title: "Bargain" },
+      { name: "application-name", content: "Bargain" },
+      // A logged-in app: keep every page out of search engines.
+      { name: "robots", content: "noindex, nofollow" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -74,22 +74,6 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 function DirectionSync({ children }: { children: React.ReactNode }) {
   const direction = useDocumentDirection(DIRECTION)
   return <DirectionProvider direction={direction}>{children}</DirectionProvider>
-}
-
-function NotFound() {
-  return (
-    <Empty className="min-h-svh">
-      <EmptyHeader>
-        <EmptyTitle>404</EmptyTitle>
-        <EmptyDescription>This page could not be found.</EmptyDescription>
-      </EmptyHeader>
-      <EmptyContent>
-        <Button render={<Link to="/" />} nativeButton={false}>
-          Go home
-        </Button>
-      </EmptyContent>
-    </Empty>
-  )
 }
 
 // Replaces Next's global-error.jsx: report to Sentry, show a generic error.

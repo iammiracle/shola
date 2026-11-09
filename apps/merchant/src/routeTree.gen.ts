@@ -9,380 +9,296 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as DashboardRouteImport } from './routes/_dashboard'
-import { Route as MarketingRouteImport } from './routes/_marketing'
-import { Route as MarketingIndexRouteImport } from './routes/_marketing/index'
-import { Route as MarketingFaqRouteImport } from './routes/_marketing/faq'
-import { Route as MarketingPrivacyPolicyRouteImport } from './routes/_marketing/privacy-policy'
-import { Route as DashboardAuthForgotPasswordRouteImport } from './routes/_dashboard/auth/forgot-password'
-import { Route as DashboardAuthLoginRouteImport } from './routes/_dashboard/auth/login'
-import { Route as DashboardAuthSignupRouteImport } from './routes/_dashboard/auth/signup'
-import { Route as DashboardDashboardIndexRouteImport } from './routes/_dashboard/dashboard/index'
-import { Route as DashboardDashboardStoreidRouteRouteImport } from './routes/_dashboard/dashboard/$storeid/route'
-import { Route as DashboardDashboardStoreidIndexRouteImport } from './routes/_dashboard/dashboard/$storeid/index'
-import { Route as DashboardDashboardStoreidBargainsRouteImport } from './routes/_dashboard/dashboard/$storeid/bargains'
-import { Route as DashboardDashboardStoreidSettingsRouteImport } from './routes/_dashboard/dashboard/$storeid/settings'
-import { Route as DashboardDashboardStoreidRulesIndexRouteImport } from './routes/_dashboard/dashboard/$storeid/rules/index'
-import { Route as DashboardDashboardStoreidRulesSlugRouteImport } from './routes/_dashboard/dashboard/$storeid/rules/$slug'
+import { Route as AppRouteImport } from './routes/_app'
+import { Route as AppIndexRouteImport } from './routes/_app/index'
+import { Route as AppStoreidRouteRouteImport } from './routes/_app/$storeid/route'
+import { Route as AppStoreidIndexRouteImport } from './routes/_app/$storeid/index'
+import { Route as AppStoreidBargainsRouteImport } from './routes/_app/$storeid/bargains'
+import { Route as AppStoreidOverviewRouteImport } from './routes/_app/$storeid/overview'
+import { Route as AppStoreidSettingsRouteImport } from './routes/_app/$storeid/settings'
+import { Route as AppAuthForgotPasswordRouteImport } from './routes/_app/auth/forgot-password'
+import { Route as AppAuthLoginRouteImport } from './routes/_app/auth/login'
+import { Route as AppAuthSignupRouteImport } from './routes/_app/auth/signup'
+import { Route as AppStoreidRulesIndexRouteImport } from './routes/_app/$storeid/rules/index'
+import { Route as AppStoreidRulesSlugRouteImport } from './routes/_app/$storeid/rules/$slug'
 
-const DashboardRoute = DashboardRouteImport.update({
-  id: '/_dashboard',
+const AppRoute = AppRouteImport.update({
+  id: '/_app',
   getParentRoute: () => rootRouteImport,
 } as any)
-const MarketingRoute = MarketingRouteImport.update({
-  id: '/_marketing',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MarketingIndexRoute = MarketingIndexRouteImport.update({
+const AppIndexRoute = AppIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => MarketingRoute,
+  getParentRoute: () => AppRoute,
 } as any)
-const MarketingFaqRoute = MarketingFaqRouteImport.update({
-  id: '/faq',
-  path: '/faq',
-  getParentRoute: () => MarketingRoute,
+const AppStoreidRouteRoute = AppStoreidRouteRouteImport.update({
+  id: '/$storeid',
+  path: '/$storeid',
+  getParentRoute: () => AppRoute,
 } as any)
-const MarketingPrivacyPolicyRoute = MarketingPrivacyPolicyRouteImport.update({
-  id: '/privacy-policy',
-  path: '/privacy-policy',
-  getParentRoute: () => MarketingRoute,
+const AppStoreidIndexRoute = AppStoreidIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppStoreidRouteRoute,
 } as any)
-const DashboardAuthForgotPasswordRoute =
-  DashboardAuthForgotPasswordRouteImport.update({
-    id: '/auth/forgot-password',
-    path: '/auth/forgot-password',
-    getParentRoute: () => DashboardRoute,
-  } as any)
-const DashboardAuthLoginRoute = DashboardAuthLoginRouteImport.update({
+const AppStoreidBargainsRoute = AppStoreidBargainsRouteImport.update({
+  id: '/bargains',
+  path: '/bargains',
+  getParentRoute: () => AppStoreidRouteRoute,
+} as any)
+const AppStoreidOverviewRoute = AppStoreidOverviewRouteImport.update({
+  id: '/overview',
+  path: '/overview',
+  getParentRoute: () => AppStoreidRouteRoute,
+} as any)
+const AppStoreidSettingsRoute = AppStoreidSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AppStoreidRouteRoute,
+} as any)
+const AppAuthForgotPasswordRoute = AppAuthForgotPasswordRouteImport.update({
+  id: '/auth/forgot-password',
+  path: '/auth/forgot-password',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAuthLoginRoute = AppAuthLoginRouteImport.update({
   id: '/auth/login',
   path: '/auth/login',
-  getParentRoute: () => DashboardRoute,
+  getParentRoute: () => AppRoute,
 } as any)
-const DashboardAuthSignupRoute = DashboardAuthSignupRouteImport.update({
+const AppAuthSignupRoute = AppAuthSignupRouteImport.update({
   id: '/auth/signup',
   path: '/auth/signup',
-  getParentRoute: () => DashboardRoute,
+  getParentRoute: () => AppRoute,
 } as any)
-const DashboardDashboardIndexRoute = DashboardDashboardIndexRouteImport.update({
-  id: '/dashboard/',
-  path: '/dashboard/',
-  getParentRoute: () => DashboardRoute,
+const AppStoreidRulesIndexRoute = AppStoreidRulesIndexRouteImport.update({
+  id: '/rules/',
+  path: '/rules/',
+  getParentRoute: () => AppStoreidRouteRoute,
 } as any)
-const DashboardDashboardStoreidRouteRoute =
-  DashboardDashboardStoreidRouteRouteImport.update({
-    id: '/dashboard/$storeid',
-    path: '/dashboard/$storeid',
-    getParentRoute: () => DashboardRoute,
-  } as any)
-const DashboardDashboardStoreidIndexRoute =
-  DashboardDashboardStoreidIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => DashboardDashboardStoreidRouteRoute,
-  } as any)
-const DashboardDashboardStoreidBargainsRoute =
-  DashboardDashboardStoreidBargainsRouteImport.update({
-    id: '/bargains',
-    path: '/bargains',
-    getParentRoute: () => DashboardDashboardStoreidRouteRoute,
-  } as any)
-const DashboardDashboardStoreidSettingsRoute =
-  DashboardDashboardStoreidSettingsRouteImport.update({
-    id: '/settings',
-    path: '/settings',
-    getParentRoute: () => DashboardDashboardStoreidRouteRoute,
-  } as any)
-const DashboardDashboardStoreidRulesIndexRoute =
-  DashboardDashboardStoreidRulesIndexRouteImport.update({
-    id: '/rules/',
-    path: '/rules/',
-    getParentRoute: () => DashboardDashboardStoreidRouteRoute,
-  } as any)
-const DashboardDashboardStoreidRulesSlugRoute =
-  DashboardDashboardStoreidRulesSlugRouteImport.update({
-    id: '/rules/$slug',
-    path: '/rules/$slug',
-    getParentRoute: () => DashboardDashboardStoreidRouteRoute,
-  } as any)
+const AppStoreidRulesSlugRoute = AppStoreidRulesSlugRouteImport.update({
+  id: '/rules/$slug',
+  path: '/rules/$slug',
+  getParentRoute: () => AppStoreidRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof MarketingIndexRoute
-  '/faq': typeof MarketingFaqRoute
-  '/privacy-policy': typeof MarketingPrivacyPolicyRoute
-  '/dashboard/$storeid': typeof DashboardDashboardStoreidRouteRouteWithChildren
-  '/auth/forgot-password': typeof DashboardAuthForgotPasswordRoute
-  '/auth/login': typeof DashboardAuthLoginRoute
-  '/auth/signup': typeof DashboardAuthSignupRoute
-  '/dashboard/': typeof DashboardDashboardIndexRoute
-  '/dashboard/$storeid/bargains': typeof DashboardDashboardStoreidBargainsRoute
-  '/dashboard/$storeid/settings': typeof DashboardDashboardStoreidSettingsRoute
-  '/dashboard/$storeid/': typeof DashboardDashboardStoreidIndexRoute
-  '/dashboard/$storeid/rules/$slug': typeof DashboardDashboardStoreidRulesSlugRoute
-  '/dashboard/$storeid/rules/': typeof DashboardDashboardStoreidRulesIndexRoute
+  '/': typeof AppIndexRoute
+  '/$storeid': typeof AppStoreidRouteRouteWithChildren
+  '/$storeid/bargains': typeof AppStoreidBargainsRoute
+  '/$storeid/overview': typeof AppStoreidOverviewRoute
+  '/$storeid/settings': typeof AppStoreidSettingsRoute
+  '/auth/forgot-password': typeof AppAuthForgotPasswordRoute
+  '/auth/login': typeof AppAuthLoginRoute
+  '/auth/signup': typeof AppAuthSignupRoute
+  '/$storeid/': typeof AppStoreidIndexRoute
+  '/$storeid/rules/$slug': typeof AppStoreidRulesSlugRoute
+  '/$storeid/rules/': typeof AppStoreidRulesIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof MarketingIndexRoute
-  '/faq': typeof MarketingFaqRoute
-  '/privacy-policy': typeof MarketingPrivacyPolicyRoute
-  '/auth/forgot-password': typeof DashboardAuthForgotPasswordRoute
-  '/auth/login': typeof DashboardAuthLoginRoute
-  '/auth/signup': typeof DashboardAuthSignupRoute
-  '/dashboard': typeof DashboardDashboardIndexRoute
-  '/dashboard/$storeid/bargains': typeof DashboardDashboardStoreidBargainsRoute
-  '/dashboard/$storeid/settings': typeof DashboardDashboardStoreidSettingsRoute
-  '/dashboard/$storeid': typeof DashboardDashboardStoreidIndexRoute
-  '/dashboard/$storeid/rules/$slug': typeof DashboardDashboardStoreidRulesSlugRoute
-  '/dashboard/$storeid/rules': typeof DashboardDashboardStoreidRulesIndexRoute
+  '/': typeof AppIndexRoute
+  '/$storeid/bargains': typeof AppStoreidBargainsRoute
+  '/$storeid/overview': typeof AppStoreidOverviewRoute
+  '/$storeid/settings': typeof AppStoreidSettingsRoute
+  '/auth/forgot-password': typeof AppAuthForgotPasswordRoute
+  '/auth/login': typeof AppAuthLoginRoute
+  '/auth/signup': typeof AppAuthSignupRoute
+  '/$storeid': typeof AppStoreidIndexRoute
+  '/$storeid/rules/$slug': typeof AppStoreidRulesSlugRoute
+  '/$storeid/rules': typeof AppStoreidRulesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/_dashboard': typeof DashboardRouteWithChildren
-  '/_marketing': typeof MarketingRouteWithChildren
-  '/_marketing/faq': typeof MarketingFaqRoute
-  '/_marketing/privacy-policy': typeof MarketingPrivacyPolicyRoute
-  '/_marketing/': typeof MarketingIndexRoute
-  '/_dashboard/dashboard/$storeid': typeof DashboardDashboardStoreidRouteRouteWithChildren
-  '/_dashboard/auth/forgot-password': typeof DashboardAuthForgotPasswordRoute
-  '/_dashboard/auth/login': typeof DashboardAuthLoginRoute
-  '/_dashboard/auth/signup': typeof DashboardAuthSignupRoute
-  '/_dashboard/dashboard/': typeof DashboardDashboardIndexRoute
-  '/_dashboard/dashboard/$storeid/bargains': typeof DashboardDashboardStoreidBargainsRoute
-  '/_dashboard/dashboard/$storeid/settings': typeof DashboardDashboardStoreidSettingsRoute
-  '/_dashboard/dashboard/$storeid/': typeof DashboardDashboardStoreidIndexRoute
-  '/_dashboard/dashboard/$storeid/rules/$slug': typeof DashboardDashboardStoreidRulesSlugRoute
-  '/_dashboard/dashboard/$storeid/rules/': typeof DashboardDashboardStoreidRulesIndexRoute
+  '/_app': typeof AppRouteWithChildren
+  '/_app/$storeid': typeof AppStoreidRouteRouteWithChildren
+  '/_app/': typeof AppIndexRoute
+  '/_app/$storeid/bargains': typeof AppStoreidBargainsRoute
+  '/_app/$storeid/overview': typeof AppStoreidOverviewRoute
+  '/_app/$storeid/settings': typeof AppStoreidSettingsRoute
+  '/_app/auth/forgot-password': typeof AppAuthForgotPasswordRoute
+  '/_app/auth/login': typeof AppAuthLoginRoute
+  '/_app/auth/signup': typeof AppAuthSignupRoute
+  '/_app/$storeid/': typeof AppStoreidIndexRoute
+  '/_app/$storeid/rules/$slug': typeof AppStoreidRulesSlugRoute
+  '/_app/$storeid/rules/': typeof AppStoreidRulesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/faq'
-    | '/privacy-policy'
-    | '/dashboard/$storeid'
+    | '/$storeid'
+    | '/$storeid/bargains'
+    | '/$storeid/overview'
+    | '/$storeid/settings'
     | '/auth/forgot-password'
     | '/auth/login'
     | '/auth/signup'
-    | '/dashboard/'
-    | '/dashboard/$storeid/bargains'
-    | '/dashboard/$storeid/settings'
-    | '/dashboard/$storeid/'
-    | '/dashboard/$storeid/rules/$slug'
-    | '/dashboard/$storeid/rules/'
+    | '/$storeid/'
+    | '/$storeid/rules/$slug'
+    | '/$storeid/rules/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/faq'
-    | '/privacy-policy'
+    | '/$storeid/bargains'
+    | '/$storeid/overview'
+    | '/$storeid/settings'
     | '/auth/forgot-password'
     | '/auth/login'
     | '/auth/signup'
-    | '/dashboard'
-    | '/dashboard/$storeid/bargains'
-    | '/dashboard/$storeid/settings'
-    | '/dashboard/$storeid'
-    | '/dashboard/$storeid/rules/$slug'
-    | '/dashboard/$storeid/rules'
+    | '/$storeid'
+    | '/$storeid/rules/$slug'
+    | '/$storeid/rules'
   id:
     | '__root__'
-    | '/_dashboard'
-    | '/_marketing'
-    | '/_marketing/faq'
-    | '/_marketing/privacy-policy'
-    | '/_marketing/'
-    | '/_dashboard/dashboard/$storeid'
-    | '/_dashboard/auth/forgot-password'
-    | '/_dashboard/auth/login'
-    | '/_dashboard/auth/signup'
-    | '/_dashboard/dashboard/'
-    | '/_dashboard/dashboard/$storeid/bargains'
-    | '/_dashboard/dashboard/$storeid/settings'
-    | '/_dashboard/dashboard/$storeid/'
-    | '/_dashboard/dashboard/$storeid/rules/$slug'
-    | '/_dashboard/dashboard/$storeid/rules/'
+    | '/_app'
+    | '/_app/$storeid'
+    | '/_app/'
+    | '/_app/$storeid/bargains'
+    | '/_app/$storeid/overview'
+    | '/_app/$storeid/settings'
+    | '/_app/auth/forgot-password'
+    | '/_app/auth/login'
+    | '/_app/auth/signup'
+    | '/_app/$storeid/'
+    | '/_app/$storeid/rules/$slug'
+    | '/_app/$storeid/rules/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  DashboardRoute: typeof DashboardRouteWithChildren
-  MarketingRoute: typeof MarketingRouteWithChildren
+  AppRoute: typeof AppRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/_dashboard': {
-      id: '/_dashboard'
+    '/_app': {
+      id: '/_app'
       path: ''
       fullPath: '/'
-      preLoaderRoute: typeof DashboardRouteImport
+      preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_marketing': {
-      id: '/_marketing'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof MarketingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_marketing/': {
-      id: '/_marketing/'
+    '/_app/': {
+      id: '/_app/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof MarketingIndexRouteImport
-      parentRoute: typeof MarketingRoute
+      preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
     }
-    '/_marketing/faq': {
-      id: '/_marketing/faq'
-      path: '/faq'
-      fullPath: '/faq'
-      preLoaderRoute: typeof MarketingFaqRouteImport
-      parentRoute: typeof MarketingRoute
+    '/_app/$storeid': {
+      id: '/_app/$storeid'
+      path: '/$storeid'
+      fullPath: '/$storeid'
+      preLoaderRoute: typeof AppStoreidRouteRouteImport
+      parentRoute: typeof AppRoute
     }
-    '/_marketing/privacy-policy': {
-      id: '/_marketing/privacy-policy'
-      path: '/privacy-policy'
-      fullPath: '/privacy-policy'
-      preLoaderRoute: typeof MarketingPrivacyPolicyRouteImport
-      parentRoute: typeof MarketingRoute
+    '/_app/$storeid/': {
+      id: '/_app/$storeid/'
+      path: '/'
+      fullPath: '/$storeid/'
+      preLoaderRoute: typeof AppStoreidIndexRouteImport
+      parentRoute: typeof AppStoreidRouteRoute
     }
-    '/_dashboard/auth/forgot-password': {
-      id: '/_dashboard/auth/forgot-password'
+    '/_app/$storeid/bargains': {
+      id: '/_app/$storeid/bargains'
+      path: '/bargains'
+      fullPath: '/$storeid/bargains'
+      preLoaderRoute: typeof AppStoreidBargainsRouteImport
+      parentRoute: typeof AppStoreidRouteRoute
+    }
+    '/_app/$storeid/overview': {
+      id: '/_app/$storeid/overview'
+      path: '/overview'
+      fullPath: '/$storeid/overview'
+      preLoaderRoute: typeof AppStoreidOverviewRouteImport
+      parentRoute: typeof AppStoreidRouteRoute
+    }
+    '/_app/$storeid/settings': {
+      id: '/_app/$storeid/settings'
+      path: '/settings'
+      fullPath: '/$storeid/settings'
+      preLoaderRoute: typeof AppStoreidSettingsRouteImport
+      parentRoute: typeof AppStoreidRouteRoute
+    }
+    '/_app/auth/forgot-password': {
+      id: '/_app/auth/forgot-password'
       path: '/auth/forgot-password'
       fullPath: '/auth/forgot-password'
-      preLoaderRoute: typeof DashboardAuthForgotPasswordRouteImport
-      parentRoute: typeof DashboardRoute
+      preLoaderRoute: typeof AppAuthForgotPasswordRouteImport
+      parentRoute: typeof AppRoute
     }
-    '/_dashboard/auth/login': {
-      id: '/_dashboard/auth/login'
+    '/_app/auth/login': {
+      id: '/_app/auth/login'
       path: '/auth/login'
       fullPath: '/auth/login'
-      preLoaderRoute: typeof DashboardAuthLoginRouteImport
-      parentRoute: typeof DashboardRoute
+      preLoaderRoute: typeof AppAuthLoginRouteImport
+      parentRoute: typeof AppRoute
     }
-    '/_dashboard/auth/signup': {
-      id: '/_dashboard/auth/signup'
+    '/_app/auth/signup': {
+      id: '/_app/auth/signup'
       path: '/auth/signup'
       fullPath: '/auth/signup'
-      preLoaderRoute: typeof DashboardAuthSignupRouteImport
-      parentRoute: typeof DashboardRoute
+      preLoaderRoute: typeof AppAuthSignupRouteImport
+      parentRoute: typeof AppRoute
     }
-    '/_dashboard/dashboard/': {
-      id: '/_dashboard/dashboard/'
-      path: '/dashboard'
-      fullPath: '/dashboard/'
-      preLoaderRoute: typeof DashboardDashboardIndexRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/_dashboard/dashboard/$storeid': {
-      id: '/_dashboard/dashboard/$storeid'
-      path: '/dashboard/$storeid'
-      fullPath: '/dashboard/$storeid'
-      preLoaderRoute: typeof DashboardDashboardStoreidRouteRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/_dashboard/dashboard/$storeid/': {
-      id: '/_dashboard/dashboard/$storeid/'
-      path: '/'
-      fullPath: '/dashboard/$storeid/'
-      preLoaderRoute: typeof DashboardDashboardStoreidIndexRouteImport
-      parentRoute: typeof DashboardDashboardStoreidRouteRoute
-    }
-    '/_dashboard/dashboard/$storeid/bargains': {
-      id: '/_dashboard/dashboard/$storeid/bargains'
-      path: '/bargains'
-      fullPath: '/dashboard/$storeid/bargains'
-      preLoaderRoute: typeof DashboardDashboardStoreidBargainsRouteImport
-      parentRoute: typeof DashboardDashboardStoreidRouteRoute
-    }
-    '/_dashboard/dashboard/$storeid/settings': {
-      id: '/_dashboard/dashboard/$storeid/settings'
-      path: '/settings'
-      fullPath: '/dashboard/$storeid/settings'
-      preLoaderRoute: typeof DashboardDashboardStoreidSettingsRouteImport
-      parentRoute: typeof DashboardDashboardStoreidRouteRoute
-    }
-    '/_dashboard/dashboard/$storeid/rules/': {
-      id: '/_dashboard/dashboard/$storeid/rules/'
+    '/_app/$storeid/rules/': {
+      id: '/_app/$storeid/rules/'
       path: '/rules'
-      fullPath: '/dashboard/$storeid/rules/'
-      preLoaderRoute: typeof DashboardDashboardStoreidRulesIndexRouteImport
-      parentRoute: typeof DashboardDashboardStoreidRouteRoute
+      fullPath: '/$storeid/rules/'
+      preLoaderRoute: typeof AppStoreidRulesIndexRouteImport
+      parentRoute: typeof AppStoreidRouteRoute
     }
-    '/_dashboard/dashboard/$storeid/rules/$slug': {
-      id: '/_dashboard/dashboard/$storeid/rules/$slug'
+    '/_app/$storeid/rules/$slug': {
+      id: '/_app/$storeid/rules/$slug'
       path: '/rules/$slug'
-      fullPath: '/dashboard/$storeid/rules/$slug'
-      preLoaderRoute: typeof DashboardDashboardStoreidRulesSlugRouteImport
-      parentRoute: typeof DashboardDashboardStoreidRouteRoute
+      fullPath: '/$storeid/rules/$slug'
+      preLoaderRoute: typeof AppStoreidRulesSlugRouteImport
+      parentRoute: typeof AppStoreidRouteRoute
     }
   }
 }
 
-interface DashboardDashboardStoreidRouteRouteChildren {
-  DashboardDashboardStoreidBargainsRoute: typeof DashboardDashboardStoreidBargainsRoute
-  DashboardDashboardStoreidSettingsRoute: typeof DashboardDashboardStoreidSettingsRoute
-  DashboardDashboardStoreidIndexRoute: typeof DashboardDashboardStoreidIndexRoute
-  DashboardDashboardStoreidRulesSlugRoute: typeof DashboardDashboardStoreidRulesSlugRoute
-  DashboardDashboardStoreidRulesIndexRoute: typeof DashboardDashboardStoreidRulesIndexRoute
+interface AppStoreidRouteRouteChildren {
+  AppStoreidBargainsRoute: typeof AppStoreidBargainsRoute
+  AppStoreidOverviewRoute: typeof AppStoreidOverviewRoute
+  AppStoreidSettingsRoute: typeof AppStoreidSettingsRoute
+  AppStoreidIndexRoute: typeof AppStoreidIndexRoute
+  AppStoreidRulesSlugRoute: typeof AppStoreidRulesSlugRoute
+  AppStoreidRulesIndexRoute: typeof AppStoreidRulesIndexRoute
 }
 
-const DashboardDashboardStoreidRouteRouteChildren: DashboardDashboardStoreidRouteRouteChildren =
-  {
-    DashboardDashboardStoreidBargainsRoute:
-      DashboardDashboardStoreidBargainsRoute,
-    DashboardDashboardStoreidSettingsRoute:
-      DashboardDashboardStoreidSettingsRoute,
-    DashboardDashboardStoreidIndexRoute: DashboardDashboardStoreidIndexRoute,
-    DashboardDashboardStoreidRulesSlugRoute:
-      DashboardDashboardStoreidRulesSlugRoute,
-    DashboardDashboardStoreidRulesIndexRoute:
-      DashboardDashboardStoreidRulesIndexRoute,
-  }
-
-const DashboardDashboardStoreidRouteRouteWithChildren =
-  DashboardDashboardStoreidRouteRoute._addFileChildren(
-    DashboardDashboardStoreidRouteRouteChildren,
-  )
-
-interface DashboardRouteChildren {
-  DashboardDashboardStoreidRouteRoute: typeof DashboardDashboardStoreidRouteRouteWithChildren
-  DashboardAuthForgotPasswordRoute: typeof DashboardAuthForgotPasswordRoute
-  DashboardAuthLoginRoute: typeof DashboardAuthLoginRoute
-  DashboardAuthSignupRoute: typeof DashboardAuthSignupRoute
-  DashboardDashboardIndexRoute: typeof DashboardDashboardIndexRoute
+const AppStoreidRouteRouteChildren: AppStoreidRouteRouteChildren = {
+  AppStoreidBargainsRoute: AppStoreidBargainsRoute,
+  AppStoreidOverviewRoute: AppStoreidOverviewRoute,
+  AppStoreidSettingsRoute: AppStoreidSettingsRoute,
+  AppStoreidIndexRoute: AppStoreidIndexRoute,
+  AppStoreidRulesSlugRoute: AppStoreidRulesSlugRoute,
+  AppStoreidRulesIndexRoute: AppStoreidRulesIndexRoute,
 }
 
-const DashboardRouteChildren: DashboardRouteChildren = {
-  DashboardDashboardStoreidRouteRoute:
-    DashboardDashboardStoreidRouteRouteWithChildren,
-  DashboardAuthForgotPasswordRoute: DashboardAuthForgotPasswordRoute,
-  DashboardAuthLoginRoute: DashboardAuthLoginRoute,
-  DashboardAuthSignupRoute: DashboardAuthSignupRoute,
-  DashboardDashboardIndexRoute: DashboardDashboardIndexRoute,
-}
-
-const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
-  DashboardRouteChildren,
+const AppStoreidRouteRouteWithChildren = AppStoreidRouteRoute._addFileChildren(
+  AppStoreidRouteRouteChildren,
 )
 
-interface MarketingRouteChildren {
-  MarketingFaqRoute: typeof MarketingFaqRoute
-  MarketingPrivacyPolicyRoute: typeof MarketingPrivacyPolicyRoute
-  MarketingIndexRoute: typeof MarketingIndexRoute
+interface AppRouteChildren {
+  AppStoreidRouteRoute: typeof AppStoreidRouteRouteWithChildren
+  AppIndexRoute: typeof AppIndexRoute
+  AppAuthForgotPasswordRoute: typeof AppAuthForgotPasswordRoute
+  AppAuthLoginRoute: typeof AppAuthLoginRoute
+  AppAuthSignupRoute: typeof AppAuthSignupRoute
 }
 
-const MarketingRouteChildren: MarketingRouteChildren = {
-  MarketingFaqRoute: MarketingFaqRoute,
-  MarketingPrivacyPolicyRoute: MarketingPrivacyPolicyRoute,
-  MarketingIndexRoute: MarketingIndexRoute,
+const AppRouteChildren: AppRouteChildren = {
+  AppStoreidRouteRoute: AppStoreidRouteRouteWithChildren,
+  AppIndexRoute: AppIndexRoute,
+  AppAuthForgotPasswordRoute: AppAuthForgotPasswordRoute,
+  AppAuthLoginRoute: AppAuthLoginRoute,
+  AppAuthSignupRoute: AppAuthSignupRoute,
 }
 
-const MarketingRouteWithChildren = MarketingRoute._addFileChildren(
-  MarketingRouteChildren,
-)
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
-  DashboardRoute: DashboardRouteWithChildren,
-  MarketingRoute: MarketingRouteWithChildren,
+  AppRoute: AppRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
