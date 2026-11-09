@@ -12,7 +12,7 @@ from config import auth_settings
 from utils.slugger import slug_gen
 from utils.schema import RoleOptions
 from utils.token import gen_token, retrieve_token
-from utils.chat_bot import initialize_prompt, get_chatgpt_response
+from negotiator.bot import initialize_prompt, get_chatgpt_response
 from auth.actions import user_action
 from session import schemas
 from store.models import Store, StoreMember

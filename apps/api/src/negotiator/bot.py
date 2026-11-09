@@ -6,15 +6,19 @@ from datetime import datetime
 load_dotenv()
 
 
-# class BOT:
-    # def __init__(self):
-os.environ["OPENAI_API_KEY"] = os.getenv("OPENAI_SECRET_KEY")
-client = OpenAI()
+_client = None
 
-        # Function to get response from the GPT model
+
+def _get_client():
+    """Create the OpenAI client on first use, so the API can start without a key."""
+    global _client
+    if _client is None:
+        _client = OpenAI(api_key=os.getenv("OPENAI_SECRET_KEY"))
+    return _client
+
 
 def get_chatgpt_response(messages):
-    completion = client.chat.completions.create(model="gpt-4",
+    completion = _get_client().chat.completions.create(model="gpt-4",
                                                         messages=messages,
                                                         temperature=0.2,
                                                         )
