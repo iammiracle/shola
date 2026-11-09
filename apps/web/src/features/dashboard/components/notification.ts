@@ -1,25 +1,22 @@
-import toast from 'react-hot-toast';
+import { toast } from "@/components/ui/toast"
 
-// eslint-disable-next-line import/no-anonymous-default-export
-export default ({
+/**
+ * Same call signature as the old react-hot-toast wrapper. Errors show as
+ * error toasts, everything else as success toasts, for 5s unless `autoClose`
+ * (ms) says otherwise.
+ */
+export default function notification({
   status,
   message,
   autoClose,
 }: {
-  status?: "success" | "error" | "info" | "warning";
-  message: string;
-  autoClose?: number;
-}) => {
-  if (status === "error") {
-    toast.error(message, {
-      position: "top-center",
-      duration: autoClose || 5000,
-    });
-  }
-  else {
-    toast.success(message, {
-      position: "top-center",
-      duration: autoClose || 5000,
-    });
-  }
+  status?: "success" | "error" | "info" | "warning"
+  message: string
+  autoClose?: number
+}) {
+  toast.add({
+    title: message,
+    type: status === "error" ? "error" : "success",
+    timeout: autoClose || 5000,
+  })
 }
