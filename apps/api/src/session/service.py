@@ -165,7 +165,7 @@ class SessionService:
     
     
     def process_chats_and_truce(self, session, chats):
-        chat_serialized = [{**chat.dict()} for chat in chats]
+        chat_serialized = [{**chat.model_dump()} for chat in chats]
         if session.chats is None:
             session.chats = []
         session.chats.extend(chat_serialized)
@@ -203,7 +203,7 @@ class SessionService:
             raise HTTPException(detail="Session is closed and inactive", status_code=status.HTTP_403_FORBIDDEN)
 
         # update session excluding chats
-        session_update_ = update_session.dict(exclude={'chats'}, exclude_unset=True)
+        session_update_ = update_session.model_dump(exclude={'chats'}, exclude_unset=True)
         for key, value in session_update_.items():
             setattr(session, key, value)
 
@@ -235,7 +235,7 @@ class SessionService:
             raise HTTPException(detail="Session does not exist", status_code=status.HTTP_404_NOT_FOUND)
 
         # update session excluding chats
-        session_update_ = update_session.dict(exclude={'chats'}, exclude_unset=True)
+        session_update_ = update_session.model_dump(exclude={'chats'}, exclude_unset=True)
         for key, value in session_update_.items():
             setattr(session, key, value)
             

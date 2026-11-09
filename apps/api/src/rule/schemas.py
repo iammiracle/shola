@@ -1,4 +1,3 @@
-from pydantic import typing
 from typing import Optional, List, Union
 from utils.schema import AbstractModel, ResponseModel, RoleOptions, User
 

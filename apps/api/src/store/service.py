@@ -53,7 +53,7 @@ class StoreService:
         if isinstance(store_create, dict):
             store_dict = store_create
         else:
-            store_dict = store_create.dict()
+            store_dict = store_create.model_dump()
             
         store_dict["slug"] = slug_gen()[:14]
         store_dict["created_by"] = user_id
@@ -97,7 +97,7 @@ class StoreService:
         if isinstance(store_create, dict):
             store_dict = store_create
         else:
-            store_dict = store_create.dict()
+            store_dict = store_create.model_dump()
             
         store_dict["slug"] = slug_gen()[:14]
         store_dict["created_by"] = user_id
@@ -223,7 +223,7 @@ class StoreService:
                 status_code=status.HTTP_404_NOT_FOUND,
             )
         # update Store
-        store_update_ = update_store.dict(exclude_unset=True)
+        store_update_ = update_store.model_dump(exclude_unset=True)
         for key, value in store_update_.items():
             setattr(store, key, value)
 
@@ -243,7 +243,7 @@ class StoreService:
                 status_code=status.HTTP_404_NOT_FOUND,
             )
         # update Store
-        store_update_ = update_store.dict(exclude_unset=True)
+        store_update_ = update_store.model_dump(exclude_unset=True)
         # update store
         for key, value in store_update_.items():
             setattr(store, key, value)

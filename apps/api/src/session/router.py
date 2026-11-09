@@ -44,7 +44,7 @@ def create_session(
     create_session: schemas.SessionCreate,
     db: Session = Depends(get_db)
 ):
-    session_dict = create_session.dict()
+    session_dict = create_session.model_dump()
     rule_slug = session_dict['rule_slug']
     product_id = session_dict['product_id']
     variant_id = session_dict['variant_id']

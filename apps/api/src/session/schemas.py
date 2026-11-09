@@ -1,4 +1,4 @@
-from pydantic import typing, Field
+from pydantic import Field
 from typing import Optional, List, Union
 from utils.schema import AbstractModel, ResponseModel, RoleOptions, User
 from datetime import datetime, timezone
