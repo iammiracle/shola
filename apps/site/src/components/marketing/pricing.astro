@@ -1,0 +1,50 @@
+---
+import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
+import { SIGNUP_URL } from "@/lib/site"
+import { PricingCard } from "./pricing-card"
+---
+
+<section id="pricing" class="bg-muted py-12 sm:py-16 lg:py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="text-center">
+      <h2 class="font-heading text-4xl font-bold">Pricing</h2>
+    </div>
+
+    <div class="relative mx-auto mt-8 max-w-sm animate-in duration-500 fade-in slide-in-from-bottom-8 md:mt-12 md:max-w-3xl">
+      <div class="absolute -inset-4">
+        <div class="mx-auto size-full bg-[linear-gradient(90deg,#44ff9a_-0.55%,#44b0ff_22.86%,#8b44ff_48.36%,#ff6644_73.33%,#ebff70_99.34%)] opacity-30 blur-lg"></div>
+      </div>
+
+      <PricingCard />
+    </div>
+
+    <div class="mt-8 text-center">
+      <p class="text-base font-medium text-muted-foreground">
+        All our features are available to all users
+      </p>
+
+      <div class="mt-10 flex items-end justify-center">
+        <p class="text-lg font-bold text-muted-foreground">$</p>
+        <p class="font-heading text-6xl font-bold">9.99</p>
+      </div>
+
+      <a
+        href={SIGNUP_URL}
+        data-slot="button"
+        class={cn(
+          buttonVariants({
+            size: "lg",
+            className: "mt-9 h-12 px-8 text-base font-bold",
+          })
+        )}
+      >
+        Get started for $9.99 only
+      </a>
+
+      <p class="mt-4 text-sm text-muted-foreground">
+        No Subscription. One Time Payment Per Installation
+      </p>
+    </div>
+  </div>
+</section>

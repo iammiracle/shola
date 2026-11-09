@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://trybargain.co/sitemap-index.xml
