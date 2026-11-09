@@ -12,7 +12,9 @@ from auth.actions import user_action
 from store import schemas
 from store.models import Store, StoreMember
 from store.actions import store_action, store_member_action
-
+import redis
+import json
+from scripts.redis import RedisClient
 
 class StoreService:
     def __init__(self,db):
@@ -20,6 +22,7 @@ class StoreService:
         self.db = db
         self.store_action = store_action(self.db)
         self.store_member_action = store_member_action(self.db)
+        self.redis_client = redis.StrictRedis(host='localhost', port=6379, db=0)
 
     # orm call store
     def orm_call(self, store: Store):
@@ -171,28 +174,48 @@ class StoreService:
         else:
             return False
 
+
     def get_user_store(self, user_id: int) -> schemas.MessageListStoreResp:
         # all stores a user belongs too
-        user_stores, _ = self.store_action.user_store_count_data(user_id)
-        # if not ORg raise HTTPException
-        if not user_stores:
-            raise HTTPException(
-                detail="User Does not have Stores",
-                status_code=status.HTTP_404_NOT_FOUND,
-            )
+        redis_key = f"user_{user_id}_stores"
+        redis = RedisClient()
+        cached_data = redis.get_data(redis_key)
+        if cached_data:
+            stores = cached_data
+        else:
+            user_stores, _ = self.store_action.user_store_count_data(user_id)
+            # if not Org raise HTTPException
+            if not user_stores:
+                raise HTTPException(
+                    detail="User Does not have Stores",
+                    status_code=status.HTTP_404_NOT_FOUND,
+                )
 
-        # ORM call
-        stores = []
-        for user_store in user_stores:
-            stores.append(self.orm_call(user_store))
+            # ORM call
+            stores = []
+            for user_store in user_stores:
+                store_data = user_store.__dict__.copy()  # Make a copy of the dictionary
+                for key, value in store_data.items():
+                    if not isinstance(value, str):
+                        store_data[key] = str(value)
 
+                # Remove unnecessary attributes or manipulate them if needed
+                store_data.pop('_sa_instance_state', None)  # Remove SQLAlchemy state
+                stores.append(store_data)
+
+            stores_json = json.dumps(stores)
+            redis.set_data(redis_key, stores_json)
+            
         resp = {
             "message": "User Stores retrieved successfully",
             "data": stores,
             "status": status.HTTP_200_OK,
         }
         return resp
-    
+
+     
+
+
     def activate_store(self, slug: str, update_store: schemas.ActivateStore) -> schemas.MessageStoreResp:
         # check store
         store = self.store_action.get_inactive_store(slug)

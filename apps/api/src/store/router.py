@@ -9,7 +9,7 @@ from store.service import store_service
 from store import access_right
 from utils.db_utils import get_db
 from sqlalchemy.orm import Session
-
+from fastapi.responses import JSONResponse
 
 # Store router
 store_router = APIRouter(prefix="/api/v1/store", tags=["Store and Store Users"])
@@ -30,8 +30,8 @@ def get_store(current_user: User = Depends(get_current_user),db:Session = Depend
         _type_: resp
     """
     resp = store_service(db).get_user_store(current_user.id)
+    return JSONResponse(resp)
 
-    return resp
 
 
 @store_router.get(
