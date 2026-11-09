@@ -18,6 +18,10 @@ class SessionAction():
     def get_session(self, session_slug: str, store_id: int):
         return self.base_query().filter(RuleSession.store_id == store_id).filter(RuleSession.slug == session_slug).first()
 
+    # get session by slug only (Socket.IO messages carry just the session slug)
+    def get_session_by_slug(self, session_slug: str):
+        return self.base_query().filter(RuleSession.slug == session_slug).first()
+
     # get stores  that user is a member of.
     def get_sessions(self, store_id: int):
         return (
@@ -42,6 +46,12 @@ class SessionAction():
         self.db.refresh(new_session)
         return new_session
     
+    def create_session_obj(self, new_session: RuleSession):
+        self.db.add(new_session)
+        self.db.commit()
+        self.db.refresh(new_session)
+        return new_session
+
     def update_session(self, session_update: RuleSession):
         self.db.commit()
         self.db.refresh(session_update)

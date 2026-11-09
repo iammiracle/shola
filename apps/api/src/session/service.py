@@ -12,7 +12,8 @@ from config import auth_settings
 from utils.slugger import slug_gen
 from utils.schema import RoleOptions
 from utils.token import gen_token, retrieve_token
-from negotiator.bot import initialize_prompt, get_chatgpt_response
+from negotiator import engine
+from session import negotiation
 from auth.actions import user_action
 from session import schemas
 from store.models import Store, StoreMember
@@ -64,33 +65,54 @@ class SessionService:
                 break
         return item_details
 
-    def create_session(self, store_slug: str, rule_slug: str, product_id: str, variant_id: str) -> schemas.MessageSessionResp:
+    def create_session(
+        self, store_slug: str, rule_slug: str, product_id: str, variant_id: str, customer_id: str = None
+    ) -> schemas.MessageSessionResp:
         store = self.check_store_exists(store_slug)
         rule = self.check_rule_exists(rule_slug, store.id)
-
-        item_details = self.calculate_item_details(rule, product_id, variant_id)
-        if not item_details:
-            raise HTTPException(detail="Item not found in rule", status_code=status.HTTP_404_NOT_FOUND)
-
-        messages = initialize_prompt(item_details)  # Assuming this is defined elsewhere
-
-        session_dict = {
-            "rule_id": rule.id,
-            "slug": slug_gen()[:14],  # Assuming slug_gen is defined elsewhere
-            "truce": 0,
-            "store_id": store.id,
-            "item": item_details,
-            "chats": messages,
-            "active": True
-        }
-
-        session = self.session_action.create_session(session_dict)  # Assuming this is defined elsewhere
-
+        session = self._create_session(store, rule, product_id, variant_id, customer_id)
         return {
             "message": "Session Created Successfully",
             "data": session,
             "status": status.HTTP_201_CREATED,
         }
+
+    def _create_session(self, store, rule, product_id, variant_id, customer_id=None) -> RuleSession:
+        item_details = self.calculate_item_details(rule, product_id, variant_id)
+        if not item_details:
+            raise HTTPException(detail="Item not found in rule", status_code=status.HTTP_404_NOT_FOUND)
+
+        session_dict = {
+            "rule_id": rule.id,
+            "slug": slug_gen()[:14],
+            "truce": 0,
+            "store_id": store.id,
+            "item": item_details,
+            "active": True,
+            "customer_id": customer_id,
+        }
+        session = RuleSession(**session_dict)
+        session.store = store
+        session.product_id = None if product_id is None else str(product_id)
+        session.variant_id = None if variant_id is None else str(variant_id)
+        product = negotiation.product_for(session)
+        session.chats = negotiation.initial_chats(product)
+        for key, value in negotiation.initial_columns(product).items():
+            setattr(session, key, value)
+        return self.session_action.create_session_obj(session)
+
+    def start_session_for_product(self, store_slug: str, product_id: str, variant_id: str = None, customer_id: str = None) -> RuleSession:
+        """Create a session for the store's newest active rule that covers this product (Socket.IO start)."""
+        store = self.store_action.get_inactive_store(store_slug)
+        if not store:
+            raise HTTPException(detail="Store does not exist", status_code=status.HTTP_404_NOT_FOUND)
+        if not store.active:
+            raise HTTPException(detail="Store Subscription is not Activated", status_code=status.HTTP_402_PAYMENT_REQUIRED)
+        match = self.rule_action.find_rule_item(store.id, product_id, variant_id)
+        if not match:
+            raise HTTPException(detail="This product is not available for bargaining", status_code=status.HTTP_404_NOT_FOUND)
+        rule, item = match
+        return self._create_session(store, rule, item.get("product_id"), item.get("variant_id"), customer_id)
 
     # def update_session(
     #     self, slug: str, session_slug: str, update_session: schemas.SessionUpdate
@@ -149,44 +171,24 @@ class SessionService:
     #     }
     #     return resp
     
-    def extract_price_from_sentence(self, sentence):
-        # Use regular expression to find the price preceded by a dollar sign
-        # This regex handles optional commas in the number and optional decimal part
-        match = re.search(r'(\d+)', sentence)
-        
-        if match:
-            # Extract and convert the price to a float
-            price_str = match.group(1).replace(',', '')  # Remove commas
-            return float(price_str)
-        else:
-            # Return None if no match is found
-            return None
-
-    
-    
     def process_chats_and_truce(self, session, chats):
-        chat_serialized = [{**chat.model_dump()} for chat in chats]
-        if session.chats is None:
-            session.chats = []
-        session.chats.extend(chat_serialized)
+        """Run each shopper message through the negotiation engine (no streaming).
 
-        updated_chat = get_chatgpt_response(messages=session.chats)
-
-        # Logging for debugging
-
-        session.chats.extend(updated_chat)
-        flag_modified(session, "chats")
-
-        deal_done_msg = 'Congratulations! Deal is done!'
-        if updated_chat and updated_chat[0].get('role') == 'assistant' and deal_done_msg in updated_chat[0].get('content'):
-            truce = self.extract_price_from_sentence(updated_chat[0].get('content'))
-
-            if truce is not None:
-                session.truce = truce
-                flag_modified(session, "truce")
-
-        # Additional logging
-        logging.info(f"Session Truce: {session.truce}")
+        The engine decides the price and the status; `truce` is set from the agreed price, not parsed
+        from the reply text.
+        """
+        state = negotiation.load_state(session)
+        product = negotiation.product_for(session)
+        for chat in chats:
+            if chat.role != "user":
+                continue
+            if not state.is_open:
+                break
+            history = negotiation.llm_history(session)
+            result = negotiation.run_async(engine.run_turn, state, product, chat.content, history)
+            negotiation.append_chats(session, negotiation.chat("user", chat.content), negotiation.chat("assistant", result.reply))
+            negotiation.apply_state(session, result.state, event="message")
+        logging.info(f"Session {session.slug}: status={state.status} offer={state.current_offer} truce={session.truce}")
 
     def update_chat_session(self, slug: str, session_slug: str, update_session: schemas.SessionUpdate):
         # check store
@@ -201,6 +203,8 @@ class SessionService:
         
         if session.discount_code is not None or not session.active:
             raise HTTPException(detail="Session is closed and inactive", status_code=status.HTTP_403_FORBIDDEN)
+        if update_session.chats and not negotiation.load_state(session).is_open:
+            raise HTTPException(detail="This negotiation has ended", status_code=status.HTTP_403_FORBIDDEN)
 
         # update session excluding chats
         session_update_ = update_session.model_dump(exclude={'chats'}, exclude_unset=True)
