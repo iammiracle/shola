@@ -1,7 +1,7 @@
 # Bargain marketing site (`apps/site`)
 
 The public website at [trybargain.co](https://trybargain.co): the landing page,
-FAQ and privacy policy. It is a static site; the merchant app (login, sign-up,
+the Shola page, FAQ and privacy policy. It is a static site; the merchant app (login, sign-up,
 dashboard) lives on its own domain and is only linked to from here.
 
 ## Stack
@@ -22,6 +22,7 @@ dashboard) lives on its own domain and is only linked to from here.
 | URL               | File                             |
 | ----------------- | -------------------------------- |
 | `/`               | `src/pages/index.astro`          |
+| `/shola`          | `src/pages/shola.astro`          |
 | `/faq`            | `src/pages/faq.astro`            |
 | `/privacy-policy` | `src/pages/privacy-policy.astro` |
 | anything else     | `src/pages/404.astro`            |
@@ -29,6 +30,34 @@ dashboard) lives on its own domain and is only linked to from here.
 Page sections live in `src/components/marketing/`. The shared `<head>` (title,
 description, keywords, canonical, OpenGraph, Twitter card, icons) is in
 `src/layouts/main.astro`; the values are in `src/lib/site.ts`.
+
+### Shola
+
+Shola is Bargain's AI sales agent, the negotiator persona that talks to
+shoppers (the product is still Bargain). Everything from the old Shola landing
+page (getshola.com, Next.js, 2025) lives here now:
+
+- `/shola` (`src/pages/shola.astro`): the getshola.com page in the Bargain
+  design: hero ("Stop losing customers who hesitate at checkout."), "Watch
+  Shola in Action" with the product demo, the feature list ("Everything
+  included with your store integration") and links to pricing and the FAQ.
+  Its title, description and keywords are `SHOLA_*` in `src/lib/site.ts`.
+- Home page: the "Meet Shola" section (`meet-shola.astro`) between Features
+  and Pricing, and a "Shola" link in the navigation and footer.
+- `/faq`: the four Shola questions (06 to 09, anchor `/faq#shola`).
+- `shola-demo.astro`: the product demo (Air Max 270 React, $89.99) with the
+  slot `#shola-bargain-btn` that the Shola widget renders its negotiate button
+  into. See "Environment" for turning on the live widget; without it the slot
+  links to the example conversation (`shola-conversation.astro`, static).
+- Look: Shola's sage green is the Tailwind colour `shola` (`#639585`), its
+  animated gradient is `.shola-gradient` (still under reduced motion), and the
+  name "Shola" in headings is set in the preset font, semibold italic, in the
+  `shola` colour. Everything else uses the preset (Oxanium, JetBrains Mono, mist).
+- Images: `public/images/shola/` (logo SVG, the badge from the getshola.com
+  favicon, the demo product photo as WebP).
+- Fonts: Shola's old site shipped Erode and Pally (Indian Type Foundry, ITF Free
+  Font License). That licence forbids redistributing the files, including in public
+  repositories, so they are not in this repo; the site uses the preset fonts.
 
 ### JavaScript
 
@@ -39,6 +68,10 @@ Pages ship almost no JavaScript:
   screens where the menu button is visible.
 - **Rotating hero word and "Watch bargain demo"**: a small inline script in
   `hero.astro`, no framework.
+- **Shola widget loader** (`/shola` only): a small inline script in
+  `shola-demo.astro` that injects `${PUBLIC_SHOLA_WIDGET_URL}/bargain.js` and
+  calls `window.Shola.bargain.init(...)`, only when the demo variables are
+  set. Without them it does nothing and no widget is requested.
 - **FAQ**: native `<details>`/`<summary>` with the shadcn Accordion classes, no
   JavaScript.
 - Everything else (cards, buttons, badges, icons, the desktop nav) is rendered
@@ -48,9 +81,17 @@ Pages ship almost no JavaScript:
 
 Copy `.env.example` to `.env` if you need to change anything.
 
-| Variable         | Default                     | Used for                                            |
-| ---------------- | --------------------------- | --------------------------------------------------- |
-| `PUBLIC_APP_URL` | `https://app.trybargain.co` | Merchant app links (`/auth/login`, `/auth/signup`) |
+| Variable                       | Default                     | Used for                                           |
+| ------------------------------ | --------------------------- | -------------------------------------------------- |
+| `PUBLIC_APP_URL`               | `https://app.trybargain.co` | Merchant app links (`/auth/login`, `/auth/signup`) |
+| `PUBLIC_SHOLA_WIDGET_URL`      | (unset)                     | Origin serving the Shola widget's `bargain.js`     |
+| `PUBLIC_SHOLA_DEMO_STORE_URL`  | (unset)                     | Store the `/shola` demo negotiates for             |
+| `PUBLIC_SHOLA_DEMO_PUBLIC_KEY` | (unset)                     | That store's public key                            |
+
+The live demo on `/shola` needs all three `PUBLIC_SHOLA_*` variables (they
+replace getshola.com's `NEXT_PUBLIC_WIDGET_URL`, `NEXT_PUBLIC_STORE_URL` and
+`NEXT_PUBLIC_SHOLA_PUBLIC_KEY`). The widget server must send CORS headers,
+because the script is loaded as a module from another origin.
 
 It is read at build time, so rebuild after changing it.
 

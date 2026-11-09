@@ -1,0 +1,231 @@
+---
+import type { Icon } from "@phosphor-icons/react"
+import {
+  ArrowRightIcon,
+  ChatsCircleIcon,
+  ChartLineUpIcon,
+  RobotIcon,
+  SlidersHorizontalIcon,
+} from "@phosphor-icons/react"
+
+import Layout from "@/layouts/main.astro"
+import Header from "@/components/marketing/header.astro"
+import Footer from "@/components/marketing/footer.astro"
+import SholaConversation from "@/components/marketing/shola-conversation.astro"
+import SholaDemo from "@/components/marketing/shola-demo.astro"
+import { buttonVariants } from "@/components/ui/button"
+import { Card, CardContent } from "@/components/ui/card"
+import { cn } from "@/lib/utils"
+import {
+  SHOLA_DESCRIPTION,
+  SHOLA_KEYWORDS,
+  SHOLA_TITLE,
+  SIGNUP_URL,
+} from "@/lib/site"
+
+// Shola, Bargain's AI sales agent: the getshola.com landing page, in the
+// Bargain design. The only script is the optional live widget loader in
+// shola-demo.astro (plus the shared mobile menu island).
+
+const capabilities: { icon: Icon; title: string; description: string }[] = [
+  {
+    icon: ChatsCircleIcon,
+    title: "Unlimited customer negotiations",
+    description:
+      "Let unlimited customers negotiate prices on your products with AI-powered responses.",
+  },
+  {
+    icon: SlidersHorizontalIcon,
+    title: "Smart pricing rules",
+    description:
+      "Set custom discount limits, profit margins, and negotiation rules for each product category.",
+  },
+  {
+    icon: ChartLineUpIcon,
+    title: "Conversion optimization",
+    description:
+      "Turn price-sensitive browsers into buyers with smart negotiation that increases sales.",
+  },
+  {
+    icon: RobotIcon,
+    title: "Automated responses",
+    description:
+      "AI handles customer price requests automatically while you focus on running your business.",
+  },
+]
+---
+
+<Layout
+  title={SHOLA_TITLE}
+  description={SHOLA_DESCRIPTION}
+  keywords={SHOLA_KEYWORDS}
+>
+  <div class="overflow-x-hidden bg-muted">
+    <Header />
+
+    <main>
+      <section class="bg-muted pt-12 pb-12 sm:pt-16 sm:pb-16">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="mx-auto max-w-3xl text-center">
+            <p class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
+              <img
+                src="/images/shola/shola-badge.webp"
+                width="28"
+                height="28"
+                class="size-7"
+                alt=""
+              />
+              Meet
+              <img
+                src="/images/shola/shola-logo.svg"
+                width="77"
+                height="24"
+                class="h-6 w-auto"
+                alt="Shola"
+              />
+              <span class="basis-full sm:basis-auto">
+                Bargain's AI negotiator
+              </span>
+            </p>
+            <h1 class="mt-6 font-heading text-4xl leading-tight font-bold sm:text-5xl sm:leading-tight">
+              Stop losing customers who hesitate at checkout.
+            </h1>
+            <p class="mt-6 text-lg leading-relaxed text-muted-foreground lg:text-xl lg:leading-8">
+              With Shola, your Shopify store gets an AI agent that negotiates
+              with shoppers in real-time, offers personalized discounts, and
+              helps you recover abandoned carts.
+            </p>
+
+            <div class="mt-9 flex flex-col gap-4 px-8 sm:flex-row sm:items-center sm:justify-center sm:px-0">
+              <a
+                href={SIGNUP_URL}
+                data-slot="button"
+                class={cn(
+                  buttonVariants({
+                    size: "lg",
+                    className: "h-12 px-8 text-lg font-bold",
+                  })
+                )}
+              >
+                Get Shola Now
+                <ArrowRightIcon data-icon="inline-end" />
+              </a>
+              <a
+                href="#product-demo"
+                data-slot="button"
+                class={cn(
+                  buttonVariants({
+                    size: "lg",
+                    variant: "outline",
+                    className: "h-12 px-6 text-lg font-bold",
+                  })
+                )}
+              >
+                See How It Works
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-background py-12 sm:py-16 lg:py-20 xl:py-24">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="mx-auto max-w-3xl text-center">
+            <h2 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
+              Watch{" "}
+              <span class="font-semibold text-shola italic">
+                Shola
+              </span>{" "}
+              in Action
+            </h2>
+            <p class="mt-4 text-base leading-7 text-muted-foreground lg:mt-6 lg:text-lg lg:leading-8">
+              See exactly what happens when a customer asks 'can you do better
+              on price?' Shola responds with the right counteroffer in seconds.
+            </p>
+          </div>
+
+          <div
+            id="product-demo"
+            class="relative mx-auto mt-12 max-w-4xl scroll-mt-8 sm:mt-16"
+          >
+            <div class="absolute -inset-4">
+              <div class="shola-gradient mx-auto size-full opacity-20 blur-lg"></div>
+            </div>
+            <SholaDemo />
+          </div>
+
+          <div
+            id="shola-conversation"
+            class="mx-auto mt-12 max-w-md scroll-mt-8 sm:mt-16"
+          >
+            <SholaConversation />
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-muted py-12 sm:py-16 lg:py-20">
+        <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div class="mx-auto max-w-3xl text-center">
+            <h2 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
+              Everything included with your store integration
+            </h2>
+            <p class="mt-4 text-base leading-7 text-muted-foreground lg:text-lg">
+              Shola handles every negotiation automatically, inside the limits
+              you set.
+            </p>
+          </div>
+
+          <div class="mt-10 grid grid-cols-1 gap-4 sm:mt-12 md:grid-cols-2">
+            {capabilities.map(
+              ({ icon: CapabilityIcon, title, description }) => (
+                <Card>
+                  <CardContent className="flex items-start gap-4">
+                    <div class="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-shola/30 bg-shola/10 text-shola [&_svg]:size-5">
+                      <CapabilityIcon />
+                    </div>
+                    <div>
+                      <h3 class="text-lg font-bold">{title}</h3>
+                      <p class="mt-1 text-sm text-muted-foreground">
+                        {description}
+                      </p>
+                    </div>
+                  </CardContent>
+                </Card>
+              )
+            )}
+          </div>
+
+          <div class="mt-10 flex flex-col items-center gap-4 text-center sm:flex-row sm:justify-center">
+            <a
+              href="/#pricing"
+              data-slot="button"
+              class={cn(
+                buttonVariants({
+                  size: "lg",
+                  className: "h-12 px-6 text-base font-bold",
+                })
+              )}
+            >
+              See pricing
+            </a>
+            <a
+              href="/faq#shola"
+              data-slot="button"
+              class={cn(
+                buttonVariants({
+                  size: "lg",
+                  variant: "outline",
+                  className: "h-12 px-6 text-base font-bold",
+                })
+              )}
+            >
+              Questions about Shola
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <Footer />
+  </div>
+</Layout>

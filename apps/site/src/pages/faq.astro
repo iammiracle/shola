@@ -31,6 +31,35 @@ const faqs = [
     answer: "No risk all",
   },
 ]
+
+// Shola, Bargain's AI sales agent (from the getshola.com FAQ).
+const sholaFaqs = [
+  {
+    question: "06. How does Shola work?",
+    answer:
+      "Shola is an AI sales agent that chats with customers in real-time, negotiates prices, and helps recover abandoned carts automatically.",
+  },
+  {
+    question: "07. Will Shola annoy my customers?",
+    answer:
+      "No. Shola is designed to feel natural and helpful, engaging shoppers at the right time to improve their experience.",
+  },
+  {
+    question: "08. Can I control the discounts?",
+    answer:
+      "Yes. You set limits for negotiation and discounts to protect your margins while boosting conversions.",
+  },
+  {
+    question: "09. Can I control the negotiation settings?",
+    answer:
+      'Absolutely. You set limits for discounts, negotiation ranges, and rules for when Shola can offer deals. <a class="underline underline-offset-4" href="/shola">Meet Shola</a>.',
+  },
+]
+
+const groups = [
+  { id: undefined, title: undefined, faqs },
+  { id: "shola", title: "Shola, Bargain's AI negotiator", faqs: sholaFaqs },
+]
 ---
 
 <Layout>
@@ -44,45 +73,55 @@ const faqs = [
           </h2>
         </div>
 
-        <div class="mx-auto mt-10 max-w-5xl sm:mt-20">
-          {/*
-           * The shadcn Accordion (lyra) markup and classes on native
-           * <details>/<summary>: same look, open/close without JavaScript.
-           * Every answer starts open, like the old page.
-           */}
-          <div data-slot="accordion" class="flex w-full flex-col">
-            {faqs.map((faq) => (
-              <details
-                open
-                data-slot="accordion-item"
-                class="group/accordion-item not-last:border-b"
-              >
-                <summary
-                  data-slot="accordion-trigger"
-                  class="group/accordion-trigger relative flex flex-1 cursor-pointer list-none items-start justify-between rounded-none border border-transparent py-6 text-start font-heading text-2xl font-bold transition-all outline-none hover:underline focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden **:data-[slot=accordion-trigger-icon]:ms-auto **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-foreground"
+        {groups.map((group) => (
+          <div
+            id={group.id}
+            class="mx-auto mt-10 max-w-5xl scroll-mt-8 sm:mt-20"
+          >
+            {group.title && (
+              <h2 class="border-b pb-4 font-heading text-2xl font-semibold sm:text-3xl">
+                {group.title}
+              </h2>
+            )}
+            {/*
+             * The shadcn Accordion (lyra) markup and classes on native
+             * <details>/<summary>: same look, open/close without JavaScript.
+             * Every answer starts open, like the old page.
+             */}
+            <div data-slot="accordion" class="flex w-full flex-col">
+              {group.faqs.map((faq) => (
+                <details
+                  open
+                  data-slot="accordion-item"
+                  class="group/accordion-item not-last:border-b"
                 >
-                  <h3>{faq.question}</h3>
-                  <CaretDownIcon
-                    data-slot="accordion-trigger-icon"
-                    className="pointer-events-none shrink-0 group-open/accordion-item:hidden"
-                  />
-                  <CaretUpIcon
-                    data-slot="accordion-trigger-icon"
-                    className="pointer-events-none hidden shrink-0 group-open/accordion-item:inline"
-                  />
-                </summary>
-                <div
-                  data-slot="accordion-content"
-                  class="overflow-hidden text-xs"
-                >
-                  <div class="pt-0 pb-2.5 text-lg text-muted-foreground">
-                    <Fragment set:html={faq.answer} />
+                  <summary
+                    data-slot="accordion-trigger"
+                    class="group/accordion-trigger relative flex flex-1 cursor-pointer list-none items-start justify-between rounded-none border border-transparent py-6 text-start font-heading text-2xl font-bold transition-all outline-none hover:underline focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden **:data-[slot=accordion-trigger-icon]:ms-auto **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-foreground"
+                  >
+                    <h3>{faq.question}</h3>
+                    <CaretDownIcon
+                      data-slot="accordion-trigger-icon"
+                      className="pointer-events-none shrink-0 group-open/accordion-item:hidden"
+                    />
+                    <CaretUpIcon
+                      data-slot="accordion-trigger-icon"
+                      className="pointer-events-none hidden shrink-0 group-open/accordion-item:inline"
+                    />
+                  </summary>
+                  <div
+                    data-slot="accordion-content"
+                    class="overflow-hidden text-xs"
+                  >
+                    <div class="pt-0 pb-2.5 text-lg text-muted-foreground">
+                      <Fragment set:html={faq.answer} />
+                    </div>
                   </div>
-                </div>
-              </details>
-            ))}
+                </details>
+              ))}
+            </div>
           </div>
-        </div>
+        ))}
       </div>
     </section>
   </main>
