@@ -28,7 +28,7 @@ const Main = () => {
             </div>
 
             {showChat && (
-                <section className="fixed md:w-[400px] w-auto md:h-[70vh] h-auto md:min-h-[600px] z-[100] md:right-4 right-0 bottom-0 md:bottom-4 md:top-[unset] top-0 md:left-[unset] left-0">
+                <section className="fixed md:w-[400px] w-auto md:h-[70vh] h-auto md:min-h-[600px] z-100 md:right-4 right-0 bottom-0 md:bottom-4 md:top-[unset] top-0 md:left-[unset] left-0">
                     <Chat
                         close={() => {
                             localStorage.removeItem('bargain-session-id');

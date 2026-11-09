@@ -1,12 +1,14 @@
 {
     "compilerOptions": {
-      "module": "commonjs",
+      "module": "esnext",
       "target": "es6",
       "lib": [ "es6", "dom" ],
-      "moduleResolution": "node",
+      "moduleResolution": "bundler",
       "rootDir": "./",
       "sourceMap": true,
       "allowJs": true,
+      // TS 6+ defaults `strict` to true; keep the previous (non-strict) baseline
+      "strict": false,
       "noImplicitAny": true,
       "noUnusedLocals": true,
       "noImplicitThis": true,
@@ -15,10 +17,12 @@
       "preserveConstEnums": true,
       // "suppressImplicitAnyIndexErrors": true,
       "forceConsistentCasingInFileNames": true,
+      "skipLibCheck": true,
       "outDir": ".build",
       "jsx": "react",
       "jsxFactory": "h",
     },
+    "include": [ "src", "typings.d.ts" ],
     "exclude": [ "node_modules" ],
     "types": [ "typePatches" ]
   }

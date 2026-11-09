@@ -5,8 +5,7 @@ This repo contains both the widget and the widget server. The widget is a preact
 
 1. Go to widget folder `cd widget`
 
-2. Install dependencies in widget: `npm install`
-   if you have any issues with this step, try running `rm -rf node_modules package-lock.json && export NODE_OPTIONS=--openssl-legacy-provider` first then run `npm install` again
+2. Install dependencies in widget: `npm install` (needs Node.js 22.18+ or 24.11+; the toolchain is webpack 5 / Babel 8 / Tailwind CSS 4, so no `--openssl-legacy-provider` flag is needed)
 
 2. Run the app: `npm run start`
    This opens the app in your browser at http://localhost:8080. The app will automatically reload if you change any of the source files.
