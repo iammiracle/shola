@@ -13,12 +13,13 @@ scopes = "read_products,write_products,write_themes,read_inventory,read_orders,w
 redirect_urls = [ "https://api.trybargain.co/api/v1/store/shopify/callback" ]
 
 [webhooks]
-api_version = "2024-01"
+api_version = "2026-10"
 
-  [webhooks.privacy_compliance]
-  customer_deletion_url = "https://api.trybargain.co/api/v1/store/shopify/uninstall"
-  customer_data_request_url = "https://api.trybargain.co/api/v1/store/shopify/uninstall"
-  shop_deletion_url = "https://api.trybargain.co/api/v1/store/shopify/uninstall"
+  # Mandatory compliance topics, handled by the Bargain API.
+  # See: https://shopify.dev/docs/apps/build/privacy-law-compliance
+  [[webhooks.subscriptions]]
+  uri = "https://api.trybargain.co/api/v1/store/shopify/uninstall"
+  compliance_topics = [ "customers/data_request", "customers/redact", "shop/redact" ]
 
 [pos]
 embedded = false
