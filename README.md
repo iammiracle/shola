@@ -4,6 +4,7 @@ AI price negotiation for online stores. A shopper chats with a widget on a produ
 
 ## History
 
+Bargain is built by Miracle Ayodele and Liplan Lekipising. It started as separate repositories and was brought together into this monorepo in November 2026.
 
 ## How it fits together
 
@@ -48,4 +49,6 @@ The api needs Postgres (`DB_*` settings) and `OPENAI_SECRET_KEY`. It starts with
 
 ## Before deploying
 
-The old deployments were `api.trybargain.co` (earlier `bargain-api.onrender.com`), `app.trybargain.co` (the dashboard, now `/dashboard` on the web app), `trybargain.co`, and a Heroku app for the widget. The web app is now TanStack Start, so it needs a server host (Node by default, or a Vercel, Netlify or Cloudflare preset). See `apps/web/README.md`. Those URLs are still hardcoded in the widget (`loader.ts`, `apiClient.ts`, `chat.tsx`) and the Shopify app. Search for `trybargain.co`, `onrender.com` and `herokuapp.com` and switch them to config.
+The old deployments were `api.trybargain.co` (earlier `bargain-api.onrender.com`), `app.trybargain.co` (the dashboard, now `/dashboard` on the web app), `trybargain.co`, and a Heroku app for the widget. Those URLs are still hardcoded in the widget (`loader.ts`, `apiClient.ts`, `chat.tsx`) and the Shopify app. Search for `trybargain.co`, `onrender.com` and `herokuapp.com` and switch them to config.
+
+The web app is TanStack Start, so it needs a server host: Node by default, or a Vercel, Netlify or Cloudflare preset. See `apps/web/README.md`.
