@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { useParams } from "@tanstack/react-router"
 import { CaretDownIcon } from "@phosphor-icons/react"
 
 import { Button } from "@/components/ui/button"
@@ -28,6 +29,7 @@ export function ProductOption({
 }) {
   const [showVariants, setShowVariants] = useState(false)
   const storeDetails = useStoreStore((state) => state.storeDetails)
+  const { storeid } = useParams({ strict: false })
   const variants = product?.variants ?? []
   const hasManyVariants = variants.length > 1
   const inputId = `product-${product?.id}`
@@ -97,12 +99,12 @@ export function ProductOption({
           <div className="mt-2 w-full">
             {variants.length === 1 && (
               <p className="text-sm font-bold">
-                {formatPrice(storeDetails, variants[0]?.price)}
+                {formatPrice(storeDetails, variants[0]?.price, storeid)}
               </p>
             )}
             {isVariant && (
               <p className="text-sm font-bold">
-                {formatPrice(storeDetails, product?.price)}
+                {formatPrice(storeDetails, product?.price, storeid)}
               </p>
             )}
             {hasManyVariants && (

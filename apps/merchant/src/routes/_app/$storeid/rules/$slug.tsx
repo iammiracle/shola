@@ -431,6 +431,7 @@ function SelectedItem({
   removeThis: () => void
   isCategory: boolean
 }) {
+  const { storeid } = Route.useParams()
   const storeDetails = useStoreStore((state) => state.storeDetails)
 
   return (
@@ -445,7 +446,7 @@ function SelectedItem({
           <p className="text-base font-bold">{name}</p>
           {!isCategory && (
             <p className="mt-2 text-sm font-bold">
-              {formatPrice(storeDetails, price)}
+              {formatPrice(storeDetails, price, storeid)}
             </p>
           )}
         </div>
