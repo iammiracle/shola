@@ -1,6 +1,7 @@
 import { h, Fragment } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { ChatController, ChatMessage, ChatState } from '../../chat/controller';
+import { MAX_MESSAGE_LENGTH } from '../../chat/controller';
 import { useChat } from '../../chat/useChat';
 import { BARGAIN_ICON } from '../BargainButton';
 
@@ -411,6 +412,7 @@ function Composer({
                 data-autofocus
                 aria-label={`Message ${AGENT_NAME}`}
                 rows={1}
+                maxLength={MAX_MESSAGE_LENGTH}
                 value={text}
                 placeholder={ready ? 'Make an offer…' : 'Connecting…'}
                 disabled={!ready}

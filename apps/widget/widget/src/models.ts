@@ -3,9 +3,8 @@ import type { Stage } from './config';
 /** Rule payload the Shopify theme extension passes to `_bargainInit` (from `/store/shopify/rules`). */
 export interface RuleData {
     name: string;
-    objective: string;
+    objective?: string;
     scope: string;
-    threshold: number;
     items: {
         product_id: string;
         variant_id: string;

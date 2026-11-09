@@ -7,10 +7,20 @@ export interface RestChat {
     timestamp?: string;
 }
 
+/** Shopper-facing session from the REST API (no floor price: see apps/api/docs/chat-contract.md). */
 export interface RestSession {
     slug: string;
     chats?: RestChat[];
+    /** Agreed price; 0 until the deal is agreed. */
     truce?: number;
+    item?: { item_name: string; item_url?: string | null; retail_price?: number | null } | null;
+    product_id?: string | null;
+    variant_id?: string | null;
+    negotiation_status?: string | null;
+    current_offer?: number | null;
+    negotiation_round?: number | null;
+    final_price?: number | null;
+    currency?: string | null;
 }
 
 export class ApiError extends Error {
