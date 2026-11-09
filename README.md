@@ -16,10 +16,10 @@ Shopify store ── shopify app ────┘
 
 | Folder | What it is | Stack |
 |---|---|---|
-| [`apps/api`](apps/api) | The backend: users, stores, Shopify OAuth and billing, pricing rules, bargain sessions and the **negotiator** (`src/negotiator`), which writes each AI reply and works out the agreed price | FastAPI, Postgres, OpenAI, Redis (optional) |
-| [`apps/web`](apps/web) | The browser app: the marketing site at `/` and the merchant **dashboard** feature at `/dashboard` (login at `/auth`) | Next.js 14, Tailwind, Sentry |
-| [`apps/widget`](apps/widget) | The chat widget shoppers see (`widget/`, Preact) plus a small Express server that serves `public/bargain-widget.js` | Preact, webpack, Express |
-| [`apps/shopify`](apps/shopify) | Shopify app: install flow, connects the store to the api, injects the widget | Remix, Polaris, Prisma |
+| [`apps/api`](apps/api) | The backend: users, stores, Shopify OAuth and billing, pricing rules, bargain sessions and the **negotiator** (`src/negotiator`), which writes each AI reply and works out the agreed price | Python 3.13, FastAPI, SQLAlchemy 2.1, Postgres, OpenAI, Redis (optional) |
+| [`apps/web`](apps/web) | The browser app: the marketing site at `/` and the merchant **dashboard** feature at `/dashboard` (login at `/auth`) | TanStack Start (React 19, Vite), shadcn/ui on Base UI, Tailwind 4 |
+| [`apps/widget`](apps/widget) | The chat widget shoppers see (`widget/`, Preact) plus a small Express server that serves `public/bargain-widget.js` | Preact 11, webpack 5, Tailwind 4, Express 5 |
+| [`apps/shopify`](apps/shopify) | Shopify app: install flow, connects the store to the api, injects the widget | Shopify's React Router 7 app template, Polaris web components, Prisma 6 |
 
 ## Run locally
 
@@ -38,11 +38,13 @@ cd apps/widget/widget && npm install && npm start
 ```
 
 ```bash
-cd apps/shopify && npm install && npm run dev
+cd apps/shopify && npm install && npx prisma generate && npm run dev
 ```
+
+Node 22.18 or newer is needed for the web app, the widget build and the Shopify app.
 
 The api needs Postgres (`DB_*` settings) and `OPENAI_SECRET_KEY`. It starts without the key, but negotiation fails until one is set.
 
 ## Before deploying
 
-The old deployments were `api.trybargain.co` (earlier `bargain-api.onrender.com`), `app.trybargain.co` (the dashboard, now `/dashboard` on the web app), `trybargain.co`, and a Heroku app for the widget. Those URLs are still hardcoded in the widget (`loader.ts`, `apiClient.ts`, `chat.tsx`) and the Shopify app. Search for `trybargain.co`, `onrender.com` and `herokuapp.com` and switch them to config.
+The old deployments were `api.trybargain.co` (earlier `bargain-api.onrender.com`), `app.trybargain.co` (the dashboard, now `/dashboard` on the web app), `trybargain.co`, and a Heroku app for the widget. The web app is now TanStack Start, so it needs a server host (Node by default, or a Vercel, Netlify or Cloudflare preset). See `apps/web/README.md`. Those URLs are still hardcoded in the widget (`loader.ts`, `apiClient.ts`, `chat.tsx`) and the Shopify app. Search for `trybargain.co`, `onrender.com` and `herokuapp.com` and switch them to config.
