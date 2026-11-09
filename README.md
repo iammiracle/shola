@@ -58,3 +58,7 @@ cd apps/shopify && npm install && npx prisma generate && npm run dev
 
 - The site and the merchant app are both static builds. Any static host works (Vercel, Netlify, Cloudflare Pages). For the merchant app, unknown paths must fall back to `index.html`.
 - The old deployments were `api.trybargain.co` (earlier `bargain-api.onrender.com`) and a Heroku app for the widget. Those URLs are still hardcoded in the widget (`loader.ts`, `apiClient.ts`, `chat.tsx`) and the Shopify app. Search for `onrender.com` and `herokuapp.com` and switch them to config.
+
+## License
+
+Copyright (c) 2023-2026 Miracle Ayodele. All rights reserved. See [LICENSE](LICENSE).
