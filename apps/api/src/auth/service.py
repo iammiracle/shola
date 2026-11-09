@@ -166,7 +166,7 @@ class UserService:
 
     def update_user(self, update_user: schemas.UserUpdate, user: User) -> User:
         # update user
-        update_user_dict = update_user.dict(exclude_unset=True)
+        update_user_dict = update_user.model_dump(exclude_unset=True)
 
         for key, value in update_user_dict.items():
             setattr(user, key, value)

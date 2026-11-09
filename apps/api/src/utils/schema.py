@@ -1,6 +1,6 @@
 from enum import Enum
 
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, ConfigDict, EmailStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -12,9 +12,7 @@ class AbstractModel(BaseModel):
         BaseModel (_type_): Inherits from Pydantic and specifies Config
     """
 
-    class Config:
-        from_attributes = True
-        use_enum_values = True
+    model_config = ConfigDict(from_attributes=True, use_enum_values=True)
 
 
 class AbstractSettings(BaseSettings):

@@ -43,7 +43,7 @@ class RuleService:
         rule_dict["slug"] = slug_gen()[:14]
         rule_dict["created_by"] = user_id
         rule_dict["store_id"] = store_check.id
-        rule_dict["items"] = [rule_item.dict() for rule_item in rule_create.items]
+        rule_dict["items"] = [rule_item.model_dump() for rule_item in rule_create.items]
 
         # create store
         rule = self.rule_action.create_rule(rule_dict)
@@ -75,14 +75,14 @@ class RuleService:
             )
             
         # update rule
-        rule_update_ = update_rule.dict(exclude={'items'}, exclude_unset=True)
+        rule_update_ = update_rule.model_dump(exclude={'items'}, exclude_unset=True)
         # update store
         for key, value in rule_update_.items():
             setattr(rule, key, value)
             
         # Replace existing 'items' with new items
         if update_rule.items is not None:  # Check if there are items to update
-            rule.items = [item.dict() for item in update_rule.items]
+            rule.items = [item.model_dump() for item in update_rule.items]
             flag_modified(rule, "items")  # Notify SQLAlchemy that 'items' has been "mutated"
             
         rule = self.rule_action.update_rule(rule)
