@@ -1,0 +1,33 @@
+<script>
+    // Initialize global data for use in bargain.js
+    window.BargainShopifyProductData = {
+        storeCurrencyCode: '{{ shop.currency }}',
+        countryCode: '{{ shop.country_code }}',
+        languageCode: 'en',
+        pageType: '{{ template.name }}',
+        tags: '[{% for tag in product.tags %}{% unless forloop.first %},{% endunless %}{{ tag }}{% endfor %}]',
+        products: {
+            {{ product.id }} : {{ product | json }},
+        },
+        productId: {{ product.id }},
+        currentVariantId: {{ product.selected_or_first_available_variant.id }},
+        shopId: {{ shop.id }}
+    };
+</script>
+
+{% # theme-check-disable AssetSizeJavaScript %}
+    <script src="https://bargain-widget-d6a7fad478ab.herokuapp.com/bargain-widget.js" type="text/javascript" defer></script>
+{% # theme-check-enable AssetSizeJavaScript %}
+
+
+
+
+
+{% schema %}
+{
+    "name": "Try Bargain",
+    "target": "body",
+    "javascript": "bargain.js",
+    "settings": []
+}
+{% endschema %}

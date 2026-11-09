@@ -1,0 +1,28 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+name = "Bargain - AI Negotiation Tool"
+client_id = "5935e5aaafa153b5e8ee3b734f64a523"
+application_url = "https://api.trybargain.co/api/v1/store/shopify/connect"
+embedded = false
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "read_products,write_products,write_themes,read_inventory,read_orders,write_orders,write_draft_orders,write_price_rules,read_price_rules,write_checkouts,read_checkouts,read_discounts,write_discounts"
+
+[auth]
+redirect_urls = [ "https://api.trybargain.co/api/v1/store/shopify/callback" ]
+
+[webhooks]
+api_version = "2024-01"
+
+  [webhooks.privacy_compliance]
+  customer_deletion_url = "https://api.trybargain.co/api/v1/store/shopify/uninstall"
+  customer_data_request_url = "https://api.trybargain.co/api/v1/store/shopify/uninstall"
+  shop_deletion_url = "https://api.trybargain.co/api/v1/store/shopify/uninstall"
+
+[pos]
+embedded = false
+
+[build]
+automatically_update_urls_on_dev = false
+dev_store_url = "quickstart-3130de83.myshopify.com"
