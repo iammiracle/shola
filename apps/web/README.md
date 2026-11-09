@@ -1,21 +1,21 @@
-# web
+# TanStack Start + shadcn/ui
 
-One Next.js app for everything in the browser.
+This is a template for a new TanStack Start project with React, TypeScript, and shadcn/ui.
 
-| Route | Feature | Code |
-|---|---|---|
-| `/`, `/faq`, `/privacy-policy` | Marketing site | `src/app/(marketing)` |
-| `/auth/login`, `/auth/signup`, `/auth/forgot-password` | Merchant sign-in | `src/app/(dashboard)/auth` |
-| `/dashboard`, `/dashboard/[store]/…` | Merchant dashboard: stores, bargain sessions, pricing rules, settings | pages in `src/app/(dashboard)/dashboard`, shared code (stores, components, utils) in `src/features/dashboard` |
+## Adding components
 
-The two route groups have their own root layouts. Marketing uses Inter and Vercel Analytics. The dashboard uses DM Sans, toasts and a top loading bar. Moving between them does a full page load, so their global CSS never mixes.
-
-## Run
+To add components to your app, run the following command:
 
 ```bash
-cp .env.example .env   # NEXT_PUBLIC_API (the api's /api/v1/ base URL), NEXT_PUBLIC_SENTRY_DSN
-npm install
-npm run dev
+npx shadcn@latest add button
 ```
 
-`npm run build` uploads source maps to Sentry only when `SENTRY_AUTH_TOKEN` is set.
+This will place the ui components in the `components` directory.
+
+## Using components
+
+To use the components in your app, import them as follows:
+
+```tsx
+import { Button } from "@/components/ui/button";
+```
