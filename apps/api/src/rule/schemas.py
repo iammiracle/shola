@@ -29,7 +29,7 @@ class RuleResponse(RuleCreate):
     name: str    
     store: Store
     created_by: int
-    objective: str
+    objective: Optional[str] = None
     slug: str
     scope: str
     threshold: float
@@ -39,6 +39,22 @@ class RuleResponse(RuleCreate):
 # Rule Response DTO
 class MessageRuleResp(ResponseModel):
     data: RuleResponse
+
+
+# Public (shopper-facing) rule: what the Shopify theme extension and the widget need (rule slug, store,
+# items with list prices). No threshold or any other floor/minimum field, and no creator.
+class PublicRuleResponse(AbstractModel):
+    id: int
+    name: str
+    slug: str
+    scope: Optional[str] = None
+    active: Optional[bool] = False
+    items: Optional[List[Items]] = None
+    store: Store
+
+
+class MessagePublicRuleResp(ResponseModel):
+    data: PublicRuleResponse
 
 # All Rules Response DTO
 class MessageListRuleResp(ResponseModel):

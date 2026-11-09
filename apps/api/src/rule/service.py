@@ -121,7 +121,7 @@ class RuleService:
         store_check = self.store_action.get_shopify_store(shopify_store_id)
         if not store_check:
             raise HTTPException(
-                detail="Store does not exist", status_code=status.HTTP_409_CONFLICT
+                detail="Store does not exist", status_code=status.HTTP_404_NOT_FOUND
             )
             
         rule = self.rule_action.get_rule_by_product(product_id, variant_id, store_check.id)

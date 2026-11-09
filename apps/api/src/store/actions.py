@@ -17,9 +17,11 @@ class StoreAction():
     def check_store(self, name: str):
         return self.base_query().filter(Store.name.ilike(name)).first()
 
-    # get store by slug
+    # get store by slug (404 if unknown, 402 if its subscription is not active)
     def get_store(self, slug: str):
         store = self.base_query().filter(Store.slug == slug).first()
+        if store is None:
+            raise HTTPException(detail="Store does not exist", status_code=status.HTTP_404_NOT_FOUND)
         if not store.active:
             raise HTTPException(detail="Store Subscription is not Activated", status_code=status.HTTP_402_PAYMENT_REQUIRED,)
         return store

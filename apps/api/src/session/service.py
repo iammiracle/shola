@@ -40,7 +40,7 @@ class SessionService:
     def check_store_exists(self, store_slug):
         store = self.store_action.get_store(store_slug)
         if not store:
-            raise HTTPException(detail="Store does not exist", status_code=status.HTTP_409_CONFLICT)
+            raise HTTPException(detail="Store does not exist", status_code=status.HTTP_404_NOT_FOUND)
         return store
 
     def check_rule_exists(self, rule_slug, store_id):

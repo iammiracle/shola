@@ -20,7 +20,7 @@ cd src && ../.venv/bin/uvicorn main:app --reload
 - No LLM key? Set `LLM_PROVIDER=fake` for an offline, deterministic negotiator.
 - Try the chat: `examples/socket_client.py` (CLI) or open `examples/widget-client.html?api=http://localhost:8000&store=<slug>&product=<id>`.
 
-Tests (no database, no LLM):
+Tests (no database, no LLM; the HTTP tests use fakes for the database):
 
 ```bash
 .venv/bin/pip install pytest && .venv/bin/python -m pytest tests
@@ -161,9 +161,13 @@ engine (not streamed) and returns the same shape as before:
   `truce > 0` as "deal done").
 - New optional fields: `negotiation_status`, `current_offer`, `negotiation_round`, `final_price`,
   `product_id`, `variant_id`.
-- Shopper-facing session responses (create/get/update) send `item.minimum_price` as `null` and blank out
-  system messages (sessions created by the old bot stored the floor in their system prompt). The
-  merchant list (`GET .../sessions/`) is unchanged.
+- Shopper-facing session responses (create/get/update) never carry the floor: `item` has no
+  `minimum_price`, `rule` has no `threshold`, and system messages are blanked (sessions created by the
+  old bot stored the floor in their system prompt). The merchant list (`GET .../sessions/`) is unchanged.
+- `GET /api/v1/store/shopify/rules` (public, used by the Shopify theme extension) returns the rule's
+  `id`, `name`, `slug`, `scope`, `active`, `items` (with list prices) and `store` (`name`, `slug`,
+  `store_id`), with no `threshold` and no `creator`. The merchant rule endpoints still return `threshold`.
+- Unknown store slugs (or Shopify ids) are `404` on every public endpoint, including checkout.
 - Sessions created by the old bot keep working: the engine starts them at the list price.
 - `failed` and `cancelled` sessions become inactive; messages to an ended negotiation get 403.
 

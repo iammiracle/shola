@@ -155,6 +155,8 @@ async def _shopify_checkout(
 
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Checkout Failed")
 
+    except HTTPException:
+        raise  # keep 404 (unknown store/session), 400, ... instead of turning them into 500
     except Exception as e:
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(e))
     
