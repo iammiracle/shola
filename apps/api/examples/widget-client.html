@@ -1,0 +1,70 @@
+<!doctype html>
+<!--
+  Minimal browser client for the bargaining chat (chat contract v1). For manual testing without the
+  widget; the real client is apps/widget. Replaces Shola's examples/widget-client-example.html.
+  Open it with ?api=http://localhost:8000&store=<store_slug>&product=<product_id>[&variant=<id>]
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bargain chat test client</title>
+  <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+  <style>
+    body { font: 15px/1.4 system-ui, sans-serif; max-width: 520px; margin: 24px auto; padding: 0 16px; }
+    #log { border: 1px solid #ccc; border-radius: 8px; height: 420px; overflow-y: auto; padding: 12px; }
+    .m { margin: 6px 0; padding: 8px 10px; border-radius: 8px; white-space: pre-wrap; }
+    .assistant { background: #f1f1f4; } .user { background: #dbeafe; text-align: right; } .info { color: #666; font-size: 13px; }
+    form, #deal { display: flex; gap: 8px; margin-top: 10px; } input { flex: 1; padding: 8px; } #deal[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <h3 id="title">Bargain chat</h3>
+  <div id="log"></div>
+  <div id="deal" hidden><span id="dealText"></span><button id="yes">Deal</button><button id="no">No deal</button></div>
+  <form id="form"><input id="input" placeholder="Make an offer..." autocomplete="off"><button>Send</button><button type="button" id="cancel">End</button></form>
+  <script>
+    const q = new URLSearchParams(location.search);
+    const api = q.get("api") || "http://localhost:8000", storeSlug = q.get("store"), productId = q.get("product");
+    const key = `bargain:${storeSlug}:${productId}`;
+    const log = document.getElementById("log"), deal = document.getElementById("deal");
+    let sessionId = localStorage.getItem(key), streaming = null, currency = "";
+
+    const add = (role, text) => { const d = document.createElement("div"); d.className = `m ${role}`; d.textContent = text; log.append(d); log.scrollTop = log.scrollHeight; return d; };
+    const send = (event, extra = {}) => socket.emit(event, { sessionId, ...extra });
+
+    const socket = io(api, { transports: ["websocket", "polling"] });
+    socket.on("connect", () => sessionId
+      ? socket.emit("bargain:resume", { storeSlug, sessionId })
+      : socket.emit("bargain:start", { storeSlug, productId, variantId: q.get("variant") || undefined }));
+    socket.on("bargain:session_started", (d) => {
+      sessionId = d.sessionId; currency = d.product.currency; localStorage.setItem(key, sessionId);
+      document.getElementById("title").textContent = `${d.product.title} (${d.product.listPrice} ${currency})`;
+      add("assistant", d.welcomeMessage);
+    });
+    socket.on("bargain:session_state", (d) => {
+      d.messages.forEach((m) => add(m.role, m.content));
+      add("info", `status: ${d.status}, offer: ${d.currentOffer}${d.finalPrice ? `, final: ${d.finalPrice}` : ""}`);
+      deal.hidden = d.status !== "pending_confirmation";
+    });
+    socket.on("bargain:message_received", (d) => add("user", d.message));
+    socket.on("bargain:typing", (d) => { if (d.typing) streaming = add("assistant", "..."); });
+    socket.on("bargain:ai_chunk", (d) => { if (!streaming || streaming.textContent === "...") { streaming = streaming || add("assistant", ""); streaming.textContent = ""; } streaming.textContent += d.chunk; });
+    socket.on("bargain:ai_response_complete", (d) => { (streaming || add("assistant", "")).textContent = d.message; streaming = null; deal.hidden = d.status !== "pending_confirmation"; });
+    socket.on("bargain:deal_confirmation_required", (d) => { document.getElementById("dealText").textContent = `Accept ${d.price} ${d.currency}?`; deal.hidden = false; });
+    socket.on("bargain:session_ended", (d) => {
+      deal.hidden = true; localStorage.removeItem(key);
+      add("info", d.status === "agreed" ? `Deal at ${d.finalPrice}. Checkout: POST /api/v1/bargain/${storeSlug}/session/${d.sessionId}/checkout/` : `Negotiation ${d.status}.`);
+    });
+    socket.on("bargain:error", (d) => {
+      add("info", `error: ${d.error}`);
+      if (d.error === "Session not found") { localStorage.removeItem(key); sessionId = null; socket.emit("bargain:start", { storeSlug, productId }); }
+    });
+
+    document.getElementById("form").onsubmit = (e) => { e.preventDefault(); const i = document.getElementById("input"); if (i.value.trim()) send("bargain:message", { message: i.value }); i.value = ""; };
+    document.getElementById("yes").onclick = () => send("bargain:confirm_deal");
+    document.getElementById("no").onclick = () => send("bargain:reject_deal");
+    document.getElementById("cancel").onclick = () => send("bargain:cancel");
+  </script>
+</body>
+</html>
