@@ -36,6 +36,25 @@ class RuleAction():
         return sorted_rules
 
 
+    def find_rule_item(self, store_id: int, product_id, variant_id=None):
+        """(rule, item) for the store's most recently updated active rule covering this product.
+
+        With a variant id the item must match it; without one the first item for the product is used.
+        """
+        rules = (
+            self.base_query()
+            .filter(Rule.store_id == store_id, Rule.active.is_(True))
+            .order_by(Rule.date_updated.desc(), Rule.id.desc())
+            .all()
+        )
+        for rule in rules:
+            for item in rule.items or []:
+                if str(item.get("product_id")) != str(product_id):
+                    continue
+                if variant_id is None or str(item.get("variant_id")) == str(variant_id):
+                    return rule, item
+        return None
+
     # return rule data
     def rule_data(self, rule_slug: str):
         rules = (

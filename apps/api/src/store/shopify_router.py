@@ -129,34 +129,57 @@ async def uninstall_shopify_store(request: Request, db:Session = Depends(get_db)
     if not verified:
         raise HTTPException(status_code=400, detail="Could not verify HMAC Header", headers={"X-Error": "There goes my error"})
     
-    if request.headers.get('x-shopify-topic') == "app/uninstalled":
+    topic = request.headers.get('x-shopify-topic')
+    if topic == "app/uninstalled":
         store_service(db).delete_shopify_store_by_id(shopify_store_id=data_dict.get("id"))
-    
-    
+    elif topic == "shop/update":
+        update_store_from_shop(db, data_dict)
+
+
+def update_store_from_shop(db, shop: dict):
+    """Keep the store's name, currency, money format and timezone in sync (port of Shola's SHOP_UPDATE).
+
+    The negotiator formats prices with the store's currency and money format. Unlike Shola, the shop
+    owner's email is not copied onto the Bargain user: it is the login identity for magic links.
+    """
+    store = db.query(Store).filter(Store.store_id == str(shop.get("id"))).first()
+    if not store:
+        return None
+    for column, key in (("name", "name"), ("currency", "currency"), ("money_format", "money_format"), ("timezone", "iana_timezone")):
+        if shop.get(key):
+            setattr(store, column, shop[key])
+    db.commit()
+    return store
+
+
+# Webhooks registered on install. Both are delivered to /uninstall, which dispatches on the topic.
+INSTALL_WEBHOOK_TOPICS = ("app/uninstalled", "shop/update")
+
+
 async def register_uninstall_webhooks(shop_url, access_token):
     headers = {
         "Content-Type": "application/json",
         "X-Shopify-Access-Token": access_token,
     }
-        
-    data = {
-        "webhook": {
-            "topic": "app/uninstalled",
-            "address": f"{os.getenv('APP_URL', 'http://127.0.0.1:8000')}/api/v1/store/shopify/uninstall",
-            "format": "json"
+
+    results = []
+    for topic in INSTALL_WEBHOOK_TOPICS:
+        data = {
+            "webhook": {
+                "topic": topic,
+                "address": f"{os.getenv('APP_URL', 'http://127.0.0.1:8000')}/api/v1/store/shopify/uninstall",
+                "format": "json"
+            }
         }
-    }
-    
-    response = requests.post(
-        f"https://{shop_url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/webhooks.json",
-        json=data,
-        headers=headers
-    )
-        
-    if response.status_code == 200:
-        return response.json()  # Contains the charge details
-    else:
-        return None
+
+        response = requests.post(
+            f"https://{shop_url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/webhooks.json",
+            json=data,
+            headers=headers
+        )
+        results.append(response.json() if response.status_code in (200, 201) else None)
+
+    return results[0]
     
 
 @shopify_router.get("/callback/", status_code=status.HTTP_200_OK)

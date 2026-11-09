@@ -1,4 +1,4 @@
-from pydantic import Field
+from pydantic import Field, field_serializer
 from typing import Optional, List, Union
 from utils.schema import AbstractModel, ResponseModel, RoleOptions, User
 from datetime import datetime, timezone
@@ -21,6 +21,34 @@ class Item(AbstractModel):
     minimum_price: Optional[float] = None
 
 
+class PublicChatMessage(ChatMessage):
+    """Shopper-facing chat entry. System prompts are blanked: sessions created before the Shola engine
+    stored a system prompt that contained the minimum price."""
+
+    @field_serializer("content")
+    def _hide_system_prompt(self, content: str) -> str:
+        return "" if self.role == "system" else content
+
+
+class PublicItem(Item):
+    """Shopper-facing item. The minimum price is the merchant's floor and is never sent to shoppers."""
+
+    @field_serializer("minimum_price")
+    def _hide_minimum_price(self, value: Optional[float]) -> None:
+        return None
+
+
+class NegotiationFields(AbstractModel):
+    """Negotiation state set by the engine (all optional: older sessions have none)."""
+
+    product_id: Optional[str] = None
+    variant_id: Optional[str] = None
+    negotiation_status: Optional[str] = None
+    current_offer: Optional[float] = None
+    negotiation_round: Optional[int] = None
+    final_price: Optional[float] = None
+
+
 class SessionCreate(AbstractModel):
     # chats: Optional[List]
     rule_slug: str
@@ -41,18 +69,18 @@ class Rule(AbstractModel):
     threshold: float
     items: Optional[List[Items]]
 
-# Session Response
-class SessionResponse(AbstractModel):
+# Session Response (public: the widget reads it)
+class SessionResponse(NegotiationFields):
     id: int
     slug: str
     truce: Optional[float] = None    
     store: Store
-    chats: Optional[List[ChatMessage]]
+    chats: Optional[List[PublicChatMessage]]
     rule: Rule
-    item: Optional[Item]
+    item: Optional[PublicItem]
     
-# Session Response
-class GetAllSessionResponse(AbstractModel):
+# Session Response (merchant: store members only)
+class GetAllSessionResponse(NegotiationFields):
     id: int
     slug: str
     truce: Optional[float] = None    
