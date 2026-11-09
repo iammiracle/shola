@@ -21,7 +21,7 @@ The Bargain merchant app, served at its own domain (`app.trybargain.co`): login,
 | `/$storeid/overview` | `src/routes/_app/$storeid/overview.tsx` | |
 | `/$storeid/bargains` | `src/routes/_app/$storeid/bargains.tsx` | Sessions and transcripts |
 | `/$storeid/rules` | `src/routes/_app/$storeid/rules/index.tsx` | Rules table, quick create |
-| `/$storeid/rules/$slug` | `src/routes/_app/$storeid/rules/$slug.tsx` | Rule editor |
+| `/$storeid/rules/$slug` | `src/routes/_app/$storeid/rules/$slug.tsx` | Rule editor, and the widget embed code for the rule's products ("Add Bargain to your site", `src/features/merchant/rules/embed-snippet-card.tsx`) |
 | `/$storeid/settings` | `src/routes/_app/$storeid/settings.tsx` | `?tab=profile`, `store`, … |
 | anything else | `src/components/not-found.tsx` | Not-found page (root `notFoundComponent` and the router default) |
 
@@ -42,6 +42,11 @@ Copy `.env.example` to `.env`. Vite inlines these at build time, so set them bef
 | `VITE_API_URL` | Base URL of the api, ending in `/api/v1/` (endpoints are appended directly) |
 | `VITE_SENTRY_DSN` | Optional. Sentry is off when empty |
 | `VITE_SITE_URL` | Optional. The marketing site, for links out of the app (the not-found page links to it). Default `https://trybargain.co` |
+| `VITE_WIDGET_URL` | Optional. The widget script in the embed code on a rule's page. Default `https://bargain-widget-d6a7fad478ab.herokuapp.com/bargain-widget.js` |
+
+### Embed code
+
+The rule page shows copy-paste code for the widget's generic embed (`window.Bargain.init`, see [`apps/widget/README.md`](../widget/README.md#2-any-website-windowbargain)) for each product of the rule: the widget script, a `#bargain-widget` target, and the api origin (from `VITE_API_URL`), store slug, product id, variant id and rule slug. Shopify stores don't need it, and the card says so: the theme app extension adds the button to product pages by itself.
 
 ### The api's `FRONTEND_URL`
 
@@ -54,6 +59,7 @@ npm install
 npm run dev          # http://localhost:3000
 npm run typecheck
 npm run lint
+npm test             # node --test (the embed snippet)
 npm run build        # the static app in dist/client (plus a Node server in dist/server)
 npm run preview      # serve the production build locally
 ```

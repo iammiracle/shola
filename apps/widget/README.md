@@ -76,7 +76,7 @@ You can also skip the JS and use attributes on the script tag:
         data-variant-id="47526031950137" data-target="#bargain-widget" defer></script>
 ```
 
-The merchant dashboard's copy-paste snippet (`apps/merchant/.../code-snippet.tsx`) uses the queued `_bargainInit('init', { ruleSlug, storeSlug, element })` form. It also has to pass `productId` (and `currentVariantId` for checkout). Without them the widget logs an error and renders nothing.
+The merchant app's rule page ("Add Bargain to your site") generates this generic embed for each product of the rule, with `apiUrl`, `storeSlug`, `productId`, `variantId` and `ruleSlug` filled in (`apps/merchant/src/features/merchant/rules/embed-snippet.ts`). Shopify stores don't need it: the theme extension embeds the widget.
 
 ## Configuration
 
