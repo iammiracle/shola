@@ -68,10 +68,11 @@ Pages ship almost no JavaScript:
   screens where the menu button is visible.
 - **Rotating hero word and "Watch bargain demo"**: a small inline script in
   `hero.astro`, no framework.
-- **Shola widget loader** (`/shola` only): a small inline script in
-  `shola-demo.astro` that injects `${PUBLIC_SHOLA_WIDGET_URL}/bargain.js` and
-  calls `window.Shola.bargain.init(...)`, only when the demo variables are
-  set. Without them it does nothing and no widget is requested.
+- **Widget loader** (`/shola` only): a small inline script in
+  `shola-demo.astro` that injects `${PUBLIC_WIDGET_URL}/bargain-widget.js`
+  (Bargain's widget, `apps/widget`) and calls `window.Bargain.init(...)`, only
+  when the demo variables are set. Without them it does nothing and no widget is
+  requested.
 - **FAQ**: native `<details>`/`<summary>` with the shadcn Accordion classes, no
   JavaScript.
 - Everything else (cards, buttons, badges, icons, the desktop nav) is rendered
@@ -84,14 +85,15 @@ Copy `.env.example` to `.env` if you need to change anything.
 | Variable                       | Default                     | Used for                                           |
 | ------------------------------ | --------------------------- | -------------------------------------------------- |
 | `PUBLIC_APP_URL`               | `https://app.trybargain.co` | Merchant app links (`/auth/login`, `/auth/signup`) |
-| `PUBLIC_SHOLA_WIDGET_URL`      | (unset)                     | Origin serving the Shola widget's `bargain.js`     |
-| `PUBLIC_SHOLA_DEMO_STORE_URL`  | (unset)                     | Store the `/shola` demo negotiates for             |
-| `PUBLIC_SHOLA_DEMO_PUBLIC_KEY` | (unset)                     | That store's public key                            |
+| `PUBLIC_WIDGET_URL`      | (unset)                     | Origin serving Bargain's `bargain-widget.js`       |
+| `PUBLIC_DEMO_API_URL`    | widget default              | API origin for the `/shola` demo chat              |
+| `PUBLIC_DEMO_STORE_SLUG` | (unset)                     | Store the `/shola` demo negotiates for             |
+| `PUBLIC_DEMO_PRODUCT_ID` | (unset)                     | Product in that store's active rule                |
 
-The live demo on `/shola` needs all three `PUBLIC_SHOLA_*` variables (they
-replace getshola.com's `NEXT_PUBLIC_WIDGET_URL`, `NEXT_PUBLIC_STORE_URL` and
-`NEXT_PUBLIC_SHOLA_PUBLIC_KEY`). The widget server must send CORS headers,
-because the script is loaded as a module from another origin.
+The live demo on `/shola` needs `PUBLIC_WIDGET_URL`, `PUBLIC_DEMO_STORE_SLUG`
+and `PUBLIC_DEMO_PRODUCT_ID`. It uses Bargain's own widget and api; the page
+shows the product at $89.99, so give the demo product that list price in the
+store's rule.
 
 It is read at build time, so rebuild after changing it.
 

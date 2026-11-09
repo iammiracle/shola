@@ -53,17 +53,17 @@ export const SHOLA_KEYWORDS = [
 ]
 
 /**
- * Live demo on /shola: the Shola widget (`window.Shola.bargain.init`) is
- * loaded only when all three are set at build time. Otherwise the demo shows
- * the product card and an example conversation, with no widget script.
+ * Live demo on /shola: Bargain's widget (`window.Bargain.init`) is loaded only
+ * when widgetUrl, storeSlug and productId are set at build time. Otherwise the
+ * demo shows the product card and an example conversation, with no widget script.
  */
 export const SHOLA_DEMO = {
-  widgetUrl: (import.meta.env.PUBLIC_SHOLA_WIDGET_URL || "").replace(
-    /\/+$/,
-    ""
-  ),
-  storeUrl: import.meta.env.PUBLIC_SHOLA_DEMO_STORE_URL || "",
-  publicKey: import.meta.env.PUBLIC_SHOLA_DEMO_PUBLIC_KEY || "",
-  productId: "air-max-270-react",
+  /** Origin serving Bargain's widget (`bargain-widget.js`), e.g. https://widget.trybargain.co */
+  widgetUrl: (import.meta.env.PUBLIC_WIDGET_URL || "").replace(/\/+$/, ""),
+  /** API origin for the demo chat; empty uses the widget's default (https://api.trybargain.co). */
+  apiUrl: (import.meta.env.PUBLIC_DEMO_API_URL || "").replace(/\/+$/, ""),
+  /** Bargain store slug and product id the demo negotiates for (the store needs an active rule covering it). */
+  storeSlug: import.meta.env.PUBLIC_DEMO_STORE_SLUG || "",
+  productId: import.meta.env.PUBLIC_DEMO_PRODUCT_ID || "",
   productPrice: "89.99",
 }

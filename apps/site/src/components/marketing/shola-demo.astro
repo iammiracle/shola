@@ -7,16 +7,15 @@ import { cn } from "@/lib/utils"
 import { SHOLA_DEMO } from "@/lib/site"
 
 // The getshola.com product demo: a sample product page with Shola's
-// "negotiate" button. The widget renders that button into
-// #shola-bargain-btn (the id is fixed in the widget) and opens its chat when
-// it is clicked.
+// "negotiate" button. Bargain's widget (apps/widget) renders that button into
+// #shola-bargain-btn via `Bargain.init({ storeSlug, productId, target })` and
+// opens the chat with Shola when it is clicked.
 //
-// The widget is loaded only when PUBLIC_SHOLA_WIDGET_URL,
-// PUBLIC_SHOLA_DEMO_STORE_URL and PUBLIC_SHOLA_DEMO_PUBLIC_KEY are set at
-// build time. Otherwise no widget script is requested and the slot keeps a
-// link to the example conversation.
+// The widget is loaded only when PUBLIC_WIDGET_URL, PUBLIC_DEMO_STORE_SLUG and
+// PUBLIC_DEMO_PRODUCT_ID are set at build time. Otherwise no widget script is
+// requested and the slot keeps a link to the example conversation.
 const live = Boolean(
-  SHOLA_DEMO.widgetUrl && SHOLA_DEMO.storeUrl && SHOLA_DEMO.publicKey
+  SHOLA_DEMO.widgetUrl && SHOLA_DEMO.storeSlug && SHOLA_DEMO.productId
 )
 
 const details = [
@@ -96,10 +95,9 @@ const details = [
             id="shola-bargain-btn"
             class="w-full"
             data-widget-url={live ? SHOLA_DEMO.widgetUrl : undefined}
-            data-store-url={live ? SHOLA_DEMO.storeUrl : undefined}
-            data-public-key={live ? SHOLA_DEMO.publicKey : undefined}
-            data-product-id={SHOLA_DEMO.productId}
-            data-product-price={SHOLA_DEMO.productPrice}
+            data-api-url={live && SHOLA_DEMO.apiUrl ? SHOLA_DEMO.apiUrl : undefined}
+            data-store-slug={live ? SHOLA_DEMO.storeSlug : undefined}
+            data-product-id={live ? SHOLA_DEMO.productId : undefined}
           >
             {!live && (
               <a
@@ -125,42 +123,40 @@ const details = [
 </Card>
 
 <script>
-  // Load the Shola widget for the live demo (only when configured, see the
-  // frontmatter). Same flow as getshola.com's ProductDemo: inject
-  // `${widgetUrl}/bargain.js` as a module, then call Shola.bargain.init.
-  type SholaWidget = {
-    bargain: {
-      init: (config: {
-        storeUrl: string
-        publicKey: string
-        productId: string
-        productPrice: string
-      }) => void
-    }
+  // Load Bargain's widget for the live demo (only when configured, see the
+  // frontmatter): inject `${widgetUrl}/bargain-widget.js`, then call
+  // Bargain.init with the demo store and product. The chat talks to the api
+  // (apiUrl, or the widget's default https://api.trybargain.co).
+  type BargainWidget = {
+    init: (config: {
+      storeSlug: string
+      productId: string
+      target: HTMLElement
+      apiUrl?: string
+    }) => unknown
   }
 
   const target = document.getElementById("shola-bargain-btn")
-  const { widgetUrl, storeUrl, publicKey, productId, productPrice } =
-    target?.dataset ?? {}
+  const { widgetUrl, apiUrl, storeSlug, productId } = target?.dataset ?? {}
 
   if (
     target &&
     widgetUrl &&
-    storeUrl &&
-    publicKey &&
-    !document.getElementById("shola-widget")
+    storeSlug &&
+    productId &&
+    !document.getElementById("bargain-widget-script")
   ) {
     const script = document.createElement("script")
-    script.id = "shola-widget"
-    script.type = "module"
-    script.src = `${widgetUrl}/bargain.js`
+    script.id = "bargain-widget-script"
+    script.src = `${widgetUrl}/bargain-widget.js`
+    script.defer = true
     script.addEventListener("load", () => {
-      const shola = (window as Window & { Shola?: SholaWidget }).Shola
-      shola?.bargain.init({
-        storeUrl,
-        publicKey,
-        productId: productId ?? "",
-        productPrice: productPrice ?? "",
+      const bargain = (window as Window & { Bargain?: BargainWidget }).Bargain
+      bargain?.init({
+        storeSlug,
+        productId,
+        target,
+        ...(apiUrl ? { apiUrl } : {}),
       })
     })
     document.head.appendChild(script)
