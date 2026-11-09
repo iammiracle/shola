@@ -2,34 +2,47 @@
 
 AI price negotiation for online stores. A shopper chats with a widget on a product page, and an AI negotiator haggles with them. It never goes below the floor price the merchant set. When both sides agree, the shopper gets that price at checkout.
 
-This repo combines the old Bargain repos, which lived separately on Bitbucket and GitHub. Each app keeps its full commit history.
+This repo combines the old Bargain repos, which lived separately on Bitbucket and GitHub, and keeps their commit history.
 
 ## How it fits together
 
 ```
-shopper ── widget ──────► api ──► negotiator ──► OpenAI
-                           ▲
-merchant ── dashboard ─────┘
-Shopify store ── shopify app ──► api
+shopper ── widget ───────────────┐
+                                 ▼
+merchant ── web (/dashboard) ──► api ──► OpenAI
+                                 ▲   (negotiator module)
+Shopify store ── shopify app ────┘
 ```
 
-| Folder | What it is | Stack | Run locally |
-|---|---|---|---|
-| [`apps/api`](apps/api) | Core backend: users, stores, Shopify OAuth and billing, bargain sessions, pricing rules | FastAPI, Postgres, Redis (optional) | `cd apps/api && pip install -r requirements.txt && cd src && uvicorn main:app --reload` |
-| [`apps/dashboard`](apps/dashboard) | Merchant dashboard: sign in, set prices and rules, see sessions | Next.js, Tailwind, Sentry | `cd apps/dashboard && npm install && npm run dev` |
-| [`apps/website`](apps/website) | Marketing site | Next.js, Tailwind | `cd apps/website && npm install && npm run dev` |
-| [`apps/widget`](apps/widget) | Shopper chat widget (`widget/`, Preact) plus a small Express server that serves `public/bargain-widget.js` | Preact, webpack, Express | `cd apps/widget/widget && npm install && npm start` |
-| [`apps/shopify`](apps/shopify) | Shopify app: install flow, connects the store to the API, injects the widget | Remix, Polaris, Prisma | `cd apps/shopify && npm install && npm run dev` |
+| Folder | What it is | Stack |
+|---|---|---|
+| [`apps/api`](apps/api) | The backend: users, stores, Shopify OAuth and billing, pricing rules, bargain sessions and the **negotiator** (`src/negotiator`), which writes each AI reply and works out the agreed price | FastAPI, Postgres, OpenAI, Redis (optional) |
+| [`apps/web`](apps/web) | The browser app: the marketing site at `/` and the merchant **dashboard** feature at `/dashboard` (login at `/auth`) | Next.js 14, Tailwind, Sentry |
+| [`apps/widget`](apps/widget) | The chat widget shoppers see (`widget/`, Preact) plus a small Express server that serves `public/bargain-widget.js` | Preact, webpack, Express |
+| [`apps/shopify`](apps/shopify) | Shopify app: install flow, connects the store to the api, injects the widget | Remix, Polaris, Prisma |
 
-## Configuration
+## Run locally
 
-Each app reads its settings from a `.env` file in its own folder. Copy that folder's `.env.example` to `.env` and fill in the values. The `.env` files are git-ignored, so never commit one.
+Each app reads a `.env` in its own folder. Copy that folder's `.env.example` to `.env` and fill it in. The `.env` files are git-ignored.
 
-The old deployments used these URLs. They are probably no longer live.
-- api: `api.trybargain.co` (earlier `bargain-api.onrender.com`)
-- negotiator: `bargain-model-api.onrender.com`
-- dashboard: `app.trybargain.co`
-- website: `trybargain.co`
-- widget: served from a Heroku app
+```bash
+cd apps/api && pip install -r requirements.txt && cd src && uvicorn main:app --reload
+```
 
-Some of these URLs are hardcoded in the widget, the Shopify app and the website. Search for `trybargain.co`, `onrender.com` and `herokuapp.com` before deploying anywhere new.
+```bash
+cd apps/web && npm install && npm run dev
+```
+
+```bash
+cd apps/widget/widget && npm install && npm start
+```
+
+```bash
+cd apps/shopify && npm install && npm run dev
+```
+
+The api needs Postgres (`DB_*` settings) and `OPENAI_SECRET_KEY`. It starts without the key, but negotiation fails until one is set.
+
+## Before deploying
+
+The old deployments were `api.trybargain.co` (earlier `bargain-api.onrender.com`), `app.trybargain.co` (the dashboard, now `/dashboard` on the web app), `trybargain.co`, and a Heroku app for the widget. Those URLs are still hardcoded in the widget (`loader.ts`, `apiClient.ts`, `chat.tsx`) and the Shopify app. Search for `trybargain.co`, `onrender.com` and `herokuapp.com` and switch them to config.
