@@ -9,19 +9,22 @@ Bargain is built by Miracle Ayodele and Liplan Lekipising. It started as separat
 ## How it fits together
 
 ```
-shopper ── widget ───────────────┐
-                                 ▼
-merchant ── web (/dashboard) ──► api ──► OpenAI
-                                 ▲   (negotiator module)
-Shopify store ── shopify app ────┘
+shopper ── widget ─────────────┐
+                               ▼
+merchant ── merchant app ────► api ──► OpenAI
+                               ▲   (negotiator module)
+Shopify store ── shopify app ──┘
+
+visitor ── site (marketing) ──► links to the merchant app
 ```
 
-| Folder | What it is | Stack |
-|---|---|---|
-| [`apps/api`](apps/api) | The backend: users, stores, Shopify OAuth and billing, pricing rules, bargain sessions and the **negotiator** (`src/negotiator`), which writes each AI reply and works out the agreed price | Python 3.13, FastAPI, SQLAlchemy 2.1, Postgres, OpenAI, Redis (optional) |
-| [`apps/web`](apps/web) | The browser app: the marketing site at `/` and the merchant **dashboard** feature at `/dashboard` (login at `/auth`) | TanStack Start (React 19, Vite), shadcn/ui on Base UI, Tailwind 4 |
-| [`apps/widget`](apps/widget) | The chat widget shoppers see (`widget/`, Preact) plus a small Express server that serves `public/bargain-widget.js` | Preact 11, webpack 5, Tailwind 4, Express 5 |
-| [`apps/shopify`](apps/shopify) | Shopify app: install flow, connects the store to the api, injects the widget | Shopify's React Router 7 app template, Polaris web components, Prisma 6 |
+| Folder | What it is | Stack | Serves |
+|---|---|---|---|
+| [`apps/api`](apps/api) | The backend: users, stores, Shopify OAuth and billing, pricing rules, bargain sessions and the negotiator (`src/negotiator`) | Python 3.13, FastAPI, SQLAlchemy 2.1, Postgres, OpenAI, Redis (optional) | `api.trybargain.co` |
+| [`apps/site`](apps/site) | Marketing site: home, FAQ, privacy policy | Astro 7, shadcn/ui on Base UI, Tailwind 4 | `trybargain.co` |
+| [`apps/merchant`](apps/merchant) | Merchant app: login, store picker, overview, bargains, pricing rules, settings | TanStack Start (React 19, Vite) as a static SPA, shadcn/ui on Base UI, Tailwind 4 | `app.trybargain.co` |
+| [`apps/widget`](apps/widget) | The chat widget shoppers see (`widget/`, Preact) plus a small Express server that serves `public/bargain-widget.js` | Preact 11, webpack 5, Tailwind 4, Express 5 | product pages |
+| [`apps/shopify`](apps/shopify) | Shopify app: install flow, connects the store to the api, adds the widget through a theme extension | Shopify's React Router 7 app template, Polaris web components, Prisma 6 | Shopify admin |
 
 ## Run locally
 
@@ -32,7 +35,11 @@ cd apps/api && pip install -r requirements.txt && cd src && uvicorn main:app --r
 ```
 
 ```bash
-cd apps/web && npm install && npm run dev
+cd apps/merchant && npm install && npm run dev
+```
+
+```bash
+cd apps/site && npm install && npm run dev
 ```
 
 ```bash
@@ -43,12 +50,11 @@ cd apps/widget/widget && npm install && npm start
 cd apps/shopify && npm install && npx prisma generate && npm run dev
 ```
 
-Node 22.18 or newer is needed for the web app, the widget build and the Shopify app.
-
-The api needs Postgres (`DB_*` settings) and `OPENAI_SECRET_KEY`. It starts without the key, but negotiation fails until one is set.
+- The api needs Postgres (`DB_*`), two random secrets (`ACCESS_SECRET_KEY`, `REFRESH_SECRET_KEY`) and `OPENAI_SECRET_KEY`. It refuses to start without the secrets.
+- Set the api's `FRONTEND_URL` to the merchant app's root (for example `https://app.trybargain.co`). After a Shopify install or login, the api sends merchants to `FRONTEND_URL/?token=…`.
+- Node 22.18 or newer is needed for the merchant app, the site, the widget build and the Shopify app.
 
 ## Before deploying
 
-The old deployments were `api.trybargain.co` (earlier `bargain-api.onrender.com`), `app.trybargain.co` (the dashboard, now `/dashboard` on the web app), `trybargain.co`, and a Heroku app for the widget. Those URLs are still hardcoded in the widget (`loader.ts`, `apiClient.ts`, `chat.tsx`) and the Shopify app. Search for `trybargain.co`, `onrender.com` and `herokuapp.com` and switch them to config.
-
-The web app is TanStack Start, so it needs a server host: Node by default, or a Vercel, Netlify or Cloudflare preset. See `apps/web/README.md`.
+- The site and the merchant app are both static builds. Any static host works (Vercel, Netlify, Cloudflare Pages). For the merchant app, unknown paths must fall back to `index.html`.
+- The old deployments were `api.trybargain.co` (earlier `bargain-api.onrender.com`) and a Heroku app for the widget. Those URLs are still hardcoded in the widget (`loader.ts`, `apiClient.ts`, `chat.tsx`) and the Shopify app. Search for `onrender.com` and `herokuapp.com` and switch them to config.
