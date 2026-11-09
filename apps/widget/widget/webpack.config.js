@@ -1,6 +1,6 @@
 const path = require("path");
 const webpack = require("webpack");
-var copyWebpackPlugin = require("copy-webpack-plugin");
+const CopyWebpackPlugin = require("copy-webpack-plugin");
 const bundleOutputDir = "./dist";
 
 module.exports = (env) => {
@@ -14,12 +14,12 @@ module.exports = (env) => {
         path: path.resolve(bundleOutputDir),
       },
       devServer: {
-        contentBase: bundleOutputDir,
+        static: { directory: path.resolve(bundleOutputDir) },
       },
       plugins: isDevBuild
         ? [
             new webpack.SourceMapDevToolPlugin(),
-            new copyWebpackPlugin([{ from: "dev/" }]),
+            new CopyWebpackPlugin({ patterns: [{ from: "dev/" }] }),
           ]
         : [],
       optimization: {
@@ -32,53 +32,14 @@ module.exports = (env) => {
           { test: /\.svg/, use: "svg-url-loader" },
           {
             test: /\.css$/i,
+            // PostCSS plugins (tailwind, .my-widget scoping, autoprefixer)
+            // live in postcss.config.cjs
+            // sourceMap: false keeps the old (css-loader 3) behaviour; newer
+            // loaders inline a CSS source map whenever webpack `devtool` is set
             use: [
               "style-loader",
-              "css-loader",
-              "postcss-loader",
-              {
-                loader: require.resolve("postcss-loader"),
-                options: {
-                  postcssOptions: {
-                    plugins: {
-                      "postcss-prefix-selector": {
-                        prefix: ".my-widget",
-                        transform(
-                          prefix,
-                          selector,
-                          prefixedSelector,
-                          filePath,
-                          rule
-                        ) {
-                          if (selector.match(/^(html|body)/)) {
-                            return selector.replace(
-                              /^([^\s]*)/,
-                              `$1 ${prefix}`
-                            );
-                          }
-
-                          if (filePath.match(/node_modules/)) {
-                            return selector; // Do not prefix styles imported from node_modules
-                          }
-
-                          const annotation = rule.prev();
-                          if (
-                            annotation?.type === "comment" &&
-                            annotation.text.trim() === "no-prefix"
-                          ) {
-                            return selector; // Do not prefix style rules that are preceded by: /* no-prefix */
-                          }
-
-                          return prefixedSelector;
-                        },
-                      },
-                      autoprefixer: {
-                        browsers: ["last 4 versions"],
-                      },
-                    },
-                  },
-                },
-              },
+              { loader: "css-loader", options: { sourceMap: false } },
+              { loader: "postcss-loader", options: { sourceMap: false } },
             ],
           },
           // use babel-loader for TS and JS modeles,
@@ -99,28 +60,33 @@ module.exports = (env) => {
                         targets: {
                           browsers: ["IE 11, last 2 versions"],
                         },
-                        // makes usage of @babel/polyfill because of IE11
-                        // there is at least async functions and for..of
-                        useBuiltIns: "usage",
                       },
                     ],
                     [
                       // enable transpiling ts => js
-                      "@babel/typescript",
-                      // tell babel to compile JSX using into Preact
-                      { jsxPragma: "h" },
+                      "@babel/preset-typescript",
+                      // tell babel to compile JSX using into Preact.
+                      // Babel 8 defaults onlyRemoveTypeImports to true; keep
+                      // Babel 7 behaviour of eliding type-only `import { X }`
+                      { jsxPragma: "h", onlyRemoveTypeImports: false },
                     ],
                   ],
                   plugins: [
-                    // syntax sugar found in React components
-                    "@babel/proposal-class-properties",
-                    "@babel/proposal-object-rest-spread",
-                    "@babel/plugin-proposal-unicode-sets-regex",
-                    "@babel/plugin-transform-unicode-regex",
+                    // Babel 8 removed preset-env's `useBuiltIns`; this injects
+                    // core-js@3 polyfills on usage (replaces @babel/polyfill)
+                    [
+                      "babel-plugin-polyfill-corejs3",
+                      {
+                        method: "usage-global",
+                        version: require("core-js/package.json").version,
+                      },
+                    ],
                     // transpile JSX/TSX to JS
                     [
                       "@babel/plugin-transform-react-jsx",
                       {
+                        // Babel 8 defaults to the automatic runtime; keep classic `h()` calls
+                        runtime: "classic",
                         // we use Preact, which has `Preact.h` instead of `React.createElement`
                         pragma: "h",
                         pragmaFrag: "Fragment",
@@ -134,7 +100,7 @@ module.exports = (env) => {
         ],
       },
       resolve: {
-        extensions: ["*", ".js", ".ts", ".tsx"],
+        extensions: [".js", ".ts", ".tsx"],
       },
     },
   ];

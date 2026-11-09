@@ -187,7 +187,7 @@ export default function Chat({ close }: { close: () => void }) {
 
     return (
         <div class="flex relative flex-col h-full justify-end w-full bg-white pt-0 shadow-custom-bargain rounded-[8px] rounded-b-none">
-            <div class="flex sm:items-center relative mb-auto justify-between py-[12px] border-b-[1px] border-gray-200 px-[16px]">
+            <div class="flex sm:items-center relative mb-auto justify-between py-[12px] border-b border-gray-200 px-[16px]">
                 <div class="relative flex items-center space-x-[16px]">
                     <div class="flex flex-col leading-tight">
                         <img
@@ -260,7 +260,7 @@ export default function Chat({ close }: { close: () => void }) {
                     </div>
                 )}
             </div>
-            <div class="border-t-[1px] border-gray-200 pt-2 mb-1 sm:mb-2">
+            <div class="border-t border-gray-200 pt-2 mb-1 sm:mb-2">
                 {!showCheckoutBtn ? (
                     <form className="relative flex px-4">
                         <input
@@ -272,7 +272,7 @@ export default function Chat({ close }: { close: () => void }) {
                             onInput={(e: any) =>
                                 setMessage(e?.target?.value ?? '')
                             }
-                            class="w-full focus:outline-none focus:placeholder-gray-400 text-gray-600 placeholder-gray-600 pl-2 pr-12 rounded-md py-3 input-disable-effects"
+                            class="w-full focus:outline-hidden focus:placeholder-gray-400 text-gray-600 placeholder-gray-600 pl-2 pr-12 rounded-md py-3 input-disable-effects"
                         />
                         <div class="absolute right-4 items-center inset-y-0 hidden sm:flex">
                             <button
@@ -280,7 +280,7 @@ export default function Chat({ close }: { close: () => void }) {
                                 onClick={(e) => restSendMessage(e)}
                                 type="submit"
                                 disabled={message?.length === 0}
-                                class="inline-flex items-center justify-center ml-4 rounded-full w-[40px] h-[40px] transition duration-500 ease-in-out text-white bg-blue-500 hover:bg-blue-400 focus:outline-none disabled:bg-gray-300"
+                                class="inline-flex items-center justify-center ml-4 rounded-full w-[40px] h-[40px] transition duration-500 ease-in-out text-white bg-blue-500 hover:bg-blue-400 focus:outline-hidden disabled:bg-gray-300"
                             >
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
@@ -317,7 +317,7 @@ export default function Chat({ close }: { close: () => void }) {
                         </button>
                     </div>
                 )}
-                <div className="w-full px-4 mt-1 pt-[2px] border-t-[1px] border-gray-200 flex justify-center items-center">
+                <div className="w-full px-4 mt-1 pt-[2px] border-t border-gray-200 flex justify-center items-center">
                     <p className="text-gray-400 text-[14px] font-medium">
                         Powered by{' '}
                         <span
@@ -391,11 +391,11 @@ function IncomingMessage({
                             {formatDuration(timestamp)} ago
                         </span>
                     </div>
-                    <span class="px-4 py-2 rounded-[8px] inline-block rounded-tl-none border-gray-300 text-gray-600 border-[1px] shadow-sm">
+                    <span class="px-4 py-2 rounded-[8px] inline-block rounded-tl-none border-gray-300 text-gray-600 border shadow-xs">
                         {content}
                     </span>
                 </div>
-                <div className="w-[40px] h-[40px] rounded-full flex justify-center items-center overflow-hidden border-[1px] border-[#ef32a6] bg-white">
+                <div className="w-[40px] h-[40px] rounded-full flex justify-center items-center overflow-hidden border border-[#ef32a6] bg-white">
                     <img
                         src="https://ik.imagekit.io/vpmuiyu4v/android-chrome-512x512.png?updatedAt=1705051809699"
                         alt="My profile"
@@ -427,7 +427,7 @@ function LoadingResponse() {
                         <div></div>
                     </div>
                 </div>
-                <div className="w-[40px] h-[40px] rounded-full flex justify-center items-center overflow-hidden border-[1px] border-[#ef32a6] bg-white">
+                <div className="w-[40px] h-[40px] rounded-full flex justify-center items-center overflow-hidden border border-[#ef32a6] bg-white">
                     <img
                         src="https://ik.imagekit.io/vpmuiyu4v/android-chrome-512x512.png?updatedAt=1705051809699"
                         alt="My profile"
