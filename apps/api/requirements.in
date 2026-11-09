@@ -1,0 +1,26 @@
+# Direct dependencies. requirements.txt is generated from this file:
+#   uv pip compile requirements.in -o requirements.txt --python-version 3.13
+fastapi
+uvicorn[standard]
+sqlalchemy
+psycopg2-binary
+pydantic[email]
+pydantic-settings
+python-dotenv
+python-jose
+python-multipart
+bcrypt
+fastapi-mail
+itsdangerous
+requests
+pytz
+shopifyapi
+redis
+openai
+# real-time chat (Socket.IO server mounted in the FastAPI app)
+python-socketio
+# negotiation engine: one chat-model interface over OpenAI, Anthropic and Google
+langchain-core
+langchain-openai
+langchain-anthropic
+langchain-google-genai
