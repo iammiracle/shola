@@ -8,6 +8,13 @@ from pydantic import EmailStr
 # application import
 from utils.schema import AbstractModel, ResponseModel
 
+# User schema shared by response models across the API
+class User(AbstractModel):
+    first_name: str
+    last_name: str
+    email: EmailStr
+
+
 # Email DTO (Used for token verification)
 class TokenData(AbstractModel):
     email: EmailStr

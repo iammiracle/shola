@@ -6,9 +6,10 @@ from fastapi.security.oauth2 import OAuth2PasswordRequestForm
 from jose import JWTError, jwt
 
 # application imports
-from utils.db_utils import hash_password, verify_password
-from utils.mailer_util import send_mail
-from utils.token import auth_retrieve_token, auth_settings, auth_token
+from auth.security import hash_password, verify_password
+from auth.tokens import auth_retrieve_token, auth_token
+from config import auth_settings
+from utils.mailer import send_mail
 from auth import schemas
 from auth.actions import token_action, user_action
 from auth.models import RefreshToken, User

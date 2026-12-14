@@ -20,10 +20,8 @@ from rule.router import rule_router
 from session.router import session_router
 from session.chat_socket import asgi_app as chat_socket_app
 from negotiator.llm import provider_name
-from utils import schema_updates
 
 Base.metadata.create_all(bind=engine)
-schema_updates.apply(engine)  # adds columns introduced since the tables were first created
 
 # fastapi initialization
 app = FastAPI()

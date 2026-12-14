@@ -1,5 +1,6 @@
 from typing import Optional, List, Union
-from utils.schema import AbstractModel, ResponseModel, RoleOptions, User
+from utils.schema import AbstractModel, ResponseModel
+from auth.schemas import User
 
 class Items(AbstractModel):
     product_id: Optional[str] = None

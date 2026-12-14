@@ -2,7 +2,7 @@
 from fastapi import HTTPException, status
 
 # application imports
-from utils.schema import RoleOptions
+from store.schemas import RoleOptions
 from store.actions import Store, store_action, store_member_action
 from auth.models import User
 

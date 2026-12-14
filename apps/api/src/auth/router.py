@@ -7,7 +7,7 @@ from auth import schemas
 from auth.service import user_service
 from auth.oauth import get_current_user, verify_refresh_token
 from sqlalchemy.orm import Session
-from utils.db_utils import get_db
+from database import get_db
 
 # API Router
 user_router = APIRouter(prefix="/api/v1/auth", tags=["User Authentication"])

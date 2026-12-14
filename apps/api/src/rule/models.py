@@ -3,7 +3,7 @@ from sqlalchemy import Boolean, Column, ForeignKey, String, text, Float, Integer
 from sqlalchemy.dialects.postgresql import JSON, JSONB
 from sqlalchemy.orm import relationship
 
-from utils.model_utils import AbstractModel
+from database import AbstractModel
 
 class Scopes(enum.Enum):
     PRODUCTS = "products"

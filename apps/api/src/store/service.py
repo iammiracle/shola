@@ -3,11 +3,10 @@ from fastapi import HTTPException, status
 from fastapi.encoders import jsonable_encoder
 
 # application imports
-from config import auth_settings
-from utils.schema import RoleOptions
 from fastapi.responses import RedirectResponse
+from store.schemas import RoleOptions
 from utils.slugger import slug_gen
-from utils.token import gen_token, retrieve_token
+from auth.tokens import gen_token, retrieve_token
 from auth.actions import user_action
 from store import schemas
 from store.models import Store, StoreMember

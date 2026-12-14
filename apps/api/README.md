@@ -197,9 +197,8 @@ engine (not streamed) and returns the same shape as before:
 
 All additive, on `sessions`: `product_id`, `variant_id`, `customer_id`, `negotiation_status`,
 `current_offer`, `previous_offer`, `last_customer_offer`, `negotiation_round`, `final_price`,
-`negotiation` (JSONB: last analysis + per-turn log), `completed_at`, `checkout_url`. The app still uses `create_all`
-(no Alembic); `src/utils/schema_updates.py` runs `ALTER TABLE sessions ADD COLUMN IF NOT EXISTS ...` on
-startup so existing databases get the columns.
+`negotiation` (JSONB: last analysis + per-turn log), `completed_at`, `checkout_url`. The app creates
+tables with `create_all` (no Alembic yet), so a schema change requires recreating the database.
 
 ## Deploying
 

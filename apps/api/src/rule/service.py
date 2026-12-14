@@ -4,10 +4,7 @@ from fastapi.encoders import jsonable_encoder
 from sqlalchemy.orm.attributes import flag_modified
 
 # application imports
-from config import auth_settings
-from utils.schema import RoleOptions
 from utils.slugger import slug_gen
-from utils.token import gen_token, retrieve_token
 from auth.actions import user_action
 from rule import schemas
 from store.models import Store, StoreMember

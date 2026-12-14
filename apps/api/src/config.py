@@ -2,8 +2,8 @@ import os
 from typing import Optional
 from dotenv import load_dotenv
 from functools import lru_cache
-from pydantic import model_validator
-from utils.schema import AbstractSettings, BaseModel, EmailStr, BaseSettings
+from pydantic import EmailStr, model_validator
+from utils.schema import AbstractSettings
 
 MIN_SECRET_LENGTH = 32
 

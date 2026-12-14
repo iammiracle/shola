@@ -11,7 +11,7 @@ from store import access_right
 from rule import schemas
 from rule.service import rule_service
 
-from utils.db_utils import get_db
+from database import get_db
 from sqlalchemy.orm import Session
 
 

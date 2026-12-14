@@ -6,7 +6,7 @@ from auth.oauth import get_current_user
 from store.actions import store_action
 from store.actions import store_action
 from store.permissions import store_perms
-from utils.db_utils import get_db
+from database import get_db
 from sqlalchemy.orm import Session
 
 

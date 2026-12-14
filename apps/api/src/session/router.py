@@ -25,7 +25,7 @@ from session import schemas
 from store.service import store_service
 from session.service import session_service
 
-from utils.db_utils import get_db
+from database import get_db
 from sqlalchemy.orm import Session
 
 load_dotenv()

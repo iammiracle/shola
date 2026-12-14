@@ -4,7 +4,7 @@ from sqlalchemy.orm import relationship
 
 # Application import
 import enum
-from utils.model_utils import AbstractModel
+from database import AbstractModel
 from auth.models import User
 
 class StoreType(enum.Enum):

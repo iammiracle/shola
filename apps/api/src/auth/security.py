@@ -1,5 +1,5 @@
+"""Password hashing for Bargain accounts."""
 import bcrypt
-from database import SessionFactory
 
 # Password hashing uses bcrypt directly. passlib (unmaintained) breaks on bcrypt 5.
 # The hashes are the same format passlib wrote ($2b$, 12 rounds), so stored passwords still verify.
@@ -16,11 +16,11 @@ def verify_password(hashed_password: str, plain_password: str) -> bool:
     """Verify Password
 
     Args:
-        hashed_password (str): Stored passwoed in the DB compared with the raw string
-        plain_password (str): Raw string  to be compared.
+        hashed_password (str): Stored password hash from the DB
+        plain_password (str): Raw password to compare
 
     Returns:
-        _type_: Bool
+        bool: True when the password matches the stored hash
     """
     if hashed_password is None:
         # passlib returned False when there was no stored hash
@@ -32,22 +32,9 @@ def hash_password(password: str) -> str:
     """Hashes Password string
 
     Args:
-        password (str): String
+        password (str): Plain password
 
     Returns:
         str: Hashed string
     """
     return bcrypt.hashpw(_password_bytes(password), bcrypt.gensalt()).decode("utf-8")
-
-def get_db():
-    db = SessionFactory()
-
-    try:
-        yield db
-    except Exception:
-        # Re-raise: FastAPI now passes errors (HTTPException, validation errors) into
-        # yield dependencies, and swallowing them turns every one into a 500.
-        db.rollback()
-        raise
-    finally:
-        db.close()

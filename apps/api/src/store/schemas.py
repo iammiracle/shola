@@ -1,11 +1,18 @@
 # python imports
+from enum import Enum
 from typing import List, Optional, Union
 
 # 3rd party imports
 from pydantic import EmailStr
 
 # application imports
-from utils.schema import AbstractModel, ResponseModel, RoleOptions, User
+from auth.schemas import User
+from utils.schema import AbstractModel, ResponseModel
+
+
+class RoleOptions(Enum):
+    admin = "Admin"
+    member = "Member"
 
 
 class ShopifyStoreConnect(AbstractModel):

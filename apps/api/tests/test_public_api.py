@@ -22,7 +22,7 @@ from store import access_right
 from store.actions import StoreAction
 from store.models import Store
 from store.shopify_router import shopify_router
-from utils.db_utils import get_db
+from database import get_db
 
 LIST_PRICE = 120.0
 THRESHOLD = 25.0                      # percent off the list price the merchant allows

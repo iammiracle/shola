@@ -3,7 +3,7 @@ from sqlalchemy import Boolean, Column, ForeignKey, String, text
 from sqlalchemy.orm import relationship
 
 # application imports
-from utils.model_utils import AbstractModel
+from database import AbstractModel
 
 
 class User(AbstractModel):

@@ -1,4 +1,4 @@
-from sqlalchemy import URL, create_engine
+from sqlalchemy import TIMESTAMP, Column, Integer, URL, create_engine, text
 from sqlalchemy.orm import declarative_base, sessionmaker
 
 # application import config.
@@ -26,3 +26,28 @@ SessionFactory = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 # Domain Modelling Dependency
 Base = declarative_base()
+
+
+class AbstractModel(Base):
+    """Base ORM model: integer id and created/updated timestamps."""
+
+    __abstract__ = True
+
+    id = Column(Integer, nullable=False, primary_key=True)
+    date_created = Column(TIMESTAMP(timezone=True), server_default=text("NOW()"))
+    date_updated = Column(TIMESTAMP(timezone=True), server_default=text("NOW()"))
+
+
+def get_db():
+    """FastAPI dependency: one SQLAlchemy session per request."""
+    db = SessionFactory()
+
+    try:
+        yield db
+    except Exception:
+        # Re-raise: FastAPI now passes errors (HTTPException, validation errors) into
+        # yield dependencies, and swallowing them turns every one into a 500.
+        db.rollback()
+        raise
+    finally:
+        db.close()

@@ -4,7 +4,7 @@ from sqlalchemy.dialects.postgresql import JSON, JSONB
 from sqlalchemy.orm import relationship
 
 from negotiator.prompt import default_currency
-from utils.model_utils import AbstractModel
+from database import AbstractModel
 
     
     
@@ -21,8 +21,7 @@ class RuleSession(AbstractModel):
     checkout_token = Column(String)
     checkout_url = Column(String)            # Shopify checkout web_url, so a repeated checkout call returns it
 
-    # Negotiation state, written by the engine (session/negotiation.py). Added for the Shola engine;
-    # utils/schema_updates.py adds these columns to an existing `sessions` table at startup.
+    # Negotiation state, written by the engine (session/negotiation.py).
     product_id = Column(String)
     variant_id = Column(String)
     customer_id = Column(String)

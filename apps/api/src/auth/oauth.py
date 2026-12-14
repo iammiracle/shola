@@ -11,7 +11,7 @@ from jose import JWTError, jwt
 
 # Apoplication imports
 from config import auth_settings
-from utils.db_utils import get_db
+from database import get_db
 from auth.actions import user_action, token_action
 from auth.schemas import TokenData
 

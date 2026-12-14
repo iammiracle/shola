@@ -7,7 +7,7 @@ from auth.oauth import get_current_user
 from store import schemas
 from store.service import store_service
 from store import access_right
-from utils.db_utils import get_db
+from database import get_db
 from sqlalchemy.orm import Session
 from fastapi.responses import JSONResponse
 

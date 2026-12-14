@@ -1,6 +1,6 @@
 from pydantic import Field, field_serializer
 from typing import Optional, List, Union
-from utils.schema import AbstractModel, ResponseModel, RoleOptions, User
+from utils.schema import AbstractModel, ResponseModel
 from datetime import datetime, timezone
 from rule.schemas import RuleResponse, Items
 

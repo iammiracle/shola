@@ -8,10 +8,7 @@ from fastapi.encoders import jsonable_encoder
 from sqlalchemy.orm.attributes import flag_modified
 
 # application imports
-from config import auth_settings
 from utils.slugger import slug_gen
-from utils.schema import RoleOptions
-from utils.token import gen_token, retrieve_token
 from negotiator import engine
 from negotiator.state import AGREED
 from session import negotiation

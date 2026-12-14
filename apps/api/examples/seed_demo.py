@@ -16,7 +16,7 @@ from auth.models import User  # noqa: E402
 from database import SessionFactory  # noqa: E402
 from rule.models import Objective, Rule, Scopes  # noqa: E402
 from store.models import Store, StoreMember, StoreType  # noqa: E402
-from utils.db_utils import hash_password  # noqa: E402
+from auth.security import hash_password  # noqa: E402
 
 db = SessionFactory()
 if db.query(Store).filter(Store.slug == "f9cb5b906fde46").first():

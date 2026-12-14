@@ -29,11 +29,11 @@ from rule import schemas as RuleSchema
 from dotenv import load_dotenv
 from store.service import store_service
 from store import access_right
-from utils.db_utils import get_db
+from database import get_db
 from fastapi.responses import RedirectResponse
 from sqlalchemy.orm import Session
 from auth.service import user_service
-from utils.token import auth_retrieve_token, auth_settings, auth_token
+from config import auth_settings
 import urllib.parse
 
 load_dotenv()

@@ -3,9 +3,10 @@ from typing import List
 
 # 3rd party imports
 from fastapi_mail import ConnectionConfig, FastMail, MessageSchema, MessageType
+from pydantic import EmailStr
 
 # application imports
-from config import EmailStr, mail_settings
+from config import mail_settings
 
 # conf configuration
 conf = ConnectionConfig(
