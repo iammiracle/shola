@@ -1,5 +1,3 @@
-import type { Stage } from './config';
-
 /** Options for `window.Bargain.init()` (generic embed, any website). */
 export interface BargainInitOptions {
     /** Bargain store slug (from the merchant dashboard). */
@@ -12,9 +10,8 @@ export interface BargainInitOptions {
     customerId?: string;
     /** Rule slug. Only needed for the REST fallback when the socket can't connect. */
     ruleSlug?: string;
-    /** API origin, e.g. https://api.trybargain.co. See config.ts for defaults. */
+    /** API origin, e.g. https://api.example.com. See config.ts for resolution order. */
     apiUrl?: string;
-    stage?: Stage;
     /** Where the "Try Bargain" button goes: element, element id, or CSS selector. */
     target?: string | HTMLElement | null;
     /** Button label / subtitle overrides. */

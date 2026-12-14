@@ -1,7 +1,7 @@
 ---
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-import { LOGIN_URL, NAV_LINKS, SIGNUP_URL } from "@/lib/site"
+import { HAS_APP_URL, LOGIN_URL, NAV_LINKS, SIGNUP_URL } from "@/lib/site"
 import { DesktopNav } from "./desktop-nav"
 import { MobileMenu } from "./mobile-menu"
 ---
@@ -33,20 +33,32 @@ import { MobileMenu } from "./mobile-menu"
       <DesktopNav links={NAV_LINKS} />
 
       <div class="hidden lg:flex lg:items-center lg:justify-center lg:gap-6">
-        <a
-          href={LOGIN_URL}
-          data-slot="button"
-          class={cn(buttonVariants({ variant: "ghost", size: "lg" }))}
-        >
-          Login
-        </a>
-        <a
-          href={SIGNUP_URL}
-          data-slot="button"
-          class={cn(buttonVariants({ size: "lg" }))}
-        >
-          Get Started
-        </a>
+        {HAS_APP_URL ? (
+          <>
+            <a
+              href={LOGIN_URL}
+              data-slot="button"
+              class={cn(buttonVariants({ variant: "ghost", size: "lg" }))}
+            >
+              Login
+            </a>
+            <a
+              href={SIGNUP_URL}
+              data-slot="button"
+              class={cn(buttonVariants({ size: "lg" }))}
+            >
+              Get Started
+            </a>
+          </>
+        ) : (
+          <a
+            href="/bargain-ai"
+            data-slot="button"
+            class={cn(buttonVariants({ size: "lg" }))}
+          >
+            Try the demo
+          </a>
+        )}
       </div>
     </div>
   </div>

@@ -62,16 +62,24 @@ export function MobileMenu({
           ))}
         </nav>
         <SheetFooter>
-          <Button
-            variant="outline"
-            nativeButton={false}
-            render={<a href={loginUrl} />}
-          >
-            Login
-          </Button>
-          <Button nativeButton={false} render={<a href={signupUrl} />}>
-            Get Started
-          </Button>
+          {loginUrl && signupUrl ? (
+            <>
+              <Button
+                variant="outline"
+                nativeButton={false}
+                render={<a href={loginUrl} />}
+              >
+                Login
+              </Button>
+              <Button nativeButton={false} render={<a href={signupUrl} />}>
+                Get Started
+              </Button>
+            </>
+          ) : (
+            <Button nativeButton={false} render={<a href="/bargain-ai" />}>
+              Try the demo
+            </Button>
+          )}
         </SheetFooter>
       </SheetContent>
     </Sheet>

@@ -26,9 +26,10 @@ const {
   noindex = false,
 } = Astro.props
 
-// Canonical without a trailing slash: https://trybargain.co, https://trybargain.co/faq
+// Canonical without a trailing slash; built from PUBLIC_SITE_URL when configured.
 const path = Astro.url.pathname.replace(/\/+$/, "")
-const canonical = `${SITE_URL}${path}`
+const canonical = SITE_URL ? `${SITE_URL}${path}` : path
+const ogImage = SITE_URL ? `${SITE_URL}${SITE_IMAGE}` : SITE_IMAGE
 ---
 
 <html lang="en" dir="ltr">
@@ -47,14 +48,14 @@ const canonical = `${SITE_URL}${path}`
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:image" content={SITE_IMAGE} />
+    <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="800" />
     <meta property="og:image:height" content="600" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={SITE_IMAGE} />
+    <meta name="twitter:image" content={ogImage} />
 
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="shortcut icon" href="/favicon.ico" />

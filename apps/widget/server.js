@@ -2,9 +2,10 @@ var express = require("express");
 var path = require("path");
 var app = express();
 
-// Nothing to show at the root: send visitors to the marketing site.
+// Nothing to show at the root: send visitors to the site when SITE_URL is set.
 app.get("/", function (req, res) {
-  res.redirect(301, process.env.SITE_URL || "https://trybargain.co");
+  if (process.env.SITE_URL) return res.redirect(301, process.env.SITE_URL);
+  res.type("text/plain").send("Bargain widget server");
 });
 
 app.use(

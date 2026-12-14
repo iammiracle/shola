@@ -22,7 +22,7 @@ Client: `apps/widget/src/chat/controller.ts`. Tests: `apps/api/tests/test_public
 ## Transport
 
 - Socket.IO (`python-socketio` ASGI app mounted at `/socket.io` in the FastAPI app; client
-  `socket.io-client`). Same origin as the REST API, e.g. `https://api.trybargain.co`.
+  `socket.io-client`). Same origin as the REST API, e.g. `https://api.example.com`.
 - Any origin (`SOCKET_CORS_ORIGINS`, default `*`), no cookies.
 - The widget tries WebSocket first, then long-polling. With several API processes, polling needs sticky
   sessions.

@@ -3,7 +3,7 @@ import { PlayIcon } from "@phosphor-icons/react"
 
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-import { SIGNUP_URL } from "@/lib/site"
+import { HAS_APP_URL, SIGNUP_URL } from "@/lib/site"
 
 // The rotating words; the script below cycles through them.
 const texts = ["better deals.", "more margins.", "more sales."]
@@ -32,7 +32,7 @@ const texts = ["better deals.", "more margins.", "more sales."]
 
       <div class="mt-9 flex flex-col gap-4 px-8 sm:flex-row sm:items-center sm:justify-center sm:px-0">
         <a
-          href={SIGNUP_URL}
+          href={HAS_APP_URL ? SIGNUP_URL : "/bargain-ai"}
           data-slot="button"
           class={cn(
             buttonVariants({
@@ -41,12 +41,11 @@ const texts = ["better deals.", "more margins.", "more sales."]
             })
           )}
         >
-          Seal Bigger Deals
+          {HAS_APP_URL ? "Seal Bigger Deals" : "Try the live demo"}
         </a>
 
-        <button
-          type="button"
-          id="watch-demo"
+        <a
+          href="/bargain-ai"
           data-slot="button"
           class={cn(
             buttonVariants({
@@ -57,8 +56,8 @@ const texts = ["better deals.", "more margins.", "more sales."]
           )}
         >
           <PlayIcon data-icon="inline-start" />
-          Watch bargain demo
-        </button>
+          See Bargain AI in action
+        </a>
       </div>
 
       <p class="mt-8 text-base text-muted-foreground">
@@ -67,24 +66,27 @@ const texts = ["better deals.", "more margins.", "more sales."]
     </div>
   </div>
 
-  <div class="bg-background pb-0 md:my-16">
-    <div class="relative">
-      <div class="absolute inset-0 h-2/3 bg-muted"></div>
-      <div class="relative mx-auto">
-        <div
-          id="demo"
-          class="relative mx-auto mt-8 flex w-full animate-in items-start justify-center px-4 duration-500 fade-in slide-in-from-bottom-8 sm:px-6 md:h-[650px] lg:mx-auto lg:max-w-6xl lg:px-8"
-        >
-          <div class="relative size-full pt-[56.25%]">
-            <iframe
-              src="https://player.vimeo.com/video/907821774?badge=0&autopause=0&player_id=0&app_id=58479;background=1"
-              allow="autoplay; fullscreen; picture-in-picture"
-              class="absolute inset-0 size-full border-0"
-              title="Try Bargain"
-            ></iframe>
-          </div>
-        </div>
-      </div>
+  <div class="bg-background pb-8 pt-8 md:my-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <a
+        href="/bargain-ai"
+        class="group relative block overflow-hidden rounded-xl border bg-muted/50 p-8 transition hover:shadow-md sm:p-12"
+      >
+        <div class="brand-gradient absolute -right-20 -top-20 size-64 rounded-full opacity-20 blur-2xl"></div>
+        <p class="text-xs font-semibold tracking-[0.18em] text-brand uppercase">
+          Live demo store
+        </p>
+        <h2 class="mt-3 font-heading text-2xl font-bold tracking-tight sm:text-3xl">
+          Make an offer and watch the negotiation happen.
+        </h2>
+        <p class="mt-2 max-w-xl text-muted-foreground">
+          Browse the demo store, pick a product and chat with Bargain AI in
+          real time.
+        </p>
+        <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold underline-offset-4 group-hover:underline">
+          Open the demo store →
+        </span>
+      </a>
     </div>
   </div>
 </section>
@@ -111,7 +113,4 @@ const texts = ["better deals.", "more margins.", "more sales."]
 
   if (texts.length > 1) setTimeout(tick, 5000)
 
-  document.getElementById("watch-demo")?.addEventListener("click", () => {
-    document.getElementById("demo")?.scrollIntoView()
-  })
 </script>

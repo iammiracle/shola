@@ -183,7 +183,7 @@ function RuleRow({
         <div className="flex items-center gap-3">
           <img
             className="size-10 rounded object-cover"
-            src="https://cdn.rareblocks.xyz/collection/clarity-ecommerce/images/order-details/2/logo-1.png"
+            src="/icon-b.png"
             alt=""
           />
           <div className="flex flex-col">

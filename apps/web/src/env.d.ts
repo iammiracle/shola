@@ -1,14 +1,18 @@
 interface ImportMetaEnv {
-  /** Origin of the merchant app, e.g. https://app.trybargain.co (no trailing slash needed). */
+  /** Public origin of this site, e.g. https://example.com (no trailing slash). */
+  readonly PUBLIC_SITE_URL?: string
+  /** Origin of the merchant app, e.g. http://localhost:3000 (no trailing slash needed). */
   readonly PUBLIC_APP_URL?: string
-  /** Origin serving Bargain's widget (bargain-widget.js), for the live demo on /bargain-ai. */
+  /** Origin serving Bargain's widget (bargain-widget.js), for the demo store. */
   readonly PUBLIC_WIDGET_URL?: string
-  /** API origin for the /bargain-ai demo chat (defaults to the widget's built-in API URL). */
+  /** API origin for the demo store chat (defaults to http://localhost:8000 in dev). */
   readonly PUBLIC_DEMO_API_URL?: string
-  /** Bargain store slug the /bargain-ai demo negotiates for. */
+  /** Bargain store slug the demo store negotiates for (defaults to the seeded demo store). */
   readonly PUBLIC_DEMO_STORE_SLUG?: string
-  /** Product id in that store's active rule. */
-  readonly PUBLIC_DEMO_PRODUCT_ID?: string
+  /** Pricing-rule slug the demo store uses (defaults to the seeded demo rule). */
+  readonly PUBLIC_DEMO_RULE_SLUG?: string
+  /** Contact email shown on the privacy policy page (optional). */
+  readonly PUBLIC_CONTACT_EMAIL?: string
 }
 
 interface ImportMeta {

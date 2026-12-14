@@ -5,7 +5,6 @@ import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
@@ -14,10 +13,31 @@ import { useStoreGuard } from "@/features/merchant/use-store-guard"
 export const Route = createFileRoute("/_app/$storeid/overview")({
   head: () => ({
     meta: [{ title: "Bargain / Overview" }],
-    scripts: [{ src: "https://player.vimeo.com/api/player.js" }],
   }),
   component: Overview,
 })
+
+const steps = [
+  {
+    title: "1. Create a pricing rule",
+    description:
+      "Name the rule and set the lowest price you are willing to accept.",
+  },
+  {
+    title: "2. Add products",
+    description: "Choose the products covered by the rule.",
+  },
+  {
+    title: "3. Embed the widget",
+    description:
+      "Copy the embed snippet from the rule page to add the button to your site.",
+  },
+  {
+    title: "4. Let shoppers negotiate",
+    description:
+      "Bargain AI chats with shoppers, negotiates within your limits and closes the deal.",
+  },
+]
 
 function Overview() {
   const { storeid } = Route.useParams()
@@ -29,15 +49,15 @@ function Overview() {
         <div className="text-center lg:items-start lg:text-start xl:flex">
           <div className="mx-auto mb-4 w-full lg:mx-0 xl:max-w-xs">
             <h2 className="mx-auto w-max text-center font-heading text-2xl leading-[150%] font-bold md:mx-0 md:text-start">
-              Setup your store for <br />
+              Set up your store for <br />
               negotiation
             </h2>
           </div>
 
           <div className="mt-6 w-full md:max-w-xs lg:mx-0 lg:mt-0 lg:max-w-none xl:mx-auto xl:ms-24">
             <p className="text-base font-medium text-muted-foreground">
-              Negotiations on your store are guided by rules. Start creating
-              rules
+              Negotiations on your store are guided by rules. Start by creating
+              a rule for the products you want shoppers to negotiate on.
             </p>
             <div className="mt-4">
               <Button
@@ -52,54 +72,18 @@ function Overview() {
           </div>
         </div>
 
-        <div className="py-12 sm:py-16 lg:py-20">
-          <div className="grid grid-cols-1 gap-y-8 lg:gap-x-12 xl:grid-cols-6 xl:gap-x-20">
-            <div className="col-span-6 xl:col-span-4">
-              <div className="relative pt-[54.63%]">
-                <iframe
-                  src="https://player.vimeo.com/video/909400192?badge=0&autopause=0&player_id=0&app_id=58479"
-                  allow="autoplay; fullscreen; picture-in-picture"
-                  className="absolute inset-0 size-full border-0"
-                  title="Bargain Setup with Shopify"
-                />
-              </div>
-            </div>
-
-            <div className="col-span-6 xl:col-span-2">
-              <Card className="relative overflow-hidden bg-slate-950 text-center text-white">
-                <img
-                  className="absolute inset-0 size-full object-cover object-top"
-                  src="https://landingfoliocom.imgix.net/store/collection/clarity-blog/images/sidebar-newsletter/4/line-pattern.svg"
-                  alt=""
-                />
-                <img
-                  className="absolute inset-x-0 bottom-0 w-full object-top xl:object-contain"
-                  src="https://landingfoliocom.imgix.net/store/collection/clarity-blog/images/sidebar-newsletter/4/man-1.png"
-                  alt=""
-                />
-                <CardHeader className="relative px-8 pt-6">
-                  <CardTitle className="text-xl font-bold">
-                    Get weekly marketing tips, grow your business
-                  </CardTitle>
-                  <CardDescription className="text-white/70">
-                    Boost sales with top negotiation tactics and smart discount
-                    strategies.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="relative h-[200px]" />
-                <CardFooter className="relative border-t-0 px-8">
-                  <Button
-                    type="button"
-                    variant="secondary"
-                    className="w-full bg-white text-slate-950 hover:bg-white/90"
-                    size="lg"
-                  >
-                    Join Now
-                  </Button>
-                </CardFooter>
-              </Card>
-            </div>
-          </div>
+        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map((step) => (
+            <Card key={step.title}>
+              <CardHeader>
+                <CardTitle className="text-base font-bold">
+                  {step.title}
+                </CardTitle>
+                <CardDescription>{step.description}</CardDescription>
+              </CardHeader>
+              <CardContent />
+            </Card>
+          ))}
         </div>
       </div>
     </section>

@@ -9,7 +9,7 @@ Built on Shopify's React Router app template (migrated from the Remix template i
 How this app is wired:
 
 - `shopify.app.toml` points `application_url` and the OAuth `redirect_urls` at the Bargain API
-  (`api.trybargain.co/api/v1/store/shopify/connect` and `/callback`), and sends the mandatory
+  (`api.example.com/api/v1/store/shopify/connect` and `/callback`), and sends the mandatory
   compliance webhooks to `/api/v1/store/shopify/uninstall`. The app is not embedded.
 - `extensions/bargain-theme-extension` is a theme app embed that exposes product/shop data on
   `window.BargainShopifyProductData` and loads the Bargain chat widget script.

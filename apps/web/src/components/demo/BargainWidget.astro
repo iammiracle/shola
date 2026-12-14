@@ -1,0 +1,77 @@
+---
+import type { DemoProduct } from "@/data/demo-catalog"
+import { DEMO_STORE } from "@/lib/site"
+
+interface Props {
+  product: DemoProduct
+}
+
+const { product } = Astro.props
+const live = Boolean(DEMO_STORE.widgetUrl && DEMO_STORE.storeSlug && DEMO_STORE.ruleSlug)
+---
+
+<div class="mt-6">
+  <div
+    id="bargain-ai-widget"
+    data-widget-url={live ? DEMO_STORE.widgetUrl : undefined}
+    data-api-url={live && DEMO_STORE.apiUrl ? DEMO_STORE.apiUrl : undefined}
+    data-store-slug={live ? DEMO_STORE.storeSlug : undefined}
+    data-rule-slug={live ? DEMO_STORE.ruleSlug : undefined}
+    data-product-id={product.id}
+    data-variant-id={product.variantId}
+    class="w-full"
+  >
+    {!live && (
+      <div class="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
+        Live chat isn't configured on this build. Set{" "}
+        <code>PUBLIC_WIDGET_URL</code>, <code>PUBLIC_DEMO_API_URL</code>,{" "}
+        <code>PUBLIC_DEMO_STORE_SLUG</code> and{" "}
+        <code>PUBLIC_DEMO_RULE_SLUG</code> to try the widget.
+      </div>
+    )}
+  </div>
+  <p class="mt-2 text-center text-xs text-muted-foreground">
+    Make an offer. Bargain AI negotiates live — no login needed.
+  </p>
+</div>
+
+<script>
+  type BargainWidget = {
+    init: (config: {
+      storeSlug: string
+      productId: string
+      variantId?: string
+      ruleSlug?: string
+      target: HTMLElement
+      apiUrl?: string
+    }) => unknown
+  }
+
+  const target = document.getElementById("bargain-ai-widget")
+  const data = target?.dataset ?? {}
+  if (
+    target &&
+    data.widgetUrl &&
+    data.storeSlug &&
+    data.ruleSlug &&
+    data.productId &&
+    !document.getElementById("bargain-ai-widget-script")
+  ) {
+    const script = document.createElement("script")
+    script.id = "bargain-ai-widget-script"
+    script.src = `${data.widgetUrl}/bargain-widget.js`
+    script.defer = true
+    script.addEventListener("load", () => {
+      const bargain = (window as Window & { Bargain?: BargainWidget }).Bargain
+      bargain?.init({
+        storeSlug: data.storeSlug!,
+        productId: data.productId!,
+        ...(data.variantId ? { variantId: data.variantId } : {}),
+        ...(data.ruleSlug ? { ruleSlug: data.ruleSlug } : {}),
+        ...(data.apiUrl ? { apiUrl: data.apiUrl } : {}),
+        target,
+      })
+    })
+    document.head.appendChild(script)
+  }
+</script>

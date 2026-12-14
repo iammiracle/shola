@@ -45,8 +45,14 @@ class Widget implements BargainInstance {
         this.opts = opts;
         this.productId = String(opts.productId);
         this.key = `${opts.storeSlug}:${this.productId}`;
+        const apiUrl = resolveApiUrl(opts.apiUrl);
+        if (!apiUrl) {
+            console.error(
+                '[Bargain] No API URL configured. Pass apiUrl to Bargain.init() or set BARGAIN_API_URL at build time.'
+            );
+        }
         this.controller = new ChatController({
-            apiUrl: resolveApiUrl(opts.apiUrl, opts.stage),
+            apiUrl,
             storeSlug: opts.storeSlug,
             productId: this.productId,
             variantId: opts.variantId !== undefined && opts.variantId !== null ? String(opts.variantId) : undefined,

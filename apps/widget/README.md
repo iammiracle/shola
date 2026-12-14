@@ -3,7 +3,7 @@
 The chat widget shoppers see on product pages, plus the small Express server that serves it.
 
 - `src/`: the widget. Preact 11 + TypeScript, webpack 5, Babel 8, Tailwind 4. Builds to one script, `bargain-widget.js`.
-- `server.js` + `dist/`: Express 5 server that serves the built `dist/bargain-widget.js`. `/` redirects to https://trybargain.co.
+- `server.js` + `dist/`: Express 5 server that serves the built `dist/bargain-widget.js`. `/` redirects to `SITE_URL` when that env var is set.
 
 Shoppers chat with **Bargain AI** over a real-time Socket.IO chat with streamed replies and offers. When they agree on a price, the widget gets a checkout link for that price from the REST API and sends them to it.
 
@@ -12,7 +12,7 @@ Shoppers chat with **Bargain AI** over a real-time Socket.IO chat with streamed 
 Load the script once per page:
 
 ```html
-<script src="https://bargain-widget-d6a7fad478ab.herokuapp.com/bargain-widget.js" defer></script>
+<script src="https://widget.example.com/bargain-widget.js" defer></script>
 ```
 
 It exposes one API for any website:
@@ -62,12 +62,14 @@ The Shopify theme extension in `integrations/shopify` (parked) calls the same `B
 
 ## Configuration
 
-`apiUrl` is the API origin, e.g. `https://api.trybargain.co`. A trailing `/api/v1` is accepted and stripped. REST calls go to `<apiUrl>/api/v1/...`, and the chat socket connects to `<apiUrl>` with path `/socket.io`. The first of these that is set wins:
+`apiUrl` is the API origin, e.g. `https://api.example.com`. A trailing `/api/v1` is accepted and stripped. REST calls go to `<apiUrl>/api/v1/...`, and the chat socket connects to `<apiUrl>` with path `/socket.io`. The first of these that is set wins:
 
 1. `apiUrl` passed to `Bargain.init()`
 2. `window.BargainConfig = { apiUrl }`, set before the script loads
 3. `data-api-url` on the `<script>` tag
-4. the build-time default: the `BARGAIN_API_URL` env var at build time, else `https://api.trybargain.co`. With `stage: 'dev'` (or `'local'`) the default is `https://bargain-api.onrender.com`
+4. the build-time `BARGAIN_API_URL` env var
+
+No host is baked in: if none of these is set, the widget logs an error and has no API to talk to.
 
 ## Chat
 
@@ -146,7 +148,7 @@ npm run build:dev    # unminified build with source maps into dist/ (no copy)
 
 ```sh
 cd apps/widget
-BARGAIN_API_URL=https://api.trybargain.co npm run build   # BARGAIN_API_URL is optional
+BARGAIN_API_URL=https://api.example.com npm run build   # optional; or pass apiUrl at runtime
 npm start                                                  # Express server on :3000 (PORT env)
 ```
 

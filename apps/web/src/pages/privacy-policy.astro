@@ -1,6 +1,7 @@
 ---
 import Layout from "@/layouts/main.astro"
 import Header from "@/components/marketing/header.astro"
+import { CONTACT_EMAIL } from "@/lib/site"
 ---
 
 <Layout>
@@ -13,14 +14,6 @@ import Header from "@/components/marketing/header.astro"
             <h1 class="mt-6 w-full text-center font-heading text-4xl font-bold sm:text-5xl">
               Privacy Policy
             </h1>
-          </div>
-
-          <div class="mt-12 sm:mt-16">
-            <img
-              class="size-full object-cover"
-              src="https://landingfoliocom.imgix.net/store/collection/clarity-blog/images/blog-content/3/cover.png"
-              alt=""
-            />
           </div>
 
           <div class="mt-12 grid grid-cols-1 gap-y-8 sm:mt-16 lg:grid-cols-12 lg:gap-x-16">
@@ -91,9 +84,14 @@ import Header from "@/components/marketing/header.astro"
               <h2>Get In Touch</h2>
               <p>
                 If you have questions, wish to file a complaint, or seek further
-                details about our privacy practices, reach out to us at{" "}
-                <a href="mailto:hello@trybargain.co">hello@trybargain.co</a> via
-                email
+                details about our privacy practices, reach out to us
+                {CONTACT_EMAIL ? (
+                  <>
+                    at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> via email
+                  </>
+                ) : (
+                  "through the support contact listed on your merchant dashboard."
+                )}
               </p>
             </article>
           </div>

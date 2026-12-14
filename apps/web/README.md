@@ -1,8 +1,8 @@
-# Bargain landing page (`apps/web`)
+# Bargain website (`apps/web`)
 
-The public website at [trybargain.co](https://trybargain.co): the landing page,
-the Bargain AI page, FAQ and privacy policy. It is a static site; the merchant app (login, sign-up,
-dashboard) lives on its own domain and is only linked to from here.
+The public marketing site and demo store: landing page, `/bargain-ai` demo store,
+FAQ and privacy policy. It is a static Astro site; the merchant app (login,
+sign-up, dashboard) lives on its own domain and is only linked to from here.
 
 ## Stack
 
@@ -14,45 +14,46 @@ dashboard) lives on its own domain and is only linked to from here.
   (Base UI primitives, so components use `render`, not `asChild`), base colour
   mist, Phosphor icons, Oxanium + JetBrains Mono. Same preset as the merchant
   app, so both look the same.
-- `@astrojs/sitemap` (`/sitemap-index.xml`), `public/robots.txt`, and Vercel Web
-  Analytics (`@vercel/analytics/astro`).
+- `@astrojs/sitemap` (`/sitemap-index.xml`), a generated `/robots.txt`
+  (`src/pages/robots.txt.ts`), and Vercel Web Analytics
+  (`@vercel/analytics/astro`).
 
 ## Pages
 
-| URL               | File                             |
-| ----------------- | -------------------------------- |
-| `/`               | `src/pages/index.astro`          |
-| `/bargain-ai`     | `src/pages/bargain-ai.astro`     |
-| `/faq`            | `src/pages/faq.astro`            |
-| `/privacy-policy` | `src/pages/privacy-policy.astro` |
-| anything else     | `src/pages/404.astro`            |
+| URL                                        | File                                              |
+| ------------------------------------------ | ------------------------------------------------- |
+| `/`                                        | `src/pages/index.astro`                           |
+| `/bargain-ai`                              | `src/pages/bargain-ai/index.astro`                |
+| `/bargain-ai/collections/[handle]`         | `src/pages/bargain-ai/collections/[handle].astro` |
+| `/bargain-ai/products/[handle]`            | `src/pages/bargain-ai/products/[handle].astro`    |
+| `/faq`                                     | `src/pages/faq.astro`                             |
+| `/privacy-policy`                          | `src/pages/privacy-policy.astro`                  |
+| anything else                              | `src/pages/404.astro`                             |
 
-Page sections live in `src/components/marketing/`. The shared `<head>` (title,
-description, keywords, canonical, OpenGraph, Twitter card, icons) is in
+Marketing sections live in `src/components/marketing/`. The shared `<head>`
+(title, description, canonical, OpenGraph, Twitter card, icons) is in
 `src/layouts/main.astro`; the values are in `src/lib/site.ts`.
 
-### Bargain AI
+### Demo store (`/bargain-ai`)
 
-Bargain AI is the AI sales agent that talks to shoppers:
+A small static storefront for trying the chat widget:
 
-- `/bargain-ai` (`src/pages/bargain-ai.astro`): hero ("Stop losing
-  customers who hesitate at checkout."), "See it in Action" with the
-  product demo, the feature list ("Everything included with your store
-  integration") and links to pricing and the FAQ. Its title, description and
-  keywords are `BARGAIN_AI_*` in `src/lib/site.ts`.
-- Home page: the "Meet Bargain AI" section (`meet-bargain-ai.astro`) between
-  Features and Pricing, and a "Bargain AI" link in the navigation and footer.
-- `/faq`: the four Bargain AI questions (06 to 09, anchor `/faq#bargain-ai`).
-- `bargain-ai-demo.astro`: the product demo (Air Max 270 React, $89.99) with the
-  slot `#bargain-ai-demo-btn` that the widget renders its negotiate button into. See
-  "Environment" for turning on the live widget; without it the slot links to the
-  example conversation (`bargain-ai-conversation.astro`, static).
-- Look: the brand accent green is the Tailwind colour `brand` (`#639585`), its
-  animated gradient is `.brand-gradient` (still under reduced motion), and the
-  name "Bargain AI" in headings is set in the preset font, semibold italic, in
-  the `brand` colour. Everything else uses the preset (Oxanium, JetBrains Mono,
-  mist).
-- Images: `public/images/demo/airmax.webp` (the demo product photo).
+- `src/data/demo-catalog.ts` holds the demo collections (Snowboards, Apparel)
+  and products (ids, variants, prices, images). The ids and prices match
+  `apps/api/examples/seed_demo.py`; run that script to create or refresh the
+  demo store and rule in Postgres.
+- `src/layouts/demo.astro` is the storefront layout (store header, collection
+  links, footer notice).
+- `src/pages/bargain-ai/` generates the home, collection and product pages
+  from the catalog (`getStaticPaths`).
+- `src/components/demo/BargainWidget.astro` loads `bargain-widget.js` and calls
+  `window.Bargain.init(...)` for the product on the page. When no widget origin
+  is configured it shows a short setup note instead.
+- Product illustrations are local SVGs in `public/images/demo/`.
+
+The home page has a "Meet Bargain AI" section (`meet-bargain-ai.astro`) with a
+static example conversation (`bargain-ai-conversation.astro`), and the nav/footer
+link to the demo store.
 
 ### JavaScript
 
@@ -61,13 +62,11 @@ Pages ship almost no JavaScript:
 - **Mobile menu** (`mobile-menu.tsx`, shadcn `Sheet`): the only React island,
   hydrated with `client:media="(max-width: 1023.98px)"`, so it loads only on
   screens where the menu button is visible.
-- **Rotating hero word and "Watch bargain demo"**: a small inline script in
-  `hero.astro`, no framework.
-- **Widget loader** (`/bargain-ai` only): a small inline script in
-  `bargain-ai-demo.astro` that injects `${PUBLIC_WIDGET_URL}/bargain-widget.js`
-  (Bargain's widget, `apps/widget`) and calls `window.Bargain.init(...)`, only
-  when the demo variables are set. Without them it does nothing and no widget is
-  requested.
+- **Rotating hero word**: a small inline script in `hero.astro`, no framework.
+- **Widget loader** (product pages only): the inline script in
+  `src/components/demo/BargainWidget.astro` injects
+  `${PUBLIC_WIDGET_URL}/bargain-widget.js` and calls `window.Bargain.init(...)`
+  when the widget origin is configured.
 - **FAQ**: native `<details>`/`<summary>` with the shadcn Accordion classes, no
   JavaScript.
 - Everything else (cards, buttons, badges, icons, the desktop nav) is rendered
@@ -75,20 +74,32 @@ Pages ship almost no JavaScript:
 
 ## Environment
 
-Copy `.env.example` to `.env` if you need to change anything.
+Copy `.env.example` to `.env` if you need to change anything. All values are
+optional; no deployment host is hardcoded.
 
-| Variable                       | Default                     | Used for                                           |
-| ------------------------------ | --------------------------- | -------------------------------------------------- |
-| `PUBLIC_APP_URL`               | `https://app.trybargain.co` | Merchant app links (`/auth/login`, `/auth/signup`) |
-| `PUBLIC_WIDGET_URL`      | (unset)                     | Origin serving Bargain's `bargain-widget.js`       |
-| `PUBLIC_DEMO_API_URL`    | widget default              | API origin for the `/bargain-ai` demo chat      |
-| `PUBLIC_DEMO_STORE_SLUG` | (unset)                     | Store the `/bargain-ai` demo negotiates for     |
-| `PUBLIC_DEMO_PRODUCT_ID` | (unset)                     | Product in that store's active rule                |
+| Variable                 | Dev default             | Used for                                                        |
+| ------------------------ | ----------------------- | --------------------------------------------------------------- |
+| `PUBLIC_SITE_URL`        | `http://localhost:4321` | Canonical URLs, sitemap, `robots.txt`                           |
+| `PUBLIC_APP_URL`         | `http://localhost:3000` | Merchant app links (`/auth/login`, `/auth/signup`); hidden in production when unset |
+| `PUBLIC_WIDGET_URL`      | `http://localhost:8080` | Origin serving `bargain-widget.js` for the demo store           |
+| `PUBLIC_DEMO_API_URL`    | `http://localhost:8000` | API origin for the demo store chat                              |
+| `PUBLIC_DEMO_STORE_SLUG` | seeded demo store       | Bargain store slug for the demo store                           |
+| `PUBLIC_DEMO_RULE_SLUG`  | seeded demo rule        | Pricing rule slug for the demo store                            |
+| `PUBLIC_CONTACT_EMAIL`   | (unset)                 | Contact email shown on the privacy policy page                  |
 
-The live demo on `/bargain-ai` needs `PUBLIC_WIDGET_URL`, `PUBLIC_DEMO_STORE_SLUG`
-and `PUBLIC_DEMO_PRODUCT_ID`. It uses Bargain's own widget and api; the page
-shows the product at $89.99, so give the demo product that list price in the
-store's rule.
+The live demo in dev expects:
+
+```bash
+# API on :8000 (or set PUBLIC_DEMO_API_URL=http://127.0.0.1:8471 for run_demo.py)
+npm run api:dev
+# Widget dev server on :8080
+npm run dev:widget
+# Web on :4321
+npm run dev:web
+```
+
+The in-app defaults above are only applied in development; a production build
+requires the env values for whatever services you deploy.
 
 It is read at build time, so rebuild after changing it.
 
@@ -122,8 +133,8 @@ anywhere that serves static files:
 - **GitHub Pages**: build in a workflow and upload `apps/web/dist` with
   `actions/upload-pages-artifact`.
 
-Set `PUBLIC_APP_URL` in the host's build environment if the merchant app is
-not at `https://app.trybargain.co`. Pages are built as `faq/index.html` and
-linked without a trailing slash (`/faq`); `404.html` is the not-found page.
-Outside Vercel, the analytics script request (`/_vercel/insights/script.js`)
-simply 404s and nothing is tracked.
+Set `PUBLIC_SITE_URL`, `PUBLIC_APP_URL` and the demo/widget variables in the
+host's build environment. Pages are built as `faq/index.html` and linked without
+a trailing slash (`/faq`); `404.html` is the not-found page. Outside Vercel, the
+analytics script request (`/_vercel/insights/script.js`) simply 404s and nothing
+is tracked.

@@ -1,14 +1,29 @@
-// Site-wide constants: SEO (ported from apps/web `src/lib/seo.ts`), the
-// merchant app URL, and the marketing navigation.
+// Site-wide constants: SEO, the merchant app URL, and the marketing navigation.
+// Deployment URLs come from env so no host is hardcoded into the pages.
 
-export const SITE_URL = "https://trybargain.co"
+const env = import.meta.env
+const stripSlash = (url: string) => url.replace(/\/+$/, "")
+
+/** Public origin of this site (canonical URLs, sitemap). Falls back to localhost in dev. */
+export const SITE_URL = stripSlash(
+  env.PUBLIC_SITE_URL || (env.DEV ? "http://localhost:4321" : "")
+)
+
+/** The merchant app (dashboard, auth) origin. No link is shown when unset. */
+export const APP_URL = stripSlash(
+  env.PUBLIC_APP_URL || (env.DEV ? "http://localhost:3000" : "")
+)
+
+export const HAS_APP_URL = Boolean(APP_URL)
+export const LOGIN_URL = APP_URL ? `${APP_URL}/auth/login` : ""
+export const SIGNUP_URL = APP_URL ? `${APP_URL}/auth/signup` : ""
+
 export const SITE_NAME = "Bargain"
 export const SITE_TITLE =
   "Bargain: AI-Powered Win-Win Negotiation Chatbot for E-Commerce and B2B Sales"
 export const SITE_DESCRIPTION =
   "Boost your sales with AI negotiation techniques that create win-win deals for online retailers and customers"
-export const SITE_IMAGE =
-  "https://ik.imagekit.io/vpmuiyu4v/87e83389-5142-4b74-bdd7-3f37a367a31c.jpeg?updatedAt=1704802174585"
+export const SITE_IMAGE = "/bargain.png"
 export const SITE_KEYWORDS = [
   "negotiation",
   "chatbot",
@@ -18,13 +33,8 @@ export const SITE_KEYWORDS = [
   "ai",
 ]
 
-/** The merchant app (dashboard, auth) lives on its own domain. */
-export const APP_URL = (
-  import.meta.env.PUBLIC_APP_URL || "https://app.trybargain.co"
-).replace(/\/+$/, "")
-
-export const LOGIN_URL = `${APP_URL}/auth/login`
-export const SIGNUP_URL = `${APP_URL}/auth/signup`
+/** Contact email shown on the privacy policy page (optional). */
+export const CONTACT_EMAIL = env.PUBLIC_CONTACT_EMAIL || ""
 
 export const NAV_LINKS = [
   { label: "Features", href: "/#features" },
@@ -48,17 +58,17 @@ export const BARGAIN_AI_KEYWORDS = [
 ]
 
 /**
- * Live demo on /bargain-ai: Bargain's widget (`window.Bargain.init`) is loaded
- * only when widgetUrl, storeSlug and productId are set at build time. Otherwise
- * the demo shows the product card and an example conversation, with no widget script.
+ * Demo storefront (`/bargain-ai`). The widget and API origins come from env;
+ * in dev they default to the local widget and API dev servers. The store and
+ * rule slugs default to the ids created by apps/api/examples/seed_demo.py.
  */
-export const BARGAIN_AI_DEMO = {
-  /** Origin serving Bargain's widget (`bargain-widget.js`), e.g. https://widget.trybargain.co */
-  widgetUrl: (import.meta.env.PUBLIC_WIDGET_URL || "").replace(/\/+$/, ""),
-  /** API origin for the demo chat; empty uses the widget's default (https://api.trybargain.co). */
-  apiUrl: (import.meta.env.PUBLIC_DEMO_API_URL || "").replace(/\/+$/, ""),
-  /** Bargain store slug and product id the demo negotiates for (the store needs an active rule covering it). */
-  storeSlug: import.meta.env.PUBLIC_DEMO_STORE_SLUG || "",
-  productId: import.meta.env.PUBLIC_DEMO_PRODUCT_ID || "",
-  productPrice: "89.99",
+export const DEMO_STORE = {
+  widgetUrl: stripSlash(
+    env.PUBLIC_WIDGET_URL || (env.DEV ? "http://localhost:8080" : "")
+  ),
+  apiUrl: stripSlash(
+    env.PUBLIC_DEMO_API_URL || (env.DEV ? "http://localhost:8000" : "")
+  ),
+  storeSlug: env.PUBLIC_DEMO_STORE_SLUG || "f9cb5b906fde46",
+  ruleSlug: env.PUBLIC_DEMO_RULE_SLUG || "2664ac42bba148",
 }

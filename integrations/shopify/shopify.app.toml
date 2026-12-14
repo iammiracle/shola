@@ -2,7 +2,7 @@
 
 name = "Bargain - AI Negotiation Tool"
 client_id = ""  # set locally (SHOPIFY_API_KEY); not committed
-application_url = "https://api.trybargain.co/api/v1/store/shopify/connect"
+application_url = "https://api.example.com/api/v1/store/shopify/connect"
 embedded = false
 
 [access_scopes]
@@ -10,7 +10,7 @@ embedded = false
 scopes = "read_products,write_products,write_themes,read_inventory,read_orders,write_orders,write_draft_orders,write_price_rules,read_price_rules,write_checkouts,read_checkouts,read_discounts,write_discounts"
 
 [auth]
-redirect_urls = [ "https://api.trybargain.co/api/v1/store/shopify/callback" ]
+redirect_urls = [ "https://api.example.com/api/v1/store/shopify/callback" ]
 
 [webhooks]
 api_version = "2026-10"
@@ -18,7 +18,7 @@ api_version = "2026-10"
   # Mandatory compliance topics, handled by the Bargain API.
   # See: https://shopify.dev/docs/apps/build/privacy-law-compliance
   [[webhooks.subscriptions]]
-  uri = "https://api.trybargain.co/api/v1/store/shopify/uninstall"
+  uri = "https://api.example.com/api/v1/store/shopify/uninstall"
   compliance_topics = [ "customers/data_request", "customers/redact", "shop/redact" ]
 
 [pos]

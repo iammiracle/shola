@@ -22,13 +22,15 @@ export function NotFound() {
         <Button render={<Link to="/" />} nativeButton={false}>
           Go to the app
         </Button>
-        <Button
-          variant="outline"
-          render={<a href={env.siteUrl} />}
-          nativeButton={false}
-        >
-          Bargain website
-        </Button>
+        {env.siteUrl && (
+          <Button
+            variant="outline"
+            render={<a href={env.siteUrl} />}
+            nativeButton={false}
+          >
+            Bargain website
+          </Button>
+        )}
       </EmptyContent>
     </Empty>
   )

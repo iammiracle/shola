@@ -14,13 +14,9 @@ declare global {
 export const env = {
   apiUrl: import.meta.env.VITE_API_URL ?? "",
   sentryDsn: import.meta.env.VITE_SENTRY_DSN ?? "",
-  siteUrl: (import.meta.env.VITE_SITE_URL || "https://trybargain.co").replace(
-    /\/+$/,
-    ""
-  ),
-  widgetUrl:
-    import.meta.env.VITE_WIDGET_URL ||
-    "https://bargain-widget-d6a7fad478ab.herokuapp.com/bargain-widget.js",
+  siteUrl: (import.meta.env.VITE_SITE_URL || "").replace(/\/+$/, ""),
+  /** Full URL of the widget script, e.g. http://localhost:8080/bargain-widget.js */
+  widgetUrl: import.meta.env.VITE_WIDGET_URL || "",
 } as const
 
 /** The api's origin (VITE_API_URL without the trailing `/api/v1/`), or "" when unset. */

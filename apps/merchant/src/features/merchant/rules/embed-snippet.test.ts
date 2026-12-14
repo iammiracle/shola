@@ -15,7 +15,7 @@ import { getEmbedSnippet } from "./embed-snippet.ts"
 
 const base = {
   widgetUrl: "https://widget.example/bargain-widget.js",
-  apiUrl: "https://api.trybargain.co",
+  apiUrl: "https://api.example.com",
   storeSlug: "f9cb5b906fde46",
   ruleSlug: "2664ac42bba148",
   productId: "8941757989177",
@@ -50,7 +50,7 @@ test("generic embed: script tag, target and Bargain.init with the product", () =
   )
   assert.match(snippet, /<div id="bargain-widget"><\/div>/)
   assert.deepEqual(initOptions(snippet), {
-    apiUrl: "https://api.trybargain.co",
+    apiUrl: "https://api.example.com",
     storeSlug: "f9cb5b906fde46",
     productId: "8941757989177",
     variantId: "47526031950137",

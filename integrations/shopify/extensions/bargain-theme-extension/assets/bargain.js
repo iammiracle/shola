@@ -75,8 +75,11 @@
 
             const configuredApiUrl =
                 (window.BargainConfig && window.BargainConfig.apiUrl) ||
-                window.BARGAIN_API_URL ||
-                "https://api.trybargain.co";
+                window.BARGAIN_API_URL;
+            if (!configuredApiUrl) {
+                console.error("Bargain: set window.BargainConfig.apiUrl or window.BARGAIN_API_URL");
+                return;
+            }
             const apiOrigin = String(configuredApiUrl)
                 .trim()
                 .replace(/\/+$/, "")

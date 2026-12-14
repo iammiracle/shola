@@ -1,7 +1,10 @@
 import { h, Ref } from 'preact';
 
 export const BARGAIN_ICON =
-    'https://ik.imagekit.io/vpmuiyu4v/android-chrome-512x512.png?updatedAt=1705051809699';
+    'data:image/svg+xml,' +
+    encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f766e"/><path d="M17 19h17c7 0 12 4 12 10 0 4-2 7-6 8 5 2 8 5 8 10 0 6-5 10-13 10H17V19Zm8 7v8h8c3 0 5-1 5-4s-2-4-5-4h-8Zm0 15v9h9c4 0 6-2 6-5s-2-4-6-4h-9Z" fill="#fff"/></svg>'
+    );
 
 interface Props {
     onClick: () => void;

@@ -1,0 +1,80 @@
+---
+import Analytics from "@vercel/analytics/astro"
+
+import "@/styles/global.css"
+import { demoCollections } from "@/data/demo-catalog"
+
+interface Props {
+  title?: string
+  description?: string
+}
+
+const {
+  title = "Bargain AI demo store",
+  description = "Try Bargain AI on a demo store: open a product, make an offer, and watch it negotiate.",
+} = Astro.props
+---
+
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+  </head>
+  <body class="min-h-svh bg-background text-foreground antialiased">
+    <header class="sticky top-0 z-40 border-b bg-background/85 backdrop-blur">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
+        <a href="/bargain-ai" class="flex items-center gap-3 rounded outline-none">
+          <img src="/bargain.png" width="92" height="32" class="h-6 w-auto" alt="Bargain" />
+          <span class="border-s ps-3 text-xs font-semibold tracking-[0.16em] text-muted-foreground uppercase">
+            Demo store
+          </span>
+        </a>
+        <nav class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+          {demoCollections.map((collection) => (
+            <a
+              href={`/bargain-ai/collections/${collection.handle}`}
+              class="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+            >
+              {collection.title}
+            </a>
+          ))}
+          <a
+            href="/bargain-ai"
+            class="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+          >
+            All products
+          </a>
+          <a
+            href="/"
+            class="font-medium underline-offset-4 hover:underline"
+          >
+            Bargain
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="border-t py-10">
+      <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <p>This is a demo store. No payments are taken and no orders are placed.</p>
+        <p>
+          <a href="/" class="underline underline-offset-4 hover:text-foreground">Back to Bargain</a>
+        </p>
+      </div>
+    </footer>
+    <Analytics />
+  </body>
+</html>

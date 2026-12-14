@@ -1,7 +1,7 @@
 ---
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-import { SIGNUP_URL } from "@/lib/site"
+import { HAS_APP_URL, SIGNUP_URL } from "@/lib/site"
 import { PricingCard } from "./pricing-card"
 ---
 
@@ -30,7 +30,7 @@ import { PricingCard } from "./pricing-card"
       </div>
 
       <a
-        href={SIGNUP_URL}
+        href={HAS_APP_URL ? SIGNUP_URL : "/bargain-ai"}
         data-slot="button"
         class={cn(
           buttonVariants({
@@ -39,7 +39,7 @@ import { PricingCard } from "./pricing-card"
           })
         )}
       >
-        Get started for $9.99 only
+        {HAS_APP_URL ? "Get started for $9.99 only" : "Try the live demo"}
       </a>
 
       <p class="mt-4 text-sm text-muted-foreground">

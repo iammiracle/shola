@@ -54,7 +54,7 @@ export function EmbedSnippetCard({
   const product =
     products.find((item) => productKey(item) === selected) ?? products[0]
 
-  const snippet = product
+  const snippet = product && env.widgetUrl
     ? getEmbedSnippet({
         widgetUrl: env.widgetUrl,
         apiUrl: apiOrigin(),
@@ -137,9 +137,11 @@ export function EmbedSnippetCard({
           <CodeSnippet language="markup" code={snippet} />
         ) : (
           <p className="text-sm text-muted-foreground">
-            {rule.scope.toUpperCase() === "PRODUCTS"
-              ? "Add a product to this rule to get its embed code."
-              : "Embed code is available for rules on products."}
+            {!env.widgetUrl
+              ? "Set VITE_WIDGET_URL to show the embed code."
+              : rule.scope.toUpperCase() === "PRODUCTS"
+                ? "Add a product to this rule to get its embed code."
+                : "Embed code is available for rules on products."}
           </p>
         )}
       </CardContent>

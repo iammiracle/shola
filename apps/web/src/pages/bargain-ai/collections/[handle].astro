@@ -1,0 +1,37 @@
+---
+import DemoLayout from "@/layouts/demo.astro"
+import ProductCard from "@/components/demo/ProductCard.astro"
+import { demoCollections, productsByCollection } from "@/data/demo-catalog"
+
+export function getStaticPaths() {
+  return demoCollections.map((collection) => ({
+    params: { handle: collection.handle },
+    props: { collection },
+  }))
+}
+
+const { collection } = Astro.props
+const products = productsByCollection(collection.handle)
+---
+
+<DemoLayout
+  title={`${collection.title} — Bargain AI demo store`}
+  description={collection.description}
+>
+  <section class="py-10 sm:py-14">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <a href="/bargain-ai" class="text-sm text-muted-foreground hover:text-foreground">
+        ← All products
+      </a>
+      <h1 class="mt-4 font-heading text-3xl font-bold tracking-tight sm:text-4xl">
+        {collection.title}
+      </h1>
+      <p class="mt-2 max-w-2xl text-muted-foreground">{collection.description}</p>
+      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {products.map((product) => (
+          <ProductCard product={product} />
+        ))}
+      </div>
+    </div>
+  </section>
+</DemoLayout>

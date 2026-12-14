@@ -1,6 +1,6 @@
 # merchant
 
-The Bargain merchant app, served at its own domain (`app.trybargain.co`): login, store picker, and the per-store pages (overview, bargains, rules, settings). The marketing site is a separate app.
+The Bargain merchant app, served on its own domain: login, store picker, and the per-store pages (overview, bargains, rules, settings). The marketing site is a separate app.
 
 ## Stack
 
@@ -41,8 +41,8 @@ Copy `.env.example` to `.env`. Vite inlines these at build time, so set them bef
 |---|---|
 | `VITE_API_URL` | Base URL of the api, ending in `/api/v1/` (endpoints are appended directly) |
 | `VITE_SENTRY_DSN` | Optional. Sentry is off when empty |
-| `VITE_SITE_URL` | Optional. The marketing site, for links out of the app (the not-found page links to it). Default `https://trybargain.co` |
-| `VITE_WIDGET_URL` | Optional. The widget script in the embed code on a rule's page. Default `https://bargain-widget-d6a7fad478ab.herokuapp.com/bargain-widget.js` |
+| `VITE_SITE_URL` | Optional. The marketing site, for links out of the app (the not-found page links to it). Empty hides the link. |
+| `VITE_WIDGET_URL` | Optional. Full URL of the widget script in the embed code on a rule's page (e.g. `http://localhost:8080/bargain-widget.js`). Empty hides the embed snippet. |
 
 ### Embed code
 
@@ -50,7 +50,7 @@ The rule page shows copy-paste code for the widget's generic embed (`window.Barg
 
 ### The api's `FRONTEND_URL`
 
-The api sends merchants to `{FRONTEND_URL}/?token=…` after a Shopify install or login, and puts `{FRONTEND_URL}/auth/forgot-password?token=…` in password reset emails. Set the api's `FRONTEND_URL` to this app's root URL, with no trailing slash and no path: `https://app.trybargain.co` in production, `http://localhost:3000` locally.
+The api sends merchants to `{FRONTEND_URL}/?token=…` after a Shopify install or login, and puts `{FRONTEND_URL}/auth/forgot-password?token=…` in password reset emails. Set the api's `FRONTEND_URL` to this app's root URL, with no trailing slash and no path: your deployed merchant app origin in production, `http://localhost:3000` locally.
 
 ## Run
 

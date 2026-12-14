@@ -94,11 +94,6 @@ function Signup() {
               </Field>
               <Field>
                 <Button type="button" variant="outline" size="lg">
-                  <img
-                    data-icon="inline-start"
-                    src="https://landingfoliocom.imgix.net/store/collection/clarity-dashboard/images/previews/sign-in/1/google-logo.svg"
-                    alt=""
-                  />
                   Continue with Google
                 </Button>
               </Field>

@@ -47,7 +47,7 @@ export function Chat({
             className="hidden h-8 w-auto md:block"
             height={32}
             width={92}
-            src="https://ik.imagekit.io/vpmuiyu4v/bargain.png?updatedAt=1705056165488"
+            src="/bargain.png"
             alt=""
           />
           <Button
@@ -79,7 +79,7 @@ export function Chat({
                         <MessageAvatar>
                           <Avatar>
                             <AvatarImage
-                              src="https://ik.imagekit.io/vpmuiyu4v/android-chrome-512x512.png?updatedAt=1705051809699"
+                              src="/icon-b.png"
                               alt=""
                             />
                             <AvatarFallback>B</AvatarFallback>

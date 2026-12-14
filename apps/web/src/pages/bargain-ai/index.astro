@@ -1,0 +1,76 @@
+---
+import DemoLayout from "@/layouts/demo.astro"
+import ProductCard from "@/components/demo/ProductCard.astro"
+import BargainAiConversation from "@/components/marketing/bargain-ai-conversation.astro"
+import { demoCollections, productsByCollection } from "@/data/demo-catalog"
+import { BARGAIN_AI_DESCRIPTION, BARGAIN_AI_TITLE } from "@/lib/site"
+---
+
+<DemoLayout title={BARGAIN_AI_TITLE} description={BARGAIN_AI_DESCRIPTION}>
+  <section class="border-b bg-muted/40 py-12 sm:py-16">
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1.35fr_1fr]">
+      <div>
+        <p class="text-xs font-semibold tracking-[0.2em] text-brand uppercase">
+          Live demo store
+        </p>
+        <h1 class="mt-4 font-heading text-4xl font-bold tracking-tight sm:text-5xl">
+          Try Bargain AI on a demo store
+        </h1>
+        <p class="mt-4 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg">
+          Open a product, make an offer, and watch Bargain AI negotiate in real
+          time. Every deal stays above the store's floor price and finishes at
+          a demo checkout.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-2">
+          {demoCollections.map((collection) => (
+            <a
+              href={`/bargain-ai/collections/${collection.handle}`}
+              class="rounded-full border bg-background px-4 py-1.5 text-sm font-medium hover:bg-muted"
+            >
+              {collection.title}
+            </a>
+          ))}
+        </div>
+        <ol class="mt-8 grid gap-3 text-sm text-muted-foreground sm:grid-cols-3">
+          <li><span class="font-semibold text-foreground">1.</span> Pick a product below.</li>
+          <li><span class="font-semibold text-foreground">2.</span> Make an offer in chat.</li>
+          <li><span class="font-semibold text-foreground">3.</span> Accept a deal to see checkout.</li>
+        </ol>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-md">
+        <div class="absolute -inset-4">
+          <div class="brand-gradient mx-auto size-full opacity-20 blur-lg"></div>
+        </div>
+        <BargainAiConversation class="relative" />
+      </div>
+    </div>
+  </section>
+
+  {demoCollections.map((collection) => {
+    const products = productsByCollection(collection.handle)
+    return (
+      <section class="border-b py-12 last:border-b-0">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 class="font-heading text-2xl font-semibold">{collection.title}</h2>
+              <p class="mt-1 text-sm text-muted-foreground">{collection.description}</p>
+            </div>
+            <a
+              href={`/bargain-ai/collections/${collection.handle}`}
+              class="text-sm font-medium underline-offset-4 hover:underline"
+            >
+              View collection
+            </a>
+          </div>
+          <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {products.map((product) => (
+              <ProductCard product={product} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  })}
+</DemoLayout>

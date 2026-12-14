@@ -226,14 +226,7 @@ export default function ChatPanel({ id, open, controller, onClose }: Props) {
             <div className="flex justify-center items-center px-4 py-2 border-t border-gray-100">
                 <p className="text-gray-500 text-[13px] font-medium">
                     Powered by{' '}
-                    <a
-                        href="https://trybargain.co"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-brand-strong font-semibold no-underline hover:underline"
-                    >
-                        Bargain
-                    </a>
+                    <span className="text-brand-strong font-semibold">Bargain</span>
                 </p>
             </div>
         </div>
