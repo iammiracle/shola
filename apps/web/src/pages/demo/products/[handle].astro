@@ -50,7 +50,7 @@ const badgeClass =
       </nav>
 
       <div class="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-16">
-        <div class="relative overflow-hidden rounded-2xl border bg-muted">
+        <div class="relative overflow-hidden rounded-xs border bg-muted">
           {product.badge && (
             <span
               class={`absolute top-4 left-4 z-10 rounded-full px-3 py-1 text-xs font-semibold ${badgeClass}`}
@@ -98,13 +98,13 @@ const badgeClass =
             <button
               type="button"
               disabled
-              class="h-11 cursor-not-allowed rounded-md border px-6 text-sm font-medium text-muted-foreground"
+              class="h-11 cursor-not-allowed rounded-xs border px-6 text-sm font-medium text-muted-foreground"
             >
               Add to cart
             </button>
             <a
               href="#bargain-ai-widget"
-              class="inline-flex h-11 items-center justify-center rounded-md border px-6 text-sm font-medium hover:bg-muted"
+              class="inline-flex h-11 items-center justify-center rounded-xs border px-6 text-sm font-medium hover:bg-muted"
             >
               Make an offer
             </a>
