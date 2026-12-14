@@ -1,7 +1,8 @@
 # Bargain API
 
-FastAPI backend for Bargain: users, stores, Shopify OAuth/billing/checkout, pricing rules, bargain
-sessions, and the AI negotiator **Shola**. Python 3.15, SQLAlchemy 2.1 on Postgres.
+FastAPI backend for Bargain: users, stores, pricing rules, bargain sessions, and the AI negotiator
+**Shola**. Checkout goes through a provider interface (`mock` by default; the optional Shopify adapter lives
+in `src/integrations/shopify`). Python 3.15, SQLAlchemy 2.1 on Postgres.
 
 The negotiator and the real-time chat were ported from the Shola API (`api.getshola.com`, TypeScript,
 Aug 2025). See [Ported from Shola](#ported-from-shola) for what went where.
@@ -25,13 +26,14 @@ Whole flow with the widget, checkout included, no LLM key and no Shopify store:
 ```bash
 docker run -d --rm --name bargain-pg -e POSTGRES_USER=bargain -e POSTGRES_PASSWORD=bargain -p 5432:5432 postgres:17
 cd apps/api/src
-LLM_PROVIDER=fake uv run python ../examples/run_with_fake_shopify.py   # API on :8471, Shopify stubbed
-uv run python ../examples/seed_demo.py                                 # in another shell: store + rule
-cd ../../widget && npm run dev   # then open http://localhost:8080/?api=http://127.0.0.1:8471&debug=1
+uv run python ../examples/run_demo.py          # API on :8471, fake LLM + mock checkout
+uv run python ../examples/seed_demo.py         # in another shell: store + rule
+cd ../../widget && npm run dev                 # then open http://localhost:8080/?api=http://127.0.0.1:8471&debug=1
 ```
 
-(`DB_*` in `.env` must point at that Postgres.) The seeded store and rule match the products in the
-widget's `dev/index.html`.
+(`DB_*` in `.env` must point at that Postgres.) The seeded custom store and rule match the products in the
+widget's `dev/index.html`. The mock checkout provider returns a local `GET /demo/checkout` page on the API,
+so the deal flow works end to end with no external service.
 
 Tests (no database, no LLM; the HTTP tests use fakes for the database):
 
@@ -57,7 +59,10 @@ All variables are in `.env.example`. New with the negotiator:
 | `OPENAI_SECRET_KEY` (or `OPENAI_API_KEY`), `ANTHROPIC_API_KEY`, `GOOGLE_API_KEY` | | key for the chosen provider |
 | `DEFAULT_CURRENCY` | `USD` | for stores with no currency on record |
 | `SOCKET_CORS_ORIGINS` | `*` | comma-separated origins allowed to open the chat socket |
-| `SHOPIFY_API_VERSION` | | Admin API version used for Shopify calls (was already read, now documented) |
+| `CHECKOUT_PROVIDER` | `mock` | `mock` (local `/demo/checkout` page) or `shopify` (optional adapter) |
+| `PUBLIC_API_URL` | `APP_URL` / `http://localhost:8000` | public API origin used for mock checkout links |
+| `SHOPIFY_ENABLED` | unset | `true` mounts `/api/v1/store/shopify/*`; unset enables it only when both Shopify keys are set |
+| `SHOPIFY_API_VERSION` | `2026-10` | Admin API version used by the optional Shopify integration |
 
 LLM clients are created on first use, so the API starts without a key.
 
@@ -163,14 +168,15 @@ Event order for a message: `message_received`, `typing {true}`, `ai_chunk`..., `
 negotiation get `bargain:error` "This negotiation has ended.".
 
 Implementation notes: `product.imageUrl` is never sent (pricing rules store no image). `currency` is the
-store's Shopify currency, else `DEFAULT_CURRENCY`. Turns on one session are serialised per process; with
+store's currency, else `DEFAULT_CURRENCY`. Turns on one session are serialised per process; with
 several API processes, run Socket.IO with sticky sessions.
 
 After `session_ended` with `agreed`, the widget calls
-`POST /api/v1/bargain/{store_slug}/session/{session_slug}/checkout/`, which creates the Shopify discount
-from `truce`. It answers `409` for a session without an agreed deal, `400` for another variant, and
-returns the same checkout when called again (stored in `checkout_url`) instead of creating a second
-discount.
+`POST /api/v1/bargain/{store_slug}/session/{session_slug}/checkout/`, which delegates to the configured
+checkout provider (`session/checkout.py`): `mock` returns a local demo checkout URL, `shopify` creates a
+discount and checkout in the optional adapter. It answers `409` for a session without an agreed deal, `400`
+for another variant, and returns the same checkout when called again (stored in `checkout_url`) instead of
+creating a second checkout.
 
 ## REST sessions
 
@@ -186,9 +192,10 @@ engine (not streamed) and returns the same shape as before:
 - Shopper-facing session responses (create/get/update) never carry the floor: `item` has no
   `minimum_price`, `rule` has no `threshold`, and system messages are blanked (sessions created by the
   old bot stored the floor in their system prompt). The merchant list (`GET .../sessions/`) is unchanged.
-- `GET /api/v1/store/shopify/rules` (public, used by the Shopify theme extension) returns the rule's
-  `id`, `name`, `slug`, `scope`, `active`, `items` (with list prices) and `store` (`name`, `slug`,
-  `store_id`), with no `threshold` and no `creator`. The merchant rule endpoints still return `threshold`.
+- `GET /api/v1/store/shopify/rules` (optional Shopify integration, public, used by the theme extension)
+  returns the rule's `id`, `name`, `slug`, `scope`, `active`, `items` (with list prices) and `store`
+  (`name`, `slug`, `store_id`), with no `threshold` and no `creator`. The merchant rule endpoints still
+  return `threshold`.
 - Unknown store slugs (or Shopify ids) are `404` on every public endpoint, including checkout.
 - Sessions created by the old bot keep working: the engine starts them at the list price.
 - `failed` and `cancelled` sessions become inactive; messages to an ended negotiation get 403.
@@ -207,9 +214,12 @@ tables with `create_all` (no Alembic yet), so a schema change requires recreatin
   Add a Postgres service and set `DB_*` from it, plus the variables above.
 - Redis stays optional (`REDIS_URL`, store-list cache). Chat state is in Postgres, so it is not needed
   for the chat, and sessions survive restarts.
-- Shopify webhooks registered on install: `app/uninstalled` and `shop/update` (keeps the store's name,
-  currency, money format and timezone in sync). Both go to `/api/v1/store/shopify/uninstall`, which
-  dispatches on the topic. Stores installed earlier only get `shop/update` after reinstalling.
+- Shopify webhooks registered on install (only when the optional Shopify integration is enabled):
+  `app/uninstalled` and `shop/update` (keeps the store's name, currency, money format and timezone in
+  sync). Both go to `/api/v1/store/shopify/uninstall`, which dispatches on the topic. Stores installed
+  earlier only get `shop/update` after reinstalling.
+- The core API does not import Shopify modules unless `SHOPIFY_ENABLED=true` or `CHECKOUT_PROVIDER=shopify`;
+  the adapter lives in `src/integrations/shopify/` (`router.py`, `checkout.py`).
 
 ## Ported from Shola
 
@@ -219,7 +229,7 @@ tables with `create_all` (no Alembic yet), so a schema change requires recreatin
 | `lib/llm.ts` (OpenAI/Anthropic; nodes hardcoded to Gemini) | `negotiator/llm.py`: OpenAI, Anthropic, Google by `LLM_PROVIDER` |
 | `tools.ts` `check_product` (mock products) | session item from the store's real pricing rule (`rule.items`, `threshold`) |
 | `tools.ts` `validate_price_offer` | strategy floor clamp + price guard |
-| `tools.ts` `generate_discount_code`, socket `generateDiscountCode` (codes Shopify never saw) | existing checkout endpoint: real Shopify price rule + discount code |
+| `tools.ts` `generate_discount_code`, socket `generateDiscountCode` (codes Shopify never saw) | checkout endpoint + provider (`session/checkout.py`; mock by default, Shopify price rule + code in `integrations/shopify/checkout.py`) |
 | `BargainSocketService.ts` | `session/chat_socket.py`, contract v1 (`deal_completed` / `deal_rejected_confirmed` became `session_ended` / `ai_response_complete`) |
 | `SessionManager.ts` (Redis, 24h TTL) | state on the `sessions` row (no expiry) |
 | `bargain_session` / `bargain_message` tables (defined, never written) | columns above; messages stay in `chats` with timestamps, offers in the `negotiation` log |
@@ -228,5 +238,5 @@ tables with `create_all` (no Alembic yet), so a schema change requires recreatin
 | `SHOP_UPDATE` webhook | `shop/update` handling (store fields only) |
 | `APP_UNINSTALLED` webhook | already here (`/api/v1/store/shopify/uninstall`) |
 | `examples/*.js`, `*.html`, `*.jsx` | `examples/socket_client.py`, `examples/widget-client.html`; the product widget is `apps/widget` |
-| Auth: cookie sessions (`AuthManager`, `user_session`), Shopify OAuth via `shopify-app-express`, App Bridge `id_token` handling, embedded HTML page, `/exitiframe`, `/api/auth/status`, `/api/auth/session` | Bargain's JWT auth (`src/auth`) and Shopify OAuth/billing (`store/shopify_router.py`) cover login and installs; the embedded admin app is `integrations/shopify` (Shopify's app template does session tokens and the iframe breakout) |
+| Auth: cookie sessions (`AuthManager`, `user_session`), Shopify OAuth via `shopify-app-express`, App Bridge `id_token` handling, embedded HTML page, `/exitiframe`, `/api/auth/status`, `/api/auth/session` | Bargain's JWT auth (`src/auth`) covers login; optional Shopify OAuth/billing lives in `src/integrations/shopify/router.py`; the embedded admin app is `integrations/shopify` (Shopify's app template does session tokens and the iframe breakout) |
 | Not carried over | Mock products and their unused rules (bulk discounts, bundles); `maxRounds`, `urgencyLevel`, `negotiationNotes` (never used); helmet CSP and the CORS allowlist (the API has no HTML pages; the widget needs any origin); Drizzle migrations; copying the shop owner's email onto the user on shop update |

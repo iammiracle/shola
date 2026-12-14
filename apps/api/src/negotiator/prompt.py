@@ -3,7 +3,7 @@
 Ported from Shola's prompt.ts, analysis_node.ts, response_node.ts and BargainSocketService.ts.
 Changes from the original:
 - The agent is "Shola", working for the merchant's store (was "BargainBot").
-- Prices are formatted in the store's currency / Shopify money format (was always "$").
+- Prices are formatted in the store's currency and money format (was always "$").
 - The floor price is never given to the LLM. Shola told the model the floor and asked it not to say it;
   here the model only learns whether the current offer is the final one (Shola's rule 5).
 """
@@ -48,7 +48,7 @@ def _amount_variants(amount: float) -> dict:
 
 
 def format_price(amount: float, currency: Optional[str] = None, money_format: Optional[str] = None) -> str:
-    """Format a price the way the store shows it (Shopify `money_format`), else "95.50 USD"."""
+    """Format a price the way the store shows it (the store's `money_format`), else "95.50 USD"."""
     amount = round(float(amount), 2)
     if money_format and "{{" in money_format:
         variants = _amount_variants(amount)

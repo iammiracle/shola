@@ -15,15 +15,6 @@ class RoleOptions(Enum):
     member = "Member"
 
 
-class ShopifyStoreConnect(AbstractModel):
-    url: str
-    
-class ShopifyStoreConnectResponse(ShopifyStoreConnect):
-    auth_url: str
-    
-class MessageShopifyStoreConnectResponse(ResponseModel):
-    auth_url: str
-
 # Store Create DTO
 class StoreCreate(AbstractModel):
     name: str

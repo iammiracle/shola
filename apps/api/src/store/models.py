@@ -11,6 +11,7 @@ class StoreType(enum.Enum):
     SHOPIFY = "shopify"
     WORDPRESS = "wordpress"
     MANGENTO = "magento"
+    CUSTOM = "custom"
 
 class Store(AbstractModel):
     __tablename__ = "stores"

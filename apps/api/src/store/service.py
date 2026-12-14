@@ -36,86 +36,39 @@ class StoreService:
         store_member_["user"] = store_member.member
         return store_member_
 
-    def create_store(
-        self, user_id: int, store_create: schemas.StoreCreate
-    ) -> schemas.MessageStoreResp:
-        # check store
+    def create_store_record(self, user_id: int, store_create) -> dict:
+        """Create a store and its admin membership; return the formatted store dict."""
         if isinstance(store_create, dict):
             store_check = self.store_action.check_store(store_create.get('name'))
         else:
             store_check = self.store_action.check_store(store_create.name)
-            
         if store_check:
             raise HTTPException(
                 detail="Store exist", status_code=status.HTTP_409_CONFLICT
             )
-        # data mapping
-        if isinstance(store_create, dict):
-            store_dict = store_create
-        else:
-            store_dict = store_create.model_dump()
-            
+
+        store_dict = store_create if isinstance(store_create, dict) else store_create.model_dump()
+        store_dict = dict(store_dict)
         store_dict["slug"] = slug_gen()[:14]
         store_dict["created_by"] = user_id
-        
-        # create store
+
         store = self.store_action.create_store(store_dict)
-        # store member data mapping
-        store_member_dict = {
+        self.store_member_action.create_store_member({
             "store_id": store.id,
             "member_id": user_id,
             "role": RoleOptions.admin.value,
-        }        
-        # create store member
-        self.store_member_action.create_store_member(store_member_dict)
-        # store orm member
-        store = self.orm_call(store)
-        
-        resp = {
+        })
+        return self.orm_call(store)
+
+    def create_store(
+        self, user_id: int, store_create: schemas.StoreCreate
+    ) -> schemas.MessageStoreResp:
+        store = self.create_store_record(user_id, store_create)
+        return {
             "message": "Store Created Successfully",
             "data": store,
             "status": status.HTTP_201_CREATED,
         }
-
-        return resp
-    
-    def create_shopify_store(
-        self, user_id: int, store_create: schemas.StoreCreate
-    ) -> schemas.MessageStoreResp:
-        # check store
-        if isinstance(store_create, dict):
-            store_check = self.store_action.check_store(store_create.get('name'))
-        else:
-            store_check = self.store_action.check_store(store_create.name)
-            
-        if store_check:
-            raise HTTPException(
-                detail="Store exist", status_code=status.HTTP_409_CONFLICT
-            )
-
-        # data mapping
-        if isinstance(store_create, dict):
-            store_dict = store_create
-        else:
-            store_dict = store_create.model_dump()
-            
-        store_dict["slug"] = slug_gen()[:14]
-        store_dict["created_by"] = user_id
-        
-        # create store
-        store = self.store_action.create_store(store_dict)
-        # store member data mapping
-        store_member_dict = {
-            "store_id": store.id,
-            "member_id": user_id,
-            "role": RoleOptions.admin.value,
-        }
-        # create store member
-        self.store_member_action.create_store_member(store_member_dict)
-        # store orm member
-        store = self.orm_call(store)
-        
-        return store
 
     def get_store(self, slug: str) -> schemas.MessageStoreResp:
         # chek for store
@@ -154,23 +107,17 @@ class StoreService:
         return resp
 
 
-    def get_shopify_store(self, shopify_store_id: str) -> schemas.MessageStoreResp:
-        # chek for store
-        store = self.store_action.get_shopify_store(shopify_store_id)
+    def get_store_by_platform_id(self, platform_store_id: str) -> schemas.MessageStoreResp:
+        store = self.store_action.get_by_platform_id(platform_store_id)
         if store:
-            store = self.orm_call(store)
-            return store
-        else:
-            return False
-        
-    def get_shopify_store_by_url(self, shop_url: str) -> schemas.MessageStoreResp:
-        # chek for store
-        store = self.store_action.get_shopify_store_by_url(shop_url)
+            return self.orm_call(store)
+        return False
+
+    def get_store_by_url(self, store_url: str) -> schemas.MessageStoreResp:
+        store = self.store_action.get_by_url(store_url)
         if store:
-            store = self.orm_call(store)
-            return store
-        else:
-            return False
+            return self.orm_call(store)
+        return False
 
 
     def get_user_store(self, user_id: int) -> schemas.MessageListStoreResp:
@@ -195,7 +142,7 @@ class StoreService:
                 store_data = user_store.__dict__.copy()  # Make a copy of the dictionary
                 for key, value in store_data.items():
                     if isinstance(value, enum.Enum):
-                        store_data[key] = value.value  # "shopify", not "StoreType.SHOPIFY"
+                        store_data[key] = value.value  # enum value, e.g. "custom" not "StoreType.CUSTOM"
                     elif not isinstance(value, str):
                         store_data[key] = str(value)
 
@@ -272,16 +219,13 @@ class StoreService:
         # delete store
         self.store_action.delete_store(store)
     
-    def delete_shopify_store_by_id(self, shopify_store_id: str):
-        # check store
-        store = self.store_action.get_shopify_store(shopify_store_id)
-
+    def delete_store_by_platform_id(self, platform_store_id: str):
+        store = self.store_action.get_by_platform_id(platform_store_id)
         if not store:
             raise HTTPException(
                 detail="Store does not exists",
                 status_code=status.HTTP_404_NOT_FOUND,
             )
-        # delete store
         self.store_action.delete_store(store)
 
 

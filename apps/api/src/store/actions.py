@@ -1,5 +1,4 @@
 # application imports
-import requests
 from store.models import Store, StoreMember
 from sqlalchemy.orm import Session
 from fastapi import HTTPException, status
@@ -29,11 +28,11 @@ class StoreAction():
     def get_inactive_store(self, slug: str):
         return self.base_query().filter(Store.slug == slug).first()
     
-    def get_shopify_store(self, shopify_store_id: str):
-        return self.base_query().filter(Store.store_id == str(shopify_store_id)).first()
-    
-    def get_shopify_store_by_url(self, shop_url: str):
-        return self.base_query().filter(Store.url == shop_url).first()
+    def get_by_platform_id(self, platform_store_id: str):
+        return self.base_query().filter(Store.store_id == str(platform_store_id)).first()
+
+    def get_by_url(self, store_url: str):
+        return self.base_query().filter(Store.url == store_url).first()
 
     # get stores  that user is a member of.
     def get_user_stores(self, user_id: int):

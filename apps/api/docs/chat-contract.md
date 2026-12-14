@@ -2,8 +2,9 @@
 
 How the widget (`apps/widget`) talks to the API (`apps/api`): a Socket.IO chat with streamed replies, a
 REST checkout, and a REST fallback for when the socket can't connect. This is the contract both sides
-implement and were tested against end to end (real API on Postgres with `LLM_PROVIDER=fake`, the built
-widget in a browser, Shopify's Admin API stubbed).
+implement and were tested against end to end (real API on Postgres with `LLM_PROVIDER=fake` and the mock
+checkout provider, the built widget in a browser; the optional Shopify adapter is tested with a stubbed
+Admin API).
 
 Server: `apps/api/src/session/chat_socket.py` (Socket.IO), `apps/api/src/session/router.py` (REST).
 Client: `apps/widget/src/chat/controller.ts`. Tests: `apps/api/tests/test_public_api.py`,
@@ -53,7 +54,7 @@ Client: `apps/widget/src/chat/controller.ts`. Tests: `apps/api/tests/test_public
 
 - `status`: `negotiating`, `pending_confirmation`, `deal_rejected`, `agreed`, `failed`, `cancelled`.
 - `currentOffer`, `price`, `finalPrice`, `listPrice` are numbers (the widget also accepts `{ price }`).
-- `currency` is the store's Shopify currency, else the API's `DEFAULT_CURRENCY` (`USD`).
+- `currency` is the store's currency, else the API's `DEFAULT_CURRENCY` (`USD`).
 - There is no `product.imageUrl` (pricing rules store no image).
 - `session_state` carries no product or currency: the widget stores the product (with its currency)
   next to the session id when the session starts, and reuses it on resume.
@@ -80,12 +81,14 @@ offer is pending.
 `POST /api/v1/bargain/{store_slug}/session/{session_slug}/checkout/` with `{ variant_id }` (optional: the
 session's variant is used when the body has none).
 
-- Only for a session with an agreed deal: otherwise `409` "No agreed deal for this session", and Shopify is
-  never called. The variant must be the one negotiated (`400` otherwise).
-- Creates a one-time Shopify discount (price rule + code) for the agreed price and a checkout, and returns
-  `{ data: { web_url, token, ... } }`. The widget opens `web_url`.
+- Only for a session with an agreed deal: otherwise `409` "No agreed deal for this session", and the
+  checkout provider is never called. The variant must be the one negotiated (`400` otherwise).
+- The configured checkout provider (`CHECKOUT_PROVIDER`) creates the checkout and returns
+  `{ data: { web_url, token, discount_code, ... } }`. `mock` (the default) returns a local
+  `GET /demo/checkout` page on the API; `shopify` creates a one-time Shopify discount (price rule + code)
+  and checkout. The widget opens `web_url`.
 - Idempotent: calling it again for the same session returns the same checkout (`web_url`, `token`,
-  `discount_code`) without creating another discount. The widget calls it again when the shopper reloads
+  `discount_code`) without creating another checkout. The widget calls it again when the shopper reloads
   the page after agreeing and before opening checkout.
 - Unknown store or session: `404`.
 
@@ -117,9 +120,11 @@ message "Yes, I accept." and **Keep negotiating** sends "No, let's keep negotiat
 them as a typed acceptance / rejection of the pending offer. **End** only forgets the session locally
 (there is no REST cancel).
 
-## Public rule lookup (Shopify theme extension)
+## Public rule lookup (optional Shopify integration)
 
-`GET /api/v1/store/shopify/rules?shopify_id=<shop id>&product_id=<id>` returns the store's newest active
-rule containing the product: `{ id, name, slug, scope, active, items: [{ product_id, variant_id, name,
-price, url, handle }], store: { name, slug, store_id } }`. No `threshold`, no creator. Unknown shop: `404`.
-The parked Shopify theme extension passes the store, product and rule to `Bargain.init(...)`.
+`GET /api/v1/store/shopify/rules?shopify_id=<shop id>&product_id=<id>` (provided by
+`integrations/shopify/router.py`, mounted when the Shopify integration is enabled) returns the store's
+newest active rule containing the product: `{ id, name, slug, scope, active, items: [{ product_id,
+variant_id, name, price, url, handle }], store: { name, slug, store_id } }`. No `threshold`, no creator.
+Unknown shop: `404`. The parked Shopify theme extension passes the store, product and rule to
+`Bargain.init(...)`.

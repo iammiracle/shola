@@ -5,16 +5,19 @@ after the deal (resume -> session_state agreed -> checkout). The first call deac
 second call used to fail with "Session is not active". Also, checkout on a session with no deal
 (truce 0) computed a 100% discount.
 
-Shopify's Admin API is replaced by a fake `requests` in session/router.py; no database (see test_public_api).
+The developer flow uses the mock provider; the Shopify provider is tested with a fake `requests` in
+integrations/shopify/checkout.py. No database (see test_public_api).
 """
 import re
 
 import pytest
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
+from integrations.shopify import checkout as shopify_checkout
 from negotiator.state import AGREED
-from session import router as session_router_module
 from session.actions import SessionAction
+from session.checkout import mock_checkout_router
 from store.actions import StoreAction
 
 from test_public_api import LIST_PRICE, make_app, make_rule, make_session, make_store
@@ -59,7 +62,8 @@ def shop(monkeypatch):
     rule = make_rule(store)
     session = make_session(store, rule)
     fake = FakeShopify()
-    monkeypatch.setattr(session_router_module, "requests", fake)
+    monkeypatch.setenv("CHECKOUT_PROVIDER", "shopify")
+    monkeypatch.setattr(shopify_checkout, "requests", fake)
     monkeypatch.setattr(StoreAction, "get_store", lambda self, slug: store)
     monkeypatch.setattr(SessionAction, "get_session", lambda self, slug, store_id: session if slug == session.slug else None)
     monkeypatch.setattr(SessionAction, "update_session", lambda self, s: s)
@@ -121,3 +125,35 @@ def test_checkout_of_a_cancelled_session_is_404(shop):
     shop["session"].active = False
     shop["session"].negotiation_status = "cancelled"
     assert shop["client"].post(URL, json={"variant_id": "v1"}).status_code == 404
+
+
+def test_mock_checkout_provider_creates_a_local_demo_checkout(shop, monkeypatch):
+    monkeypatch.setenv("CHECKOUT_PROVIDER", "mock")
+    monkeypatch.setenv("APP_URL", "http://api.example")
+    monkeypatch.delenv("PUBLIC_API_URL", raising=False)
+    agree(shop["session"])
+    resp = shop["client"].post(URL, json={})
+    assert resp.status_code == 200, resp.text
+    data = resp.json()["data"]
+    assert data["web_url"].startswith("http://api.example/demo/checkout?")
+    assert "session=sess-1" in data["web_url"] and "price=102.00" in data["web_url"]
+    assert data["discount_code"].startswith("BARGAIN-")
+    assert data["token"] == "mock-sess-1"
+    assert shop["shopify"].calls == []  # the mock provider never calls Shopify
+
+    again = shop["client"].post(URL, json={})
+    assert again.status_code == 200, again.text
+    assert again.json()["data"]["web_url"] == data["web_url"]
+
+
+def test_demo_checkout_page_renders_without_auth_and_escapes_values():
+    app = FastAPI()
+    app.include_router(mock_checkout_router)
+    client = TestClient(app)
+    resp = client.get("/demo/checkout", params={"session": "s1", "price": "102.00", "code": "BARGAIN-TEST"})
+    assert resp.status_code == 200
+    assert "Bargain demo checkout" in resp.text
+    assert "$102.00" in resp.text and "BARGAIN-TEST" in resp.text
+
+    escaped = client.get("/demo/checkout", params={"session": "<script>", "price": "1", "code": "x"})
+    assert "<script>" not in escaped.text

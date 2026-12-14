@@ -19,7 +19,7 @@ class RuleSession(AbstractModel):
     discount_code = Column(String)
     item =  Column(JSONB)
     checkout_token = Column(String)
-    checkout_url = Column(String)            # Shopify checkout web_url, so a repeated checkout call returns it
+    checkout_url = Column(String)            # checkout web_url, so a repeated checkout call returns it
 
     # Negotiation state, written by the engine (session/negotiation.py).
     product_id = Column(String)

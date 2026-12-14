@@ -1,6 +1,6 @@
-"""Seed a local database for trying the widget: a merchant, an active Shopify store and an active rule with
+"""Seed a local database for trying the widget: a merchant, an active custom store and an active rule with
 the two products that apps/widget/dev/index.html uses (store f9cb5b906fde46, rule 2664ac42bba148,
-list prices 600.00 and 749.95, threshold 10%).
+list prices 600.00 and 749.95, threshold 10%). No Shopify account is needed.
 
     cd apps/api/src && ../.venv/bin/python ../examples/seed_demo.py
 
@@ -27,8 +27,8 @@ user = User(first_name="Demo", last_name="Merchant", email="merchant@example.com
             password=hash_password("e2e-test-password"), is_verified=True)
 db.add(user)
 db.flush()
-store = Store(name="Quickstart (3130de83)", type=StoreType.SHOPIFY, url="demo-shop.myshopify.com",
-              store_id="84859683129", access_token="dummy-token", slug="f9cb5b906fde46", created_by=user.id,
+store = Store(name="Demo Store", type=StoreType.CUSTOM, url="demo.example",
+              store_id="demo-store-1", access_token=None, slug="f9cb5b906fde46", created_by=user.id,
               timezone="Europe/Stockholm", currency="USD", money_format="${{amount}}", active=True)
 db.add(store)
 db.flush()

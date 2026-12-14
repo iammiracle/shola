@@ -7,6 +7,7 @@ Optional platform adapters. Nothing in the core product (`apps/api`, `apps/web`,
 |---|---|---|
 | [`shopify/`](shopify) | Shopify app scaffold (React Router 7, Prisma) and theme app embed that loads the Bargain widget | **Parked** — not part of the active product yet |
 
-The Shopify-related API routes (`apps/api/src/store/shopify_router.py` and the checkout path in
-`apps/api/src/session/router.py`) are still in the API; move them behind a checkout/provider interface
-before resuming Shopify work.
+The API-side Shopify adapter lives in `apps/api/src/integrations/shopify/` (`router.py` for OAuth, billing
+and product sync; `checkout.py` for the Shopify checkout provider). It is disabled by default: set
+`SHOPIFY_ENABLED=true` (or both `SHOPIFY_API_KEY` and `SHOPIFY_SECRET_KEY`) to mount its routes, and
+`CHECKOUT_PROVIDER=shopify` to use it for checkout. The core checkout defaults to the local `mock` provider.

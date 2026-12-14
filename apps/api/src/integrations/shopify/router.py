@@ -1,6 +1,5 @@
 # framework import
 from datetime import datetime, timedelta, timezone
-import shopify
 from collections import namedtuple
 import re
 import pytz
@@ -61,7 +60,6 @@ def verify_hmac_header(query_params):
 @shopify_router.get(
     "/connect/",
     status_code=status.HTTP_201_CREATED,
-    # response_model=schemas.MessageShopifyStoreConnectResponse,
 )
 async def connect_shopify_store(
     request: Request,
@@ -71,7 +69,7 @@ async def connect_shopify_store(
     query_params = dict(request.query_params)
         
     if verified := verify_hmac_header(query_params):
-        store = store_service(db).get_shopify_store_by_url(query_params.get('shop'))
+        store = store_service(db).get_store_by_url(query_params.get('shop'))
         
         if store and store['active']:
             magic_token =  user_service(db).generate_magic_link_token(store['creator'].email)
@@ -131,7 +129,7 @@ async def uninstall_shopify_store(request: Request, db:Session = Depends(get_db)
     
     topic = request.headers.get('x-shopify-topic')
     if topic == "app/uninstalled":
-        store_service(db).delete_shopify_store_by_id(shopify_store_id=data_dict.get("id"))
+        store_service(db).delete_store_by_platform_id(platform_store_id=data_dict.get("id"))
     elif topic == "shop/update":
         update_store_from_shop(db, data_dict)
 
@@ -246,10 +244,10 @@ async def get_or_create_store(shop_details, db, user, access_token):
         'currency': shop_details.get('currency'),
         'money_format': shop_details.get('money_format')
     }                        
-    store = store_service(db).get_shopify_store(str(shop_details.get('id')))
+    store = store_service(db).get_store_by_platform_id(str(shop_details.get('id')))
     
     if not store:
-        store = store_service(db).create_shopify_store(user.id, shopify_store_vals) 
+        store = store_service(db).create_store_record(user.id, shopify_store_vals) 
         
     return store
         
@@ -604,7 +602,7 @@ def get_rule_based_product_store(
     # current_user: User = Depends(access_right.member_of_store),
     db: Session = Depends(get_db)
 ):
-    resp = rule_service(db).get_store_rules_based_on_shopify_product(product_id, variant_id, shopify_id)
+    resp = rule_service(db).get_store_rules_based_on_product(shopify_id, product_id, variant_id)
 
     return resp
 

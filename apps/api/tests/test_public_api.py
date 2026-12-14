@@ -21,7 +21,7 @@ from session.router import session_router
 from store import access_right
 from store.actions import StoreAction
 from store.models import Store
-from store.shopify_router import shopify_router
+from integrations.shopify.router import shopify_router
 from database import get_db
 
 LIST_PRICE = 120.0
@@ -139,7 +139,7 @@ def known(monkeypatch):
     rule = make_rule(store)
     data = {"store": store, "rule": rule, "session": make_session(store, rule, old_bot=True)}
     monkeypatch.setattr(StoreAction, "get_store", lambda self, slug: store if slug == store.slug else StoreAction_get_store(self, slug))
-    monkeypatch.setattr(StoreAction, "get_shopify_store", lambda self, sid: store if str(sid) == store.store_id else None)
+    monkeypatch.setattr(StoreAction, "get_by_platform_id", lambda self, sid: store if str(sid) == store.store_id else None)
     monkeypatch.setattr(RuleAction, "get_rule", lambda self, slug, store_id: rule if slug == rule.slug else None)
     monkeypatch.setattr(RuleAction, "get_rule_by_product", lambda self, pid, vid, store_id: [rule] if pid == "p1" else [])
     monkeypatch.setattr(SessionAction, "get_session",

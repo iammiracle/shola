@@ -42,7 +42,7 @@ class MessageRuleResp(ResponseModel):
     data: RuleResponse
 
 
-# Public (shopper-facing) rule: what the Shopify theme extension and the widget need (rule slug, store,
+# Public (shopper-facing) rule: what the widget and integrations need (rule slug, store,
 # items with list prices). No threshold or any other floor/minimum field, and no creator.
 class PublicRuleResponse(AbstractModel):
     id: int
