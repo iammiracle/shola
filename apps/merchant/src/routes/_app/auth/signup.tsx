@@ -20,8 +20,7 @@ export const Route = createFileRoute("/_app/auth/signup")({
 })
 
 function Signup() {
-  const [firstName, setFirstName] = useState("")
-  const [lastName, setLastName] = useState("")
+  const [name, setName] = useState("")
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [acceptedTerms, setAcceptedTerms] = useState(false)
@@ -39,9 +38,10 @@ function Signup() {
       })
       return
     }
+    const [first_name, ...rest] = name.trim().split(/\s+/)
     const body = {
-      first_name: firstName,
-      last_name: lastName,
+      first_name,
+      last_name: rest.join(" "),
       email,
       password,
     }
@@ -53,8 +53,7 @@ function Signup() {
           status: "success",
         })
         // reset form
-        setFirstName("")
-        setLastName("")
+        setName("")
         setEmail("")
         setPassword("")
       })
@@ -79,22 +78,20 @@ function Signup() {
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto flex max-w-md flex-col gap-12">
           <div className="text-center">
-            <img
-              className="mx-auto h-12 w-auto"
-              src="https://landingfoliocom.imgix.net/store/collection/clarity-dashboard/images/logo-symbol.svg"
-              alt=""
-            />
+            <img className="mx-auto h-12 w-auto" src="/bargain.png" alt="" />
             <h1 className="mt-12 font-heading text-3xl font-bold">
               Create free account
             </h1>
-            <p className="mt-4 text-sm font-medium text-muted-foreground">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Turpis
-              morbi pulvinar venenatis non.
-            </p>
           </div>
 
           <form action="#" method="POST">
             <FieldGroup>
+              <Field>
+                <Button type="button" variant="outline" size="lg">
+                  <img data-icon="inline-start" src="/shopify.svg" alt="" />
+                  Continue with Shopify
+                </Button>
+              </Field>
               <Field>
                 <Button type="button" variant="outline" size="lg">
                   <img
@@ -102,32 +99,21 @@ function Signup() {
                     src="https://landingfoliocom.imgix.net/store/collection/clarity-dashboard/images/previews/sign-in/1/google-logo.svg"
                     alt=""
                   />
-                  Sign up with Google
+                  Continue with Google
                 </Button>
               </Field>
 
               <FieldSeparator>or</FieldSeparator>
 
               <Field>
-                <FieldLabel htmlFor="first_name">First Name</FieldLabel>
+                <FieldLabel htmlFor="name">Name</FieldLabel>
                 <Input
                   type="text"
-                  name="first_name"
-                  id="first_name"
-                  placeholder="First Name"
-                  value={firstName}
-                  onChange={(e) => setFirstName(e.target.value)}
-                />
-              </Field>
-              <Field>
-                <FieldLabel htmlFor="last_name">Last Name</FieldLabel>
-                <Input
-                  type="text"
-                  name="last_name"
-                  id="last_name"
-                  placeholder="Last Name"
-                  value={lastName}
-                  onChange={(e) => setLastName(e.target.value)}
+                  name="name"
+                  id="name"
+                  placeholder="Full name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
                 />
               </Field>
               <Field>
@@ -175,13 +161,7 @@ function Signup() {
                 <Button
                   type="submit"
                   size="lg"
-                  disabled={
-                    !acceptedTerms ||
-                    !email ||
-                    !password ||
-                    !firstName ||
-                    !lastName
-                  }
+                  disabled={!acceptedTerms || !email || !password || !name}
                   onClick={createUser}
                 >
                   Sign up

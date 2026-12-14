@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import {
   Field,
+  FieldDescription,
   FieldGroup,
   FieldLabel,
   FieldSeparator,
@@ -167,7 +168,17 @@ function Login() {
               <Field>
                 <Button type="button" variant="outline" size="lg">
                   <img data-icon="inline-start" src="/shopify.svg" alt="" />
-                  Sign in with Shopify
+                  Continue with Shopify
+                </Button>
+              </Field>
+              <Field>
+                <Button type="button" variant="outline" size="lg">
+                  <img
+                    data-icon="inline-start"
+                    src="https://landingfoliocom.imgix.net/store/collection/clarity-dashboard/images/previews/sign-in/1/google-logo.svg"
+                    alt=""
+                  />
+                  Continue with Google
                 </Button>
               </Field>
 
@@ -234,6 +245,12 @@ function Login() {
                   {loading && <Spinner data-icon="inline-start" />}
                   Sign in
                 </Button>
+                <FieldDescription className="text-center">
+                  Don't have an account?{" "}
+                  <Link to="/auth/signup" className="font-bold">
+                    Sign up
+                  </Link>
+                </FieldDescription>
               </Field>
             </FieldGroup>
           </form>
