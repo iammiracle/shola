@@ -438,7 +438,7 @@ function SelectedItem({
     <li className="flex flex-col">
       <div className="flex items-stretch justify-between gap-5 py-7">
         <img
-          className="size-16 shrink-0 rounded-lg object-cover"
+          className="size-16 shrink-0 rounded-sm object-cover"
           src={isCategory ? "/shopify.svg" : url}
           alt=""
         />

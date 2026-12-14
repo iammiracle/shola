@@ -85,7 +85,7 @@ export function ProductOption({
     >
       <div className="flex w-full items-stretch justify-between gap-5">
         <img
-          className="size-16 shrink-0 rounded-lg object-cover"
+          className="size-16 shrink-0 rounded-sm object-cover"
           src={isCategory ? "/shopify.svg" : product?.image?.src}
           alt=""
         />
