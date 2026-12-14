@@ -5,7 +5,7 @@ import {
   collectionByHandle,
   demoProducts,
   formatPrice,
-} from "@/data/demo-catalog"
+} from "@/data/demo.catalog"
 
 export function getStaticPaths() {
   return demoProducts.map((product) => ({
@@ -25,11 +25,11 @@ const collection = collectionByHandle(product.collection)
   <section class="py-10 sm:py-14">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <nav class="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-        <a href="/bargain-ai" class="hover:text-foreground">Demo store</a>
+        <a href="/demo" class="hover:text-foreground">Demo store</a>
         {collection && <span>/</span>}
         {collection && (
           <a
-            href={`/bargain-ai/collections/${collection.handle}`}
+            href={`/demo/collections/${collection.handle}`}
             class="hover:text-foreground"
           >
             {collection.title}

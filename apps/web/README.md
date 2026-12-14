@@ -1,6 +1,6 @@
 # Bargain website (`apps/web`)
 
-The public marketing site and demo store: landing page, `/bargain-ai` demo store,
+The public marketing site and demo store: landing page, `/demo` store,
 FAQ and privacy policy. It is a static Astro site; the merchant app (login,
 sign-up, dashboard) lives on its own domain and is only linked to from here.
 
@@ -23,9 +23,9 @@ sign-up, dashboard) lives on its own domain and is only linked to from here.
 | URL                                        | File                                              |
 | ------------------------------------------ | ------------------------------------------------- |
 | `/`                                        | `src/pages/index.astro`                           |
-| `/bargain-ai`                              | `src/pages/bargain-ai/index.astro`                |
-| `/bargain-ai/collections/[handle]`         | `src/pages/bargain-ai/collections/[handle].astro` |
-| `/bargain-ai/products/[handle]`            | `src/pages/bargain-ai/products/[handle].astro`    |
+| `/demo`                                    | `src/pages/demo/index.astro`                      |
+| `/demo/collections/[handle]`               | `src/pages/demo/collections/[handle].astro`       |
+| `/demo/products/[handle]`                  | `src/pages/demo/products/[handle].astro`          |
 | `/faq`                                     | `src/pages/faq.astro`                             |
 | `/privacy-policy`                          | `src/pages/privacy-policy.astro`                  |
 | anything else                              | `src/pages/404.astro`                             |
@@ -34,25 +34,25 @@ Marketing sections live in `src/components/marketing/`. The shared `<head>`
 (title, description, canonical, OpenGraph, Twitter card, icons) is in
 `src/layouts/main.astro`; the values are in `src/lib/site.ts`.
 
-### Demo store (`/bargain-ai`)
+### Demo store (`/demo`)
 
 A small static storefront for trying the chat widget:
 
-- `src/data/demo-catalog.ts` holds the demo collections (Snowboards, Apparel)
+- `src/data/demo.catalog.ts` holds the demo collections (Snowboards, Apparel)
   and products (ids, variants, prices, images). The ids and prices match
   `apps/api/examples/seed_demo.py`; run that script to create or refresh the
   demo store and rule in Postgres.
 - `src/layouts/demo.astro` is the storefront layout (store header, collection
   links, footer notice).
-- `src/pages/bargain-ai/` generates the home, collection and product pages
+- `src/pages/demo/` generates the home, collection and product pages
   from the catalog (`getStaticPaths`).
 - `src/components/demo/BargainWidget.astro` loads `bargain-widget.js` and calls
   `window.Bargain.init(...)` for the product on the page. When no widget origin
   is configured it shows a short setup note instead.
 - Product illustrations are local SVGs in `public/images/demo/`.
 
-The home page has a "Meet Bargain AI" section (`meet-bargain-ai.astro`) with a
-static example conversation (`bargain-ai-conversation.astro`), and the nav/footer
+The home page has a "Meet Bargain AI" section (`meet.bargain-ai.astro`) with a
+static example conversation (`demo.conversation.astro`), and the nav/footer
 link to the demo store.
 
 ### JavaScript

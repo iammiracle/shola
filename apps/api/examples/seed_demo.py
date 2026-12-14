@@ -1,4 +1,4 @@
-"""Seed (or refresh) the local demo store for the widget and the `/bargain-ai` demo storefront.
+"""Seed (or refresh) the local demo store for the widget and the `/demo` storefront.
 
 Creates a merchant, an active custom store and an active rule with the products that
 `apps/web/src/data/demo-catalog.ts` and `apps/widget/dev/index.html` use

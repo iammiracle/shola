@@ -1,0 +1,49 @@
+---
+import DemoLayout from "@/layouts/demo.astro"
+import ProductCard from "@/components/demo/ProductCard.astro"
+import { demoCollections, productsByCollection } from "@/data/demo.catalog"
+---
+
+<DemoLayout
+  title="Demo store — Bargain"
+  description="Try Bargain AI on a demo store: pick a product and make an offer."
+>
+  <div class="border-b bg-muted/40">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 text-sm sm:px-6">
+      <p class="text-muted-foreground">
+        <span class="font-medium text-foreground">Demo store.</span> Open a product and make an
+        offer — Bargain AI negotiates live.
+      </p>
+      <a
+        href="/"
+        class="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+      >
+        ← Back to Bargain
+      </a>
+    </div>
+  </div>
+
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+    {demoCollections.map((collection) => {
+      const products = productsByCollection(collection.handle)
+      return (
+        <section class="mb-12 last:mb-0">
+          <div class="flex flex-wrap items-baseline justify-between gap-3">
+            <h2 class="font-heading text-2xl font-semibold">{collection.title}</h2>
+            <a
+              href={`/demo/collections/${collection.handle}`}
+              class="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+            >
+              View {collection.title}
+            </a>
+          </div>
+          <div class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {products.map((product) => (
+              <ProductCard product={product} />
+            ))}
+          </div>
+        </section>
+      )
+    })}
+  </div>
+</DemoLayout>

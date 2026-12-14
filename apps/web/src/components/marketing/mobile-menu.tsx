@@ -76,7 +76,7 @@ export function MobileMenu({
               </Button>
             </>
           ) : (
-            <Button nativeButton={false} render={<a href="/bargain-ai" />}>
+            <Button nativeButton={false} render={<a href="/demo" />}>
               Try the demo
             </Button>
           )}

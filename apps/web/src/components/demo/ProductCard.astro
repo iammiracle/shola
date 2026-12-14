@@ -1,5 +1,5 @@
 ---
-import { formatPrice, type DemoProduct } from "@/data/demo-catalog"
+import { formatPrice, type DemoProduct } from "@/data/demo.catalog"
 
 interface Props {
   product: DemoProduct
@@ -9,7 +9,7 @@ const { product } = Astro.props
 ---
 
 <a
-  href={`/bargain-ai/products/${product.handle}`}
+  href={`/demo/products/${product.handle}`}
   class="group flex flex-col overflow-hidden rounded-xl border bg-card transition hover:shadow-md"
 >
   <div class="aspect-square overflow-hidden bg-muted">

@@ -38,7 +38,7 @@ export const CONTACT_EMAIL = env.PUBLIC_CONTACT_EMAIL || ""
 
 export const NAV_LINKS = [
   { label: "Features", href: "/#features" },
-  { label: "Bargain AI", href: "/bargain-ai" },
+  { label: "Demo", href: "/demo" },
   { label: "Pricing", href: "/#pricing" },
   { label: "Support", href: "/" },
 ] as const
@@ -58,7 +58,7 @@ export const BARGAIN_AI_KEYWORDS = [
 ]
 
 /**
- * Demo storefront (`/bargain-ai`). The widget and API origins come from env;
+ * Demo storefront (`/demo`). The widget and API origins come from env;
  * in dev they default to the local widget and API dev servers. The store and
  * rule slugs default to the ids created by apps/api/examples/seed_demo.py.
  */

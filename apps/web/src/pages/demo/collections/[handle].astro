@@ -1,7 +1,7 @@
 ---
 import DemoLayout from "@/layouts/demo.astro"
 import ProductCard from "@/components/demo/ProductCard.astro"
-import { demoCollections, productsByCollection } from "@/data/demo-catalog"
+import { demoCollections, productsByCollection } from "@/data/demo.catalog"
 
 export function getStaticPaths() {
   return demoCollections.map((collection) => ({
@@ -20,7 +20,7 @@ const products = productsByCollection(collection.handle)
 >
   <section class="py-10 sm:py-14">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <a href="/bargain-ai" class="text-sm text-muted-foreground hover:text-foreground">
+      <a href="/demo" class="text-sm text-muted-foreground hover:text-foreground">
         ← All products
       </a>
       <h1 class="mt-4 font-heading text-3xl font-bold tracking-tight sm:text-4xl">
