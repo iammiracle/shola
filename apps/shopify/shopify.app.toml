@@ -1,7 +1,7 @@
 # Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
 
 name = "Bargain - AI Negotiation Tool"
-client_id = "5935e5aaafa153b5e8ee3b734f64a523"
+client_id = ""  # set locally (SHOPIFY_API_KEY); not committed
 application_url = "https://api.trybargain.co/api/v1/store/shopify/connect"
 embedded = false
 
