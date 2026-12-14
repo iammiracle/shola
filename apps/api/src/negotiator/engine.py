@@ -1,16 +1,13 @@
 """The negotiation turn: analysis -> strategy -> response.
 
-A port of Shola's LangGraph graph (api.getshola.com src/bargain/graph). The graph there is a straight
-line (START -> analyze_customer_message -> determine_strategy -> generate_response; its conditional
-edge points at "__wait__", which is not a node, so every turn simply ends), and its state was kept in
-Redis between turns. Here the same three nodes run in sequence and the state is kept on the Bargain
-session row, so no graph runtime or checkpointer is needed.
+Three nodes run in sequence and the state is kept on the Bargain session row, so no graph runtime or
+checkpointer is needed.
 
 - analysis_node: LLM, structured output (intent, sentiment, priceRequested). Falls back to keyword
   analysis if the LLM call fails.
 - strategy_node: deterministic code (negotiator/strategy.py). The only place prices are decided.
 - response_node: LLM phrases the reply around the decided price, streamed through PriceGuard so it can
-  never state another price. Confirmation/closing messages are fixed text, as in Shola.
+  never state another price. Confirmation/closing messages are fixed text.
 """
 import logging
 from dataclasses import dataclass, field

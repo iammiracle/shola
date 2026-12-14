@@ -1,7 +1,6 @@
 """Negotiation state shared by the engine, the REST session flow and the Socket.IO chat.
 
-Ported from Shola's LangGraph state (api.getshola.com src/bargain/types.ts). The state lives on
-the Bargain session row (see session/negotiation.py), not in Redis.
+The state lives on the Bargain session row (see session/negotiation.py), not in Redis.
 """
 from dataclasses import asdict, dataclass, field
 from typing import Optional
@@ -20,7 +19,7 @@ OPEN_STATUSES = frozenset({NEGOTIATING, PENDING_CONFIRMATION, DEAL_REJECTED})
 TERMINAL_STATUSES = frozenset({AGREED, FAILED, CANCELLED})
 
 SENTIMENTS = ("positive", "neutral", "negative")
-# Shola's intents. The analysis may also say "offer", which means the same as "negotiate".
+# Negotiation intents. The analysis may also say "offer", which means the same as "negotiate".
 INTENTS = ("negotiate", "accept", "reject_offer", "reject_negotiation", "inquire", "clarify")
 _INTENT_ALIASES = {"offer": "negotiate", "counter_offer": "negotiate", "counteroffer": "negotiate"}
 

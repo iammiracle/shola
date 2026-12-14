@@ -5,9 +5,7 @@ The chat widget shoppers see on product pages, plus the small Express server tha
 - `src/`: the widget. Preact 11 + TypeScript, webpack 5, Babel 8, Tailwind 4. Builds to one script, `bargain-widget.js`.
 - `server.js` + `dist/`: Express 5 server that serves the built `dist/bargain-widget.js`. `/` redirects to https://trybargain.co.
 
-Shoppers negotiate with **Shola**, Bargain's AI sales agent, over a real-time Socket.IO chat with streamed replies. When they agree on a price, the widget gets a checkout link for that price from the REST API and sends them to it.
-
-This widget replaces the separate Shola widget (React + Vite, `widget.getshola.com`). Everything it did lives here now. See [What came from the Shola widget](#what-came-from-the-shola-widget).
+Shoppers negotiate with **Bargain AI**, Bargain's AI sales agent, over a real-time Socket.IO chat with streamed replies. When they agree on a price, the widget gets a checkout link for that price from the REST API and sends them to it.
 
 ## Embedding
 
@@ -48,7 +46,7 @@ It exposes one API for any website:
 | `debug` | no | log socket traffic to the console |
 | `onEvent` | no | `(event) => void`. See [Events](#events) |
 
-`Bargain.init()` returns `{ open, close, destroy }`. The globals `Bargain.open(productId?)`, `Bargain.close(productId?)` and `Bargain.destroy(productId?)` act on the given product, or on the last one initialised. `Bargain.show` and `Bargain.hide` are aliases (the old `window.Shola.bargain.show/hide`). Calling `init` again for the same store and product replaces the previous widget.
+`Bargain.init()` returns `{ open, close, destroy }`. The globals `Bargain.open(productId?)`, `Bargain.close(productId?)` and `Bargain.destroy(productId?)` act on the given product, or on the last one initialised. `Bargain.show` and `Bargain.hide` are aliases for `open` and `close`. Calling `init` again for the same store and product replaces the previous widget.
 
 You can also skip the JS and use attributes on the script tag:
 
@@ -155,17 +153,3 @@ npm start                                                  # Express server on :
 `npm run build` makes a minified production bundle at `dist/bargain-widget.js` (`webpack --env prod`), and `server.js` serves `dist/` with `Access-Control-Allow-Origin: *` so `<script crossorigin>` and module loaders work too. The build doesn't run git or push anything. Deploy by building and running `npm start`.
 
 The bundle is about 156 KiB minified and includes `socket.io-client`.
-
-## What came from the Shola widget
-
-| Shola widget | here |
-|---|---|
-| `window.Shola.bargain.init/show/hide`, button in `#shola-bargain-btn` | `window.Bargain.init/open/close` (`show`/`hide` aliases), with a configurable `target` |
-| `useChat` socket client: start, streamed `ai_chunk`, `ai_response_complete`, deal confirm/reject, session ended | `src/chat/controller.ts`, on the shared contract v1. It adds resume, reconnect, typing, cancel and errors |
-| Accept / "Not quite" buttons replacing the input | Offer card with Accept / Keep negotiating |
-| Current-offer section above the input | Product strip with list price and current offer |
-| "Congratulations" deal screen and checkout button | Deal screen with price, savings, and checkout through the REST endpoint |
-| Online dot, system messages, auto-resize textarea, Enter to send, open/close animation, max z-index, "Powered by" footer | Ported |
-| `VITE_BACKEND_URL` | `BARGAIN_API_URL` at build time, plus runtime overrides |
-| `vercel.json`: `/` redirects to the site, CORS on the script | `server.js`: `/` → trybargain.co, CORS on `dist/` |
-| Not ported | `bargain:accept`/`reject`, `offer_received`, `deal_completed` and `deal_rejected_confirmed` events (not in the contract). The `publicKey`/`storeUrl`/`productPrice`/`theme` config (the store slug identifies the store, prices come only from the server, and the theme option was never implemented). The Shola logo (the product stays Bargain). React StrictMode and the Vite/ESLint template files |

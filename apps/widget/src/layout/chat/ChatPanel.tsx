@@ -6,7 +6,7 @@ import { useChat } from '../../chat/useChat';
 import { BARGAIN_ICON } from '../BargainButton';
 
 /** The negotiator persona; the product stays "Bargain". */
-const AGENT_NAME = 'Shola';
+const AGENT_NAME = 'Bargain AI';
 
 const FOCUSABLE =
     'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -277,7 +277,7 @@ function Header({
                 <h2 id={titleId} className="m-0 text-[16px] font-bold text-gray-900">
                     {AGENT_NAME}{' '}
                     <span className="font-medium text-gray-500 text-[13px]">
-                        · Bargain sales agent
+                        · AI sales agent
                     </span>
                 </h2>
                 <p className="m-0 text-[12px] text-gray-500" aria-live="polite">

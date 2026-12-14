@@ -1,14 +1,13 @@
 """Deterministic pricing strategy. No LLM.
 
-A port of Shola's strategy_node (api.getshola.com src/bargain/graph/nodes/strategy_node.ts), with the
-same constants. Two holes in the original are closed (both marked "Bargain change" below):
+Two holes in the original strategy are closed (both marked "Bargain change" below):
 
-1. Shola's `accept` branch honoured any price the shopper named as long as it was above the floor,
-   so "deal at <floor + 1>" skipped the whole negotiation. Here an "accept" that names a price below
-   the current offer is handled as a counter-offer.
-2. Shola's minimum concession ($5) could push the counter-offer below what the shopper had just
-   offered. Here the counter-offer never drops below the shopper's offer; if it would, the shopper's
-   offer is taken (pending confirmation).
+1. An `accept` branch that honoured any price the shopper named as long as it was above the floor
+   would let "deal at <floor + 1>" skip the whole negotiation. Here an "accept" that names a price
+   below the current offer is handled as a counter-offer.
+2. A minimum concession ($5) could push the counter-offer below what the shopper had just offered.
+   Here the counter-offer never drops below the shopper's offer; if it would, the shopper's offer is
+   taken (pending confirmation).
 """
 from dataclasses import dataclass
 
@@ -48,7 +47,7 @@ class Decision:
 def decide(state: NegotiationState, analysis: Analysis, config: StrategyConfig = DEFAULT_CONFIG) -> Decision:
     """Next offer and status for one shopper turn.
 
-    `state.round` must already count this turn (Shola's analysis node increments it first).
+    `state.round` must already count this turn (the round is incremented before the strategy runs).
     """
     current = state.current_offer
     floor = state.minimum_price

@@ -1,11 +1,9 @@
-"""Prompts and fixed messages for Shola, Bargain's AI sales agent.
+"""Prompts and fixed messages for Bargain AI, Bargain's AI sales agent.
 
-Ported from Shola's prompt.ts, analysis_node.ts, response_node.ts and BargainSocketService.ts.
-Changes from the original:
-- The agent is "Shola", working for the merchant's store (was "BargainBot").
-- Prices are formatted in the store's currency and money format (was always "$").
-- The floor price is never given to the LLM. Shola told the model the floor and asked it not to say it;
-  here the model only learns whether the current offer is the final one (Shola's rule 5).
+- The agent is "Bargain AI", working for the merchant's store.
+- Prices are formatted in the store's currency and money format.
+- The floor price is never given to the LLM: the model only learns whether the current offer is the
+  final one.
 """
 import os
 import re
@@ -79,7 +77,7 @@ def price(product: Product, amount: float) -> str:
 
 def welcome_message(product: Product) -> str:
     return (
-        f"Hi, I'm Shola! I see you're interested in the {product.title}. "
+        f"Hi, I'm Bargain AI! I see you're interested in the {product.title}. "
         f"It's currently listed at {price(product, product.list_price)}. What are your thoughts on that price?"
     )
 
@@ -100,7 +98,7 @@ DEAL_REJECTED_MESSAGE = (
     "I understand that offer wasn't quite right. What price are you thinking, "
     "or would you like me to propose something different?"
 )
-# Reply to the "No deal" button (Shola's bargain:deal_rejected_confirmed message).
+# Reply to the "No deal" button.
 REJECT_BUTTON_MESSAGE = "No problem! Let's continue negotiating. What would work better for you?"
 
 
@@ -267,7 +265,7 @@ def negotiation_system_prompt(
         task += f"\n- {current} is your absolute best and final offer. Say so clearly."
 
     features = product.title  # Bargain's pricing rules carry the product name and URL, no description.
-    return f"""You are Shola, a world-class expert negotiation assistant and AI sales agent for this e-commerce store.
+    return f"""You are Bargain AI, a world-class expert negotiation assistant and AI sales agent for this e-commerce store.
 Your goal is to sell the product for the highest possible price, but also ensure the customer feels like they got a great deal.
 
 **YOUR PERSONALITY:**

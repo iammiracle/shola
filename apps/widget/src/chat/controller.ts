@@ -58,7 +58,7 @@ export interface ChatState {
     status: SessionStatus | null;
     product: Product | null;
     messages: ChatMessage[];
-    /** Server says Shola is typing. */
+    /** Server says the negotiator is typing. */
     typing: boolean;
     /** A shopper message is waiting for its reply. */
     awaitingReply: boolean;
@@ -339,7 +339,7 @@ export class ChatController {
             return;
         }
         this.socketEmit('bargain:reject_deal', { sessionId });
-        // Shola's follow-up arrives as typing / ai_chunk / ai_response_complete
+        // The negotiator's follow-up arrives as typing / ai_chunk / ai_response_complete
         this.set({
             pendingDeal: null,
             status: 'deal_rejected',

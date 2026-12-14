@@ -99,7 +99,7 @@ def make_rule(store):
 
 
 def make_session(store, rule, *, old_bot=False):
-    """A session as the service creates it; `old_bot` adds the pre-Shola system prompt with the floor in it."""
+    """A session as the service creates it; `old_bot` adds the pre-engine system prompt with the floor in it."""
     session = RuleSession(id=11, slug="sess-1", truce=0, active=True, store=store, store_id=store.id,
                           rule=rule, rule_id=rule.id,
                           item={"item_name": "Trail Shoe", "item_url": None, "retail_price": LIST_PRICE,

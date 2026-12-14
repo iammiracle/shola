@@ -10,8 +10,7 @@
 /*
   Storefronts often set `html { font-size: 62.5% }` (Shopify Dawn & co), which
   shrinks every rem-based utility. Pin the scale the widget uses to px so it
-  renders the same on any host page. (Shola's widget worked around the same
-  problem with 1.5rem font sizes.)
+  renders the same on any host page.
 */
 @theme {
   --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;

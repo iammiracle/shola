@@ -1,4 +1,4 @@
-"""LLM providers for the negotiator (port of Shola's src/lib/llm.ts).
+"""LLM providers for the negotiator.
 
 The provider is picked by env:
   LLM_PROVIDER         openai (default) | anthropic | google | fake

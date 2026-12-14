@@ -1,6 +1,6 @@
 """Command-line bargaining chat over Socket.IO (chat contract v1).
 
-Replaces Shola's examples/bargain-example.js. Needs the client extra:
+Needs the client extra:
     pip install "python-socketio[asyncio_client]"
 
     python examples/socket_client.py --url http://localhost:8000 --store <store_slug> --product <product_id> \
@@ -48,12 +48,12 @@ async def main(args) -> int:
         session_id = started["sessionId"]
         product = started["product"]
         print(f"session {session_id}: {product['title']} at {product['listPrice']} {product['currency']}")
-        print(f"    Shola: {started['welcomeMessage']}")
+        print(f"    Bargain AI: {started['welcomeMessage']}")
 
         for message in args.messages:
             print(f"  shopper: {message}")
             await sio.emit("bargain:message", {"sessionId": session_id, "message": message})
-            print("    Shola: ", end="")
+            print("    Bargain AI: ", end="")
             _, done = await wait_for("ai_response_complete")
             print(f"\n           [status={done['status']} offer={done['currentOffer']}]")
             if done["status"] == "pending_confirmation":
@@ -61,7 +61,7 @@ async def main(args) -> int:
                 event = "bargain:reject_deal" if args.reject else "bargain:confirm_deal"
                 print(f"  shopper presses {'No deal' if args.reject else 'Deal'}")
                 await sio.emit(event, {"sessionId": session_id})
-                print("    Shola: ", end="")
+                print("    Bargain AI: ", end="")
                 _, done = await wait_for("ai_response_complete")
                 print()
             if done["status"] in ("agreed", "failed", "cancelled"):

@@ -1,11 +1,8 @@
 # Bargain API
 
-FastAPI backend for Bargain: users, stores, pricing rules, bargain sessions, and the AI negotiator
-**Shola**. Checkout goes through a provider interface (`mock` by default; the optional Shopify adapter lives
-in `src/integrations/shopify`). Python 3.15, SQLAlchemy 2.1 on Postgres.
-
-The negotiator and the real-time chat were ported from the Shola API (`api.getshola.com`, TypeScript,
-Aug 2025). See [Ported from Shola](#ported-from-shola) for what went where.
+FastAPI backend for Bargain: users, stores, pricing rules, bargain sessions, and **Bargain AI**, the AI
+negotiator. Checkout goes through a provider interface (`mock` by default; the optional Shopify adapter
+lives in `src/integrations/shopify`). Python 3.15, SQLAlchemy 2.1 on Postgres.
 
 ## Run locally
 
@@ -68,7 +65,7 @@ LLM clients are created on first use, so the API starts without a key.
 
 ## The negotiation engine (`src/negotiator`)
 
-One shopper message runs three steps, the same nodes as Shola's LangGraph graph:
+One shopper message runs three steps:
 
 ```
 shopper message
@@ -80,8 +77,8 @@ shopper message
 | File | |
 |---|---|
 | `state.py` | `NegotiationState` (list price, floor, current/previous offer, last customer offer, round, status, final price) and statuses |
-| `strategy.py` | Deterministic pricing, a port of Shola's `strategy_node` with the same constants |
-| `prompt.py` | Shola persona, analysis prompt, reply prompt (Shola's 4 example negotiations), fixed messages, price formatting in the store's money format |
+| `strategy.py` | Deterministic pricing |
+| `prompt.py` | Bargain AI persona, analysis prompt, reply prompt (4 example negotiations), fixed messages, price formatting in the store's money format |
 | `price_guard.py` | Streams the reply and replaces any price-like number that the strategy did not decide |
 | `llm.py` | Provider selection (`LLM_PROVIDER`) over LangChain chat models, plus the offline `fake` provider |
 | `engine.py` | `run_turn`, `confirm_deal`, `reject_deal`, `cancel` |
@@ -102,9 +99,9 @@ old bot looked for "Congratulations! Deal is done! Price: X").
 | `F <= P < C` | concede `30%` of the gap in rounds 1-2, `50%` after, at least `5`; if that would go below `P`, take `P` (`pending_confirmation`) |
 | no price | hold `C` |
 
-Always clamped to `[F, L]` and rounded to cents. Two deliberate changes from Shola: an "accept" that
-names a price below the current offer is treated as a counter-offer (Shola accepted any price above the
-floor), and the minimum concession never undercuts the shopper's own offer.
+Always clamped to `[F, L]` and rounded to cents. Two deliberate rules: an "accept" that
+names a price below the current offer is treated as a counter-offer, and the minimum concession never
+undercuts the shopper's own offer.
 
 While a deal is pending, a typed acceptance ("yes", "deal") confirms it, a typed rejection works like
 "No deal", and a new offer reopens the negotiation. The REST widget has no Deal button, so this is how
@@ -119,11 +116,10 @@ that never states the offer gets "My current offer is X." appended. The floor is
 **Failures.** If the analysis call fails, keyword analysis is used. If the reply call fails before any
 text, a fixed reply stating the offer is used. A turn always completes with a code-decided price.
 
-**Why no LangGraph runtime.** Shola's graph is a straight line (its conditional edge points at
-`__wait__`, which is not a node, so each turn ends after the response), and its state was kept in Redis
-between turns. The three nodes are kept as functions and run in order; the state is persisted on the
-session row. That avoids a graph runtime and checkpointer, and keeps token streaming through the price
-guard simple. LangChain chat models are still used for the provider abstraction and structured output.
+**Why no LangGraph runtime.** The three nodes are a straight line and run as functions in order; the
+state is persisted on the session row. That avoids a graph runtime and checkpointer, and keeps token
+streaming through the price guard simple. LangChain chat models are still used for the provider
+abstraction and structured output.
 
 ## Real-time chat (Socket.IO, contract v1)
 
@@ -162,7 +158,7 @@ Server to client:
 
 Event order for a message: `message_received`, `typing {true}`, `ai_chunk`..., `typing {false}`,
 `ai_response_complete`, then `deal_confirmation_required` (pending) or `session_ended` (agreed / failed).
-`confirm_deal` and `reject_deal` reply with one `ai_chunk` + `ai_response_complete` (Shola's closing /
+`confirm_deal` and `reject_deal` reply with one `ai_chunk` + `ai_response_complete` (the closing /
 "let's keep negotiating" message), and `confirm_deal` then sends `session_ended`. `cancel` sends
 `session_ended` only; on an already ended session it repeats the final status. Messages to an ended
 negotiation get `bargain:error` "This negotiation has ended.".
@@ -183,8 +179,8 @@ creating a second checkout.
 Unchanged paths. `PATCH .../session/{slug}/update/` with `chats` runs each user message through the same
 engine (not streamed) and returns the same shape as before:
 
-- `chats` starts with three hidden entries (the old widget renders `chats.slice(3)`), then Shola's welcome.
-  The hidden system entry contains no prices.
+- `chats` starts with three hidden entries (the old widget renders `chats.slice(3)`), then Bargain AI's
+  welcome. The hidden system entry contains no prices.
 - `truce` stays `0` until the deal is agreed, then equals the agreed price (the old widget treats
   `truce > 0` as "deal done").
 - New optional fields: `negotiation_status`, `current_offer`, `negotiation_round`, `final_price`,
@@ -220,23 +216,3 @@ tables with `create_all` (no Alembic yet), so a schema change requires recreatin
   earlier only get `shop/update` after reinstalling.
 - The core API does not import Shopify modules unless `SHOPIFY_ENABLED=true` or `CHECKOUT_PROVIDER=shopify`;
   the adapter lives in `src/integrations/shopify/` (`router.py`, `checkout.py`).
-
-## Ported from Shola
-
-| Shola (`api.getshola.com`) | Here |
-|---|---|
-| LangGraph graph: `analysis_node`, `strategy_node`, `response_node`, `prompt.ts` | `src/negotiator` (see above) |
-| `lib/llm.ts` (OpenAI/Anthropic; nodes hardcoded to Gemini) | `negotiator/llm.py`: OpenAI, Anthropic, Google by `LLM_PROVIDER` |
-| `tools.ts` `check_product` (mock products) | session item from the store's real pricing rule (`rule.items`, `threshold`) |
-| `tools.ts` `validate_price_offer` | strategy floor clamp + price guard |
-| `tools.ts` `generate_discount_code`, socket `generateDiscountCode` (codes Shopify never saw) | checkout endpoint + provider (`session/checkout.py`; mock by default, Shopify price rule + code in `integrations/shopify/checkout.py`) |
-| `BargainSocketService.ts` | `session/chat_socket.py`, contract v1 (`deal_completed` / `deal_rejected_confirmed` became `session_ended` / `ai_response_complete`) |
-| `SessionManager.ts` (Redis, 24h TTL) | state on the `sessions` row (no expiry) |
-| `bargain_session` / `bargain_message` tables (defined, never written) | columns above; messages stay in `chats` with timestamps, offers in the `negotiation` log |
-| `routes.ts` `POST /api/bargain/start`, `GET /api/bargain/:id` | `POST .../session/create/`, `GET .../session/{slug}/`, socket `start` / `resume` |
-| `/health`, `railway.json`, `RAILWAY-DEPLOYMENT.md` | `GET /health` (with a DB check), `railway.json`, Deploying above |
-| `SHOP_UPDATE` webhook | `shop/update` handling (store fields only) |
-| `APP_UNINSTALLED` webhook | already here (`/api/v1/store/shopify/uninstall`) |
-| `examples/*.js`, `*.html`, `*.jsx` | `examples/socket_client.py`, `examples/widget-client.html`; the product widget is `apps/widget` |
-| Auth: cookie sessions (`AuthManager`, `user_session`), Shopify OAuth via `shopify-app-express`, App Bridge `id_token` handling, embedded HTML page, `/exitiframe`, `/api/auth/status`, `/api/auth/session` | Bargain's JWT auth (`src/auth`) covers login; optional Shopify OAuth/billing lives in `src/integrations/shopify/router.py`; the embedded admin app is `integrations/shopify` (Shopify's app template does session tokens and the iframe breakout) |
-| Not carried over | Mock products and their unused rules (bulk discounts, bundles); `maxRounds`, `urgencyLevel`, `negotiationNotes` (never used); helmet CSP and the CORS allowlist (the API has no HTML pages; the widget needs any origin); Drizzle migrations; copying the shop owner's email onto the user on shop update |

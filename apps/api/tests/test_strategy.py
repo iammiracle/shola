@@ -57,7 +57,7 @@ def test_strategy_table(current, round_, analysis, expected_price, expected_stat
 
 
 def test_min_concession_never_undercuts_the_shoppers_offer():
-    # Shola: gap 2, concession max(0.6, 5) = 5 -> 93, below the shopper's 98. Bargain takes 98 (change 2).
+    # Previous strategy: gap 2, concession max(0.6, 5) = 5 -> 93, below the shopper's 98. Bargain takes 98 (change 2).
     d = decide(state(100, 1), a("negotiate", 98))
     assert (d.price, d.status) == (98.0, PENDING_CONFIRMATION)
 
@@ -81,7 +81,7 @@ def test_repeated_lowballs_converge_to_floor_not_below():
         prices.append(d.price)
         s.current_offer, s.round = d.price, s.round + 1
     assert prices == sorted(prices, reverse=True)
-    # 10% of the remaining margin each time (Shola's rule): approaches the floor, never crosses it.
+    # 10% of the remaining margin each time: approaches the floor, never crosses it.
     assert 80.0 <= prices[-1] < 80.1
 
 

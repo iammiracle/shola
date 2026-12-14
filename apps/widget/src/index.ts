@@ -21,7 +21,7 @@ const BargainApi = {
     open,
     close,
     destroy,
-    // aliases matching the old Shola widget's `window.Shola.bargain.show/hide`
+    // aliases for `show` / `hide`
     show: open,
     hide: close,
 };

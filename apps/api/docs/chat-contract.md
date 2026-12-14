@@ -17,7 +17,7 @@ Client: `apps/widget/src/chat/controller.ts`. Tests: `apps/api/tests/test_public
 - The floor (the rule's `threshold`, the session's minimum price) is never sent to the shopper, on the
   socket or over REST. Only merchant-authenticated endpoints return it.
 - `sessionId` is the Bargain session slug, the same in Socket.IO and REST.
-- The negotiator introduces itself as **Shola**, Bargain's AI sales agent. Bargain stays the product name.
+- The negotiator introduces itself as **Bargain AI**, Bargain's AI sales agent. Bargain stays the product name.
 
 ## Transport
 
@@ -66,7 +66,7 @@ Client: `apps/widget/src/chat/controller.ts`. Tests: `apps/api/tests/test_public
 | shopper action | server sends |
 |---|---|
 | message | `message_received`, `typing {true}`, `ai_chunk`..., `typing {false}`, `ai_response_complete`, then `deal_confirmation_required` (pending) or `session_ended` (agreed / failed) |
-| confirm_deal | one `ai_chunk` + `ai_response_complete` (Shola's closing line, status `agreed`), then `session_ended {agreed, finalPrice}` |
+| confirm_deal | one `ai_chunk` + `ai_response_complete` (the closing line, status `agreed`), then `session_ended {agreed, finalPrice}` |
 | reject_deal | one `ai_chunk` + `ai_response_complete` ("let's keep negotiating", status `deal_rejected`). The widget switches to `deal_rejected` and back to the composer as soon as it sends. |
 | cancel | `session_ended {cancelled}` only |
 | message to an ended negotiation | `error` "This negotiation has ended." |

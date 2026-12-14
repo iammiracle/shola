@@ -22,8 +22,8 @@ class Item(AbstractModel):
 
 
 class PublicChatMessage(ChatMessage):
-    """Shopper-facing chat entry. System prompts are blanked: sessions created before the Shola engine
-    stored a system prompt that contained the minimum price."""
+    """Shopper-facing chat entry. System prompts are blanked: sessions created before the negotiation
+    engine stored a system prompt that contained the minimum price."""
 
     @field_serializer("content")
     def _hide_system_prompt(self, content: str) -> str:

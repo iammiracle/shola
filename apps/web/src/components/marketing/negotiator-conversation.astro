@@ -2,9 +2,9 @@
 import { Card, CardContent } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
 
-// A static example of Shola negotiating on the demo product ($89.99). Shown
-// on the home page and next to the /shola demo, so the idea is clear even
-// when the live widget is not configured. No JavaScript.
+// A static example of Bargain AI negotiating on the demo product ($89.99). Shown
+// on the home page and next to the demo, so the idea is clear even when the
+// live widget is not configured. No JavaScript.
 
 interface Props {
   class?: string
@@ -15,17 +15,17 @@ const { class: className } = Astro.props
 const messages = [
   { from: "shopper", text: "Love these. Can you do better on price?" },
   {
-    from: "shola",
+    from: "negotiator",
     text: "Great pick! They're $89.99 today. What did you have in mind?",
   },
   { from: "shopper", text: "Would you take $70?" },
   {
-    from: "shola",
+    from: "negotiator",
     text: "I can't go that low, but I can do $82 if you check out now.",
   },
   { from: "shopper", text: "Meet me at $79?" },
   {
-    from: "shola",
+    from: "negotiator",
     text: "Let's call it $80. Your price is applied at checkout.",
   },
 ] as const
@@ -34,15 +34,15 @@ const messages = [
 <Card className={cn("gap-0 py-0", className)}>
   <div class="flex items-center gap-3 border-b px-4 py-3">
     <img
-      src="/images/shola/shola-badge.webp"
+      src="/favicon-32x32.png"
       width="36"
       height="36"
       class="size-9 shrink-0"
       alt=""
     />
     <div class="min-w-0">
-      <p class="text-lg leading-none font-semibold text-shola italic">
-        Shola
+      <p class="text-lg leading-none font-semibold text-brand italic">
+        Bargain AI
       </p>
       <p class="mt-1 text-xs text-muted-foreground">
         Bargain's AI negotiator · example conversation
@@ -55,20 +55,20 @@ const messages = [
         <li
           class={cn(
             "max-w-[85%] border px-3 py-2 text-sm leading-relaxed",
-            message.from === "shola"
-              ? "self-start border-shola/30 bg-shola/10"
+            message.from === "negotiator"
+              ? "self-start border-brand/30 bg-brand/10"
               : "self-end bg-muted"
           )}
         >
           <span class="sr-only">
-            {message.from === "shola" ? "Shola: " : "Shopper: "}
+            {message.from === "negotiator" ? "Bargain AI: " : "Shopper: "}
           </span>
           {message.text}
         </li>
       ))}
     </ol>
     <p class="mt-4 text-xs text-muted-foreground">
-      Shola only offers prices inside the discount limits you set.
+      Bargain AI only offers prices inside the discount limits you set.
     </p>
   </CardContent>
 </Card>
