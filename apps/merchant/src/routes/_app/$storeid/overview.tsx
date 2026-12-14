@@ -66,7 +66,7 @@ function Overview() {
             </div>
 
             <div className="col-span-6 xl:col-span-2">
-              <Card className="relative overflow-hidden text-center">
+              <Card className="relative overflow-hidden bg-slate-950 text-center text-white">
                 <img
                   className="absolute inset-0 size-full object-cover object-top"
                   src="https://landingfoliocom.imgix.net/store/collection/clarity-blog/images/sidebar-newsletter/4/line-pattern.svg"
@@ -77,18 +77,23 @@ function Overview() {
                   src="https://landingfoliocom.imgix.net/store/collection/clarity-blog/images/sidebar-newsletter/4/man-1.png"
                   alt=""
                 />
-                <CardHeader className="relative">
+                <CardHeader className="relative px-8 pt-6">
                   <CardTitle className="text-xl font-bold">
                     Get weekly marketing tips, grow your business
                   </CardTitle>
-                  <CardDescription>
+                  <CardDescription className="text-white/70">
                     Boost sales with top negotiation tactics and smart discount
                     strategies.
                   </CardDescription>
                 </CardHeader>
-                <CardContent className="relative h-56" />
-                <CardFooter className="relative">
-                  <Button type="submit" disabled className="w-full" size="lg">
+                <CardContent className="relative h-[200px]" />
+                <CardFooter className="relative border-t-0 px-8">
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    className="w-full bg-white text-slate-950 hover:bg-white/90"
+                    size="lg"
+                  >
                     Join Now
                   </Button>
                 </CardFooter>
