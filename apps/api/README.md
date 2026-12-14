@@ -1,7 +1,7 @@
 # Bargain API
 
 FastAPI backend for Bargain: users, stores, pricing rules, bargain sessions, and **Bargain AI**, the AI
-negotiator. Checkout goes through a provider interface (`mock` by default; the optional Shopify adapter
+sales agent. Checkout goes through a provider interface (`mock` by default; the optional Shopify adapter
 lives in `src/integrations/shopify`). Python 3.15, SQLAlchemy 2.1 on Postgres.
 
 ## Run locally
@@ -15,7 +15,7 @@ cd src && uv run uvicorn main:app --reload
 
 - REST docs: `http://localhost:8000/docs`. Health: `GET /health`.
 - Socket.IO chat: same origin, path `/socket.io`.
-- No LLM key? Set `LLM_PROVIDER=fake` for an offline, deterministic negotiator.
+- No LLM key? Set `LLM_PROVIDER=fake` for an offline, deterministic agent.
 - Try the chat: `examples/socket_client.py` (CLI) or open `examples/widget-client.html?api=http://localhost:8000&store=<slug>&product=<id>`.
 
 Whole flow with the widget, checkout included, no LLM key and no Shopify store:
@@ -44,7 +44,7 @@ installs the `dev` group: pytest and httpx).
 
 ## Environment
 
-All variables are in `.env.example`. New with the negotiator:
+All variables are in `.env.example`. New with Bargain AI:
 
 | Variable | Default | |
 |---|---|---|

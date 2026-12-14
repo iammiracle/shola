@@ -4,10 +4,10 @@ import { HeartIcon } from "@phosphor-icons/react"
 import { buttonVariants } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
-import { NEGOTIATOR_DEMO } from "@/lib/site"
+import { BARGAIN_AI_DEMO } from "@/lib/site"
 
 // Sample product page with Bargain AI's "negotiate" button. Bargain's widget
-// (apps/widget) renders that button into #bargain-demo-btn via
+// (apps/widget) renders that button into #bargain-ai-demo-btn via
 // `Bargain.init({ storeSlug, productId, target })` and opens the chat when it
 // is clicked.
 //
@@ -15,7 +15,7 @@ import { NEGOTIATOR_DEMO } from "@/lib/site"
 // PUBLIC_DEMO_PRODUCT_ID are set at build time. Otherwise no widget script is
 // requested and the slot keeps a link to the example conversation.
 const live = Boolean(
-  NEGOTIATOR_DEMO.widgetUrl && NEGOTIATOR_DEMO.storeSlug && NEGOTIATOR_DEMO.productId
+  BARGAIN_AI_DEMO.widgetUrl && BARGAIN_AI_DEMO.storeSlug && BARGAIN_AI_DEMO.productId
 )
 
 const details = [
@@ -60,7 +60,7 @@ const details = [
           ))}
           <div class="flex min-w-[120px] items-center justify-center bg-muted px-4 py-3">
             <p class="font-heading text-2xl font-bold">
-              ${NEGOTIATOR_DEMO.productPrice}
+              ${BARGAIN_AI_DEMO.productPrice}
             </p>
           </div>
         </div>
@@ -92,16 +92,16 @@ const details = [
 
         <div class="mt-3 flex w-full flex-col items-center justify-center">
           <div
-            id="bargain-demo-btn"
+            id="bargain-ai-demo-btn"
             class="w-full"
-            data-widget-url={live ? NEGOTIATOR_DEMO.widgetUrl : undefined}
-            data-api-url={live && NEGOTIATOR_DEMO.apiUrl ? NEGOTIATOR_DEMO.apiUrl : undefined}
-            data-store-slug={live ? NEGOTIATOR_DEMO.storeSlug : undefined}
-            data-product-id={live ? NEGOTIATOR_DEMO.productId : undefined}
+            data-widget-url={live ? BARGAIN_AI_DEMO.widgetUrl : undefined}
+            data-api-url={live && BARGAIN_AI_DEMO.apiUrl ? BARGAIN_AI_DEMO.apiUrl : undefined}
+            data-store-slug={live ? BARGAIN_AI_DEMO.storeSlug : undefined}
+            data-product-id={live ? BARGAIN_AI_DEMO.productId : undefined}
           >
             {!live && (
               <a
-                href="#negotiator-conversation"
+                href="#bargain-ai-conversation"
                 data-slot="button"
                 class={cn(
                   buttonVariants({
@@ -136,7 +136,7 @@ const details = [
     }) => unknown
   }
 
-  const target = document.getElementById("bargain-demo-btn")
+  const target = document.getElementById("bargain-ai-demo-btn")
   const { widgetUrl, apiUrl, storeSlug, productId } = target?.dataset ?? {}
 
   if (

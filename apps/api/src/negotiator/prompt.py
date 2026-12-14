@@ -1,4 +1,4 @@
-"""Prompts and fixed messages for Bargain AI, Bargain's AI sales agent.
+"""Prompts and fixed messages for Bargain AI, the store's AI sales agent.
 
 - The agent is "Bargain AI", working for the merchant's store.
 - Prices are formatted in the store's currency and money format.
@@ -265,7 +265,7 @@ def negotiation_system_prompt(
         task += f"\n- {current} is your absolute best and final offer. Say so clearly."
 
     features = product.title  # Bargain's pricing rules carry the product name and URL, no description.
-    return f"""You are Bargain AI, a world-class expert negotiation assistant and AI sales agent for this e-commerce store.
+    return f"""You are Bargain AI, a world-class sales agent for this e-commerce store.
 Your goal is to sell the product for the highest possible price, but also ensure the customer feels like they got a great deal.
 
 **YOUR PERSONALITY:**

@@ -1,6 +1,6 @@
 # Bargain
 
-AI price negotiation for online stores. A shopper chats with a widget on a product page, and Bargain AI, Bargain's AI negotiator, haggles with them. It never goes below the floor price the merchant set. When both sides agree, the shopper gets that price at checkout.
+AI price negotiation for online stores. A shopper chats with a widget on a product page, and Bargain AI haggles with them. It never goes below the floor price the merchant set. When both sides agree, the shopper gets that price at checkout.
 
 ## History
 
@@ -26,7 +26,7 @@ The api decides every price in code (`src/negotiator`); the LLM only reads the s
 | Folder | What it is | Stack | Serves |
 |---|---|---|---|
 | [`apps/api`](apps/api) | The backend: users, stores, pricing rules, bargain sessions, the Bargain AI negotiation engine (`src/negotiator`: analysis, deterministic pricing strategy, streamed reply with a price guard; provider set by `LLM_PROVIDER`), checkout providers (`mock` by default, optional Shopify adapter in `src/integrations/shopify`), the real-time chat (Socket.IO at `/socket.io`) and `GET /health` | Python 3.15, FastAPI, SQLAlchemy 2.1, Postgres, python-socketio, LangChain chat models (OpenAI, Anthropic, Google), Redis (optional) | `api.trybargain.co` |
-| [`apps/web`](apps/web) | Landing page and marketing site: home, FAQ, privacy policy, and `/ai-negotiator` (Bargain AI) | Astro 7, shadcn/ui on Base UI, Tailwind 4 | `trybargain.co` |
+| [`apps/web`](apps/web) | Landing page and marketing site: home, FAQ, privacy policy, and `/bargain-ai` (Bargain AI) | Astro 7, shadcn/ui on Base UI, Tailwind 4 | `trybargain.co` |
 | [`apps/merchant`](apps/merchant) | Merchant app: login, store picker, overview, bargains, pricing rules (with the widget embed code for non-Shopify sites), settings | TanStack Start (React 19, Vite) as a static SPA, shadcn/ui on Base UI, Tailwind 4 | `app.trybargain.co` |
 | [`apps/widget`](apps/widget) | The chat widget shoppers see: real-time chat with Bargain AI over Socket.IO with streamed replies, offers and checkout, a REST fallback, and a generic embed (`window.Bargain.init` or `data-*` attributes). Plus a small Express server that serves the built `dist/bargain-widget.js` | Preact 11, socket.io-client, webpack 5, Tailwind 4, Express 5 | product pages |
 | [`integrations/shopify`](integrations/shopify) | **Optional, parked.** Shopify adapter: app scaffold, install flow via the api, and a theme extension that adds the widget | Shopify's React Router 7 app template, Polaris web components, Prisma 6 | Shopify admin |
@@ -54,7 +54,7 @@ cd apps/widget && npm run build && npm start
 cd integrations/shopify && npm install && npx prisma generate && npm run dev
 ```
 
-- The api needs Postgres (`DB_*`) and two random secrets (`ACCESS_SECRET_KEY`, `REFRESH_SECRET_KEY`). It refuses to start without the secrets. For the negotiator, set `LLM_PROVIDER` (`openai`, the default, `anthropic` or `google`) and that provider's key, or `LLM_PROVIDER=fake` to negotiate offline without a key. `apps/api/README.md` shows how to run the whole flow locally (api, seeded store and rule, widget, mock checkout).
+- The api needs Postgres (`DB_*`) and two random secrets (`ACCESS_SECRET_KEY`, `REFRESH_SECRET_KEY`). It refuses to start without the secrets. For Bargain AI, set `LLM_PROVIDER` (`openai`, the default, `anthropic` or `google`) and that provider's key, or `LLM_PROVIDER=fake` to negotiate offline without a key. `apps/api/README.md` shows how to run the whole flow locally (api, seeded store and rule, widget, mock checkout).
 - Set the api's `FRONTEND_URL` to the merchant app's root (for example `https://app.trybargain.co`). After a Shopify install or login, the api sends merchants to `FRONTEND_URL/?token=…`.
 - Node 22.18 or newer is needed for the merchant app, the web app, the widget build and the Shopify app.
 

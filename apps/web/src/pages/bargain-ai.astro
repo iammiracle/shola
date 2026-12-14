@@ -11,21 +11,20 @@ import {
 import Layout from "@/layouts/main.astro"
 import Header from "@/components/marketing/header.astro"
 import Footer from "@/components/marketing/footer.astro"
-import NegotiatorConversation from "@/components/marketing/negotiator-conversation.astro"
-import NegotiatorDemo from "@/components/marketing/negotiator-demo.astro"
+import BargainAiConversation from "@/components/marketing/bargain-ai-conversation.astro"
+import BargainAiDemo from "@/components/marketing/bargain-ai-demo.astro"
 import { buttonVariants } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
 import {
-  NEGOTIATOR_DESCRIPTION,
-  NEGOTIATOR_KEYWORDS,
-  NEGOTIATOR_TITLE,
+  BARGAIN_AI_DESCRIPTION,
+  BARGAIN_AI_KEYWORDS,
+  BARGAIN_AI_TITLE,
   SIGNUP_URL,
 } from "@/lib/site"
 
-// Bargain AI, Bargain's AI negotiator: the AI negotiator landing page. The
-// only script is the optional live widget loader in negotiator-demo.astro
-// (plus the shared mobile menu island).
+// Bargain AI landing page. The only script is the optional live widget loader
+// in bargain-ai-demo.astro (plus the shared mobile menu island).
 
 const capabilities: { icon: Icon; title: string; description: string }[] = [
   {
@@ -56,9 +55,9 @@ const capabilities: { icon: Icon; title: string; description: string }[] = [
 ---
 
 <Layout
-  title={NEGOTIATOR_TITLE}
-  description={NEGOTIATOR_DESCRIPTION}
-  keywords={NEGOTIATOR_KEYWORDS}
+  title={BARGAIN_AI_TITLE}
+  description={BARGAIN_AI_DESCRIPTION}
+  keywords={BARGAIN_AI_KEYWORDS}
 >
   <div class="overflow-x-hidden bg-muted">
     <Header />
@@ -76,13 +75,12 @@ const capabilities: { icon: Icon; title: string; description: string }[] = [
                 alt=""
               />
               <span class="font-semibold text-brand italic">Bargain AI</span>
-              <span>— Bargain's AI negotiator</span>
             </p>
             <h1 class="mt-6 font-heading text-4xl leading-tight font-bold sm:text-5xl sm:leading-tight">
               Stop losing customers who hesitate at checkout.
             </h1>
             <p class="mt-6 text-lg leading-relaxed text-muted-foreground lg:text-xl lg:leading-8">
-              With Bargain AI, your store gets an AI agent that negotiates
+              With Bargain AI, your store gets an AI sales agent that negotiates
               with shoppers in real-time, offers personalized discounts, and
               helps you recover abandoned carts.
             </p>
@@ -123,15 +121,11 @@ const capabilities: { icon: Icon; title: string; description: string }[] = [
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div class="mx-auto max-w-3xl text-center">
             <h2 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
-              Watch{" "}
-              <span class="font-semibold text-brand italic">
-                Bargain AI
-              </span>{" "}
-              in Action
+              See it in Action
             </h2>
             <p class="mt-4 text-base leading-7 text-muted-foreground lg:mt-6 lg:text-lg lg:leading-8">
-              See exactly what happens when a customer asks 'can you do better
-              on price?' Bargain AI responds with the right counteroffer in seconds.
+              See what happens when a shopper asks for a better price — a
+              counteroffer comes back in seconds.
             </p>
           </div>
 
@@ -142,14 +136,14 @@ const capabilities: { icon: Icon; title: string; description: string }[] = [
             <div class="absolute -inset-4">
               <div class="brand-gradient mx-auto size-full opacity-20 blur-lg"></div>
             </div>
-            <NegotiatorDemo />
+            <BargainAiDemo />
           </div>
 
           <div
-            id="negotiator-conversation"
+            id="bargain-ai-conversation"
             class="mx-auto mt-12 max-w-md scroll-mt-8 sm:mt-16"
           >
-            <NegotiatorConversation />
+            <BargainAiConversation />
           </div>
         </div>
       </section>
@@ -161,8 +155,7 @@ const capabilities: { icon: Icon; title: string; description: string }[] = [
               Everything included with your store integration
             </h2>
             <p class="mt-4 text-base leading-7 text-muted-foreground lg:text-lg">
-              Bargain AI handles every negotiation automatically, inside the
-              limits you set.
+              Every negotiation runs automatically, inside the limits you set.
             </p>
           </div>
 
@@ -200,7 +193,7 @@ const capabilities: { icon: Icon; title: string; description: string }[] = [
               See pricing
             </a>
             <a
-              href="/faq#ai-negotiator"
+              href="/faq#bargain-ai"
               data-slot="button"
               class={cn(
                 buttonVariants({
@@ -210,7 +203,7 @@ const capabilities: { icon: Icon; title: string; description: string }[] = [
                 })
               )}
             >
-              Questions about Bargain AI
+              Read the FAQ
             </a>
           </div>
         </div>

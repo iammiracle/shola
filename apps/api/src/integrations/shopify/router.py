@@ -137,8 +137,8 @@ async def uninstall_shopify_store(request: Request, db:Session = Depends(get_db)
 def update_store_from_shop(db, shop: dict):
     """Keep the store's name, currency, money format and timezone in sync.
 
-    The negotiator formats prices with the store's currency and money format. The shop owner's email is
-    not copied onto the Bargain user: it is the login identity for magic links.
+    Prices are formatted with the store's currency and money format. The shop owner's email is not
+    copied onto the Bargain user: it is the login identity for magic links.
     """
     store = db.query(Store).filter(Store.store_id == str(shop.get("id"))).first()
     if not store:

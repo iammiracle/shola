@@ -5,7 +5,7 @@ The chat widget shoppers see on product pages, plus the small Express server tha
 - `src/`: the widget. Preact 11 + TypeScript, webpack 5, Babel 8, Tailwind 4. Builds to one script, `bargain-widget.js`.
 - `server.js` + `dist/`: Express 5 server that serves the built `dist/bargain-widget.js`. `/` redirects to https://trybargain.co.
 
-Shoppers negotiate with **Bargain AI**, Bargain's AI sales agent, over a real-time Socket.IO chat with streamed replies. When they agree on a price, the widget gets a checkout link for that price from the REST API and sends them to it.
+Shoppers chat with **Bargain AI** over a real-time Socket.IO chat with streamed replies and offers. When they agree on a price, the widget gets a checkout link for that price from the REST API and sends them to it.
 
 ## Embedding
 

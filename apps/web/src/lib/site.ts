@@ -28,22 +28,21 @@ export const SIGNUP_URL = `${APP_URL}/auth/signup`
 
 export const NAV_LINKS = [
   { label: "Features", href: "/#features" },
-  { label: "AI Negotiator", href: "/ai-negotiator" },
+  { label: "Bargain AI", href: "/bargain-ai" },
   { label: "Pricing", href: "/#pricing" },
   { label: "Support", href: "/" },
   { label: "FAQs", href: "/faq" },
   { label: "Privacy Policy", href: "/privacy-policy" },
 ] as const
 
-// Bargain AI: Bargain's AI negotiator, the agent that talks to shoppers.
-export const NEGOTIATOR_TITLE =
-  "Bargain AI: the AI negotiator that closes more sales"
-export const NEGOTIATOR_DESCRIPTION =
-  "Bargain AI is an AI sales agent that closes more sales for your online store: it negotiates with shoppers in real time, offers personalized discounts and helps you recover abandoned carts."
-export const NEGOTIATOR_KEYWORDS = [
+// Bargain AI, the AI sales agent that talks to shoppers.
+export const BARGAIN_AI_TITLE =
+  "Bargain AI: the AI sales agent that closes more sales"
+export const BARGAIN_AI_DESCRIPTION =
+  "Bargain AI chats with shoppers in real time, negotiates prices within the limits you set, and helps recover abandoned carts."
+export const BARGAIN_AI_KEYWORDS = [
   "bargain ai",
   "ai sales agent",
-  "ai negotiator",
   "price negotiation",
   "personalized discounts",
   "abandoned cart recovery",
@@ -51,11 +50,11 @@ export const NEGOTIATOR_KEYWORDS = [
 ]
 
 /**
- * Live demo on /ai-negotiator: Bargain's widget (`window.Bargain.init`) is loaded
+ * Live demo on /bargain-ai: Bargain's widget (`window.Bargain.init`) is loaded
  * only when widgetUrl, storeSlug and productId are set at build time. Otherwise
  * the demo shows the product card and an example conversation, with no widget script.
  */
-export const NEGOTIATOR_DEMO = {
+export const BARGAIN_AI_DEMO = {
   /** Origin serving Bargain's widget (`bargain-widget.js`), e.g. https://widget.trybargain.co */
   widgetUrl: (import.meta.env.PUBLIC_WIDGET_URL || "").replace(/\/+$/, ""),
   /** API origin for the demo chat; empty uses the widget's default (https://api.trybargain.co). */

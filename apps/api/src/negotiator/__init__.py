@@ -1,4 +1,4 @@
-"""Bargain AI, the AI negotiator: analysis (LLM) -> strategy (code) -> response (LLM, price-guarded).
+"""Bargain AI, the AI sales agent: analysis (LLM) -> strategy (code) -> response (LLM, price-guarded).
 
 - state.py        negotiation state and statuses
 - strategy.py     deterministic pricing

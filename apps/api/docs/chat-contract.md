@@ -17,7 +17,7 @@ Client: `apps/widget/src/chat/controller.ts`. Tests: `apps/api/tests/test_public
 - The floor (the rule's `threshold`, the session's minimum price) is never sent to the shopper, on the
   socket or over REST. Only merchant-authenticated endpoints return it.
 - `sessionId` is the Bargain session slug, the same in Socket.IO and REST.
-- The negotiator introduces itself as **Bargain AI**, Bargain's AI sales agent. Bargain stays the product name.
+- The agent introduces itself as **Bargain AI**. Bargain stays the product name.
 
 ## Transport
 

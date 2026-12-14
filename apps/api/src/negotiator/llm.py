@@ -1,4 +1,4 @@
-"""LLM providers for the negotiator.
+"""LLM providers for Bargain AI.
 
 The provider is picked by env:
   LLM_PROVIDER         openai (default) | anthropic | google | fake

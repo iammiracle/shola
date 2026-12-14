@@ -5,7 +5,7 @@ import { MAX_MESSAGE_LENGTH } from '../../chat/controller';
 import { useChat } from '../../chat/useChat';
 import { BARGAIN_ICON } from '../BargainButton';
 
-/** The negotiator persona; the product stays "Bargain". */
+/** The agent's display name. */
 const AGENT_NAME = 'Bargain AI';
 
 const FOCUSABLE =
@@ -277,7 +277,7 @@ function Header({
                 <h2 id={titleId} className="m-0 text-[16px] font-bold text-gray-900">
                     {AGENT_NAME}{' '}
                     <span className="font-medium text-gray-500 text-[13px]">
-                        · AI sales agent
+                        · sales agent
                     </span>
                 </h2>
                 <p className="m-0 text-[12px] text-gray-500" aria-live="polite">
@@ -444,7 +444,7 @@ function DealConfirm({ state, controller }: { state: ChatState; controller: Chat
     return (
         <div className="px-4 py-3 border-t border-gray-200 bg-brand-soft" role="group" aria-label="Offer confirmation">
             <p className="m-0 mb-3 text-center text-[15px] text-gray-800">
-                {AGENT_NAME} can do{' '}
+                I can do{' '}
                 <strong className="text-brand-strong text-[18px]">
                     {formatPrice(deal.price, deal.currency || state.currency)}
                 </strong>

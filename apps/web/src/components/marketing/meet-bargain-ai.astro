@@ -4,14 +4,14 @@ import { ArrowRightIcon } from "@phosphor-icons/react"
 import { badgeVariants } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-import NegotiatorConversation from "./negotiator-conversation.astro"
+import BargainAiConversation from "./bargain-ai-conversation.astro"
 
-// Home page introduction to Bargain AI, Bargain's AI negotiator, linking to
-// the full AI negotiator page (/ai-negotiator). Static HTML, no JavaScript.
+// Home page introduction to Bargain AI, linking to /bargain-ai.
+// Static HTML, no JavaScript.
 ---
 
 <section
-  id="ai-negotiator"
+  id="bargain-ai"
   class="border-t bg-background py-12 sm:py-16 lg:py-20 xl:py-24"
 >
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -25,21 +25,20 @@ import NegotiatorConversation from "./negotiator-conversation.astro"
         </span>
         <h2 class="mt-6 font-heading text-3xl font-semibold tracking-tight sm:text-4xl lg:mt-8 lg:text-5xl">
           Meet{" "}
-          <span class="font-semibold text-brand italic">Bargain AI</span>,
-          the negotiator inside Bargain.
+          <span class="font-semibold text-brand italic">Bargain AI</span>
         </h2>
         <p class="mt-4 text-base leading-7 text-muted-foreground lg:mt-6 lg:text-lg lg:leading-8">
-          When customers ask 'can you do better on price?' Bargain AI negotiates
-          the right price that gets them to buy while protecting your margins.
+          When customers ask 'can you do better on price?', it finds a
+          price that gets them to buy while protecting your margins.
         </p>
         <p class="mt-4 text-base leading-7 text-muted-foreground lg:text-lg lg:leading-8">
-          Bargain AI chats with shoppers in real-time, offers personalized
-          discounts, and helps you recover abandoned carts.
+          It chats with shoppers in real time, offers personalized discounts,
+          and helps recover abandoned carts.
         </p>
 
         <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
           <a
-            href="/ai-negotiator"
+            href="/bargain-ai"
             data-slot="button"
             class={cn(
               buttonVariants({
@@ -52,7 +51,7 @@ import NegotiatorConversation from "./negotiator-conversation.astro"
             <ArrowRightIcon data-icon="inline-end" />
           </a>
           <a
-            href="/ai-negotiator#product-demo"
+            href="/bargain-ai#product-demo"
             data-slot="button"
             class={cn(
               buttonVariants({
@@ -62,7 +61,7 @@ import NegotiatorConversation from "./negotiator-conversation.astro"
               })
             )}
           >
-            Watch Bargain AI in Action
+            See it in action
           </a>
         </div>
       </div>
@@ -71,7 +70,7 @@ import NegotiatorConversation from "./negotiator-conversation.astro"
         <div class="absolute -inset-4">
           <div class="brand-gradient mx-auto size-full opacity-20 blur-lg"></div>
         </div>
-        <NegotiatorConversation class="relative" />
+        <BargainAiConversation class="relative" />
       </div>
     </div>
   </div>
