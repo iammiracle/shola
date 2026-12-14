@@ -57,6 +57,7 @@ All variables are in `.env.example`. New with Bargain AI:
 | `DEFAULT_CURRENCY` | `USD` | for stores with no currency on record |
 | `SOCKET_CORS_ORIGINS` | `*` | comma-separated origins allowed to open the chat socket |
 | `CHECKOUT_PROVIDER` | `mock` | `mock` (local `/demo/checkout` page) or `shopify` (optional adapter) |
+| `CATALOG_PROVIDER` | `demo` | products/collections shown to the merchant rule picker (`demo` = `src/catalog/demo.py`) |
 | `PUBLIC_API_URL` | `APP_URL` / `http://localhost:8000` | public API origin used for mock checkout links |
 | `SHOPIFY_ENABLED` | unset | `true` mounts `/api/v1/store/shopify/*`; unset enables it only when both Shopify keys are set |
 | `SHOPIFY_API_VERSION` | `2026-10` | Admin API version used by the optional Shopify integration |

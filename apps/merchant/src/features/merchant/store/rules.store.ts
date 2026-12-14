@@ -235,9 +235,9 @@ export const useRulesStore: UseBoundStore<StoreApi<RulesState>> =
         }
       }
       try {
-        // endpoint: /api/v1/store/shopify/store_slug/products?product_title=""
+        // endpoint: /api/v1/store/{store_slug}/products/
         const res = await axios.get(
-          `${env.apiUrl}store/shopify/${activeStoreSlug()}/products/`,
+          `${env.apiUrl}store/${activeStoreSlug()}/products/`,
           authHeaders()
         )
         // save to store
@@ -261,9 +261,9 @@ export const useRulesStore: UseBoundStore<StoreApi<RulesState>> =
         }
       }
       try {
-        // endpoint: /api/v1/store/shopify/e53def0892bc40/collections?collection_title=""
+        // endpoint: /api/v1/store/{store_slug}/collections/
         const res = await axios.get(
-          `${env.apiUrl}store/shopify/${activeStoreSlug()}/collections`,
+          `${env.apiUrl}store/${activeStoreSlug()}/collections/`,
           authHeaders()
         )
         // save to store

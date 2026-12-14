@@ -7,6 +7,7 @@ from sqlalchemy import text
 
 from database import Base, engine
 from auth.router import user_router
+from catalog.router import catalog_router
 from store.router import store_router
 from rule.router import rule_router
 from session.checkout import mock_checkout_router
@@ -32,6 +33,7 @@ app.add_middleware(
 
 # Routers from the application
 app.include_router(user_router)
+app.include_router(catalog_router)
 app.include_router(store_router)
 app.include_router(rule_router)
 app.include_router(session_router)
