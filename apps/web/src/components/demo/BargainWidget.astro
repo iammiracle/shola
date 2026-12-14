@@ -12,28 +12,23 @@ const live = Boolean(
 )
 ---
 
-<div class="mt-6">
-  <div
-    id="bargain-ai-widget"
-    data-widget-url={live ? DEMO_STORE.widgetUrl : undefined}
-    data-api-url={live && DEMO_STORE.apiUrl ? DEMO_STORE.apiUrl : undefined}
-    data-store-slug={live ? DEMO_STORE.storeSlug : undefined}
-    data-rule-slug={live ? product.ruleSlug : undefined}
-    data-product-id={product.id}
-    data-variant-id={product.variantId}
-    class="w-full"
-  >
-    {!live && (
-      <div class="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
-        Live chat isn't configured on this build. Set{" "}
-        <code>PUBLIC_WIDGET_URL</code>, <code>PUBLIC_DEMO_API_URL</code> and{" "}
-        <code>PUBLIC_DEMO_STORE_SLUG</code> to try the widget.
-      </div>
-    )}
-  </div>
-  <p class="mt-2 text-center text-xs text-muted-foreground">
-    Make an offer. Bargain AI negotiates live — no login needed.
-  </p>
+<div
+  id="bargain-ai-widget"
+  data-widget-url={live ? DEMO_STORE.widgetUrl : undefined}
+  data-api-url={live && DEMO_STORE.apiUrl ? DEMO_STORE.apiUrl : undefined}
+  data-store-slug={live ? DEMO_STORE.storeSlug : undefined}
+  data-rule-slug={live ? product.ruleSlug : undefined}
+  data-product-id={product.id}
+  data-variant-id={product.variantId}
+  class="mt-4"
+>
+  {!live && (
+    <div class="rounded-xs border border-dashed p-4 text-sm text-muted-foreground">
+      Live chat isn't configured on this build. Set{" "}
+      <code>PUBLIC_WIDGET_URL</code>, <code>PUBLIC_DEMO_API_URL</code> and{" "}
+      <code>PUBLIC_DEMO_STORE_SLUG</code> to try the widget.
+    </div>
+  )}
 </div>
 
 <script>
@@ -43,35 +38,56 @@ const live = Boolean(
       productId: string
       variantId?: string
       ruleSlug?: string
-      target: HTMLElement
+      target: null
       apiUrl?: string
     }) => unknown
+    open: (productId?: string | number) => void
   }
 
-  const target = document.getElementById("bargain-ai-widget")
-  const data = target?.dataset ?? {}
+  const config = document.getElementById("bargain-ai-widget")?.dataset ?? {}
+  const button = document.getElementById("make-an-offer")
+  const productId = config.productId
+  let ready = false
+  let pendingOpen = false
+
+  const openChat = () => {
+    const bargain = (window as Window & { Bargain?: BargainWidget }).Bargain
+    if (bargain && ready && productId) {
+      bargain.open(productId)
+    } else {
+      pendingOpen = true
+    }
+  }
+
+  button?.addEventListener("click", openChat)
+
   if (
-    target &&
-    data.widgetUrl &&
-    data.storeSlug &&
-    data.ruleSlug &&
-    data.productId &&
+    config.widgetUrl &&
+    config.storeSlug &&
+    config.ruleSlug &&
+    productId &&
     !document.getElementById("bargain-ai-widget-script")
   ) {
     const script = document.createElement("script")
     script.id = "bargain-ai-widget-script"
-    script.src = `${data.widgetUrl}/bargain-widget.js`
+    script.src = `${config.widgetUrl}/bargain-widget.js`
     script.defer = true
     script.addEventListener("load", () => {
       const bargain = (window as Window & { Bargain?: BargainWidget }).Bargain
-      bargain?.init({
-        storeSlug: data.storeSlug!,
-        productId: data.productId!,
-        ...(data.variantId ? { variantId: data.variantId } : {}),
-        ...(data.ruleSlug ? { ruleSlug: data.ruleSlug } : {}),
-        ...(data.apiUrl ? { apiUrl: data.apiUrl } : {}),
-        target,
+      if (!bargain) return
+      bargain.init({
+        storeSlug: config.storeSlug!,
+        productId,
+        ...(config.variantId ? { variantId: config.variantId } : {}),
+        ...(config.ruleSlug ? { ruleSlug: config.ruleSlug } : {}),
+        ...(config.apiUrl ? { apiUrl: config.apiUrl } : {}),
+        target: null,
       })
+      ready = true
+      if (pendingOpen) {
+        pendingOpen = false
+        bargain.open(productId)
+      }
     })
     document.head.appendChild(script)
   }
