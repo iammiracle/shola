@@ -7,9 +7,23 @@
 node_modules/
 .next/
 dist/
+dist-ssr/
 build/
 .cache/
 .turbo/
+.output/
+.nitro/
+.tanstack/
+.vinxi/
+.wrangler/
+__unconfig*
+todos.json
+
+# TypeScript
+*.tsbuildinfo
+
+# Local files
+*.local
 
 # Python
 __pycache__/

@@ -1,4 +1,4 @@
-# Bargain marketing site (`apps/site`)
+# Bargain landing page (`apps/web`)
 
 The public website at [trybargain.co](https://trybargain.co): the landing page,
 the Shola page, FAQ and privacy policy. It is a static site; the merchant app (login, sign-up,
@@ -118,13 +118,13 @@ Add shadcn components with `npx shadcn@latest add <component>` from this folder.
 `npm run build` writes a self-contained static site to `dist/`. Host it
 anywhere that serves static files:
 
-- **Vercel**: import the repo, set the root directory to `apps/site` (Astro is
+- **Vercel**: import the repo, set the root directory to `apps/web` (Astro is
   detected). Web Analytics works once it is enabled in the Vercel project.
-- **Netlify**: base directory `apps/site`, build command `npm run build`,
+- **Netlify**: base directory `apps/web`, build command `npm run build`,
   publish directory `dist`.
-- **Cloudflare Pages**: root directory `apps/site`, build command
+- **Cloudflare Pages**: root directory `apps/web`, build command
   `npm run build`, output directory `dist`.
-- **GitHub Pages**: build in a workflow and upload `apps/site/dist` with
+- **GitHub Pages**: build in a workflow and upload `apps/web/dist` with
   `actions/upload-pages-artifact`.
 
 Set `PUBLIC_APP_URL` in the host's build environment if the merchant app is
