@@ -1,7 +1,7 @@
 # Bargain API
 
 FastAPI backend for Bargain: users, stores, Shopify OAuth/billing/checkout, pricing rules, bargain
-sessions, and the AI negotiator **Shola**. Python 3.13, SQLAlchemy 2.1 on Postgres.
+sessions, and the AI negotiator **Shola**. Python 3.15, SQLAlchemy 2.1 on Postgres.
 
 The negotiator and the real-time chat were ported from the Shola API (`api.getshola.com`, TypeScript,
 Aug 2025). See [Ported from Shola](#ported-from-shola) for what went where.
@@ -10,9 +10,9 @@ Aug 2025). See [Ported from Shola](#ported-from-shola) for what went where.
 
 ```bash
 cd apps/api
-python3.13 -m venv .venv && .venv/bin/pip install -r requirements.txt
+uv sync                         # creates .venv from pyproject.toml + uv.lock
 cp .env.example .env            # fill in DB_*, the two secrets, MAIL_*, an LLM key
-cd src && ../.venv/bin/uvicorn main:app --reload
+cd src && uv run uvicorn main:app --reload
 ```
 
 - REST docs: `http://localhost:8000/docs`. Health: `GET /health`.
@@ -25,8 +25,8 @@ Whole flow with the widget, checkout included, no LLM key and no Shopify store:
 ```bash
 docker run -d --rm --name bargain-pg -e POSTGRES_USER=bargain -e POSTGRES_PASSWORD=bargain -p 5432:5432 postgres:17
 cd apps/api/src
-LLM_PROVIDER=fake ../.venv/bin/python ../examples/run_with_fake_shopify.py   # API on :8471, Shopify stubbed
-../.venv/bin/python ../examples/seed_demo.py                                 # in another shell: store + rule
+LLM_PROVIDER=fake uv run python ../examples/run_with_fake_shopify.py   # API on :8471, Shopify stubbed
+uv run python ../examples/seed_demo.py                                 # in another shell: store + rule
 cd ../../widget/widget && npm start   # then open http://localhost:8080/?api=http://127.0.0.1:8471&debug=1
 ```
 
@@ -36,8 +36,12 @@ widget's `dev/index.html`.
 Tests (no database, no LLM; the HTTP tests use fakes for the database):
 
 ```bash
-.venv/bin/pip install pytest && .venv/bin/python -m pytest tests
+uv run pytest tests
 ```
+
+Dependencies are managed with [uv](https://docs.astral.sh/uv/): `pyproject.toml` holds the direct deps
+and `uv.lock` pins the full graph. Add one with `uv add <package>`; install with `uv sync` (it also
+installs the `dev` group: pytest and httpx).
 
 ## Environment
 
