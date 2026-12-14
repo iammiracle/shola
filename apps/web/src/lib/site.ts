@@ -31,8 +31,6 @@ export const NAV_LINKS = [
   { label: "Bargain AI", href: "/bargain-ai" },
   { label: "Pricing", href: "/#pricing" },
   { label: "Support", href: "/" },
-  { label: "FAQs", href: "/faq" },
-  { label: "Privacy Policy", href: "/privacy-policy" },
 ] as const
 
 // Bargain AI, the AI sales agent that talks to shoppers.
