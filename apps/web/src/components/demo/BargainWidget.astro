@@ -7,7 +7,9 @@ interface Props {
 }
 
 const { product } = Astro.props
-const live = Boolean(DEMO_STORE.widgetUrl && DEMO_STORE.storeSlug && DEMO_STORE.ruleSlug)
+const live = Boolean(
+  DEMO_STORE.widgetUrl && DEMO_STORE.storeSlug && product.ruleSlug
+)
 ---
 
 <div class="mt-6">
@@ -16,7 +18,7 @@ const live = Boolean(DEMO_STORE.widgetUrl && DEMO_STORE.storeSlug && DEMO_STORE.
     data-widget-url={live ? DEMO_STORE.widgetUrl : undefined}
     data-api-url={live && DEMO_STORE.apiUrl ? DEMO_STORE.apiUrl : undefined}
     data-store-slug={live ? DEMO_STORE.storeSlug : undefined}
-    data-rule-slug={live ? DEMO_STORE.ruleSlug : undefined}
+    data-rule-slug={live ? product.ruleSlug : undefined}
     data-product-id={product.id}
     data-variant-id={product.variantId}
     class="w-full"
@@ -24,9 +26,8 @@ const live = Boolean(DEMO_STORE.widgetUrl && DEMO_STORE.storeSlug && DEMO_STORE.
     {!live && (
       <div class="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
         Live chat isn't configured on this build. Set{" "}
-        <code>PUBLIC_WIDGET_URL</code>, <code>PUBLIC_DEMO_API_URL</code>,{" "}
-        <code>PUBLIC_DEMO_STORE_SLUG</code> and{" "}
-        <code>PUBLIC_DEMO_RULE_SLUG</code> to try the widget.
+        <code>PUBLIC_WIDGET_URL</code>, <code>PUBLIC_DEMO_API_URL</code> and{" "}
+        <code>PUBLIC_DEMO_STORE_SLUG</code> to try the widget.
       </div>
     )}
   </div>

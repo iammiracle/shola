@@ -1,17 +1,31 @@
 ---
-import { formatPrice, type DemoProduct } from "@/data/demo.catalog"
+import { discountPercent, formatPrice, type DemoProduct } from "@/data/demo.catalog"
 
 interface Props {
   product: DemoProduct
 }
 
 const { product } = Astro.props
+const discount = discountPercent(product)
+const badgeClass =
+  product.badge === "New"
+    ? "bg-emerald-600 text-white"
+    : product.badge === "Last chance"
+      ? "bg-amber-600 text-white"
+      : "bg-brand text-white"
 ---
 
 <a
   href={`/demo/products/${product.handle}`}
-  class="group flex flex-col overflow-hidden rounded-xl border bg-card transition hover:shadow-md"
+  class="group relative flex flex-col overflow-hidden rounded-xl border bg-card transition hover:shadow-md"
 >
+  {product.badge && (
+    <span
+      class={`absolute top-3 left-3 z-10 rounded-full px-2.5 py-1 text-[11px] font-semibold ${badgeClass}`}
+    >
+      {product.badge}
+    </span>
+  )}
   <div class="aspect-square overflow-hidden bg-muted">
     <img
       src={product.image}
@@ -24,6 +38,16 @@ const { product } = Astro.props
   </div>
   <div class="flex flex-1 flex-col gap-1 p-4">
     <h3 class="font-heading text-base font-semibold">{product.title}</h3>
-    <p class="mt-auto pt-2 text-sm font-semibold">{formatPrice(product.price)}</p>
+    <div class="mt-auto flex flex-wrap items-baseline gap-2 pt-2">
+      <p class="text-sm font-semibold">{formatPrice(product.price)}</p>
+      {product.compareAtPrice && (
+        <p class="text-xs text-muted-foreground line-through">
+          {formatPrice(product.compareAtPrice)}
+        </p>
+      )}
+      {discount && (
+        <p class="text-xs font-medium text-brand">-{discount}%</p>
+      )}
+    </div>
   </div>
 </a>

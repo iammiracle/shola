@@ -70,5 +70,4 @@ export const DEMO_STORE = {
     env.PUBLIC_DEMO_API_URL || (env.DEV ? "http://localhost:8000" : "")
   ),
   storeSlug: env.PUBLIC_DEMO_STORE_SLUG || "f9cb5b906fde46",
-  ruleSlug: env.PUBLIC_DEMO_RULE_SLUG || "2664ac42bba148",
 }

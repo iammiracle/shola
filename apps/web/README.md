@@ -51,7 +51,7 @@ A small static storefront for trying the chat widget:
   is configured it shows a short setup note instead.
 - Product illustrations are local SVGs in `public/images/demo/`.
 
-The home page has a "Meet Bargain AI" section (`meet.bargain-ai.astro`) with a
+The home page has a "Bargain AI handles the price talk" section (`bargain-ai.section.astro`) with a
 static example conversation (`demo.conversation.astro`), and the nav/footer
 link to the demo store.
 
@@ -84,7 +84,6 @@ optional; no deployment host is hardcoded.
 | `PUBLIC_WIDGET_URL`      | `http://localhost:8080` | Origin serving `bargain-widget.js` for the demo store           |
 | `PUBLIC_DEMO_API_URL`    | `http://localhost:8000` | API origin for the demo store chat                              |
 | `PUBLIC_DEMO_STORE_SLUG` | seeded demo store       | Bargain store slug for the demo store                           |
-| `PUBLIC_DEMO_RULE_SLUG`  | seeded demo rule        | Pricing rule slug for the demo store                            |
 | `PUBLIC_CONTACT_EMAIL`   | (unset)                 | Contact email shown on the privacy policy page                  |
 
 The live demo in dev expects:

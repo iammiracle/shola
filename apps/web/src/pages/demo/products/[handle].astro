@@ -4,7 +4,9 @@ import BargainWidget from "@/components/demo/BargainWidget.astro"
 import {
   collectionByHandle,
   demoProducts,
+  discountPercent,
   formatPrice,
+  ruleBySlug,
 } from "@/data/demo.catalog"
 
 export function getStaticPaths() {
@@ -16,6 +18,14 @@ export function getStaticPaths() {
 
 const { product } = Astro.props
 const collection = collectionByHandle(product.collection)
+const rule = ruleBySlug(product.ruleSlug)
+const discount = discountPercent(product)
+const badgeClass =
+  product.badge === "New"
+    ? "bg-emerald-600 text-white"
+    : product.badge === "Last chance"
+      ? "bg-amber-600 text-white"
+      : "bg-brand text-white"
 ---
 
 <DemoLayout
@@ -40,7 +50,14 @@ const collection = collectionByHandle(product.collection)
       </nav>
 
       <div class="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-16">
-        <div class="overflow-hidden rounded-2xl border bg-muted">
+        <div class="relative overflow-hidden rounded-2xl border bg-muted">
+          {product.badge && (
+            <span
+              class={`absolute top-4 left-4 z-10 rounded-full px-3 py-1 text-xs font-semibold ${badgeClass}`}
+            >
+              {product.badge}
+            </span>
+          )}
           <img
             src={product.image}
             alt={product.title}
@@ -57,8 +74,25 @@ const collection = collectionByHandle(product.collection)
           <h1 class="mt-3 font-heading text-3xl font-bold tracking-tight sm:text-4xl">
             {product.title}
           </h1>
-          <p class="mt-4 text-2xl font-semibold">{formatPrice(product.price)}</p>
+          <div class="mt-4 flex flex-wrap items-baseline gap-3">
+            <p class="text-2xl font-semibold">{formatPrice(product.price)}</p>
+            {product.compareAtPrice && (
+              <p class="text-base text-muted-foreground line-through">
+                {formatPrice(product.compareAtPrice)}
+              </p>
+            )}
+            {discount && (
+              <p class="text-sm font-semibold text-brand">-{discount}%</p>
+            )}
+          </div>
           <p class="mt-5 leading-7 text-muted-foreground">{product.description}</p>
+
+          {rule && (
+            <p class="mt-4 text-sm text-muted-foreground">
+              <span class="font-medium text-foreground">{rule.name}:</span>{" "}
+              {rule.note}
+            </p>
+          )}
 
           <div class="mt-8 flex flex-col gap-3 sm:flex-row">
             <button

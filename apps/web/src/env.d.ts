@@ -9,8 +9,6 @@ interface ImportMetaEnv {
   readonly PUBLIC_DEMO_API_URL?: string
   /** Bargain store slug the demo store negotiates for (defaults to the seeded demo store). */
   readonly PUBLIC_DEMO_STORE_SLUG?: string
-  /** Pricing-rule slug the demo store uses (defaults to the seeded demo rule). */
-  readonly PUBLIC_DEMO_RULE_SLUG?: string
   /** Contact email shown on the privacy policy page (optional). */
   readonly PUBLIC_CONTACT_EMAIL?: string
 }
