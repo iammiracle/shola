@@ -3,6 +3,7 @@ from sqlalchemy import Boolean, Column, ForeignKey, String, text, Float, Integer
 from sqlalchemy.dialects.postgresql import JSON, JSONB
 from sqlalchemy.orm import relationship
 
+from negotiator.prompt import default_currency
 from utils.model_utils import AbstractModel
 
     
@@ -43,5 +44,4 @@ class RuleSession(AbstractModel):
     @property
     def currency(self) -> str:
         """The store's currency, else DEFAULT_CURRENCY (shopper-facing responses carry it)."""
-        from negotiator.prompt import default_currency
         return (self.store.currency if self.store else None) or default_currency()

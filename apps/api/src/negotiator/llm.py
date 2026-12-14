@@ -19,9 +19,11 @@ import re
 from dataclasses import dataclass
 from typing import AsyncIterator, List, Literal, Optional, Protocol
 
+from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from pydantic import BaseModel, Field
 
 from negotiator import prompt as prompts
+from negotiator.price_guard import parse_number
 from negotiator.state import Analysis
 
 logger = logging.getLogger(__name__)
@@ -74,8 +76,6 @@ _NEGATIVE_RE = re.compile(r"\b(no|too|expensive|high|steep|bad|ridiculous)\b")
 
 
 def keyword_analysis(message: str) -> Analysis:
-    from negotiator.price_guard import parse_number
-
     text = (message or "").lower()
     price = None
     for m in _NUMBER_RE.finditer(text):
@@ -144,6 +144,7 @@ class LangChainNegotiatorLLM:
         self._analysis_model = None
 
     def _build(self, model: str, temperature: float, max_tokens: int):
+        # Provider SDKs load lazily so only the selected provider is imported.
         if self.provider == "openai":
             from langchain_openai import ChatOpenAI
 
@@ -177,15 +178,11 @@ class LangChainNegotiatorLLM:
         return self._analysis_model
 
     async def analyze(self, customer_message: str, last_ai_message: Optional[str]) -> Analysis:
-        from langchain_core.messages import HumanMessage
-
         result = await self._analysis().ainvoke([HumanMessage(prompts.analysis_prompt(customer_message, last_ai_message))])
         data = result.model_dump() if isinstance(result, BaseModel) else dict(result or {})
         return Analysis.from_raw(data)
 
     async def stream_reply(self, request: ReplyRequest) -> AsyncIterator[str]:
-        from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
-
         messages = [SystemMessage(request.system_prompt)]
         for message in request.history:
             cls = HumanMessage if message["role"] == "user" else AIMessage
