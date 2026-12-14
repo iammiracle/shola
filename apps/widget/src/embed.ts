@@ -2,12 +2,11 @@ import { h, render, createRef } from 'preact';
 import BargainButton from './layout/BargainButton';
 import ChatPanel from './layout/chat/ChatPanel';
 import { ChatController } from './chat/controller';
-import { resolveApiUrl, restBase, Stage } from './config';
+import { resolveApiUrl } from './config';
 import type {
     BargainInitOptions,
     BargainInstance,
     BargainWidgetEvent,
-    LegacyInitConfig,
 } from './models';
 import './style.css';
 
@@ -197,43 +196,3 @@ function pick(productId?: string | number) {
 export const open = (productId?: string | number) => pick(productId)?.open();
 export const close = (productId?: string | number) => pick(productId)?.close();
 export const destroy = (productId?: string | number) => pick(productId)?.destroy();
-
-/**
- * Legacy entry point used by the Shopify theme extension (and the old embed
- * snippet): `_bargainInit({ productId, currentVariantId, shopId, rule_data, ... })`.
- * The store and rule come from `rule_data`; the button goes into
- * #bargain-div-<productId> (created by the theme extension), else `element`,
- * else the end of <body> (as before).
- */
-export function legacyInit(config: LegacyInitConfig): BargainInstance | undefined {
-    const storeSlug = config?.storeSlug || config?.rule_data?.store?.slug;
-    const productId = config?.productId;
-    if (!storeSlug || productId === undefined || productId === null || productId === '') {
-        console.error(
-            '[Bargain] _bargainInit needs productId and storeSlug (or rule_data.store.slug).',
-            config
-        );
-        return undefined;
-    }
-    const parent =
-        findTarget(`bargain-div-${productId}`) ??
-        config.element ??
-        document.body;
-    return mount(
-        {
-            storeSlug,
-            productId,
-            variantId: config.currentVariantId,
-            customerId: config.customerId,
-            ruleSlug: config.ruleSlug || config.rule_data?.slug || config.rule_id,
-            apiUrl: config.apiUrl,
-            stage: config.stage ?? 'prod',
-            debug: config.debug,
-        },
-        parent
-    );
-}
-
-/** `_bargainInit.getApiEndpoint()`: REST base, used by the theme extension's bargain.js. */
-export const getApiEndpoint = (stage: Stage = 'prod') =>
-    restBase(resolveApiUrl(undefined, stage));

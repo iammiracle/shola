@@ -65,7 +65,7 @@ module.exports = (env) => {
                       "@babel/preset-env",
                       {
                         targets: {
-                          browsers: ["IE 11, last 2 versions"],
+                          browsers: ["last 2 versions", "not dead"],
                         },
                       },
                     ],

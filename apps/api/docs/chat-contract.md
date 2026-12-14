@@ -6,8 +6,8 @@ implement and were tested against end to end (real API on Postgres with `LLM_PRO
 widget in a browser, Shopify's Admin API stubbed).
 
 Server: `apps/api/src/session/chat_socket.py` (Socket.IO), `apps/api/src/session/router.py` (REST).
-Client: `apps/widget/widget/src/chat/controller.ts`. Tests: `apps/api/tests/test_public_api.py`,
-`apps/api/tests/test_checkout.py`, `apps/widget/widget/test/controller.test.ts`.
+Client: `apps/widget/src/chat/controller.ts`. Tests: `apps/api/tests/test_public_api.py`,
+`apps/api/tests/test_checkout.py`, `apps/widget/test/controller.test.ts`.
 
 ## Rules
 
@@ -77,7 +77,8 @@ offer is pending.
 
 ## Checkout (REST)
 
-`POST /api/v1/bargain/{store_slug}/session/{session_slug}/checkout/` with `{ variant_id }`.
+`POST /api/v1/bargain/{store_slug}/session/{session_slug}/checkout/` with `{ variant_id }` (optional: the
+session's variant is used when the body has none).
 
 - Only for a session with an agreed deal: otherwise `409` "No agreed deal for this session", and Shopify is
   never called. The variant must be the one negotiated (`400` otherwise).
@@ -91,7 +92,7 @@ offer is pending.
 ## REST fallback
 
 When the socket can't connect at all (two failed attempts before it ever connected) and the embed gave
-`ruleSlug` and `variantId`, the widget uses the REST session endpoints instead (not streamed):
+`ruleSlug`, the widget uses the REST session endpoints instead (not streamed):
 
 | | |
 |---|---|
@@ -121,4 +122,4 @@ them as a typed acceptance / rejection of the pending offer. **End** only forget
 `GET /api/v1/store/shopify/rules?shopify_id=<shop id>&product_id=<id>` returns the store's newest active
 rule containing the product: `{ id, name, slug, scope, active, items: [{ product_id, variant_id, name,
 price, url, handle }], store: { name, slug, store_id } }`. No `threshold`, no creator. Unknown shop: `404`.
-The theme extension passes it to `_bargainInit({ ..., rule_data })`.
+The parked Shopify theme extension passes the store, product and rule to `Bargain.init(...)`.

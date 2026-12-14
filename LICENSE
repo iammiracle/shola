@@ -6,5 +6,5 @@ it, in source or compiled form, without prior written permission from the
 copyright holder.
 
 Third-party components keep their own licences, for example
-apps/widget/widget/THIRD_PARTY_LICENSE and the licences of the dependencies
+apps/widget/THIRD_PARTY_LICENSE and the licences of the dependencies
 listed in each app's package.json or requirements.txt.

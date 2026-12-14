@@ -359,7 +359,7 @@ export class ChatController {
         this.socketEmit('bargain:cancel', { sessionId });
     }
 
-    /** Fetch the Shopify checkout URL for the agreed deal (REST, unchanged endpoint). */
+    /** Fetch the checkout URL for the agreed deal (REST endpoint). */
     async prepareCheckout() {
         const { sessionId, checkout } = this.state;
         if (!sessionId || checkout.state === 'loading') return;
@@ -738,7 +738,7 @@ export class ChatController {
     // ---- REST fallback --------------------------------------------------
 
     private canUseRest() {
-        return !!(this.opts.ruleSlug && this.opts.variantId);
+        return !!this.opts.ruleSlug;
     }
 
     private fallBackToRest() {
@@ -816,7 +816,7 @@ export class ChatController {
                 storeSlug,
                 ruleSlug ?? '',
                 productId,
-                variantId ?? ''
+                variantId
             );
             this.applyRest(session);
             this.emit({ type: 'session', sessionId: session.slug });

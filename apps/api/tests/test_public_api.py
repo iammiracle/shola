@@ -220,6 +220,15 @@ def test_rest_session_create_get_update_have_no_floor(client, known):
     assert updated.json()["data"]["current_offer"] < LIST_PRICE
 
 
+def test_rest_session_create_without_variant_uses_the_first_rule_item(client, known):
+    created = client.post("/api/v1/bargain/demo-store/session/create/",
+                          json={"rule_slug": "spring-rule", "product_id": "p1"})
+    assert created.status_code == 201, created.text
+    data = created.json()["data"]
+    assert data["variant_id"] == "v1"
+    assert data["current_offer"] == LIST_PRICE
+
+
 def test_old_bot_session_system_prompt_is_blanked(client, known):
     resp = client.get("/api/v1/bargain/demo-store/session/sess-1/")
     assert resp.status_code == 200

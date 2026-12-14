@@ -123,4 +123,4 @@ class ChatSession(AbstractModel):
 
     
 class SessionCheckout(AbstractModel):
-    variant_id: str
+    variant_id: Optional[str] = None

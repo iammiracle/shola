@@ -92,6 +92,13 @@ def test_checkout_discount_matches_the_agreed_price(shop):
     assert shop["session"].active is False and shop["session"].checkout_url == "https://shop.example/checkouts/tok1"
 
 
+def test_checkout_without_a_variant_uses_the_session_variant(shop):
+    agree(shop["session"])
+    resp = shop["client"].post(URL, json={})
+    assert resp.status_code == 200, resp.text
+    assert shop["session"].checkout_url == "https://shop.example/checkouts/tok1"
+
+
 def test_repeated_checkout_returns_the_same_checkout(shop):
     agree(shop["session"])
     first = shop["client"].post(URL, json={"variant_id": "v1"})

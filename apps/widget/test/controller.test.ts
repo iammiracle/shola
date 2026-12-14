@@ -324,6 +324,28 @@ test('REST fallback: product, offer card, Accept as a typed yes, agreed deal wit
     assert.deepEqual(c.state.checkout, { state: 'ready', url: CHECKOUT_URL });
 });
 
+test('REST fallback needs only ruleSlug (no variant id)', async () => {
+    const socket = new FakeSocket();
+    socket.reachable = false;
+    const next = restSession({ variant_id: null });
+    respond = () => ({ data: next });
+    const c = make(socket, {
+        ruleSlug: '2664ac42bba148',
+        variantId: undefined,
+    });
+    c.open();
+    socket.fire('connect_error', new Error('timeout'));
+    socket.fire('connect_error', new Error('timeout'));
+    assert.equal(c.state.mode, 'rest');
+    await flush();
+    assert.deepEqual(calls[0], {
+        method: 'POST',
+        url: `${API}/api/v1/bargain/${STORE}/session/create/`,
+        body: { rule_slug: '2664ac42bba148', product_id: PRODUCT },
+    });
+    assert.equal(c.state.product?.id, PRODUCT);
+});
+
 test('REST fallback: Keep negotiating as a typed no; failed ends the session', async () => {
     const socket = new FakeSocket();
     socket.reachable = false;

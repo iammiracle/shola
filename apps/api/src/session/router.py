@@ -145,7 +145,8 @@ async def _shopify_checkout(
             "Accept": "application/json",
             "X-Shopify-Access-Token": store['data']['access_token']
         }
-        product_id_vals = await get_variant_details(store['data']['url'], headers, variant_id=checkout_session.variant_id)
+        variant_id = checkout_session.variant_id or session.variant_id
+        product_id_vals = await get_variant_details(store['data']['url'], headers, variant_id=variant_id)
 
         if product_id_vals:
             discount_vals = await apply_discount(store, product_id=product_id_vals.get('product_id'), truce=truce)
@@ -172,9 +173,9 @@ async def _shopify_checkout(
 
 def calculate_truce(checkout_session, session):
     """Discount in percent off the variant's list price that brings it down to the agreed price."""
-    variant_id = str(checkout_session.variant_id)
+    variant_id = str(checkout_session.variant_id or session.variant_id or "")
     items = [x for x in (session.rule.items or []) if str(x.get('variant_id')) == variant_id]
-    if (session.variant_id and session.variant_id != variant_id) or not items or not items[-1].get('price'):
+    if (checkout_session.variant_id and session.variant_id and str(session.variant_id) != variant_id) or not items or not items[-1].get('price'):
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="This variant is not part of the deal")
     price = items[-1].get('price')
     return ((price - session.truce) / price) * 100

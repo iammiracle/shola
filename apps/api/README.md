@@ -27,7 +27,7 @@ docker run -d --rm --name bargain-pg -e POSTGRES_USER=bargain -e POSTGRES_PASSWO
 cd apps/api/src
 LLM_PROVIDER=fake uv run python ../examples/run_with_fake_shopify.py   # API on :8471, Shopify stubbed
 uv run python ../examples/seed_demo.py                                 # in another shell: store + rule
-cd ../../widget/widget && npm start   # then open http://localhost:8080/?api=http://127.0.0.1:8471&debug=1
+cd ../../widget && npm run dev   # then open http://localhost:8080/?api=http://127.0.0.1:8471&debug=1
 ```
 
 (`DB_*` in `.env` must point at that Postgres.) The seeded store and rule match the products in the
@@ -229,5 +229,5 @@ startup so existing databases get the columns.
 | `SHOP_UPDATE` webhook | `shop/update` handling (store fields only) |
 | `APP_UNINSTALLED` webhook | already here (`/api/v1/store/shopify/uninstall`) |
 | `examples/*.js`, `*.html`, `*.jsx` | `examples/socket_client.py`, `examples/widget-client.html`; the product widget is `apps/widget` |
-| Auth: cookie sessions (`AuthManager`, `user_session`), Shopify OAuth via `shopify-app-express`, App Bridge `id_token` handling, embedded HTML page, `/exitiframe`, `/api/auth/status`, `/api/auth/session` | Bargain's JWT auth (`src/auth`) and Shopify OAuth/billing (`store/shopify_router.py`) cover login and installs; the embedded admin app is `apps/shopify` (Shopify's app template does session tokens and the iframe breakout) |
+| Auth: cookie sessions (`AuthManager`, `user_session`), Shopify OAuth via `shopify-app-express`, App Bridge `id_token` handling, embedded HTML page, `/exitiframe`, `/api/auth/status`, `/api/auth/session` | Bargain's JWT auth (`src/auth`) and Shopify OAuth/billing (`store/shopify_router.py`) cover login and installs; the embedded admin app is `integrations/shopify` (Shopify's app template does session tokens and the iframe breakout) |
 | Not carried over | Mock products and their unused rules (bulk discounts, bundles); `maxRounds`, `urgencyLevel`, `negotiationNotes` (never used); helmet CSP and the CORS allowlist (the API has no HTML pages; the widget needs any origin); Drizzle migrations; copying the shop owner's email onto the user on shop update |

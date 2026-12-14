@@ -1,11 +1,43 @@
 {
-  "name": "tzw-widget-store",
-  "version": "0.0.0",
+  "name": "bargain-widget",
+  "version": "0.1.0",
   "private": true,
+  "description": "Bargain's embeddable chat widget and the small server that serves it",
+  "license": "MIT",
   "scripts": {
-    "start": "node app.js"
+    "dev": "webpack serve --port 8080",
+    "build": "webpack --config webpack.config.js --env prod",
+    "build:dev": "webpack --config webpack.config.js",
+    "start": "node server.js",
+    "typecheck": "tsc --noEmit -p .",
+    "test": "node --import ./test/register.mjs --test test/*.test.ts"
   },
   "dependencies": {
-    "express": "^5.3.0"
+    "core-js": "^3.51.0",
+    "express": "^5.3.0",
+    "preact": "^11.2.0",
+    "socket.io-client": "^4.8.4"
+  },
+  "devDependencies": {
+    "@babel/core": "^8.1.0",
+    "@babel/plugin-transform-react-jsx": "^8.0.1",
+    "@babel/preset-env": "^8.0.7",
+    "@babel/preset-typescript": "^8.0.7",
+    "@tailwindcss/postcss": "^4.3.5",
+    "autoprefixer": "^10.6.2",
+    "babel-loader": "^10.1.1",
+    "babel-plugin-polyfill-corejs3": "^1.0.0",
+    "copy-webpack-plugin": "^14.0.0",
+    "css-loader": "^7.1.5",
+    "postcss": "^8.5.32",
+    "postcss-loader": "^8.2.1",
+    "postcss-prefix-selector": "^2.2.1",
+    "style-loader": "^4.0.0",
+    "svg-url-loader": "^8.0.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "webpack": "^5.112.2",
+    "webpack-cli": "^7.3.1",
+    "webpack-dev-server": "^6.1.0"
   }
 }

@@ -2,7 +2,7 @@
  * API URL resolution.
  *
  * Precedence (first one set wins):
- *   1. `apiUrl` passed to `Bargain.init()` / `_bargainInit()`
+ *   1. `apiUrl` passed to `Bargain.init()`
  *   2. `window.BargainConfig.apiUrl` (set before the script loads)
  *   3. `data-api-url` on the widget <script> tag
  *   4. `stage`: "prod" -> build-time default, anything else -> the dev API

@@ -6,7 +6,7 @@ export type EmbedSnippetOptions = {
   storeSlug: string
   ruleSlug: string
   productId: string
-  /** Needed for checkout (Shopify variant) and for the widget's REST fallback. */
+  /** Variant or SKU, if the product has one. Passed to sessions and checkout. */
   variantId?: string
   productName?: string
 }
@@ -32,7 +32,7 @@ export const getEmbedSnippet = ({
     `      storeSlug: ${js(storeSlug)},`,
     `      productId: ${js(productId)},`,
     variantId ? `      variantId: ${js(variantId)},` : null,
-    variantId ? `      ruleSlug: ${js(ruleSlug)},` : null,
+    ruleSlug ? `      ruleSlug: ${js(ruleSlug)},` : null,
     `      target: "#bargain-widget",`,
   ].filter(Boolean)
   const comment = productName

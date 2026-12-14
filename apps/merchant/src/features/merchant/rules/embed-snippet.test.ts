@@ -60,7 +60,7 @@ test("generic embed: script tag, target and Bargain.init with the product", () =
   assert.doesNotMatch(snippet, /_bargainInit/)
 })
 
-test("no apiUrl or variant: the widget's defaults apply", () => {
+test("no apiUrl or variant: the widget's defaults apply and ruleSlug stays for REST fallback", () => {
   const snippet = getEmbedSnippet({
     ...base,
     apiUrl: "",
@@ -69,6 +69,7 @@ test("no apiUrl or variant: the widget's defaults apply", () => {
   assert.deepEqual(initOptions(snippet), {
     storeSlug: "f9cb5b906fde46",
     productId: "8941757989177",
+    ruleSlug: "2664ac42bba148",
     target: "#bargain-widget",
   })
 })

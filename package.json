@@ -4,16 +4,19 @@
   "private": true,
   "scripts": {
     "build": "turbo build",
-    "dev": "concurrently -k -n api,web,merchant -c blue,green,magenta \"npm run api:dev\" \"npm run dev:web\" \"npm run dev:merchant\"",
+    "dev": "concurrently -k -n api,web,merchant,widget -c blue,green,magenta,yellow \"npm run api:dev\" \"npm run dev:web\" \"npm run dev:merchant\" \"npm run dev:widget\"",
     "dev:js": "turbo dev",
     "dev:web": "cd apps/web && npm run dev",
     "dev:merchant": "cd apps/merchant && npm run dev",
+    "dev:widget": "cd apps/widget && npm run dev",
     "lint": "turbo lint",
     "format": "turbo format",
     "typecheck": "turbo typecheck",
     "api:sync": "cd apps/api && uv sync",
     "api:dev": "cd apps/api/src && uv run uvicorn main:app --reload",
-    "api:test": "cd apps/api && uv run pytest"
+    "api:test": "cd apps/api && uv run pytest",
+    "test:js": "turbo test",
+    "test": "npm run api:test && npm run test:js"
   },
   "devDependencies": {
     "concurrently": "^10.1.0",
@@ -29,6 +32,7 @@
   "workspaces": [
     "apps/web",
     "apps/merchant",
+    "apps/widget",
     "packages/*"
   ]
 }

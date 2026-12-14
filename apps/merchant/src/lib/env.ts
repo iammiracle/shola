@@ -6,7 +6,7 @@ declare global {
     readonly VITE_SENTRY_DSN?: string
     /** The marketing site (terms, privacy, "back to site" links). */
     readonly VITE_SITE_URL?: string
-    /** The widget script merchants embed on non-Shopify sites (apps/widget's public/bargain-widget.js). */
+    /** The widget script merchants embed on non-Shopify sites (built by apps/widget). */
     readonly VITE_WIDGET_URL?: string
   }
 }

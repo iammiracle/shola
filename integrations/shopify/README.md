@@ -1,5 +1,9 @@
 # Bargain Shopify app
 
+> **Parked.** Shopify is not part of the active product or local dev flow yet. The core (`apps/api`,
+> `apps/web`, `apps/merchant`, `apps/widget`) runs without this folder. The API still carries Shopify
+> OAuth/checkout/billing routes; extract them behind a provider when Shopify work resumes.
+
 Built on Shopify's React Router app template (migrated from the Remix template in November 2026).
 
 How this app is wired:

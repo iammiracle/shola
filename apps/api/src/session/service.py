@@ -74,15 +74,19 @@ class SessionService:
     def calculate_item_details(self, rule, product_id, variant_id):
         rule_float_threshold = round(int(rule.threshold) / 100, 2)
         item_details = {}
-        for item in rule.items:
-            if item['product_id'] == product_id and item['variant_id'] == variant_id:
-                item_details = {
-                    'item_name': item['name'],
-                    'item_url': item['url'],
-                    'retail_price': round(item['price'], 2),
-                    'minimum_price': round(item['price'] - (item['price'] * rule_float_threshold), 2)
-                }
-                break
+        variant_id = None if variant_id in (None, "") else str(variant_id)
+        for item in rule.items or []:
+            if str(item.get('product_id')) != str(product_id):
+                continue
+            if variant_id is not None and str(item.get('variant_id')) != variant_id:
+                continue
+            item_details = {
+                'item_name': item['name'],
+                'item_url': item.get('url'),
+                'retail_price': round(item['price'], 2),
+                'minimum_price': round(item['price'] - (item['price'] * rule_float_threshold), 2)
+            }
+            break
         return item_details
 
     def create_session(
@@ -101,6 +105,14 @@ class SessionService:
         item_details = self.calculate_item_details(rule, product_id, variant_id)
         if not item_details:
             raise HTTPException(detail="Item not found in rule", status_code=status.HTTP_404_NOT_FOUND)
+        if not variant_id:
+            # No variant given (generic embed): use the first rule item for the product,
+            # the same way find_rule_item does for the Socket.IO flow.
+            variant_id = next(
+                (item.get("variant_id") for item in rule.items or []
+                 if str(item.get("product_id")) == str(product_id)),
+                None,
+            )
 
         session_dict = {
             "rule_id": rule.id,
@@ -114,7 +126,7 @@ class SessionService:
         session = RuleSession(**session_dict)
         session.store = store
         session.product_id = None if product_id is None else str(product_id)
-        session.variant_id = None if variant_id is None else str(variant_id)
+        session.variant_id = None if variant_id in (None, "") else str(variant_id)
         product = negotiation.product_for(session)
         session.chats = negotiation.initial_chats(product)
         for key, value in negotiation.initial_columns(product).items():

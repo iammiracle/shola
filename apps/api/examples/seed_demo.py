@@ -1,5 +1,5 @@
 """Seed a local database for trying the widget: a merchant, an active Shopify store and an active rule with
-the two products that apps/widget/widget/dev/index.html uses (store f9cb5b906fde46, rule 2664ac42bba148,
+the two products that apps/widget/dev/index.html uses (store f9cb5b906fde46, rule 2664ac42bba148,
 list prices 600.00 and 749.95, threshold 10%).
 
     cd apps/api/src && ../.venv/bin/python ../examples/seed_demo.py

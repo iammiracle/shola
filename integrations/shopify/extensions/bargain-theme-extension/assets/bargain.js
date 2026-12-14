@@ -73,7 +73,15 @@
         getRuleForProduct = async(bargain_shopify_product_data) => {
             const { shopId, productId, currentVariantId } = bargain_shopify_product_data;
 
-            const endpoint = `${window._bargainInit.getApiEndpoint()}/store/shopify/rules`;
+            const configuredApiUrl =
+                (window.BargainConfig && window.BargainConfig.apiUrl) ||
+                window.BARGAIN_API_URL ||
+                "https://api.trybargain.co";
+            const apiOrigin = String(configuredApiUrl)
+                .trim()
+                .replace(/\/+$/, "")
+                .replace(/\/api\/v1$/, "");
+            const endpoint = `${apiOrigin}/api/v1/store/shopify/rules`;
 
             try {
                 // Making a fetch request to the endpoint
@@ -86,17 +94,19 @@
                 // Parsing the response
                 const ruleData = await response.json();
 
-                const {items, slug, store } = ruleData.data
+                const {items, slug, store} = ruleData.data;
 
-                window._bargainInit({
-                    productId: productId.toString(),
-                    shopId: shopId.toString(),
-                    currentVariantId: currentVariantId.toString(),
-                    rule_id: slug,
-                    store_id: store.store_id,
-                    button_element: "bargain-btn-" + productId,
-                    rule_data: ruleData.data
-                })
+                const target = document.getElementById("bargain-div-" + productId);
+                if (window.Bargain && target) {
+                    window.Bargain.init({
+                        storeSlug: store.slug,
+                        productId: productId.toString(),
+                        variantId: currentVariantId ? currentVariantId.toString() : undefined,
+                        ruleSlug: slug,
+                        apiUrl: apiOrigin,
+                        target: target
+                    });
+                }
                 return items.some(item => item.product_id === productId.toString());
 
             } catch (error) {

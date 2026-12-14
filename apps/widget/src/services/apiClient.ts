@@ -51,12 +51,16 @@ export class ApiClient {
         storeSlug: string,
         ruleSlug: string,
         productId: string,
-        variantId: string
+        variantId?: string
     ) {
         return this.call<RestSession>(
             `/bargain/${storeSlug}/session/create/`,
             'POST',
-            { rule_slug: ruleSlug, product_id: productId, variant_id: variantId }
+            {
+                rule_slug: ruleSlug,
+                product_id: productId,
+                ...(variantId ? { variant_id: variantId } : {}),
+            }
         );
     }
 
@@ -75,7 +79,7 @@ export class ApiClient {
         );
     }
 
-    /** Creates the Shopify checkout with the agreed discount; returns its URL. */
+    /** Creates the checkout for the agreed deal; returns its URL. */
     async checkout(
         storeSlug: string,
         sessionId: string,
@@ -84,7 +88,7 @@ export class ApiClient {
         const data = await this.call<{ web_url?: string }>(
             `/bargain/${storeSlug}/session/${sessionId}/checkout/`,
             'POST',
-            { variant_id: variantId }
+            variantId ? { variant_id: variantId } : {}
         );
         if (!data?.web_url) {
             throw new ApiError('Checkout URL missing from response');

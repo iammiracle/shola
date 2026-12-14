@@ -2,14 +2,13 @@ var express = require("express");
 var path = require("path");
 var app = express();
 
-// Nothing to show at the root: send visitors to the marketing site
-// (same as the old Shola widget's Vercel redirect).
+// Nothing to show at the root: send visitors to the marketing site.
 app.get("/", function (req, res) {
-  res.redirect(301, "https://trybargain.co");
+  res.redirect(301, process.env.SITE_URL || "https://trybargain.co");
 });
 
 app.use(
-  express.static(path.join(__dirname, "public"), {
+  express.static(path.join(__dirname, "dist"), {
     // The widget is loaded cross-origin from storefronts. Allow CORS so it
     // also works with <script crossorigin> / type="module" loaders.
     setHeaders: function (res) {
