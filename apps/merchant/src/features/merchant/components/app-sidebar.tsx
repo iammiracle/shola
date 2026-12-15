@@ -169,7 +169,7 @@ function StoreSwitcher({ storeid }: { storeid: string }) {
               <AvatarImage src={getStoreLogo(active?.type)} alt="" />
               <AvatarFallback>{active?.name?.slice(0, 2)}</AvatarFallback>
             </Avatar>
-            <div className="grid flex-1 text-start text-sm leading-tight">
+            <div className="grid min-w-0 flex-1 text-start text-sm leading-tight">
               <span className="truncate font-medium">{active?.name}</span>
               <span className="truncate text-xs text-muted-foreground">
                 {active?.url}
