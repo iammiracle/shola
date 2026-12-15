@@ -105,6 +105,21 @@ DEMO_PRODUCTS = [
 ]
 
 
+DEMO_PRODUCT_IMAGES = {
+    "8941757595961": "/images/demo/snowboard-hydrogen.svg",
+    "8941757989177": "/images/demo/snowboard-liquid.svg",
+    "demo-powder-ridge": "/images/demo/powder-ridge.svg",
+    "demo-park-series": "/images/demo/park-series.svg",
+    "demo-hoodie": "/images/demo/alpine-hoodie.svg",
+    "demo-cap": "/images/demo/trail-cap.svg",
+    "demo-base-layer": "/images/demo/merino-base-layer.svg",
+    "demo-summit-fleece": "/images/demo/summit-fleece.svg",
+    "demo-wax-kit": "/images/demo/board-wax-kit.svg",
+    "demo-goggles": "/images/demo/snow-goggles.svg",
+    "demo-bottle": "/images/demo/insulated-bottle.svg",
+}
+
+
 class CatalogProvider(Protocol):
     def products(self, store_slug: str) -> list: ...
     def collections(self, store_slug: str) -> list: ...
@@ -119,7 +134,7 @@ class DemoCatalogProvider:
                 "id": product["id"],
                 "title": product["title"],
                 "handle": product["handle"],
-                "image": {"src": "/icon-b.png"},
+                "image": {"src": DEMO_PRODUCT_IMAGES[product["id"]]},
                 "variants": [
                     {
                         "id": product["variantId"],

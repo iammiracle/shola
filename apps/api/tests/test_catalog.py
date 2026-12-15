@@ -22,6 +22,7 @@ def test_products_catalog_matches_the_demo_store():
     hoodie = next(product for product in data if product["id"] == "demo-hoodie")
     assert hoodie["title"] == "Alpine Hoodie"
     assert hoodie["handle"] == "alpine-hoodie"
+    assert hoodie["image"] == {"src": "/images/demo/alpine-hoodie.svg"}
     assert hoodie["variants"] == [
         {
             "id": "demo-hoodie-m",

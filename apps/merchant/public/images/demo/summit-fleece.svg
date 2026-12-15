@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Summit fleece">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ecfdf5"/>
+      <stop offset="1" stop-color="#a7f3d0"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="460" cy="430" r="130" fill="#ffffff" opacity="0.3"/>
+  <circle cx="130" cy="140" r="80" fill="#ffffff" opacity="0.45"/>
+  <g transform="translate(170 95)">
+    <path d="M110 40 50 85l32 65 22-16v200h132V134l22 16 32-65-60-45-24-6c-6 20-46 20-52 0Z" fill="#047857"/>
+    <path d="M110 40c8 20 40 20 48 0" stroke="#d1fae5" stroke-width="6" fill="none"/>
+    <path d="M180 134v200" stroke="#a7f3d0" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+    <path d="M80 220h30v50H80zM118 220h30v50h-30z" fill="#065f46"/>
+    <path d="M130 40v210" stroke="#6ee7b7" stroke-width="4" opacity="0.55"/>
+  </g>
+</svg>
