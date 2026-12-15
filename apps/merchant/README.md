@@ -43,7 +43,7 @@ Copy `.env.example` to `.env`. Vite inlines these at build time, so set them bef
 | `VITE_SENTRY_DSN` | Optional. Sentry is off when empty |
 | `VITE_SITE_URL` | Optional. The marketing site, for links out of the app (the not-found page links to it). Empty hides the link. |
 | `VITE_WIDGET_URL` | Optional. Full URL of the widget script in the embed code on a rule's page (e.g. `http://localhost:8080/bargain-widget.js`). Empty hides the embed snippet. |
-| `VITE_DEMO_VIDEO_URL` | Optional. Embed URL for the overview page video; the card explains how to set it when empty. |
+| `VITE_DEMO_VIDEO_URL` | Optional. Overrides the overview page demo video (defaults to the Bargain Vimeo video). |
 
 ### Embed code
 

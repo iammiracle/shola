@@ -15,13 +15,18 @@ import { env } from "@/lib/env"
 export const Route = createFileRoute("/_app/$storeid/overview")({
   head: () => ({
     meta: [{ title: "Bargain / Overview" }],
+    scripts: [{ src: "https://player.vimeo.com/api/player.js" }],
   }),
   component: Overview,
 })
 
+const DEFAULT_VIDEO_URL =
+  "https://player.vimeo.com/video/909400192?badge=0&autopause=0&player_id=0&app_id=58479"
+
 function Overview() {
   const { storeid } = Route.useParams()
   useStoreGuard(storeid, { strict: false })
+  const videoUrl = env.demoVideoUrl || DEFAULT_VIDEO_URL
 
   return (
     <section className="py-4 md:py-12">
@@ -56,43 +61,26 @@ function Overview() {
           <div className="grid grid-cols-1 gap-y-8 lg:gap-x-12 xl:grid-cols-6 xl:gap-x-20">
             <div className="col-span-6 xl:col-span-4">
               <div className="relative pt-[54.63%]">
-                {env.demoVideoUrl ? (
-                  <iframe
-                    src={env.demoVideoUrl}
-                    allow="autoplay; fullscreen; picture-in-picture"
-                    className="absolute inset-0 size-full rounded-sm border-0"
-                    title="Bargain Setup"
-                  />
-                ) : (
-                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-sm border bg-muted text-center">
-                    <div
-                      className="h-1 w-20 rounded-full"
-                      style={{
-                        background:
-                          "linear-gradient(90deg, #0ea5e9, #8b5cf6, #10b981)",
-                      }}
-                    />
-                    <p className="font-heading text-lg font-semibold">
-                      Bargain setup video
-                    </p>
-                    <p className="max-w-sm text-sm text-muted-foreground">
-                      Set <code>VITE_DEMO_VIDEO_URL</code> to the embed URL of
-                      your demo video to show it here.
-                    </p>
-                  </div>
-                )}
+                <iframe
+                  src={videoUrl}
+                  allow="autoplay; fullscreen; picture-in-picture"
+                  className="absolute inset-0 size-full border-0"
+                  title="Bargain Setup"
+                />
               </div>
             </div>
 
             <div className="col-span-6 xl:col-span-2">
               <Card className="relative overflow-hidden bg-slate-950 text-center text-white">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 opacity-40 [background-image:radial-gradient(circle_at_1px_1px,white_1px,transparent_0)] [background-size:18px_18px]"
+                <img
+                  className="absolute inset-0 size-full object-cover object-top"
+                  src="https://landingfoliocom.imgix.net/store/collection/clarity-blog/images/sidebar-newsletter/4/line-pattern.svg"
+                  alt=""
                 />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute right-0 -bottom-20 size-64 rounded-full bg-gradient-to-tr from-sky-500/40 via-violet-500/30 to-transparent blur-2xl"
+                <img
+                  className="absolute inset-x-0 bottom-0 w-full object-top xl:object-contain"
+                  src="https://landingfoliocom.imgix.net/store/collection/clarity-blog/images/sidebar-newsletter/4/man-1.png"
+                  alt=""
                 />
                 <CardHeader className="relative px-8 pt-6">
                   <CardTitle className="text-xl font-bold">
