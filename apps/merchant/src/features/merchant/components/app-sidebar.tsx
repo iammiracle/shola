@@ -120,7 +120,7 @@ export function AppSidebar({ storeid }: { storeid: string }) {
         <SidebarSeparator />
       </SidebarContent>
 
-      <SidebarFooter>
+      <SidebarFooter className="border-t">
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton
