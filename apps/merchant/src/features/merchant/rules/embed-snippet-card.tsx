@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react"
 import { CheckIcon, CodeIcon, CopyIcon } from "@phosphor-icons/react"
 
-import { Button } from "@/components/ui/button"
+import { Button } from "@workspace/ui/components/button"
 import {
   Card,
   CardAction,
@@ -9,15 +9,15 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card"
-import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
+} from "@workspace/ui/components/card"
+import { Field, FieldDescription, FieldLabel } from "@workspace/ui/components/field"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
+} from "@workspace/ui/components/select"
 import notification from "@/features/merchant/components/notification"
 import { CodeSnippet } from "@/features/merchant/rules/code-snippet"
 import { getEmbedSnippet } from "@/features/merchant/rules/embed-snippet"

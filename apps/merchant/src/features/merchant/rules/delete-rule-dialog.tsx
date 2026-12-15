@@ -11,8 +11,8 @@ import {
   AlertDialogHeader,
   AlertDialogMedia,
   AlertDialogTitle,
-} from "@/components/ui/alert-dialog"
-import { Spinner } from "@/components/ui/spinner"
+} from "@workspace/ui/components/alert-dialog"
+import { Spinner } from "@workspace/ui/components/spinner"
 import notification from "@/features/merchant/components/notification"
 import { useRulesStore } from "@/features/merchant/store/rules.store"
 

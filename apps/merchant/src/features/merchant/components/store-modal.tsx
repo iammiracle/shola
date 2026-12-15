@@ -1,6 +1,6 @@
 import { useNavigate } from "@tanstack/react-router"
 
-import { Button } from "@/components/ui/button"
+import { Button } from "@workspace/ui/components/button"
 import {
   Card,
   CardContent,
@@ -8,8 +8,8 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card"
-import { Separator } from "@/components/ui/separator"
+} from "@workspace/ui/components/card"
+import { Separator } from "@workspace/ui/components/separator"
 import { PageLoader } from "@/features/merchant/components/page-loader"
 import { StoreAvatar } from "@/features/merchant/components/store-avatar"
 import type { Store } from "@/features/merchant/store/types"

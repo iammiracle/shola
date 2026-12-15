@@ -6,13 +6,13 @@ import {
   EmptyDescription,
   EmptyHeader,
   EmptyMedia,
-} from "@/components/ui/empty"
+} from "@workspace/ui/components/empty"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
-} from "@/components/ui/input-group"
-import { Skeleton } from "@/components/ui/skeleton"
+} from "@workspace/ui/components/input-group"
+import { Skeleton } from "@workspace/ui/components/skeleton"
 import type { BargainSession } from "@/features/merchant/store/types"
 import { formatDuration } from "@/features/merchant/utils/format-duration"
 import { cn } from "@/lib/utils"

@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { ListIcon } from "@phosphor-icons/react"
 
-import { Button } from "@/components/ui/button"
+import { Button } from "@workspace/ui/components/button"
 import {
   Sheet,
   SheetContent,
@@ -10,7 +10,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from "@/components/ui/sheet"
+} from "@workspace/ui/components/sheet"
 
 // Mobile navigation (below `lg`). The only React island in the header: it is
 // hydrated with `client:media`, so desktop visitors never download it.

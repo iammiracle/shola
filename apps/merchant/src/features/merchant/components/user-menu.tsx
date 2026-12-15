@@ -1,8 +1,8 @@
 import { useNavigate } from "@tanstack/react-router"
 import { GearIcon, SignOutIcon } from "@phosphor-icons/react"
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Button } from "@/components/ui/button"
+import { Avatar, AvatarFallback, AvatarImage } from "@workspace/ui/components/avatar"
+import { Button } from "@workspace/ui/components/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -11,7 +11,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
+} from "@workspace/ui/components/dropdown-menu"
 import { useAuthStore } from "@/features/merchant/store/auth.store"
 import { generateAvatar } from "@/features/merchant/utils/avatar"
 import { useLogout } from "@/features/merchant/use-logout"

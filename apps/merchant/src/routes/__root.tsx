@@ -6,15 +6,15 @@ import { TanStackDevtools } from "@tanstack/react-devtools"
 
 import appCss from "../styles.css?url"
 import { NotFound } from "@/components/not-found"
-import { DirectionProvider } from "@/components/ui/direction"
-import { Button } from "@/components/ui/button"
+import { DirectionProvider } from "@workspace/ui/components/direction"
+import { Button } from "@workspace/ui/components/button"
 import {
   Empty,
   EmptyContent,
   EmptyDescription,
   EmptyHeader,
   EmptyTitle,
-} from "@/components/ui/empty"
+} from "@workspace/ui/components/empty"
 import { captureException } from "@/lib/sentry"
 import { useDocumentDirection } from "@/lib/use-document-direction"
 import type { Direction } from "@/lib/use-document-direction"

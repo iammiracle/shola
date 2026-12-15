@@ -29,6 +29,7 @@ The api decides every price in code (`src/negotiator`); the LLM only reads the s
 | [`apps/web`](apps/web) | Landing page and marketing site: home, FAQ, privacy policy, and `/demo` (the demo store) | Astro 7, shadcn/ui on Base UI, Tailwind 4 | website |
 | [`apps/merchant`](apps/merchant) | Merchant app: login, store picker, overview, bargains, pricing rules (with the widget embed code for non-Shopify sites), settings | TanStack Start (React 19, Vite) as a static SPA, shadcn/ui on Base UI, Tailwind 4 | merchant app |
 | [`apps/widget`](apps/widget) | The chat widget shoppers see: real-time chat with Bargain AI over Socket.IO with streamed replies, offers and checkout, a REST fallback, and a generic embed (`window.Bargain.init` or `data-*` attributes). Plus a small Express server that serves the built `dist/bargain-widget.js` | Preact 11, socket.io-client, webpack 5, Tailwind 4, Express 5 | product pages |
+| [`packages/ui`](packages/ui) | Shared shadcn/ui primitives on Base UI (`@workspace/ui/components/*`) used by the web and merchant apps | React 19, Base UI, Tailwind 4, class-variance-authority | — |
 | [`integrations/shopify`](integrations/shopify) | **Optional, parked.** Shopify adapter: app scaffold, install flow via the api, and a theme extension that adds the widget | Shopify's React Router 7 app template, Polaris web components, Prisma 6 | Shopify admin |
 
 ## Run locally

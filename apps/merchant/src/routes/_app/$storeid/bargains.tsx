@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { createFileRoute } from "@tanstack/react-router"
 
-import { Separator } from "@/components/ui/separator"
+import { Separator } from "@workspace/ui/components/separator"
 import { BargainSessions } from "@/features/merchant/bargains/bargain-sessions"
 import { Chat } from "@/features/merchant/bargains/chat"
 import notification from "@/features/merchant/components/notification"

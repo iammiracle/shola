@@ -1,13 +1,13 @@
 import { Link } from "@tanstack/react-router"
 
-import { Button } from "@/components/ui/button"
+import { Button } from "@workspace/ui/components/button"
 import {
   Empty,
   EmptyContent,
   EmptyDescription,
   EmptyHeader,
   EmptyTitle,
-} from "@/components/ui/empty"
+} from "@workspace/ui/components/empty"
 import { env } from "@/lib/env"
 
 /** Unknown URLs, and store URLs that are reserved (see `$storeid/route.tsx`). */

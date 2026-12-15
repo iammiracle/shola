@@ -10,7 +10,7 @@ import {
   SignOutIcon,
 } from "@phosphor-icons/react"
 
-import { useDirection } from "@/components/ui/direction"
+import { useDirection } from "@workspace/ui/components/direction"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -18,7 +18,7 @@ import {
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
+} from "@workspace/ui/components/dropdown-menu"
 import {
   Sidebar,
   SidebarContent,
@@ -32,7 +32,7 @@ import {
   SidebarMenuItem,
   SidebarSeparator,
   useSidebar,
-} from "@/components/ui/sidebar"
+} from "@workspace/ui/components/sidebar"
 import { StoreAvatar } from "@/features/merchant/components/store-avatar"
 import { useStoreStore } from "@/features/merchant/store/store.store"
 import { useLogout } from "@/features/merchant/use-logout"

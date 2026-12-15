@@ -11,7 +11,7 @@ import {
   SidebarInset,
   SidebarProvider,
   SidebarTrigger,
-} from "@/components/ui/sidebar"
+} from "@workspace/ui/components/sidebar"
 import { AppSidebar } from "@/features/merchant/components/app-sidebar"
 import notification from "@/features/merchant/components/notification"
 import { UserMenu } from "@/features/merchant/components/user-menu"

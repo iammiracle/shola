@@ -3,7 +3,7 @@ import {
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuList,
-} from "@/components/ui/navigation-menu"
+} from "@workspace/ui/components/navigation-menu"
 
 // Desktop navigation (`lg` and up). Rendered to static HTML from Astro, no
 // client directive: it is a plain list of links, so it needs no JavaScript.

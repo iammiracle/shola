@@ -10,7 +10,7 @@ sign-up, dashboard) lives on its own domain and is only linked to from here.
   is plain HTML built ahead of time.
 - React 19 through `@astrojs/react`, only for the shadcn components and the one
   interactive island (see below).
-- Tailwind CSS 4 (`src/styles/global.css`) and shadcn/ui, style `base-lyra`
+- Tailwind CSS 4 (`src/styles/global.css`) and shadcn/ui primitives from `packages/ui` (`@workspace/ui/components/*`), style `base-lyra`
   (Base UI primitives, so components use `render`, not `asChild`), base colour
   mist, Phosphor icons, Oxanium + JetBrains Mono. Same preset as the merchant
   app, so both look the same.

@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react"
 import { MagnifyingGlassIcon } from "@phosphor-icons/react"
 
-import { Button } from "@/components/ui/button"
-import { Empty, EmptyDescription, EmptyHeader } from "@/components/ui/empty"
+import { Button } from "@workspace/ui/components/button"
+import { Empty, EmptyDescription, EmptyHeader } from "@workspace/ui/components/empty"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
-} from "@/components/ui/input-group"
+} from "@workspace/ui/components/input-group"
 import {
   Pagination,
   PaginationContent,
@@ -15,7 +15,7 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from "@/components/ui/pagination"
+} from "@workspace/ui/components/pagination"
 import {
   Sheet,
   SheetContent,
@@ -23,8 +23,8 @@ import {
   SheetFooter,
   SheetHeader,
   SheetTitle,
-} from "@/components/ui/sheet"
-import { Spinner } from "@/components/ui/spinner"
+} from "@workspace/ui/components/sheet"
+import { Spinner } from "@workspace/ui/components/spinner"
 import notification from "@/features/merchant/components/notification"
 import { ProductOption } from "@/features/merchant/rules/product-option"
 import { useRulesStore } from "@/features/merchant/store/rules.store"

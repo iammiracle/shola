@@ -1,4 +1,4 @@
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Avatar, AvatarFallback, AvatarImage } from "@workspace/ui/components/avatar"
 import { getStoreLogo } from "@/features/merchant/components/store-logo"
 
 type StoreLike = { name?: string | null; type?: string | null } | null | undefined

@@ -4,21 +4,21 @@ import {
   PaperPlaneRightIcon,
 } from "@phosphor-icons/react"
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Bubble, BubbleContent } from "@/components/ui/bubble"
-import { Button } from "@/components/ui/button"
+import { Avatar, AvatarFallback, AvatarImage } from "@workspace/ui/components/avatar"
+import { Bubble, BubbleContent } from "@workspace/ui/components/bubble"
+import { Button } from "@workspace/ui/components/button"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
-} from "@/components/ui/input-group"
+} from "@workspace/ui/components/input-group"
 import {
   Message,
   MessageAvatar,
   MessageContent,
   MessageHeader,
-} from "@/components/ui/message"
+} from "@workspace/ui/components/message"
 import {
   MessageScroller,
   MessageScrollerButton,
@@ -26,7 +26,7 @@ import {
   MessageScrollerItem,
   MessageScrollerProvider,
   MessageScrollerViewport,
-} from "@/components/ui/message-scroller"
+} from "@workspace/ui/components/message-scroller"
 import type { BargainSession } from "@/features/merchant/store/types"
 
 /** Read-only transcript of one bargain session. */

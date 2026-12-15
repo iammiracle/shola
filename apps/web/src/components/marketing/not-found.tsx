@@ -1,11 +1,11 @@
-import { Button } from "@/components/ui/button"
+import { Button } from "@workspace/ui/components/button"
 import {
   Empty,
   EmptyContent,
   EmptyDescription,
   EmptyHeader,
   EmptyTitle,
-} from "@/components/ui/empty"
+} from "@workspace/ui/components/empty"
 
 // The 404 screen from the old root route. Rendered to static HTML.
 export function NotFound() {

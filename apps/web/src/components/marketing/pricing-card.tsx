@@ -8,7 +8,7 @@ import {
   UserIcon,
 } from "@phosphor-icons/react"
 
-import { Card, CardContent } from "@/components/ui/card"
+import { Card, CardContent } from "@workspace/ui/components/card"
 import { Hatch } from "./hatch"
 
 // The pricing feature card. Rendered to static HTML from Astro (no client

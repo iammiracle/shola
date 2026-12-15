@@ -1,4 +1,4 @@
-import { Spinner } from "@/components/ui/spinner"
+import { Spinner } from "@workspace/ui/components/spinner"
 
 /** Logo + spinner, the fallback the old pages showed while loading. */
 export function PageLoader() {

@@ -1,4 +1,4 @@
-import { toast } from "@/components/ui/toast"
+import { toast } from "@workspace/ui/components/toast"
 
 /**
  * Same call signature as the old react-hot-toast wrapper. Errors show as
