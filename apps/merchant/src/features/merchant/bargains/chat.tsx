@@ -40,8 +40,8 @@ export function Chat({
   if (!session) return <div className="flex size-full flex-col" />
 
   return (
-    <div className="flex size-full min-w-0 flex-col">
-      <div className="flex items-center justify-between border-b px-4 py-3">
+    <div className="flex size-full min-h-0 min-w-0 flex-col overflow-hidden">
+      <div className="flex shrink-0 items-center justify-between border-b px-4 py-3">
         <div className="flex items-center gap-4">
           <img
             className="hidden h-8 w-auto md:block"
@@ -107,7 +107,7 @@ export function Chat({
         </MessageScroller>
       </MessageScrollerProvider>
 
-      <div className="border-t p-2">
+      <div className="shrink-0 border-t p-2">
         <InputGroup>
           <InputGroupInput
             placeholder={`Negotiation between Visitor and Bot based on ${

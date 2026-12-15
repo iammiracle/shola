@@ -47,7 +47,7 @@ function Bargains() {
   }, [])
 
   return (
-    <div className="flex h-[calc(100svh-4rem)] min-h-0 flex-1 bg-background">
+    <div className="flex h-full min-h-0 flex-1 overflow-hidden bg-background">
       <BargainSessions
         setActiveSession={(val) => setActiveSession(val)}
         sessions={sessions}
