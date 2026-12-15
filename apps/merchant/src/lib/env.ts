@@ -13,12 +13,16 @@ declare global {
   }
 }
 
+const devWidgetUrl = import.meta.env.DEV
+  ? "http://localhost:8080/bargain-widget.js"
+  : ""
+
 export const env = {
   apiUrl: import.meta.env.VITE_API_URL ?? "",
   sentryDsn: import.meta.env.VITE_SENTRY_DSN ?? "",
   siteUrl: (import.meta.env.VITE_SITE_URL || "").replace(/\/+$/, ""),
   /** Full URL of the widget script, e.g. http://localhost:8080/bargain-widget.js */
-  widgetUrl: import.meta.env.VITE_WIDGET_URL || "",
+  widgetUrl: import.meta.env.VITE_WIDGET_URL || devWidgetUrl,
   /** Optional embed URL for the overview page video. */
   demoVideoUrl: import.meta.env.VITE_DEMO_VIDEO_URL || "",
 } as const
