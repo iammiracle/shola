@@ -10,10 +10,12 @@ app.get("/", function (req, res) {
 
 app.use(
   express.static(path.join(__dirname, "dist"), {
-    // The widget is loaded cross-origin from storefronts. Allow CORS so it
-    // also works with <script crossorigin> / type="module" loaders.
+    // The widget is loaded cross-origin from storefronts. Allow CORS and
+    // cross-origin embedding for <script crossorigin> / type="module" loaders
+    // and pages that send Cross-Origin-Embedder-Policy.
     setHeaders: function (res) {
       res.setHeader("Access-Control-Allow-Origin", "*");
+      res.setHeader("Cross-Origin-Resource-Policy", "cross-origin");
     },
   })
 );

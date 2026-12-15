@@ -133,7 +133,7 @@ Needs Node.js 22.18+ or 24.11+.
 npm run dev:widget   # or: cd apps/widget && npm run dev
 ```
 
-`npm run dev` in `apps/widget` serves the webpack dev server on http://localhost:8080 with `dev/index.html`.
+`npm run dev` in `apps/widget` serves the webpack dev server on http://localhost:8081 with `dev/index.html`.
 The demo page shows two products using the generic embed (a button inside a product form, and a custom
 button that calls `Bargain.open()`), with an event log and a 62.5% root font size like many storefronts.
 Point it at an API with `?api=http://localhost:8000`, and add `&debug=1` to log socket traffic.

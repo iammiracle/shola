@@ -81,7 +81,7 @@ optional; no deployment host is hardcoded.
 | ------------------------ | ----------------------- | --------------------------------------------------------------- |
 | `PUBLIC_SITE_URL`        | `http://localhost:4321` | Canonical URLs, sitemap, `robots.txt`                           |
 | `PUBLIC_APP_URL`         | `http://localhost:3000` | Merchant app links (`/auth/login`, `/auth/signup`); hidden in production when unset |
-| `PUBLIC_WIDGET_URL`      | `http://localhost:8080` | Origin serving `bargain-widget.js` for the demo store           |
+| `PUBLIC_WIDGET_URL`      | `http://localhost:8081` | Origin serving `bargain-widget.js` for the demo store           |
 | `PUBLIC_DEMO_API_URL`    | `http://localhost:8000` | API origin for the demo store chat                              |
 | `PUBLIC_DEMO_STORE_SLUG` | seeded demo store       | Bargain store slug for the demo store                           |
 | `PUBLIC_CONTACT_EMAIL`   | (unset)                 | Contact email shown on the privacy policy page                  |
@@ -91,7 +91,7 @@ The live demo in dev expects:
 ```bash
 # API on :8000 (or set PUBLIC_DEMO_API_URL=http://127.0.0.1:8471 for run_demo.py)
 npm run api:dev
-# Widget dev server on :8080
+# Widget dev server on :8081
 npm run dev:widget
 # Web on :4321
 npm run dev:web

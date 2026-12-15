@@ -25,7 +25,7 @@ docker run -d --rm --name bargain-pg -e POSTGRES_USER=bargain -e POSTGRES_PASSWO
 cd apps/api/src
 uv run python ../examples/run_demo.py          # API on :8471, fake LLM + mock checkout
 uv run python ../examples/seed_demo.py         # in another shell: store + rule
-cd ../../widget && npm run dev                 # then open http://localhost:8080/?api=http://127.0.0.1:8471&debug=1
+cd ../../widget && npm run dev                 # then open http://localhost:8081/?api=http://127.0.0.1:8471&debug=1
 ```
 
 (`DB_*` in `.env` must point at that Postgres.) The seeded custom store and rule match the products in the

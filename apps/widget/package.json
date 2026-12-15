@@ -5,7 +5,7 @@
   "description": "Bargain's embeddable chat widget and the small server that serves it",
   "license": "MIT",
   "scripts": {
-    "dev": "webpack serve --port 8080",
+    "dev": "webpack serve --port 8081",
     "build": "webpack --config webpack.config.js --env prod",
     "build:dev": "webpack --config webpack.config.js",
     "start": "node server.js",

@@ -41,7 +41,7 @@ Start the api, landing page, merchant app and widget dev server together from th
 ```bash
 npm install        # JS deps (first time; includes the widget workspace)
 npm run api:sync   # Python deps (first time)
-npm run dev        # api :8000 · web :4321 · merchant :3000 · widget :8080
+npm run dev        # api :8000 · web :4321 · merchant :3000 · widget :8081
 ```
 
 Start one at a time with `npm run api:dev`, `npm run dev:web`, `npm run dev:merchant`, or `npm run dev:widget`.

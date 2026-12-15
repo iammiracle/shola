@@ -42,7 +42,7 @@ Copy `.env.example` to `.env`. Vite inlines these at build time, so set them bef
 | `VITE_API_URL` | Base URL of the api, ending in `/api/v1/` (endpoints are appended directly) |
 | `VITE_SENTRY_DSN` | Optional. Sentry is off when empty |
 | `VITE_SITE_URL` | Optional. The marketing site, for links out of the app (the not-found page links to it). Empty hides the link. |
-| `VITE_WIDGET_URL` | Full URL of the widget script in the embed code on a rule's page. Dev default `http://localhost:8080/bargain-widget.js`; set it for production builds. |
+| `VITE_WIDGET_URL` | Full URL of the widget script in the embed code on a rule's page. Dev default `http://localhost:8081/bargain-widget.js`; set it for production builds. |
 | `VITE_DEMO_VIDEO_URL` | Optional. Overrides the overview page demo video (defaults to the Bargain Vimeo video). |
 
 ### Embed code

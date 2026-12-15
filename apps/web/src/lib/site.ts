@@ -64,10 +64,10 @@ export const BARGAIN_AI_KEYWORDS = [
  */
 export const DEMO_STORE = {
   widgetUrl: stripSlash(
-    env.PUBLIC_WIDGET_URL || (env.DEV ? "http://localhost:8080" : "")
+    env.PUBLIC_WIDGET_URL || (env.DEV ? "http://localhost:8081" : "")
   ),
   apiUrl: stripSlash(
-    env.PUBLIC_DEMO_API_URL || (env.DEV ? "http://localhost:8000" : "")
+    env.PUBLIC_DEMO_API_URL || (env.DEV ? "http://127.0.0.1:8000" : "")
   ),
   storeSlug: env.PUBLIC_DEMO_STORE_SLUG || "f9cb5b906fde46",
 }
