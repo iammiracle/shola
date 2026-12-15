@@ -1,6 +1,5 @@
 import { useNavigate } from "@tanstack/react-router"
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -12,7 +11,7 @@ import {
 } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
 import { PageLoader } from "@/features/merchant/components/page-loader"
-import { getStoreLogo } from "@/features/merchant/components/store-logo"
+import { StoreAvatar } from "@/features/merchant/components/store-avatar"
 import type { Store } from "@/features/merchant/store/types"
 import { useLogout } from "@/features/merchant/use-logout"
 
@@ -57,12 +56,7 @@ export default function StoreModal({
                   {index > 0 && <Separator />}
                   <div className="flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex min-w-0 flex-1 items-center gap-4">
-                      <Avatar className="size-10">
-                        <AvatarImage src={getStoreLogo(store?.type)} alt="" />
-                        <AvatarFallback>
-                          {store?.name?.slice(0, 2)}
-                        </AvatarFallback>
-                      </Avatar>
+                      <StoreAvatar store={store} className="size-10" />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-bold">
                           {store?.name}

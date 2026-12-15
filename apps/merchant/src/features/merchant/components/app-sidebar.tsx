@@ -10,7 +10,6 @@ import {
   SignOutIcon,
 } from "@phosphor-icons/react"
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { useDirection } from "@/components/ui/direction"
 import {
   DropdownMenu,
@@ -34,7 +33,7 @@ import {
   SidebarSeparator,
   useSidebar,
 } from "@/components/ui/sidebar"
-import { getStoreLogo } from "@/features/merchant/components/store-logo"
+import { StoreAvatar } from "@/features/merchant/components/store-avatar"
 import { useStoreStore } from "@/features/merchant/store/store.store"
 import { useLogout } from "@/features/merchant/use-logout"
 
@@ -165,10 +164,7 @@ function StoreSwitcher({ storeid }: { storeid: string }) {
             render={<SidebarMenuButton size="lg" />}
             disabled={!storeDetails?.length}
           >
-            <Avatar className="size-8">
-              <AvatarImage src={getStoreLogo(active?.type)} alt="" />
-              <AvatarFallback>{active?.name?.slice(0, 2)}</AvatarFallback>
-            </Avatar>
+            <StoreAvatar store={active} className="size-8" />
             <div className="grid min-w-0 flex-1 text-start text-sm leading-tight">
               <span className="truncate font-medium">{active?.name}</span>
               <span className="truncate text-xs text-muted-foreground">
@@ -191,10 +187,7 @@ function StoreSwitcher({ storeid }: { storeid: string }) {
                     })
                   }}
                 >
-                  <Avatar className="size-5">
-                    <AvatarImage src={getStoreLogo(store?.type)} alt="" />
-                    <AvatarFallback>{store?.name?.slice(0, 1)}</AvatarFallback>
-                  </Avatar>
+                  <StoreAvatar store={store} className="size-5" />
                   <span className="truncate">{store?.name}</span>
                   {store?.slug === active?.slug && (
                     <CheckIcon className="ms-auto" />
