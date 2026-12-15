@@ -1,4 +1,5 @@
 const apps = [
+  { name: "custom", image: "/images/demo/store-logo.svg" },
   { name: "shopify", image: "/shopify.svg" },
   { name: "wordpress", image: "/icon-b.png" },
   { name: "magento", image: "/icon-b.png" },
