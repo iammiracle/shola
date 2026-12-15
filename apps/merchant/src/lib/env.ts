@@ -8,6 +8,8 @@ declare global {
     readonly VITE_SITE_URL?: string
     /** The widget script merchants embed on non-Shopify sites (built by apps/widget). */
     readonly VITE_WIDGET_URL?: string
+    /** Optional embed URL for the overview page video (e.g. a Vimeo player URL). */
+    readonly VITE_DEMO_VIDEO_URL?: string
   }
 }
 
@@ -17,6 +19,8 @@ export const env = {
   siteUrl: (import.meta.env.VITE_SITE_URL || "").replace(/\/+$/, ""),
   /** Full URL of the widget script, e.g. http://localhost:8080/bargain-widget.js */
   widgetUrl: import.meta.env.VITE_WIDGET_URL || "",
+  /** Optional embed URL for the overview page video. */
+  demoVideoUrl: import.meta.env.VITE_DEMO_VIDEO_URL || "",
 } as const
 
 /** The api's origin (VITE_API_URL without the trailing `/api/v1/`), or "" when unset. */
