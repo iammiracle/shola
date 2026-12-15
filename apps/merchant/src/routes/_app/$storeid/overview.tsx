@@ -65,7 +65,13 @@ function Overview() {
                   />
                 ) : (
                   <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-sm border bg-muted text-center">
-                    <div class="brand-gradient h-1 w-20 rounded-full" />
+                    <div
+                      className="h-1 w-20 rounded-full"
+                      style={{
+                        background:
+                          "linear-gradient(90deg, #0ea5e9, #8b5cf6, #10b981)",
+                      }}
+                    />
                     <p className="font-heading text-lg font-semibold">
                       Bargain setup video
                     </p>
