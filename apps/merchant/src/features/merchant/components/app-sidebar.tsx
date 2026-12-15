@@ -51,7 +51,7 @@ export function AppSidebar({ storeid }: { storeid: string }) {
   return (
     <Sidebar side={direction === "rtl" ? "right" : "left"}>
       <SidebarHeader>
-        <Link to="/" className="flex h-12 items-center px-2">
+        <Link to="/" className="flex h-12 items-center px-3">
           <img className="h-8 w-auto" src="/bargain.png" alt="Bargain" />
         </Link>
         <StoreSwitcher storeid={storeid} />
