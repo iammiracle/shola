@@ -120,7 +120,7 @@ export default function ChatPanel({ id, open, controller, onClose }: Props) {
             aria-hidden={!open}
             tabIndex={-1}
             onKeyDown={onKeyDown}
-            className={`fixed inset-0 md:inset-auto md:right-4 md:bottom-4 md:w-[400px] md:h-[min(80vh,680px)] md:min-h-[480px] z-[2147483647] flex flex-col bg-white text-gray-800 text-[15px] leading-normal md:rounded-xl md:border md:border-gray-200 shadow-2xl overflow-hidden origin-bottom-right transition duration-200 ease-out outline-none ${
+            className={`fixed inset-0 md:inset-auto md:right-4 md:bottom-4 md:w-[400px] md:h-[min(80vh,680px)] md:min-h-[480px] z-[2147483647] flex flex-col bg-white text-gray-800 text-[15px] leading-normal md:rounded-xs md:border md:border-gray-200 shadow-2xl overflow-hidden origin-bottom-right transition duration-200 ease-out outline-none ${
                 open
                     ? 'opacity-100 scale-100 visible'
                     : 'opacity-0 scale-95 invisible pointer-events-none'
@@ -414,7 +414,7 @@ function Composer({
                     // Enter sends, Shift+Enter adds a new line
                     if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) submit(e);
                 }}
-                className="flex-1 resize-none max-h-[120px] overflow-y-auto rounded-2xl border border-gray-300 bg-white px-4 py-2.5 text-[15px] text-gray-800 placeholder-gray-400 input-disable-effects focus:border-brand-strong disabled:bg-gray-50"
+                className="flex-1 resize-none max-h-[120px] overflow-y-auto rounded-xs border border-gray-300 bg-white px-4 py-2.5 text-[15px] text-gray-800 placeholder-gray-400 input-disable-effects focus:border-brand-strong disabled:bg-gray-50"
             />
             <button
                 type="submit"
