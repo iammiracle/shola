@@ -21,8 +21,8 @@ module.exports = (env) => {
       },
       devServer: {
         static: { directory: path.resolve(bundleOutputDir) },
+        allowedOrigins: "all",
         headers: {
-          "Access-Control-Allow-Origin": "*",
           "Cross-Origin-Resource-Policy": "cross-origin",
         },
       },
