@@ -67,4 +67,4 @@ cd integrations/shopify && npm install && npx prisma generate && npm run dev
 
 ## License
 
-Copyright (c) 2023-2026 Miracle Ayodele. All rights reserved. See [LICENSE](LICENSE).
+MIT License. See [LICENSE](LICENSE).
