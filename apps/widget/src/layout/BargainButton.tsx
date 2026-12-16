@@ -15,12 +15,12 @@ interface Props {
     buttonRef?: Ref<HTMLButtonElement>;
 }
 
-/** The "Try Bargain" call to action placed on the product page. */
+/** The "Try Shola" call to action placed on the product page. */
 export default function BargainButton({
     onClick,
     expanded,
     controlsId,
-    text = 'Try Bargain',
+    text = 'Try Shola',
     subtitle = 'Instant Chatbot - No Login Needed',
     buttonRef,
 }: Props) {

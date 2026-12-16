@@ -1,11 +1,11 @@
-# Bargain Widget
+# Shola Widget
 
 The chat widget shoppers see on product pages, plus the small Express server that serves it.
 
 - `src/`: the widget. Preact 11 + TypeScript, webpack 5, Babel 8, Tailwind 4. Builds to one script, `bargain-widget.js`.
 - `server.js` + `dist/`: Express 5 server that serves the built `dist/bargain-widget.js`. `/` redirects to `SITE_URL` when that env var is set.
 
-Shoppers chat with **Bargain AI** over a real-time Socket.IO chat with streamed replies and offers. When they agree on a price, the widget gets a checkout link for that price from the REST API and sends them to it.
+Shoppers chat with **Shola** over a real-time Socket.IO chat with streamed replies and offers. When they agree on a price, the widget gets a checkout link for that price from the REST API and sends them to it.
 
 ## Embedding
 
@@ -34,7 +34,7 @@ It exposes one API for any website:
 
 | option | required | |
 |---|---|---|
-| `storeSlug` | yes | Bargain store slug |
+| `storeSlug` | yes | Shola store slug |
 | `productId` | yes | product the store's rule covers |
 | `variantId` | no | variant or SKU, if the product has one. Passed to the session and checkout |
 | `customerId` | no | passed through to the session |
@@ -56,7 +56,7 @@ You can also skip the JS and use attributes on the script tag:
         data-variant-id="47526031950137" data-target="#bargain-widget" defer></script>
 ```
 
-The merchant app's rule page ("Add Bargain to your site") generates this embed for each product of the rule, with `apiUrl`, `storeSlug`, `productId`, and `variantId`/`ruleSlug` when present (`apps/merchant/src/features/merchant/rules/embed-snippet.ts`).
+The merchant app's rule page ("Add Shola to your site") generates this embed for each product of the rule, with `apiUrl`, `storeSlug`, `productId`, and `variantId`/`ruleSlug` when present (`apps/merchant/src/features/merchant/rules/embed-snippet.ts`).
 
 The Shopify theme extension in `integrations/shopify` (parked) calls the same `Bargain.init` after fetching the product's rule from the API. The widget itself contains no Shopify-specific code.
 
@@ -73,7 +73,7 @@ No host is baked in: if none of these is set, the widget logs an error and has n
 
 ## Chat
 
-The widget implements the Bargain chat contract (v1) that `apps/api` serves. The full contract (event order, checkout, REST fallback, what is never sent to shoppers) is in [`apps/api/docs/chat-contract.md`](../api/docs/chat-contract.md). In short:
+The widget implements the Shola chat contract (v1) that `apps/api` serves. The full contract (event order, checkout, REST fallback, what is never sent to shoppers) is in [`apps/api/docs/chat-contract.md`](../api/docs/chat-contract.md). In short:
 
 | client → server | when |
 |---|---|
@@ -97,7 +97,7 @@ The widget implements the Bargain chat contract (v1) that `apps/api` serves. The
 - **Sessions** are stored per store and product in `localStorage` (`bargain:session:<storeSlug>:<productId>`). Closing the chat disconnects the socket but keeps the session. Reopening it or reloading the page resumes the session. A failed or cancelled negotiation, or opening checkout, clears it.
 - **Reconnect**: Socket.IO reconnects automatically (1–5 s backoff) and the widget sends `resume`. The header shows Online, Connecting… or Offline. The transport is WebSocket first, with long-polling where WebSockets are blocked.
 - **Checkout**: on `session_ended` `agreed` (and when a reload resumes an agreed session), the widget calls `POST /api/v1/bargain/<store>/session/<session>/checkout/` with `{ variant_id }` when a variant is known. The API returns the same checkout on repeat calls. **Proceed to checkout** then opens the returned `web_url` in a new tab. It's a real link, so popup blockers don't stop it.
-- **REST fallback**: if the socket can't connect at all (two failed attempts before it ever connected) and `ruleSlug` is known, the widget switches to the REST flow, which isn't streamed. That flow is `session/create/`, then `PATCH .../update/` with `chats`. It shows the same product strip, current offer and offer card, from the session's `item`, `currency`, `current_offer` and `negotiation_status`. **Accept** and **Keep negotiating** send "Yes, I accept." / "No, let's keep negotiating." as messages, which the API reads as a typed answer to the pending offer. Without `ruleSlug` the widget shows "We can't reach Bargain right now" and keeps retrying.
+- **REST fallback**: if the socket can't connect at all (two failed attempts before it ever connected) and `ruleSlug` is known, the widget switches to the REST flow, which isn't streamed. That flow is `session/create/`, then `PATCH .../update/` with `chats`. It shows the same product strip, current offer and offer card, from the session's `item`, `currency`, `current_offer` and `negotiation_status`. **Accept** and **Keep negotiating** send "Yes, I accept." / "No, let's keep negotiating." as messages, which the API reads as a typed answer to the pending offer. Without `ruleSlug` the widget shows "We can't reach Shola right now" and keeps retrying.
 
 ## Events
 

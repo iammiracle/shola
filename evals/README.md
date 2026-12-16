@@ -1,6 +1,6 @@
-# Bargain evals
+# Shola evals
 
-Measurement harness for Bargain AI. It is separate from `apps/api/tests`:
+Measurement harness for Shola. It is separate from `apps/api/tests`:
 
 - `apps/api/tests/` — deterministic correctness (fast, no network, runs every commit).
 - `evals/` — probabilistic quality of the LLM analysis and reply (datasets, graders, scores).

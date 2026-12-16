@@ -1,6 +1,6 @@
 """The negotiation turn: analysis -> strategy -> response.
 
-Three nodes run in sequence and the state is kept on the Bargain session row, so no graph runtime or
+Three nodes run in sequence and the state is kept on the Shola session row, so no graph runtime or
 checkpointer is needed.
 
 - analysis_node: LLM, structured output (intent, sentiment, priceRequested).

@@ -1,6 +1,6 @@
 # merchant
 
-The Bargain merchant app, served on its own domain: login, store picker, and the per-store pages (overview, bargains, rules, settings). The marketing site is a separate app.
+The Shola merchant app, served on its own domain: login, store picker, and the per-store pages (overview, bargains, rules, settings). The marketing site is a separate app.
 
 ## Stack
 
@@ -20,13 +20,13 @@ The Bargain merchant app, served on its own domain: login, store picker, and the
 | `/$storeid/overview` | `src/routes/_app/$storeid/overview.tsx` | |
 | `/$storeid/bargains` | `src/routes/_app/$storeid/bargains.tsx` | Sessions and transcripts |
 | `/$storeid/rules` | `src/routes/_app/$storeid/rules/index.tsx` | Rules table, quick create |
-| `/$storeid/rules/$slug` | `src/routes/_app/$storeid/rules/$slug.tsx` | Rule editor, and the widget embed code for the rule's products ("Add Bargain to your site", `src/features/merchant/rules/embed-snippet-card.tsx`) |
+| `/$storeid/rules/$slug` | `src/routes/_app/$storeid/rules/$slug.tsx` | Rule editor, and the widget embed code for the rule's products ("Add Shola to your site", `src/features/merchant/rules/embed-snippet-card.tsx`) |
 | `/$storeid/settings` | `src/routes/_app/$storeid/settings.tsx` | `?tab=profile`, `store`, … |
 | anything else | `src/components/not-found.tsx` | Not-found page (root `notFoundComponent` and the router default) |
 
 `$storeid` is the store slug (a uuid hex string from the api). Any single path segment is treated as a store, except the reserved names in `$storeid/route.tsx` (`auth`, `dashboard`, `faq`, `privacy-policy`), which show the not-found page.
 
-`_app.tsx` is a pathless layout (it adds no URL segment). It is client-only (`ssr: false`, because the pages read localStorage and `window`) and holds the toasts, tooltips and the route loading bar. `$storeid/route.tsx` is the store shell (sidebar, top bar, profile menu). `__root.tsx` sets the document head: title "Bargain" (pages set their own, e.g. "Bargain / Login") and `robots: noindex, nofollow`.
+`_app.tsx` is a pathless layout (it adds no URL segment). It is client-only (`ssr: false`, because the pages read localStorage and `window`) and holds the toasts, tooltips and the route loading bar. `$storeid/route.tsx` is the store shell (sidebar, top bar, profile menu). `__root.tsx` sets the document head: title "Shola" (pages set their own, e.g. "Shola / Login") and `robots: noindex, nofollow`.
 
 Shared app code (stores, api calls, components) is in `src/features/merchant`. Shared UI primitives live in `packages/ui` and are imported from `@workspace/ui/components/*`.
 
@@ -42,7 +42,7 @@ Copy `.env.example` to `.env`. Vite inlines these at build time, so set them bef
 | `VITE_SENTRY_DSN` | Optional. Sentry is off when empty |
 | `VITE_SITE_URL` | Optional. The marketing site, for links out of the app (the not-found page links to it). Empty hides the link. |
 | `VITE_WIDGET_URL` | Full URL of the widget script in the embed code on a rule's page. Dev default `http://localhost:8081/bargain-widget.js`; set it for production builds. |
-| `VITE_DEMO_VIDEO_URL` | Optional. Overrides the overview page demo video (defaults to the Bargain Vimeo video). |
+| `VITE_DEMO_VIDEO_URL` | Optional. Overrides the overview page demo video (defaults to the Shola Vimeo video). |
 
 ### Embed code
 

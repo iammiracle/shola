@@ -15,7 +15,7 @@ import notification from "@/features/merchant/components/notification"
 import { useAuthStore } from "@/features/merchant/store/auth.store"
 
 export const Route = createFileRoute("/_app/auth/signup")({
-  head: () => ({ meta: [{ title: "Bargain / Sign up" }] }),
+  head: () => ({ meta: [{ title: "Shola / Sign up" }] }),
   component: Signup,
 })
 
@@ -77,7 +77,7 @@ function Signup() {
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto flex max-w-md flex-col gap-12">
           <div className="text-center">
-            <img className="mx-auto h-12 w-auto" src="/bargain.png" alt="" />
+            <img className="mx-auto h-12 w-auto" src="/shola-logo.svg" alt="" />
             <h1 className="mt-12 font-heading text-3xl font-bold">
               Create free account
             </h1>

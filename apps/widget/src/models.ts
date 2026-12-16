@@ -1,6 +1,6 @@
 /** Options for `window.Bargain.init()` (generic embed, any website). */
 export interface BargainInitOptions {
-    /** Bargain store slug (from the merchant dashboard). */
+    /** Shola store slug (from the merchant dashboard). */
     storeSlug: string;
     /** Product being negotiated (the id the store's rule lists). */
     productId: string | number;
@@ -12,7 +12,7 @@ export interface BargainInitOptions {
     ruleSlug?: string;
     /** API origin, e.g. https://api.example.com. See config.ts for resolution order. */
     apiUrl?: string;
-    /** Where the "Try Bargain" button goes: element, element id, or CSS selector. */
+    /** Where the "Try Shola" button goes: element, element id, or CSS selector. */
     target?: string | HTMLElement | null;
     /** Button label / subtitle overrides. */
     buttonText?: string;

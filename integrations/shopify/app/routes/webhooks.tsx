@@ -15,7 +15,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     case "APP_UNINSTALLED":
       await db.session.deleteMany({ where: { shop } });
       break;
-    // Compliance webhooks are delivered to the Bargain API (see shopify.app.toml).
+    // Compliance webhooks are delivered to the Shola API (see shopify.app.toml).
     case "CUSTOMERS_DATA_REQUEST":
     case "CUSTOMERS_REDACT":
     case "SHOP_REDACT":

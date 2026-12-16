@@ -20,7 +20,7 @@ const shopify = shopifyApp({
   // Shop-specific APP_UNINSTALLED webhook, registered after OAuth completes on
   // this server (same behaviour as the original Remix app). It is not declared
   // in shopify.app.toml because a relative toml URI would resolve against
-  // application_url, which points at the Bargain API.
+  // application_url, which points at the Shola API.
   webhooks: {
     APP_UNINSTALLED: {
       deliveryMethod: DeliveryMethod.Http,

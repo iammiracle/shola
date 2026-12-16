@@ -1,7 +1,7 @@
 [project]
 name = "bargain-api"
 version = "0.1.0"
-description = "Bargain: AI price negotiation API (FastAPI + the Bargain AI negotiation engine)"
+description = "Shola: AI price negotiation API (FastAPI + the Shola negotiation engine)"
 readme = "README.md"
 requires-python = ">=3.15"
 dependencies = [

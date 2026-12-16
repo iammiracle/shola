@@ -39,7 +39,7 @@ export default function StoreModal({
   return (
     <section className="fixed inset-0 flex flex-col bg-background">
       <div className="p-4 px-8">
-        <img className="h-12 w-auto" src="/bargain.png" alt="" />
+        <img className="h-12 w-auto" src="/shola-logo.svg" alt="" />
       </div>
       <div className="flex flex-1 items-start justify-center overflow-y-auto px-4 py-12 sm:py-16">
         <Card className="w-full max-w-2xl">

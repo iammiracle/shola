@@ -1,6 +1,6 @@
-# Bargain API
+# Shola API
 
-FastAPI backend for Bargain: users, stores, pricing rules, bargain sessions, and **Bargain AI**, the AI
+FastAPI backend for Shola: users, stores, pricing rules, negotiation sessions, and **Shola**, the AI
 sales agent powered by OpenRouter. Checkout goes through a provider interface (`mock` by default; the optional Shopify adapter
 lives in `src/integrations/shopify`). Python 3.15, SQLAlchemy 2.1 on Postgres.
 
@@ -43,7 +43,7 @@ installs the `dev` group: pytest and httpx).
 
 ## Environment
 
-All variables are in `.env.example`. New with Bargain AI:
+All variables are in `.env.example`. New with Shola:
 
 | Variable | Default | |
 |---|---|---|
@@ -80,7 +80,7 @@ shopper message
 |---|---|
 | `state.py` | `NegotiationState` (list price, floor, current/previous offer, last customer offer, round, status, final price) and statuses |
 | `strategy.py` | Deterministic pricing |
-| `prompt.py` | Bargain AI persona, analysis prompt, reply prompt (4 example negotiations), fixed messages, price formatting in the store's money format |
+| `prompt.py` | Shola persona, analysis prompt, reply prompt (4 example negotiations), fixed messages, price formatting in the store's money format |
 | `price_guard.py` | Streams the reply and replaces any price-like number that the strategy did not decide |
 | `llm.py` | OpenRouter client over LangChain chat models, model chosen by `LLM_MODEL` |
 | `engine.py` | `run_turn`, `confirm_deal`, `reject_deal`, `cancel` |
@@ -129,7 +129,7 @@ The full contract between the API and the widget (events, order, checkout, REST 
 sent to shoppers) is in [`docs/chat-contract.md`](docs/chat-contract.md). In short:
 
 Socket.IO server (`python-socketio`, ASGI) mounted in the FastAPI app at `/socket.io`
-(`src/session/chat_socket.py`). Any origin, no cookies. `sessionId` is the Bargain session slug.
+(`src/session/chat_socket.py`). Any origin, no cookies. `sessionId` is the Shola session slug.
 
 Client to server:
 
@@ -202,7 +202,7 @@ cd apps/api/src && uv run python scripts/report_turns.py --days 7
 Unchanged paths. `PATCH .../session/{slug}/update/` with `chats` runs each user message through the same
 engine (not streamed) and returns the same shape as before:
 
-- `chats` starts with three hidden entries (the old widget renders `chats.slice(3)`), then Bargain AI's
+- `chats` starts with three hidden entries (the old widget renders `chats.slice(3)`), then Shola's
   welcome. The hidden system entry contains no prices.
 - `truce` stays `0` until the deal is agreed, then equals the agreed price (the old widget treats
   `truce > 0` as "deal done").

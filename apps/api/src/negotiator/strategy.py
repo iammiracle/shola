@@ -1,6 +1,6 @@
 """Deterministic pricing strategy. No LLM.
 
-Two holes in the original strategy are closed (both marked "Bargain change" below):
+Two holes in the original strategy are closed (both marked "Shola change" below):
 
 1. An `accept` branch that honoured any price the shopper named as long as it was above the floor
    would let "deal at <floor + 1>" skip the whole negotiation. Here an "accept" that names a price
@@ -73,7 +73,7 @@ def decide(state: NegotiationState, analysis: Analysis, config: StrategyConfig =
         next_price = current
 
     elif price is not None:
-        # Bargain change 1: also reached by an "accept" naming a price below our offer.
+        # Shola change 1: also reached by an "accept" naming a price below our offer.
         if price < floor:
             # Below the floor: small concession towards them, never under the floor.
             gap_to_floor = current - floor
@@ -98,7 +98,7 @@ def decide(state: NegotiationState, analysis: Analysis, config: StrategyConfig =
             concession = max(gap * share, config.min_concession)
             next_price = current - concession
             if next_price <= price:
-                # Bargain change 2: never offer less than the shopper asked for. Take their price.
+                # Shola change 2: never offer less than the shopper asked for. Take their price.
                 next_price = price
                 status = PENDING_CONFIRMATION
     # else: no price given. Hold firm and wait for a counter-offer.

@@ -83,7 +83,7 @@ function Frame() {
         <header className="sticky top-0 z-10 flex h-16 shrink-0 items-center gap-2 border-b bg-background px-4">
           <SidebarTrigger className="-ms-1" />
           <Link to="/" className="flex items-center md:hidden">
-            <img className="h-8 w-auto" src="/icon-b.png" alt="Bargain" />
+            <img className="h-8 w-auto" src="/shola-badge.webp" alt="Shola" />
           </Link>
           <div className="ms-auto flex items-center">
             <UserMenu storeid={storeid} />

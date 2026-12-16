@@ -36,7 +36,7 @@ export const getEmbedSnippet = ({
     `      target: "#bargain-widget",`,
   ].filter(Boolean)
   const comment = productName
-    ? `<!-- Bargain: "Try Bargain" button for ${productName.replace(/-->/g, "")} -->\n`
+    ? `<!-- Shola: "Try Shola" button for ${productName.replace(/-->/g, "")} -->\n`
     : ""
   return `${comment}<div id="bargain-widget"></div>
 <script src="${widgetUrl.replace(/"/g, "&quot;")}" defer></script>

@@ -43,7 +43,7 @@ class MockCheckoutProvider:
     """Local stand-in for a real checkout: returns a URL to the API's demo checkout page."""
 
     async def create_checkout(self, *, session, store: dict, variant_id, discount_percent: float) -> dict:
-        code = f"BARGAIN-{slug_gen()[:8].upper()}"
+        code = f"SHOLA-{slug_gen()[:8].upper()}"
         base = (os.getenv("PUBLIC_API_URL") or os.getenv("APP_URL") or "http://localhost:8000").rstrip("/")
         url = f"{base}/demo/checkout?session={session.slug}&price={float(session.truce):.2f}&code={code}"
         return {"web_url": url, "token": f"mock-{session.slug}", "discount_code": code}
@@ -74,7 +74,7 @@ def demo_checkout(session: str = "", price: str = "", code: str = ""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bargain demo checkout</title>
+<title>Shola demo checkout</title>
 <style>
 body {{ font-family: system-ui, sans-serif; max-width: 520px; margin: 48px auto; padding: 0 20px; color: #1f2937; }}
 .card {{ border: 1px solid #e5e7eb; border-radius: 12px; padding: 28px; }}
@@ -84,7 +84,7 @@ code {{ background: #f3f4f6; padding: 2px 6px; border-radius: 4px; }}
 </head>
 <body>
 <div class="card">
-<h1>Bargain demo checkout</h1>
+<h1>Shola demo checkout</h1>
 <p class="ok">Deal agreed!</p>
 <p>Session: <code>{session}</code></p>
 <p>Your price: <strong>${price}</strong></p>

@@ -1,6 +1,6 @@
 """Real-time bargaining chat over Socket.IO (chat contract v1, see apps/api/README.md).
 
-Mounted in the FastAPI app at /socket.io (main.py). The Bargain session row is the source of truth,
+Mounted in the FastAPI app at /socket.io (main.py). The Shola session row is the source of truth,
 so sessions survive restarts and can be resumed with `bargain:resume`.
 
 DB work runs in worker threads; the LLM calls run on the event loop with no DB session open. Turns on

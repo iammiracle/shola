@@ -47,7 +47,7 @@ export function Chat({
             className="hidden h-8 w-auto md:block"
             height={32}
             width={92}
-            src="/bargain.png"
+            src="/shola-logo.svg"
             alt=""
           />
           <Button

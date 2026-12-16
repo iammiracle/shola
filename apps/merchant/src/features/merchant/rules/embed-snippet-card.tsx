@@ -28,7 +28,7 @@ const productKey = (item: RuleItem) =>
   `${item.product_id ?? item.id}:${item.variant_id ?? ""}`
 
 /**
- * "Add Bargain to your site": the copy-paste embed snippet for one of the
+ * "Add Shola to your site": the copy-paste embed snippet for one of the
  * rule's products (generic embed, apps/widget/README.md). Shopify stores
  * don't need it: the theme app extension adds the button by itself.
  */
@@ -85,12 +85,12 @@ export function EmbedSnippetCard({
       <CardHeader>
         <CardTitle className="flex items-center gap-3 text-base font-bold">
           <CodeIcon weight="bold" className="size-6" />
-          Add Bargain to your site
+          Add Shola to your site
         </CardTitle>
         <CardDescription className="ps-9">
           {isShopify
-            ? "Your Shopify store doesn't need this. The Bargain app block in your theme adds the button to product pages by itself. Use this code only on another website."
-            : 'Paste this code on the product\'s page where the "Try Bargain" button should appear.'}
+            ? "Your Shopify store doesn't need this. The Shola app block in your theme adds the button to product pages by itself. Use this code only on another website."
+            : 'Paste this code on the product\'s page where the "Try Shola" button should appear.'}
         </CardDescription>
         {snippet && (
           <CardAction>

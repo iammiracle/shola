@@ -18,7 +18,7 @@ import { useRulesStore } from "@/features/merchant/store/rules.store"
 import { useStoreStore } from "@/features/merchant/store/store.store"
 
 export const Route = createFileRoute("/_app/auth/login")({
-  head: () => ({ meta: [{ title: "Bargain / Login" }] }),
+  head: () => ({ meta: [{ title: "Shola / Login" }] }),
   component: Login,
 })
 
@@ -100,9 +100,9 @@ function Login() {
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto flex max-w-md flex-col gap-12">
           <div className="text-center">
-            <img className="mx-auto h-12 w-auto" src="/bargain.png" alt="" />
+            <img className="mx-auto h-12 w-auto" src="/shola-logo.svg" alt="" />
             <h1 className="mt-12 font-heading text-3xl font-bold">
-              Login to Bargain
+              Login to Shola
             </h1>
           </div>
 

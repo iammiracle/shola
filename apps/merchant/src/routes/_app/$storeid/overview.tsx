@@ -14,7 +14,7 @@ import { env } from "@/lib/env"
 
 export const Route = createFileRoute("/_app/$storeid/overview")({
   head: () => ({
-    meta: [{ title: "Bargain / Overview" }],
+    meta: [{ title: "Shola / Overview" }],
     scripts: [{ src: "https://player.vimeo.com/api/player.js" }],
   }),
   component: Overview,
@@ -65,7 +65,7 @@ function Overview() {
                   src={videoUrl}
                   allow="autoplay; fullscreen; picture-in-picture"
                   className="absolute inset-0 size-full border-0"
-                  title="Bargain Setup"
+                  title="Shola Setup"
                 />
               </div>
             </div>

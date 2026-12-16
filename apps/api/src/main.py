@@ -51,7 +51,7 @@ app.mount("/socket.io", chat_socket_app)
 
 @app.get("/", status_code=status.HTTP_200_OK)
 def root() -> dict:
-    return {"message": "Bargain API", "docs": "/docs"}
+    return {"message": "Shola API", "docs": "/docs"}
 
 
 # health check (Railway/Render probes)

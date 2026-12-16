@@ -86,6 +86,6 @@ test("values can't break out of the script", () => {
     '1"});alert(1);//</script><script>'
   )
   assert.ok(
-    snippet.startsWith('<!-- Bargain: "Try Bargain" button for Board  <b> -->')
+    snippet.startsWith('<!-- Shola: "Try Shola" button for Board  <b> -->')
   )
 })

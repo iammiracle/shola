@@ -111,7 +111,7 @@ function started(socket: StubSocket) {
         sessionId: SID,
         storeSlug: STORE,
         product: { id: PRODUCT, title: 'The Collection Snowboard: Liquid', listPrice: 749.95, currency: 'USD' },
-        welcomeMessage: "Hi, I'm Bargain AI!",
+        welcomeMessage: "Hi, I'm Shola!",
         status: 'negotiating',
         currentOffer: 749.95,
     });
@@ -141,7 +141,7 @@ test('start, streamed reply, offer card', () => {
     assert.deepEqual(socket.last('bargain:start'), { storeSlug: STORE, productId: PRODUCT, variantId: VARIANT });
     started(socket);
     assert.equal(c.state.product?.currency, 'USD');
-    assert.equal(c.state.messages[0].content, "Hi, I'm Bargain AI!");
+    assert.equal(c.state.messages[0].content, "Hi, I'm Shola!");
 
     c.send('Would you take $500?');
     reply(socket, 'Thanks for your offer. I can come down to $742.45.', 'negotiating', 742.45);
@@ -223,7 +223,7 @@ test('reload after an agreed deal: resume restores the deal and gets the (same) 
     assert.deepEqual(socket.last('bargain:resume'), { storeSlug: STORE, sessionId: SID });
     socket.fire('bargain:session_state', {
         sessionId: SID,
-        messages: [{ role: 'assistant', content: "Hi, I'm Bargain AI!", timestamp: '2026-11-09T13:26:05Z' }],
+        messages: [{ role: 'assistant', content: "Hi, I'm Shola!", timestamp: '2026-11-09T13:26:05Z' }],
         status: 'agreed',
         currentOffer: 738,
         finalPrice: 738,
@@ -272,7 +272,7 @@ function restSession(over: Record<string, unknown> = {}) {
             { role: 'system', content: '' },
             { role: 'user', content: "I'm interested" },
             { role: 'assistant', content: 'Of course!' },
-            { role: 'assistant', content: "Hi, I'm Bargain AI!" },
+            { role: 'assistant', content: "Hi, I'm Shola!" },
         ],
         item: { item_name: 'The Collection Snowboard: Liquid', item_url: null, retail_price: 749.95 },
         product_id: PRODUCT,

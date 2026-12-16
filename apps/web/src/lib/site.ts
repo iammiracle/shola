@@ -18,12 +18,12 @@ export const HAS_APP_URL = Boolean(APP_URL)
 export const LOGIN_URL = APP_URL ? `${APP_URL}/auth/login` : ""
 export const SIGNUP_URL = APP_URL ? `${APP_URL}/auth/signup` : ""
 
-export const SITE_NAME = "Bargain"
+export const SITE_NAME = "Shola"
 export const SITE_TITLE =
-  "Bargain: AI-Powered Win-Win Negotiation Chatbot for E-Commerce and B2B Sales"
+  "Shola: AI-Powered Win-Win Negotiation Chatbot for E-Commerce and B2B Sales"
 export const SITE_DESCRIPTION =
   "Boost your sales with AI negotiation techniques that create win-win deals for online retailers and customers"
-export const SITE_IMAGE = "/bargain.png"
+export const SITE_IMAGE = "/shola-badge.webp"
 export const SITE_KEYWORDS = [
   "negotiation",
   "chatbot",
@@ -43,13 +43,14 @@ export const NAV_LINKS = [
   { label: "Support", href: "/" },
 ] as const
 
-// Bargain AI, the AI sales agent that talks to shoppers.
+// Shola, the AI sales agent that talks to shoppers.
 export const BARGAIN_AI_TITLE =
-  "Bargain AI: the AI sales agent that closes more sales"
+  "Shola: the AI sales agent that closes more sales"
 export const BARGAIN_AI_DESCRIPTION =
-  "Bargain AI chats with shoppers in real time, negotiates prices within the limits you set, and helps recover abandoned carts."
+  "Shola chats with shoppers in real time, negotiates prices within the limits you set, and helps recover abandoned carts."
 export const BARGAIN_AI_KEYWORDS = [
-  "bargain ai",
+  "shola",
+  "shola ai",
   "ai sales agent",
   "price negotiation",
   "personalized discounts",

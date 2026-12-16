@@ -137,7 +137,7 @@ def test_mock_checkout_provider_creates_a_local_demo_checkout(shop, monkeypatch)
     data = resp.json()["data"]
     assert data["web_url"].startswith("http://api.example/demo/checkout?")
     assert "session=sess-1" in data["web_url"] and "price=102.00" in data["web_url"]
-    assert data["discount_code"].startswith("BARGAIN-")
+    assert data["discount_code"].startswith("SHOLA-")
     assert data["token"] == "mock-sess-1"
     assert shop["shopify"].calls == []  # the mock provider never calls Shopify
 
@@ -150,10 +150,10 @@ def test_demo_checkout_page_renders_without_auth_and_escapes_values():
     app = FastAPI()
     app.include_router(mock_checkout_router)
     client = TestClient(app)
-    resp = client.get("/demo/checkout", params={"session": "s1", "price": "102.00", "code": "BARGAIN-TEST"})
+    resp = client.get("/demo/checkout", params={"session": "s1", "price": "102.00", "code": "SHOLA-TEST"})
     assert resp.status_code == 200
-    assert "Bargain demo checkout" in resp.text
-    assert "$102.00" in resp.text and "BARGAIN-TEST" in resp.text
+    assert "Shola demo checkout" in resp.text
+    assert "$102.00" in resp.text and "SHOLA-TEST" in resp.text
 
     escaped = client.get("/demo/checkout", params={"session": "<script>", "price": "1", "code": "x"})
     assert "<script>" not in escaped.text

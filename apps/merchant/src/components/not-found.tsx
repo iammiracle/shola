@@ -28,7 +28,7 @@ export function NotFound() {
             render={<a href={env.siteUrl} />}
             nativeButton={false}
           >
-            Bargain website
+            Shola website
           </Button>
         )}
       </EmptyContent>

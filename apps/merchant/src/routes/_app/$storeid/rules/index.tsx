@@ -31,7 +31,7 @@ import type { Rule } from "@/features/merchant/store/types"
 import { useStoreGuard } from "@/features/merchant/use-store-guard"
 
 export const Route = createFileRoute("/_app/$storeid/rules/")({
-  head: () => ({ meta: [{ title: "Bargain / Rules" }] }),
+  head: () => ({ meta: [{ title: "Shola / Rules" }] }),
   component: Rules,
 })
 

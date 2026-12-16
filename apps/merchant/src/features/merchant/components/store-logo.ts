@@ -4,7 +4,7 @@ const apps = [
   { name: "magento", image: "/icon-b.png" },
 ]
 
-/** Local logo for a store `type`; the Bargain mark when unknown. */
+/** Local logo for a store `type`; the Shola mark when unknown. */
 export const getStoreLogo = (name?: string) => {
   return (
     apps.find((app) => app.name.toLowerCase() === name?.toLowerCase())?.image ??

@@ -5,7 +5,7 @@ Optional platform adapters. Nothing in the core product (`apps/api`, `apps/web`,
 
 | Folder | What it is | Status |
 |---|---|---|
-| [`shopify/`](shopify) | Shopify app scaffold (React Router 7, Prisma) and theme app embed that loads the Bargain widget | **Parked** — not part of the active product yet |
+| [`shopify/`](shopify) | Shopify app scaffold (React Router 7, Prisma) and theme app embed that loads the Shola widget | **Parked** — not part of the active product yet |
 
 The API-side Shopify adapter lives in `apps/api/src/integrations/shopify/` (`router.py` for OAuth
 and product sync; `checkout.py` for the Shopify checkout provider). It is disabled by default: set

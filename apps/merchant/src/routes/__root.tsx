@@ -29,8 +29,8 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Bargain" },
-      { name: "application-name", content: "Bargain" },
+      { title: "Shola" },
+      { name: "application-name", content: "Shola" },
       // A logged-in app: keep every page out of search engines.
       { name: "robots", content: "noindex, nofollow" },
     ],

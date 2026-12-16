@@ -7,7 +7,7 @@ interface ImportMetaEnv {
   readonly PUBLIC_WIDGET_URL?: string
   /** API origin for the demo store chat (defaults to http://localhost:8000 in dev). */
   readonly PUBLIC_DEMO_API_URL?: string
-  /** Bargain store slug the demo store negotiates for (defaults to the seeded demo store). */
+  /** Shola store slug the demo store negotiates for (defaults to the seeded demo store). */
   readonly PUBLIC_DEMO_STORE_SLUG?: string
   /** Contact email shown on the privacy policy page (optional). */
   readonly PUBLIC_CONTACT_EMAIL?: string

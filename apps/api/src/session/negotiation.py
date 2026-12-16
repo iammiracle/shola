@@ -1,9 +1,9 @@
-"""Glue between Bargain sessions and the negotiation engine. Used by the REST flow and Socket.IO.
+"""Glue between Shola sessions and the negotiation engine. Used by the REST flow and Socket.IO.
 
 The negotiation state lives on the session row (negotiation_status, current_offer, ..., final_price).
 `chats` keeps the conversation in the shape the old widget reads: it skips the first three entries
 (`chats.slice(3)`), so every session starts with a three-entry preamble that is never shown, followed
-by Bargain AI's welcome message.
+by Shola's welcome message.
 """
 import asyncio
 import functools
@@ -61,8 +61,8 @@ def initial_chats(product: Product) -> List[dict]:
     """Hidden preamble (no prices) + the welcome message."""
     ts = now_iso()
     return [
-        chat("system", f"Bargain AI negotiates the price of {product.title}. "
-                       "Prices are decided by Bargain's pricing strategy, not by the language model.", ts),
+        chat("system", f"Shola negotiates the price of {product.title}. "
+                       "Prices are decided by Shola's pricing strategy, not by the language model.", ts),
         chat("user", f"I'm interested in the {product.title}. Can we discuss the price?", ts),
         chat("assistant", "Of course! Let's find a price that works for you.", ts),
         chat("assistant", prompts.welcome_message(product), ts),

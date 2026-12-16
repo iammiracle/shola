@@ -34,7 +34,7 @@ import type { Rule, RuleItem } from "@/features/merchant/store/types"
 import { cn } from "@/lib/utils"
 
 export const Route = createFileRoute("/_app/$storeid/rules/$slug")({
-  head: () => ({ meta: [{ title: "Bargain / View Rule" }] }),
+  head: () => ({ meta: [{ title: "Shola / View Rule" }] }),
   component: MoreOnRule,
 })
 
@@ -295,7 +295,7 @@ function MoreOnRule() {
                       </Field>
                       <FieldSet>
                         <FieldLegend variant="label">
-                          What shall we Bargain on?
+                          What shall we negotiate on?
                         </FieldLegend>
                         <OptionCards
                           name="scope"

@@ -7,7 +7,7 @@ import type { BargainWidgetEvent } from '../models';
 /**
  * Chat state machine for one product's negotiation.
  *
- * Speaks the Bargain real-time chat contract (v1) over Socket.IO:
+ * Speaks the Shola real-time chat contract (v1) over Socket.IO:
  *   client -> server: bargain:start | resume | message | confirm_deal | reject_deal | cancel
  *   server -> client: bargain:session_started | session_state | message_received | typing |
  *                     ai_chunk | ai_response_complete | deal_confirmation_required |
@@ -186,12 +186,12 @@ export class ChatController {
         try {
             this.opts.emit?.(event);
         } catch (e) {
-            console.error('[Bargain] onEvent handler failed', e);
+            console.error('[Shola] onEvent handler failed', e);
         }
     }
 
     private log(...args: unknown[]) {
-        if (this.opts.debug) console.log('[Bargain]', ...args);
+        if (this.opts.debug) console.log('[Shola]', ...args);
     }
 
     // ---- session persistence (per store + product) ---------------------
@@ -492,7 +492,7 @@ export class ChatController {
                 this.set({
                     connection: 'offline',
                     starting: false,
-                    error: "We can't reach Bargain right now. Retrying…",
+                    error: "We can't reach Shola right now. Retrying…",
                 });
                 this.emit({ type: 'error', error: 'connect_failed' });
             }

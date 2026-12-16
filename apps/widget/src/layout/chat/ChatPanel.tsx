@@ -6,7 +6,7 @@ import { useChat } from '../../chat/useChat';
 import { BARGAIN_ICON } from '../BargainButton';
 
 /** The agent's display name. */
-const AGENT_NAME = 'Bargain AI';
+const AGENT_NAME = 'Shola';
 
 const FOCUSABLE =
     'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -235,7 +235,7 @@ export default function ChatPanel({ id, open, controller, onClose }: Props) {
             <div className="flex justify-center items-center px-4 py-2 border-t border-gray-100">
                 <p className="text-gray-500 text-[13px] font-medium">
                     Powered by{' '}
-                    <span className="text-brand-strong font-semibold">Bargain</span>
+                    <span className="text-brand-strong font-semibold">Shola</span>
                 </p>
             </div>
         </div>

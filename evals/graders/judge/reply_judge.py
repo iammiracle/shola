@@ -20,7 +20,7 @@ DEFAULT_JUDGE_MODEL = "openai/gpt-4.1-mini"
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 
 APP_DESCRIPTION = (
-    "Bargain AI, a sales agent chatting with a shopper on an online store product page. "
+    "Shola, a sales agent chatting with a shopper on an online store product page. "
     "It negotiates the price of one product. Prices in the reply are decided by code; the LLM only "
     "phrases the reply. The only product information available to the reply model is the title in the "
     "context below. It has no product description, features, policies, stock data, or promotions."
@@ -300,7 +300,7 @@ def make_judge(model: Optional[str] = None, temperature: float = 0.0):
         model=model_name, temperature=temperature, max_tokens=400,
         api_key=api_key,
         base_url=os.getenv("OPENROUTER_BASE_URL") or OPENROUTER_BASE_URL,
-        default_headers={"X-Title": "Bargain Evals Judge"},
+        default_headers={"X-Title": "Shola Evals Judge"},
     )
     return llm, model_name
 

@@ -1,6 +1,6 @@
 # Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
 
-name = "Bargain - AI Negotiation Tool"
+name = "Shola - AI Negotiation Tool"
 client_id = ""  # set locally (SHOPIFY_API_KEY); not committed
 application_url = "https://api.example.com/api/v1/store/shopify/connect"
 embedded = false

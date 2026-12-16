@@ -1,7 +1,7 @@
 """Generate reply traces for the reply-quality judge.
 
 Each case fixes the negotiation context (product, prices, round, analysis) and runs only the
-reply step (`engine.response_node`) through OpenRouter, so we can inspect how Bargain AI phrases
+reply step (`engine.response_node`) through OpenRouter, so we can inspect how Shola phrases
 its replies without the analysis model adding noise.
 
 Usage (from the repo root):

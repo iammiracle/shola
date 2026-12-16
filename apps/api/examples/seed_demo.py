@@ -42,7 +42,7 @@ store = db.query(Store).filter(Store.slug == STORE_SLUG).first()
 if not store:
     store = Store(created_by=user.id, slug=STORE_SLUG)
     db.add(store)
-store.name = "Bargain Demo Store"
+store.name = "Shola Demo Store"
 store.type = StoreType.CUSTOM
 store.url = "demo.example"
 store.store_id = "demo-store-1"

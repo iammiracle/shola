@@ -40,8 +40,8 @@ export function MobileMenu({
               className="h-8 w-auto"
               height={32}
               width={92}
-              src="/bargain.png"
-              alt="Bargain"
+              src="/shola-logo.svg"
+              alt="Shola"
             />
           </SheetTitle>
           <SheetDescription className="sr-only">

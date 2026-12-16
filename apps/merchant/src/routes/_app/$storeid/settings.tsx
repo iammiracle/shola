@@ -33,7 +33,7 @@ export const Route = createFileRoute("/_app/$storeid/settings")({
     TABS.includes(search.tab as SettingsTab)
       ? { tab: search.tab as SettingsTab }
       : {},
-  head: () => ({ meta: [{ title: "Bargain / Settings" }] }),
+  head: () => ({ meta: [{ title: "Shola / Settings" }] }),
   component: Settings,
 })
 

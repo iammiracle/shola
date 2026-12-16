@@ -35,7 +35,7 @@ def test_openrouter_model_switch_uses_env_and_shared_base_url(monkeypatch):
     assert chosen.model == chosen.analysis_model == "anthropic/claude-haiku-4.5"
     assert built.model_name == "anthropic/claude-haiku-4.5"
     assert built.openai_api_base == llm.OPENROUTER_BASE_URL
-    assert built.default_headers == {"X-Title": "Bargain"}
+    assert built.default_headers == {"X-Title": "Shola"}
 
 
 def test_openrouter_base_url_can_be_overridden(monkeypatch):

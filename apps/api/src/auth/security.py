@@ -1,4 +1,4 @@
-"""Password hashing for Bargain accounts."""
+"""Password hashing for Shola accounts."""
 import bcrypt
 
 # Password hashing uses bcrypt directly. passlib (unmaintained) breaks on bcrypt 5.

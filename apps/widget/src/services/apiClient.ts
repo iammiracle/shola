@@ -33,7 +33,7 @@ export class ApiError extends Error {
 }
 
 /**
- * Bargain REST API (`/api/v1/bargain/{store_slug}/session/...`).
+ * Shola REST API (`/api/v1/bargain/{store_slug}/session/...`).
  *
  * Used for checkout after a deal (always), and for the whole chat only when
  * the Socket.IO connection can't be established (fallback, non-streaming).
@@ -114,7 +114,7 @@ export class ApiClient {
         }
         if (!res.ok) {
             if (this.debug) {
-                console.info('[Bargain] API error', method, path, res.status, json);
+                console.info('[Shola] API error', method, path, res.status, json);
             }
             throw new ApiError(
                 json?.detail || json?.message || `Request failed (${res.status})`,

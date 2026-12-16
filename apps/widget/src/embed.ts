@@ -48,7 +48,7 @@ class Widget implements BargainInstance {
         const apiUrl = resolveApiUrl(opts.apiUrl);
         if (!apiUrl) {
             console.error(
-                '[Bargain] No API URL configured. Pass apiUrl to Bargain.init() or set BARGAIN_API_URL at build time.'
+                '[Shola] No API URL configured. Pass apiUrl to Bargain.init() or set BARGAIN_API_URL at build time.'
             );
         }
         this.controller = new ChatController({
@@ -75,7 +75,7 @@ class Widget implements BargainInstance {
         try {
             this.opts.onEvent?.(detail);
         } catch (e) {
-            console.error('[Bargain] onEvent handler failed', e);
+            console.error('[Shola] onEvent handler failed', e);
         }
         try {
             window.dispatchEvent(new CustomEvent(`bargain-widget:${event.type}`, { detail }));
@@ -163,13 +163,13 @@ function mount(opts: BargainInitOptions, buttonParent: HTMLElement | null): Barg
 /**
  * Generic embed for any website:
  *   Bargain.init({ storeSlug, productId, variantId?, apiUrl?, target? })
- * `target` (element / id / selector) receives the "Try Bargain" button;
+ * `target` (element / id / selector) receives the "Try Shola" button;
  * without it we look for #bargain-widget-<productId> or #bargain-widget.
  * `target: null` renders no button (open the chat with Bargain.open()).
  */
 export function init(opts: BargainInitOptions): BargainInstance | undefined {
     if (!opts || !opts.storeSlug || opts.productId === undefined || opts.productId === null || opts.productId === '') {
-        console.error('[Bargain] init needs at least { storeSlug, productId }.');
+        console.error('[Shola] init needs at least { storeSlug, productId }.');
         return undefined;
     }
     let parent: HTMLElement | null = null;
@@ -181,7 +181,7 @@ export function init(opts: BargainInitOptions): BargainInstance | undefined {
                 : null);
         if (!parent) {
             console.error(
-                `[Bargain] Button target ${String(opts.target ?? '#bargain-widget')} not found; ` +
+                `[Shola] Button target ${String(opts.target ?? '#bargain-widget')} not found; ` +
                     'add <div id="bargain-widget"></div> or pass `target`. The chat can still be opened with Bargain.open().'
             );
         }

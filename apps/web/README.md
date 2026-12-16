@@ -1,4 +1,4 @@
-# Bargain website (`apps/web`)
+# Shola website (`apps/web`)
 
 The public marketing site and demo store: landing page, `/demo` store,
 FAQ and privacy policy. It is a static Astro site; the merchant app (login,
@@ -51,7 +51,7 @@ A small static storefront for trying the chat widget:
   is configured it shows a short setup note instead.
 - Product illustrations are local SVGs in `public/images/demo/`.
 
-The home page has a "Bargain AI handles the price talk" section (`bargain-ai.section.astro`) with a
+The home page has a "Shola handles the price talk" section (`bargain-ai.section.astro`) with a
 static example conversation (`demo.conversation.astro`), and the nav/footer
 link to the demo store.
 
@@ -83,7 +83,7 @@ optional; no deployment host is hardcoded.
 | `PUBLIC_APP_URL`         | `http://localhost:3000` | Merchant app links (`/auth/login`, `/auth/signup`); hidden in production when unset |
 | `PUBLIC_WIDGET_URL`      | `http://localhost:8081` | Origin serving `bargain-widget.js` for the demo store           |
 | `PUBLIC_DEMO_API_URL`    | `http://localhost:8000` | API origin for the demo store chat                              |
-| `PUBLIC_DEMO_STORE_SLUG` | seeded demo store       | Bargain store slug for the demo store                           |
+| `PUBLIC_DEMO_STORE_SLUG` | seeded demo store       | Shola store slug for the demo store                           |
 | `PUBLIC_CONTACT_EMAIL`   | (unset)                 | Contact email shown on the privacy policy page                  |
 
 The live demo in dev expects:

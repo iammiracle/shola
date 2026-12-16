@@ -106,7 +106,7 @@ class OpenRouterNegotiatorLLM:
             model=model, temperature=temperature, max_tokens=max_tokens,
             api_key=api_key, stream_usage=True,
             base_url=os.getenv("OPENROUTER_BASE_URL") or OPENROUTER_BASE_URL,
-            default_headers={"X-Title": "Bargain"},
+            default_headers={"X-Title": "Shola"},
         )
 
     def _reply(self):

@@ -1,4 +1,4 @@
-# Bargain chat contract (v1)
+# Shola chat contract (v1)
 
 How the widget (`apps/widget`) talks to the API (`apps/api`): a Socket.IO chat with streamed replies, a
 REST checkout, and a REST fallback for when the socket can't connect. This is the contract both sides
@@ -15,8 +15,8 @@ Client: `apps/widget/src/chat/controller.ts`. Tests: `apps/api/tests/test_public
   shopper's own text.
 - The floor (the rule's `threshold`, the session's minimum price) is never sent to the shopper, on the
   socket or over REST. Only merchant-authenticated endpoints return it.
-- `sessionId` is the Bargain session slug, the same in Socket.IO and REST.
-- The agent introduces itself as **Bargain AI**. Bargain stays the product name.
+- `sessionId` is the Shola session slug, the same in Socket.IO and REST.
+- The agent introduces itself as **Shola**.
 
 ## Transport
 

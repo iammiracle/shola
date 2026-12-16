@@ -1,6 +1,6 @@
 """Negotiation state shared by the engine, the REST session flow and the Socket.IO chat.
 
-The state lives on the Bargain session row (see session/negotiation.py), not in Redis.
+The state lives on the Shola session row (see session/negotiation.py), not in Redis.
 """
 from dataclasses import asdict, dataclass, field
 from typing import Optional

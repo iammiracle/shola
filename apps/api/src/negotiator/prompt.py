@@ -1,6 +1,6 @@
-"""Prompts and fixed messages for Bargain AI, the store's AI sales agent.
+"""Prompts and fixed messages for Shola, the store's AI sales agent.
 
-- The agent is "Bargain AI", working for the merchant's store.
+- The agent is "Shola", working for the merchant's store.
 - Prices are formatted in the store's currency and money format.
 - The floor price is never given to the LLM: the model only learns whether the current offer is the
   final one.
@@ -11,7 +11,7 @@ from typing import Optional
 
 from negotiator.state import Product
 
-PROMPT_VERSION = "2026-12-16.1"  # bump when analysis/reply prompts change
+PROMPT_VERSION = "2026-12-16.2"  # bump when analysis/reply prompts change
 
 
 def default_currency() -> str:
@@ -80,7 +80,7 @@ def price(product: Product, amount: float) -> str:
 
 def welcome_message(product: Product) -> str:
     return (
-        f"Hi, I'm Bargain AI! I see you're interested in the {product.title}. "
+        f"Hi, I'm Shola! I see you're interested in the {product.title}. "
         f"It's currently listed at {price(product, product.list_price)}. What are your thoughts on that price?"
     )
 
@@ -219,7 +219,7 @@ def negotiation_system_prompt(
     if is_final_offer:
         task += f"\n- {current} is your absolute best and final offer. Say so clearly."
 
-    return f"""You are Bargain AI, a friendly sales agent for this online store.
+    return f"""You are Shola, a friendly sales agent for this online store.
 Your job is to help the shopper agree on a fair price for the product while keeping the negotiation honest and grounded.
 
 **FACTS YOU KNOW (do not go beyond these):**
