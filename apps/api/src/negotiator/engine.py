@@ -3,18 +3,18 @@
 Three nodes run in sequence and the state is kept on the Bargain session row, so no graph runtime or
 checkpointer is needed.
 
-- analysis_node: LLM, structured output (intent, sentiment, priceRequested). Falls back to keyword
-  analysis if the LLM call fails.
+- analysis_node: LLM, structured output (intent, sentiment, priceRequested).
 - strategy_node: deterministic code (negotiator/strategy.py). The only place prices are decided.
 - response_node: LLM phrases the reply around the decided price, streamed through PriceGuard so it can
   never state another price. Confirmation/closing messages are fixed text.
 """
 import logging
+import time
 from dataclasses import dataclass, field
 from typing import Awaitable, Callable, List, Optional
 
 from negotiator import prompt as prompts
-from negotiator.llm import NegotiatorLLM, ReplyRequest, get_llm, keyword_analysis
+from negotiator.llm import NegotiatorLLM, ReplyRequest, Usage, get_llm
 from negotiator.price_guard import PriceGuard
 from negotiator.state import (
     AGREED,
@@ -49,6 +49,14 @@ class TurnResult:
     reply: str
     analysis: Optional[Analysis] = None
     price_violations: List[float] = field(default_factory=list)
+    model: Optional[str] = None
+    latency_ms: Optional[float] = None
+    analysis_latency_ms: Optional[float] = None
+    reply_latency_ms: Optional[float] = None
+    analysis_input_tokens: int = 0
+    analysis_output_tokens: int = 0
+    reply_input_tokens: int = 0
+    reply_output_tokens: int = 0
 
 
 async def _emit(on_chunk: Optional[ChunkCallback], text: str) -> None:
@@ -56,12 +64,10 @@ async def _emit(on_chunk: Optional[ChunkCallback], text: str) -> None:
         await on_chunk(text)
 
 
-async def analysis_node(llm: NegotiatorLLM, message: str, last_ai_message: Optional[str]) -> Analysis:
-    try:
-        return await llm.analyze(message, last_ai_message)
-    except Exception:  # LLM down, bad key, unparsable output: keep negotiating on keywords
-        logger.exception("Analysis LLM call failed; using keyword analysis")
-        return keyword_analysis(message)
+async def analysis_node(
+    llm: NegotiatorLLM, message: str, last_ai_message: Optional[str], usage: Optional[Usage] = None
+) -> Analysis:
+    return await llm.analyze(message, last_ai_message, usage)
 
 
 def strategy_node(state: NegotiationState, analysis: Analysis, config: StrategyConfig = DEFAULT_CONFIG) -> None:
@@ -93,6 +99,7 @@ async def response_node(
     product: Product,
     history: List[dict],
     on_chunk: Optional[ChunkCallback] = None,
+    usage: Optional[Usage] = None,
 ) -> tuple:
     """(reply text, price violations that were repaired)."""
     fixed = {
@@ -122,6 +129,7 @@ async def response_node(
         offer_text=prompts.price(product, state.current_offer),
         price_changed=price_changed,
         product_title=product.title,
+        usage=usage,
     )
     saving = round(state.list_price - state.current_offer, 2) if state.current_offer < state.list_price else None
     guard = PriceGuard(
@@ -132,17 +140,8 @@ async def response_node(
         markers=prompts.currency_markers(product),
         reminder=prompts.offer_reminder(product, state.current_offer),
     )
-    try:
-        async for chunk in llm.stream_reply(request):
-            await _emit(on_chunk, guard.feed(chunk))
-    except Exception:
-        logger.exception("Reply LLM call failed")
-        if not guard.text.strip():
-            guard = PriceGuard(
-                current_offer=state.current_offer, allowed=[], floor=state.minimum_price,
-                list_price=state.list_price, markers=prompts.currency_markers(product),
-            )
-            await _emit(on_chunk, guard.feed(prompts.fallback_reply(product, state.current_offer, price_changed)))
+    async for chunk in llm.stream_reply(request):
+        await _emit(on_chunk, guard.feed(chunk))
     await _emit(on_chunk, guard.finish())
     if guard.violations:
         logger.warning("Reply stated price(s) %s; replaced with the offer %s", guard.violations, state.current_offer)
@@ -166,13 +165,28 @@ async def run_turn(
         raise NegotiationClosed(state.status)
     llm = llm or get_llm()
     last_ai = next((m["content"] for m in reversed(history) if m["role"] == "assistant"), None)
-
-    analysis = await analysis_node(llm, message, last_ai)
+    started = time.perf_counter()
+    analysis_usage, reply_usage = Usage(), Usage()
+    analysis_started = time.perf_counter()
+    analysis = await analysis_node(llm, message, last_ai, analysis_usage)
+    analysis_latency_ms = round((time.perf_counter() - analysis_started) * 1000, 2)
     strategy_node(state, analysis, config)
+    reply_started = time.perf_counter()
     reply, violations = await response_node(
-        llm, state, product, history + [{"role": "user", "content": message}], on_chunk
+        llm, state, product, history + [{"role": "user", "content": message}], on_chunk,
+        usage=reply_usage,
     )
-    return TurnResult(state=state, reply=reply, analysis=analysis, price_violations=violations)
+    reply_latency_ms = round((time.perf_counter() - reply_started) * 1000, 2)
+    latency_ms = round((time.perf_counter() - started) * 1000, 2)
+    return TurnResult(
+        state=state, reply=reply, analysis=analysis, price_violations=violations,
+        model=getattr(llm, "model", getattr(llm, "name", None)),
+        latency_ms=latency_ms, analysis_latency_ms=analysis_latency_ms, reply_latency_ms=reply_latency_ms,
+        analysis_input_tokens=analysis_usage.input_tokens,
+        analysis_output_tokens=analysis_usage.output_tokens,
+        reply_input_tokens=reply_usage.input_tokens,
+        reply_output_tokens=reply_usage.output_tokens,
+    )
 
 
 def confirm_deal(state: NegotiationState, product: Product) -> TurnResult:

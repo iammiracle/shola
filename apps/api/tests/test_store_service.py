@@ -8,7 +8,7 @@ from store.actions import StoreAction
 from store.models import StoreType
 from store.service import StoreService
 
-from test_public_api import FakeDB, make_store
+from test_public_api import StubDB, make_store
 
 
 def test_user_store_list_has_plain_store_type(monkeypatch):
@@ -16,6 +16,6 @@ def test_user_store_list_has_plain_store_type(monkeypatch):
     store.type = StoreType.SHOPIFY
     monkeypatch.delenv("REDIS_URL", raising=False)
     monkeypatch.setattr(StoreAction, "user_store_count_data", lambda self, user_id: ([store], 1))
-    data = StoreService(FakeDB()).get_user_store(7)["data"]
+    data = StoreService(StubDB()).get_user_store(7)["data"]
     assert data[0]["type"] == "shopify"
     assert data[0]["slug"] == "demo-store" and data[0]["active"] == "True"

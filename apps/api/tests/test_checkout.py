@@ -5,7 +5,7 @@ after the deal (resume -> session_state agreed -> checkout). The first call deac
 second call used to fail with "Session is not active". Also, checkout on a session with no deal
 (truce 0) computed a 100% discount.
 
-The developer flow uses the mock provider; the Shopify provider is tested with a fake `requests` in
+The developer flow uses the mock provider; the Shopify provider is tested with a stub `requests` in
 integrations/shopify/checkout.py. No database (see test_public_api).
 """
 import re
@@ -35,7 +35,7 @@ class Resp:
         return self._body
 
 
-class FakeShopify:
+class StubShopify:
     def __init__(self):
         self.calls = []
 
@@ -61,13 +61,13 @@ def shop(monkeypatch):
     store = make_store()
     rule = make_rule(store)
     session = make_session(store, rule)
-    fake = FakeShopify()
+    stub = StubShopify()
     monkeypatch.setenv("CHECKOUT_PROVIDER", "shopify")
-    monkeypatch.setattr(shopify_checkout, "requests", fake)
+    monkeypatch.setattr(shopify_checkout, "requests", stub)
     monkeypatch.setattr(StoreAction, "get_store", lambda self, slug: store)
     monkeypatch.setattr(SessionAction, "get_session", lambda self, slug, store_id: session if slug == session.slug else None)
     monkeypatch.setattr(SessionAction, "update_session", lambda self, s: s)
-    return {"session": session, "shopify": fake, "client": TestClient(make_app())}
+    return {"session": session, "shopify": stub, "client": TestClient(make_app())}
 
 
 def agree(session, price=AGREED_PRICE):

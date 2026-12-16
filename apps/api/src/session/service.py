@@ -1,6 +1,7 @@
 # Fastapi imports
 import re
 import logging
+import time
 from datetime import datetime, timezone
 import socket
 from fastapi import HTTPException, status, WebSocket
@@ -10,6 +11,7 @@ from sqlalchemy.orm.attributes import flag_modified
 # application imports
 from utils.slugger import slug_gen
 from negotiator import engine
+from negotiator.prompt import PROMPT_VERSION
 from negotiator.state import AGREED
 from session import negotiation
 from auth.actions import user_action
@@ -17,6 +19,7 @@ from session import schemas
 from store.models import Store, StoreMember
 from session.models import RuleSession
 from session.actions import session_action
+from observability.turns import record_turn
 from rule.actions import rule_action
 from store.actions import store_action, store_member_action
 
@@ -214,9 +217,34 @@ class SessionService:
             if not state.is_open:
                 break
             history = negotiation.llm_history(session)
-            result = negotiation.run_async(engine.run_turn, state, product, chat.content, history)
+            before_status, before_offer = state.status, state.current_offer
+            started = time.perf_counter()
+            try:
+                result = negotiation.run_async(engine.run_turn, state, product, chat.content, history)
+            except Exception as exc:
+                record_turn(
+                    self.db, session, event="message", state=state, product=product,
+                    state_before_status=before_status, state_before_offer=before_offer,
+                    message=chat.content, error=f"{type(exc).__name__}: {exc}",
+                    latency_ms=round((time.perf_counter() - started) * 1000, 2),
+                )
+                self.db.commit()
+                raise
             negotiation.append_chats(session, negotiation.chat("user", chat.content), negotiation.chat("assistant", result.reply))
             negotiation.apply_state(session, result.state, event="message")
+            record_turn(
+                self.db, session, event="message", state=result.state, product=product,
+                state_before_status=before_status, state_before_offer=before_offer,
+                message=chat.content, reply=result.reply,
+                analysis=result.analysis.to_dict() if result.analysis else None,
+                price_violations=result.price_violations, model=result.model,
+                prompt_version=PROMPT_VERSION, latency_ms=result.latency_ms,
+                analysis_latency_ms=result.analysis_latency_ms, reply_latency_ms=result.reply_latency_ms,
+                analysis_input_tokens=result.analysis_input_tokens,
+                analysis_output_tokens=result.analysis_output_tokens,
+                reply_input_tokens=result.reply_input_tokens,
+                reply_output_tokens=result.reply_output_tokens,
+            )
         logging.info(f"Session {session.slug}: status={state.status} offer={state.current_offer} truce={session.truce}")
 
     def update_chat_session(self, slug: str, session_slug: str, update_session: schemas.SessionUpdate):

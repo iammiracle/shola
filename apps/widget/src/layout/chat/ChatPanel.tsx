@@ -171,7 +171,16 @@ export default function ChatPanel({ id, open, controller, onClose }: Props) {
                         className="flex-1 flex flex-col gap-3 overflow-y-auto no-scrollbar px-4 py-5"
                     >
                         {state.messages.map((m) => (
-                            <Message key={m.id} message={m} />
+                            <Message
+                                key={m.id}
+                                message={m}
+                                canFeedback={
+                                    state.mode === 'socket' &&
+                                    state.connection === 'connected' &&
+                                    !!state.sessionId
+                                }
+                                onFeedback={(rating) => controller.sendFeedback(m.id, rating)}
+                            />
                         ))}
                         {(state.typing || state.awaitingReply) && !last?.streaming && (
                             <TypingIndicator />
@@ -328,7 +337,15 @@ function ProductStrip({ state }: { state: ChatState }) {
     );
 }
 
-function Message({ message }: { message: ChatMessage }) {
+function Message({
+    message,
+    canFeedback,
+    onFeedback,
+}: {
+    message: ChatMessage;
+    canFeedback?: boolean;
+    onFeedback?: (rating: 'up' | 'down') => void;
+}) {
     if (message.role === 'system') {
         return (
             <p className="self-center max-w-[90%] text-center text-[13px] italic text-gray-500 bg-gray-50 rounded-lg px-3 py-1.5">
@@ -337,6 +354,11 @@ function Message({ message }: { message: ChatMessage }) {
         );
     }
     const mine = message.role === 'user';
+    const showFeedback =
+        !!canFeedback &&
+        !message.streaming &&
+        message.role === 'assistant' &&
+        message.turnId != null;
     return (
         <div className={`flex flex-col gap-1 max-w-[85%] ${mine ? 'self-end items-end' : 'self-start items-start'}`}>
             <span className="text-[12px] font-semibold text-gray-500">
@@ -351,6 +373,37 @@ function Message({ message }: { message: ChatMessage }) {
             >
                 {message.content}
             </span>
+            {showFeedback && (
+                <div className="flex items-center gap-1 text-[12px] text-gray-500">
+                    {message.feedback ? (
+                        <span>Thanks for the feedback</span>
+                    ) : (
+                        <span>Was this helpful?</span>
+                    )}
+                    <button
+                        type="button"
+                        aria-label="Helpful reply"
+                        aria-pressed={message.feedback === 'up'}
+                        onClick={() => onFeedback?.('up')}
+                        className={`px-1.5 py-0.5 rounded cursor-pointer hover:bg-gray-100 ${
+                            message.feedback === 'up' ? 'text-emerald-700 font-semibold' : ''
+                        }`}
+                    >
+                        👍
+                    </button>
+                    <button
+                        type="button"
+                        aria-label="Unhelpful reply"
+                        aria-pressed={message.feedback === 'down'}
+                        onClick={() => onFeedback?.('down')}
+                        className={`px-1.5 py-0.5 rounded cursor-pointer hover:bg-gray-100 ${
+                            message.feedback === 'down' ? 'text-red-700 font-semibold' : ''
+                        }`}
+                    >
+                        👎
+                    </button>
+                </div>
+            )}
         </div>
     );
 }

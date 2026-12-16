@@ -2,8 +2,7 @@
 
 How the widget (`apps/widget`) talks to the API (`apps/api`): a Socket.IO chat with streamed replies, a
 REST checkout, and a REST fallback for when the socket can't connect. This is the contract both sides
-implement and were tested against end to end (real API on Postgres with `LLM_PROVIDER=fake` and the mock
-checkout provider, the built widget in a browser; the optional Shopify adapter is tested with a stubbed
+implement and were tested against end to end (real API on Postgres with the mock checkout provider, the built widget in a browser; the optional Shopify adapter is tested with a stubbed
 Admin API).
 
 Server: `apps/api/src/session/chat_socket.py` (Socket.IO), `apps/api/src/session/router.py` (REST).
@@ -37,6 +36,7 @@ Client: `apps/widget/src/chat/controller.ts`. Tests: `apps/api/tests/test_public
 | `bargain:confirm_deal` | `{ sessionId }` | Accept the pending offer. `error` "No deal pending confirmation" if there is none. |
 | `bargain:reject_deal` | `{ sessionId }` | Decline the pending offer and keep negotiating (status `deal_rejected`, offer held). |
 | `bargain:cancel` | `{ sessionId }` | End the negotiation. On an already ended session it repeats the final status. |
+| `bargain:feedback` | `{ sessionId, turnId?, rating: "up" \| "down" }` | Shopper thumbs feedback on a reply; stored on the matching `turns` row (latest message turn when `turnId` is omitted). |
 
 ## Server to client
 
@@ -47,7 +47,7 @@ Client: `apps/widget/src/chat/controller.ts`. Tests: `apps/api/tests/test_public
 | `bargain:message_received` | `{ sessionId, message, timestamp }` |
 | `bargain:typing` | `{ sessionId, typing: boolean }` |
 | `bargain:ai_chunk` | `{ sessionId, chunk }` |
-| `bargain:ai_response_complete` | `{ sessionId, message, status, currentOffer }` |
+| `bargain:ai_response_complete` | `{ sessionId, message, status, currentOffer, turnId? }` | `turnId` is the `turns` row id used for feedback. |
 | `bargain:deal_confirmation_required` | `{ sessionId, price, currency }` |
 | `bargain:session_ended` | `{ sessionId, status: "agreed" \| "failed" \| "cancelled", finalPrice? }` (`finalPrice` when agreed) |
 | `bargain:error` | `{ sessionId?, error }` |

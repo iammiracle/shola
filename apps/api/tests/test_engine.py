@@ -4,7 +4,6 @@ import asyncio
 import pytest
 
 from negotiator import engine
-from negotiator.llm import FakeNegotiatorLLM, keyword_analysis
 from negotiator.state import (
     AGREED, CANCELLED, DEAL_REJECTED, FAILED, NEGOTIATING, PENDING_CONFIRMATION, Analysis, NegotiationState, Product,
 )
@@ -22,7 +21,7 @@ class StubLLM:
         self.reply = reply
         self.requests = []
 
-    async def analyze(self, customer_message, last_ai_message):
+    async def analyze(self, customer_message, last_ai_message, usage=None):
         return self.analysis
 
     async def stream_reply(self, request):
@@ -114,32 +113,7 @@ def test_reject_negotiation_fails():
     assert state.status == FAILED and "Thanks for considering" in result.reply
 
 
-def test_llm_outage_falls_back_without_breaking_prices():
+def test_llm_failure_is_not_papered_over_with_a_simulated_answer():
     state = NegotiationState.start(100, 80)
-    result, streamed = turn(state, "would you take 82?", BrokenLLM())
-    assert state.current_offer == 94.6  # keyword analysis found 82
-    assert "$94.60" in result.reply and streamed == result.reply
-
-
-def test_fake_provider_full_negotiation():
-    llm = FakeNegotiatorLLM()
-    state = NegotiationState.start(100, 80)
-    history = []
-    for message in ["Hi, can you do 70?", "80 is my max", "ok 85 then"]:
-        result, _ = turn(state, message, llm, history)
-        history += [{"role": "user", "content": message}, {"role": "assistant", "content": result.reply}]
-        assert 80 <= state.current_offer <= 100
-    assert state.status in (NEGOTIATING, PENDING_CONFIRMATION)
-
-
-@pytest.mark.parametrize("message, intent, price", [
-    ("How about $235?", "negotiate", 235.0),
-    ("Deal!", "accept", None),
-    ("Okay, I'll take it for 240.", "accept", 240.0),
-    ("no thanks, not interested", "reject_negotiation", None),
-    ("That's too expensive", "reject_offer", None),
-    ("What material is it?", "inquire", None),
-])
-def test_keyword_analysis(message, intent, price):
-    got = keyword_analysis(message)
-    assert (got.intent, got.price_requested) == (intent, price)
+    with pytest.raises(RuntimeError):
+        turn(state, "would you take 82?", BrokenLLM())

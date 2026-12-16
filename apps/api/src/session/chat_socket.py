@@ -9,6 +9,7 @@ the same session are serialised with a per-session lock (per process).
 import asyncio
 import logging
 import os
+import time
 import weakref
 from functools import partial
 from typing import Optional
@@ -19,7 +20,10 @@ from fastapi import HTTPException
 
 from database import SessionFactory
 from negotiator import engine
+from negotiator.prompt import PROMPT_VERSION
 from negotiator.state import AGREED, PENDING_CONFIRMATION, TERMINAL_STATUSES
+from observability.models import Turn
+from observability.turns import record_turn
 from session import negotiation
 from session.actions import session_action
 from session.service import session_service
@@ -54,10 +58,10 @@ class ChatError(Exception):
     pass
 
 
-def _with_db(fn, *args):
+def _with_db(fn, *args, **kwargs):
     db = SessionFactory()
     try:
-        return fn(db, *args)
+        return fn(db, *args, **kwargs)
     except HTTPException as exc:
         db.rollback()
         raise ChatError(str(exc.detail)) from exc
@@ -68,8 +72,8 @@ def _with_db(fn, *args):
         db.close()
 
 
-async def _db(fn, *args):
-    return await anyio.to_thread.run_sync(partial(_with_db, fn, *args))
+async def _db(fn, *args, **kwargs):
+    return await anyio.to_thread.run_sync(partial(_with_db, fn, *args, **kwargs))
 
 
 def _get_session(db, session_slug: str):
@@ -83,11 +87,35 @@ def _snapshot(db, session_slug: str) -> negotiation.Snapshot:
     return negotiation.snapshot(_get_session(db, session_slug))
 
 
-def _save(db, session_slug: str, state, event: str, *messages: dict) -> None:
+def _save(db, session_slug: str, state, event: str, *messages: dict, turn: dict | None = None):
     session = _get_session(db, session_slug)
     if messages:
         negotiation.append_chats(session, *messages)
     negotiation.apply_state(session, state, event=event)
+    saved = record_turn(db, session, event=event, state=state, **turn) if turn is not None else None
+    db.commit()
+    return saved.id if saved is not None else None
+
+
+def _save_error(db, session_slug: str, state, event: str, turn: dict) -> None:
+    session = _get_session(db, session_slug)
+    record_turn(db, session, event=event, state=state, **turn)
+    db.commit()
+
+
+def _save_feedback(db, session_slug: str, turn_id, rating: str) -> None:
+    from datetime import datetime, timezone
+
+    session = _get_session(db, session_slug)
+    query = db.query(Turn).filter(Turn.session_slug == session_slug, Turn.session_id == session.id)
+    if turn_id is not None:
+        turn = query.filter(Turn.id == turn_id).first()
+    else:
+        turn = query.filter(Turn.event == "message").order_by(Turn.turn_index.desc()).first()
+    if turn is None:
+        raise ChatError("Turn not found")
+    turn.feedback = rating
+    turn.feedback_at = datetime.now(timezone.utc)
     db.commit()
 
 
@@ -143,10 +171,13 @@ async def _after_reply(sid, snap: negotiation.Snapshot, state) -> None:
         await sio.emit("bargain:session_ended", _ended_payload(snap.session_slug, state), to=sid)
 
 
-async def _complete(sid, snap, state, reply: str) -> None:
-    await sio.emit("bargain:ai_response_complete", {
+async def _complete(sid, snap, state, reply: str, turn_id=None) -> None:
+    payload = {
         "sessionId": snap.session_slug, "message": reply, "status": state.status, "currentOffer": state.current_offer,
-    }, to=sid)
+    }
+    if turn_id is not None:
+        payload["turnId"] = turn_id
+    await sio.emit("bargain:ai_response_complete", payload, to=sid)
     await _after_reply(sid, snap, state)
 
 
@@ -212,27 +243,74 @@ async def on_message(sid, data):
         async def on_chunk(chunk: str):
             await sio.emit("bargain:ai_chunk", {"sessionId": session_slug, "chunk": chunk}, to=sid)
 
+        before_status, before_offer = snap.state.status, snap.state.current_offer
+        started = time.perf_counter()
         try:
             result = await engine.run_turn(snap.state, snap.product, message, snap.history, on_chunk=on_chunk)
-            await _db(_save, session_slug, result.state, "message", user_chat, negotiation.chat("assistant", result.reply))
+            turn_id = await _db(
+                _save, session_slug, result.state, "message", user_chat,
+                negotiation.chat("assistant", result.reply),
+                turn={
+                    "message": message,
+                    "state_before_status": before_status,
+                    "state_before_offer": before_offer,
+                    "product": snap.product,
+                    "reply": result.reply,
+                    "analysis": result.analysis.to_dict() if result.analysis else None,
+                    "price_violations": result.price_violations,
+                    "model": result.model,
+                    "prompt_version": PROMPT_VERSION,
+                    "latency_ms": result.latency_ms,
+                    "analysis_latency_ms": result.analysis_latency_ms,
+                    "reply_latency_ms": result.reply_latency_ms,
+                    "analysis_input_tokens": result.analysis_input_tokens,
+                    "analysis_output_tokens": result.analysis_output_tokens,
+                    "reply_input_tokens": result.reply_input_tokens,
+                    "reply_output_tokens": result.reply_output_tokens,
+                },
+            )
+        except Exception as exc:
+            await _db(
+                _save_error, session_slug, snap.state, "message",
+                {
+                    "message": message,
+                    "state_before_status": before_status,
+                    "state_before_offer": before_offer,
+                    "product": snap.product,
+                    "error": f"{type(exc).__name__}: {exc}",
+                    "latency_ms": round((time.perf_counter() - started) * 1000, 2),
+                },
+            )
+            raise
         finally:
             await sio.emit("bargain:typing", {"sessionId": session_slug, "typing": False}, to=sid)
-        await _complete(sid, snap, result.state, result.reply)
+        await _complete(sid, snap, result.state, result.reply, turn_id=turn_id)
 
 
 async def _button(sid, data, action, event: str):
     session_slug = _str(data, "sessionId")
     async with _lock(session_slug):
         snap = await _db(_snapshot, session_slug)
+        before_status, before_offer = snap.state.status, snap.state.current_offer
         try:
             result = action(snap.state, snap.product)
         except engine.NegotiationClosed:
             raise ChatError("This negotiation has ended.")
         except engine.NoPendingDeal:
             raise ChatError("No deal pending confirmation")
-        await _db(_save, session_slug, result.state, event, negotiation.chat("assistant", result.reply))
+        turn_id = await _db(
+            _save, session_slug, result.state, event, negotiation.chat("assistant", result.reply),
+            turn={
+                "state_before_status": before_status,
+                "state_before_offer": before_offer,
+                "product": snap.product,
+                "reply": result.reply,
+                "prompt_version": PROMPT_VERSION,
+                "latency_ms": 0.0,
+            },
+        )
         await sio.emit("bargain:ai_chunk", {"sessionId": session_slug, "chunk": result.reply}, to=sid)
-        await _complete(sid, snap, result.state, result.reply)
+        await _complete(sid, snap, result.state, result.reply, turn_id=turn_id)
 
 
 @_handler("bargain:confirm_deal")
@@ -250,7 +328,32 @@ async def on_cancel(sid, data):
     session_slug = _str(data, "sessionId")
     async with _lock(session_slug):
         snap = await _db(_snapshot, session_slug)
+        before_status, before_offer = snap.state.status, snap.state.current_offer
         state = engine.cancel(snap.state)
-        await _db(_save, session_slug, state, "cancel")
+        await _db(
+            _save, session_slug, state, "cancel",
+            turn={
+                "state_before_status": before_status,
+                "state_before_offer": before_offer,
+                "product": snap.product,
+                "reply": "",
+                "latency_ms": 0.0,
+            },
+        )
         await sio.emit("bargain:session_ended", _ended_payload(session_slug, state), to=sid)
     await sio.leave_room(sid, session_slug)
+
+
+@_handler("bargain:feedback")
+async def on_feedback(sid, data):
+    session_slug = _str(data, "sessionId")
+    rating = _str(data, "rating").lower()
+    if rating not in ("up", "down"):
+        raise ChatError("rating must be 'up' or 'down'")
+    turn_id = data.get("turnId")
+    if turn_id is not None:
+        try:
+            turn_id = int(turn_id)
+        except (TypeError, ValueError):
+            raise ChatError("turnId must be an integer")
+    await _db(_save_feedback, session_slug, turn_id, rating)

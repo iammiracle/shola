@@ -1,6 +1,6 @@
 """Public (shopper-facing) HTTP endpoints: unknown stores are 404, and no floor price ever leaks.
 
-No database: the routers are mounted on a bare FastAPI app, `get_db` yields a fake session whose queries
+No database: the routers are mounted on a bare FastAPI app, `get_db` yields a stub session whose queries
 find nothing, and the data-access methods that should find something are patched to return transient ORM
 objects. The services, routers and response models are the real ones.
 """
@@ -11,6 +11,8 @@ from fastapi import FastAPI, HTTPException
 from fastapi.testclient import TestClient
 
 from auth.models import User
+from negotiator import engine
+from negotiator.state import Analysis
 from rule.actions import RuleAction
 from rule.models import Rule, Scopes
 from rule.router import rule_router
@@ -23,6 +25,18 @@ from store.actions import StoreAction
 from store.models import Store
 from integrations.shopify.router import shopify_router
 from database import get_db
+
+
+class StubAnalysisLLM:
+    """Scripted LLM so REST tests never call OpenRouter."""
+
+    name = "openrouter"
+
+    async def analyze(self, customer_message, last_ai_message, usage=None):
+        return Analysis(intent="negotiate", price_requested=20)
+
+    async def stream_reply(self, request):
+        yield "I can do a little better, but not that low."
 
 LIST_PRICE = 120.0
 THRESHOLD = 25.0                      # percent off the list price the merchant allows
@@ -48,7 +62,7 @@ class EmptyQuery:
         return 0
 
 
-class FakeDB:
+class StubDB:
     def query(self, *a):
         return EmptyQuery()
 
@@ -72,7 +86,7 @@ def make_app():
     app = FastAPI()
     for router in (shopify_router, session_router, rule_router):
         app.include_router(router)
-    app.dependency_overrides[get_db] = lambda: FakeDB()
+    app.dependency_overrides[get_db] = lambda: StubDB()
     return app
 
 
@@ -163,7 +177,7 @@ StoreAction_get_store = StoreAction.get_store
 
 def test_store_action_get_store_unknown_slug_is_404():
     with pytest.raises(HTTPException) as exc:
-        StoreAction(FakeDB()).get_store("no-such-store")
+        StoreAction(StubDB()).get_store("no-such-store")
     assert exc.value.status_code == 404
 
 
@@ -199,7 +213,8 @@ def test_shopify_rules_has_no_floor_but_keeps_what_the_widget_needs(client, know
     assert "creator" not in data and "owner@example.com" not in resp.text
 
 
-def test_rest_session_create_get_update_have_no_floor(client, known):
+def test_rest_session_create_get_update_have_no_floor(client, known, monkeypatch):
+    monkeypatch.setattr(engine, "get_llm", lambda: StubAnalysisLLM())
     created = client.post("/api/v1/bargain/demo-store/session/create/",
                           json={"rule_slug": "spring-rule", "product_id": "p1", "variant_id": "v1"})
     assert created.status_code == 201, created.text

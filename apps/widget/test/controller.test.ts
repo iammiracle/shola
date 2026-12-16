@@ -1,7 +1,7 @@
 /**
  * ChatController against the chat contract v1 as apps/api actually serves it
  * (apps/api/docs/chat-contract.md). The event sequences below are the ones the
- * API sent in the end-to-end run; the socket is a fake, `fetch` is stubbed.
+ * API sent in the end-to-end run; the socket is stubbed, `fetch` is stubbed.
  *
  *   npm test        (node --test, no browser, no API)
  */
@@ -43,7 +43,7 @@ let respond: (call: Call) => { status?: number; data: any } = () => ({ data: nul
 
 const flush = () => new Promise((r) => setTimeout(r, 0));
 
-class FakeSocket {
+class StubSocket {
     handlers = new Map<string, ((...a: any[]) => void)[]>();
     sent: [string, any][] = [];
     connected = false;
@@ -86,7 +86,7 @@ const PRODUCT = '8941757989177';
 const VARIANT = '47526031950137';
 const SID = 'sess1';
 
-function make(socket: FakeSocket, extra: Partial<ChatOptions> = {}) {
+function make(socket: StubSocket, extra: Partial<ChatOptions> = {}) {
     return new ChatController({
         apiUrl: API,
         storeSlug: STORE,
@@ -98,7 +98,7 @@ function make(socket: FakeSocket, extra: Partial<ChatOptions> = {}) {
 }
 
 /** What the API sends for one shopper message (streamed reply). */
-function reply(socket: FakeSocket, message: string, status: string, currentOffer: number) {
+function reply(socket: StubSocket, message: string, status: string, currentOffer: number) {
     socket.fire('bargain:message_received', { sessionId: SID, message: 'x', timestamp: '2026-11-09T13:26:05Z' });
     socket.fire('bargain:typing', { sessionId: SID, typing: true });
     for (const chunk of message.match(/\S+\s*/g) ?? []) socket.fire('bargain:ai_chunk', { sessionId: SID, chunk });
@@ -106,7 +106,7 @@ function reply(socket: FakeSocket, message: string, status: string, currentOffer
     socket.fire('bargain:ai_response_complete', { sessionId: SID, message, status, currentOffer });
 }
 
-function started(socket: FakeSocket) {
+function started(socket: StubSocket) {
     socket.fire('bargain:session_started', {
         sessionId: SID,
         storeSlug: STORE,
@@ -117,7 +117,7 @@ function started(socket: FakeSocket) {
     });
 }
 
-function toPending(socket: FakeSocket, c: ChatController, price: number) {
+function toPending(socket: StubSocket, c: ChatController, price: number) {
     c.send(`OK, $${price} then`);
     reply(socket, `Great! I think we have a deal at $${price}.`, 'pending_confirmation', price);
     socket.fire('bargain:deal_confirmation_required', { sessionId: SID, price, currency: 'USD' });
@@ -135,7 +135,7 @@ beforeEach(() => {
 // ---- socket flow -----------------------------------------------------------------------------
 
 test('start, streamed reply, offer card', () => {
-    const socket = new FakeSocket();
+    const socket = new StubSocket();
     const c = make(socket);
     c.open();
     assert.deepEqual(socket.last('bargain:start'), { storeSlug: STORE, productId: PRODUCT, variantId: VARIANT });
@@ -155,7 +155,7 @@ test('start, streamed reply, offer card', () => {
 });
 
 test('confirm_deal: closing line, then session_ended agreed, then checkout', async () => {
-    const socket = new FakeSocket();
+    const socket = new StubSocket();
     const c = make(socket);
     c.open();
     started(socket);
@@ -181,7 +181,7 @@ test('confirm_deal: closing line, then session_ended agreed, then checkout', asy
 });
 
 test('reject_deal: keep negotiating line arrives as chunk + complete, composer comes back', () => {
-    const socket = new FakeSocket();
+    const socket = new StubSocket();
     const c = make(socket);
     c.open();
     started(socket);
@@ -205,7 +205,7 @@ test('reject_deal: keep negotiating line arrives as chunk + complete, composer c
 });
 
 test('reload after an agreed deal: resume restores the deal and gets the (same) checkout again', async () => {
-    const first = new FakeSocket();
+    const first = new StubSocket();
     const a = make(first);
     a.open();
     started(first);
@@ -216,7 +216,7 @@ test('reload after an agreed deal: resume restores the deal and gets the (same) 
 
     // page reload: a new controller, same localStorage
     calls = [];
-    const socket = new FakeSocket();
+    const socket = new StubSocket();
     const c = make(socket);
     assert.equal(c.state.sessionId, SID);
     c.open();
@@ -237,7 +237,7 @@ test('reload after an agreed deal: resume restores the deal and gets the (same) 
 });
 
 test('cancel: session_ended cancelled forgets the session; a repeated final status is harmless', () => {
-    const socket = new FakeSocket();
+    const socket = new StubSocket();
     const c = make(socket);
     c.open();
     started(socket);
@@ -252,7 +252,7 @@ test('cancel: session_ended cancelled forgets the session; a repeated final stat
 });
 
 test('messages are capped at the API limit', () => {
-    const socket = new FakeSocket();
+    const socket = new StubSocket();
     const c = make(socket);
     c.open();
     started(socket);
@@ -286,7 +286,7 @@ function restSession(over: Record<string, unknown> = {}) {
 }
 
 test('REST fallback: product, offer card, Accept as a typed yes, agreed deal with currency', async () => {
-    const socket = new FakeSocket();
+    const socket = new StubSocket();
     socket.reachable = false;
     let next = restSession();
     respond = (call) =>
@@ -325,7 +325,7 @@ test('REST fallback: product, offer card, Accept as a typed yes, agreed deal wit
 });
 
 test('REST fallback needs only ruleSlug (no variant id)', async () => {
-    const socket = new FakeSocket();
+    const socket = new StubSocket();
     socket.reachable = false;
     const next = restSession({ variant_id: null });
     respond = () => ({ data: next });
@@ -347,7 +347,7 @@ test('REST fallback needs only ruleSlug (no variant id)', async () => {
 });
 
 test('REST fallback: Keep negotiating as a typed no; failed ends the session', async () => {
-    const socket = new FakeSocket();
+    const socket = new StubSocket();
     socket.reachable = false;
     let next = restSession({ negotiation_status: 'pending_confirmation', current_offer: 745 });
     respond = () => ({ data: next });
@@ -371,4 +371,21 @@ test('REST fallback: Keep negotiating as a typed no; failed ends the session', a
     await flush();
     assert.equal(c.state.status, 'failed');
     assert.equal(storage.size, 0);
+});
+
+test('feedback: turnId from ai_response_complete, sendFeedback emits bargain:feedback', () => {
+    const socket = new StubSocket();
+    const c = make(socket);
+    c.open();
+    started(socket);
+    c.send('Would you take $500?');
+    socket.fire('bargain:ai_chunk', { sessionId: SID, chunk: 'Thanks for your offer.' });
+    socket.fire('bargain:ai_response_complete', {
+        sessionId: SID, message: 'Thanks for your offer.', status: 'negotiating', currentOffer: 742.45, turnId: 42,
+    });
+    const msg = c.state.messages.at(-1)!;
+    assert.equal(msg.turnId, 42);
+    assert.equal(c.sendFeedback(msg.id, 'up'), true);
+    assert.deepEqual(socket.last('bargain:feedback'), { sessionId: SID, turnId: 42, rating: 'up' });
+    assert.equal(c.state.messages.at(-1)?.feedback, 'up');
 });

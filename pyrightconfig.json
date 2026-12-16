@@ -1,6 +1,7 @@
 {
   "venvPath": "apps/api",
   "venv": ".venv",
-  "include": ["apps/api/src", "apps/api/tests", "apps/api/examples"],
+  "include": ["apps/api/src", "apps/api/tests", "apps/api/examples", "evals"],
+  "extraPaths": ["apps/api/src", "evals"],
   "exclude": ["**/node_modules", "**/.venv", "**/__pycache__"]
 }

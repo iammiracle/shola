@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - uses: astral-sh/setup-uv@v6
+      - name: Install Python 3.15 (uv)
+        run: uv python install 3.15
+      - run: npm ci
+      - run: npm run api:sync
+      - run: npm run api:test
+      - name: Widget tests and typecheck
+        run: |
+          cd apps/widget
+          npm test
+          npm run typecheck
+      - name: Merchant + web tests
+        run: |
+          cd apps/merchant
+          npm test
+          npm run typecheck
+          cd ../web
+          npm run typecheck
+
+  evals:
+    runs-on: ubuntu-latest
+    # Live evals need an OpenRouter key; skipped on forks/PRs without the secret.
+    env:
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - uses: astral-sh/setup-uv@v6
+      - name: Install Python 3.15 (uv)
+        run: uv python install 3.15
+      - run: npm ci
+      - run: npm run api:sync
+      - name: Run analysis eval
+        if: ${{ env.OPENROUTER_API_KEY != '' }}
+        run: npm run eval:analysis
+      - name: Run scenario eval
+        if: ${{ env.OPENROUTER_API_KEY != '' }}
+        run: npm run eval:scenarios
+      - name: Run reply judge calibration test
+        if: ${{ env.OPENROUTER_API_KEY != '' }}
+        run: npm run eval:judge:test
+      - name: Run additional reply judge failure modes
+        if: ${{ env.OPENROUTER_API_KEY != '' }}
+        run: |
+          npm run eval:judge:ungrounded
+          npm run eval:judge:evasive
+      - name: Eval gates
+        if: ${{ env.OPENROUTER_API_KEY != '' }}
+        run: npm run eval:gate
+      - name: Upload eval reports
+        if: ${{ env.OPENROUTER_API_KEY != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-reports
+          path: evals/reports/

@@ -25,7 +25,7 @@ The api decides every price in code (`src/negotiator`); the LLM only reads the s
 
 | Folder | What it is | Stack | Serves |
 |---|---|---|---|
-| [`apps/api`](apps/api) | The backend: users, stores, pricing rules, bargain sessions, the Bargain AI negotiation engine (`src/negotiator`: analysis, deterministic pricing strategy, streamed reply with a price guard; provider set by `LLM_PROVIDER`), checkout providers (`mock` by default, optional Shopify adapter in `src/integrations/shopify`), the real-time chat (Socket.IO at `/socket.io`) and `GET /health` | Python 3.15, FastAPI, SQLAlchemy 2.1, Postgres, python-socketio, LangChain chat models (OpenRouter, OpenAI, Anthropic, Google), Redis (optional) | API |
+| [`apps/api`](apps/api) | The backend: users, stores, pricing rules, bargain sessions, the Bargain AI negotiation engine (`src/negotiator`: OpenRouter analysis, deterministic pricing strategy, streamed OpenRouter reply with a price guard), checkout providers (`mock` by default, optional Shopify adapter in `src/integrations/shopify`), the real-time chat (Socket.IO at `/socket.io`) and `GET /health` | Python 3.15, FastAPI, SQLAlchemy 2.1, Postgres, python-socketio, LangChain chat models (OpenRouter), Redis (optional) | API |
 | [`apps/web`](apps/web) | Landing page and marketing site: home, FAQ, privacy policy, and `/demo` (the demo store) | Astro 7, shadcn/ui on Base UI, Tailwind 4 | website |
 | [`apps/merchant`](apps/merchant) | Merchant app: login, store picker, overview, bargains, pricing rules (with the widget embed code for non-Shopify sites), settings | TanStack Start (React 19, Vite) as a static SPA, shadcn/ui on Base UI, Tailwind 4 | merchant app |
 | [`apps/widget`](apps/widget) | The chat widget shoppers see: real-time chat with Bargain AI over Socket.IO with streamed replies, offers and checkout, a REST fallback, and a generic embed (`window.Bargain.init` or `data-*` attributes). Plus a small Express server that serves the built `dist/bargain-widget.js` | Preact 11, socket.io-client, webpack 5, Tailwind 4, Express 5 | product pages |
@@ -55,7 +55,7 @@ cd apps/widget && npm run build && npm start
 cd integrations/shopify && npm install && npx prisma generate && npm run dev
 ```
 
-- The api needs Postgres (`DB_*`) and two random secrets (`ACCESS_SECRET_KEY`, `REFRESH_SECRET_KEY`). It refuses to start without the secrets. For Bargain AI, set `LLM_PROVIDER` (`openrouter`, the default, `openai`, `anthropic` or `google`) and that provider's key — on OpenRouter, choose any model with `LLM_MODEL=<provider/model>` — or use `LLM_PROVIDER=fake` to negotiate offline without a key. `apps/api/README.md` shows how to run the whole flow locally (api, seeded store and rule, widget, mock checkout).
+- The api needs Postgres (`DB_*`) and two random secrets (`ACCESS_SECRET_KEY`, `REFRESH_SECRET_KEY`). It refuses to start without the secrets. For Bargain AI, set `OPENROUTER_API_KEY` and optionally `LLM_MODEL=<provider/model>` (default `openai/gpt-4.1-mini`). `apps/api/README.md` shows how to run the whole flow locally (api, seeded store and rule, widget, mock checkout).
 - Set the api's `FRONTEND_URL` to the merchant app's root (for example `https://app.example.com`). After a Shopify install or login, the api sends merchants to `FRONTEND_URL/?token=…`.
 - Node 22.18 or newer is needed for the merchant app, the web app, the widget build and the Shopify app.
 

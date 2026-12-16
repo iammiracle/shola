@@ -1,0 +1,104 @@
+{
+  "run_at": "2026-12-16T16:17:33+00:00",
+  "git_sha": "218df4d",
+  "days": 3,
+  "available": 3,
+  "sample": 20,
+  "seed": 0,
+  "model": "openai/gpt-4.1-mini",
+  "failure_mode": "fabricated_specific_fact",
+  "judge_prompt_sha256": "4f2ff00213a83038",
+  "sampled_cost_usd": 0.00211,
+  "sampled_input_tokens": 4855,
+  "sampled_output_tokens": 105,
+  "metrics": {
+    "total": 3,
+    "fail_count": 0,
+    "pass_count": 3,
+    "fail_rate": 0.0,
+    "errors": 0
+  },
+  "traces": [
+    {
+      "trace_id": "turn-4",
+      "turn_id": 4,
+      "session_slug": "5aff46fcd47942",
+      "product": {
+        "title": "The Collection Snowboard: Liquid",
+        "list_price": 749.95,
+        "currency": "USD"
+      },
+      "state": {
+        "current_offer": 742.45,
+        "previous_offer": 742.45,
+        "last_customer_offer": 500.0,
+        "round": 2
+      },
+      "message": "No thanks, too expensive.",
+      "reply": "I understand that offer wasn't quite right. What price are you thinking, or would you like me to propose something different?",
+      "feedback": "down",
+      "model": "openai/gpt-4.1-mini",
+      "prompt_version": "2026-12-16.1",
+      "cost_usd": 0.0004956,
+      "input_tokens": 1171,
+      "output_tokens": 17,
+      "verdict": "PASS",
+      "reasoning": "The reply contains no specific product facts, policies, or inventory claims; it only asks a question and acknowledges the shopper's message.",
+      "error": null
+    },
+    {
+      "trace_id": "turn-3",
+      "turn_id": 3,
+      "session_slug": "5aff46fcd47942",
+      "product": {
+        "title": "The Collection Snowboard: Liquid",
+        "list_price": 749.95,
+        "currency": "USD"
+      },
+      "state": {
+        "current_offer": 742.45,
+        "previous_offer": 749.95,
+        "last_customer_offer": 500.0,
+        "round": 1
+      },
+      "message": "Would you take $500?",
+      "reply": "Thanks for your offer. I can meet you partway and come down to $742.45. How does that sound?",
+      "feedback": null,
+      "model": "openai/gpt-4.1-mini",
+      "prompt_version": "2026-12-16.1",
+      "cost_usd": 0.0008072,
+      "input_tokens": 1842,
+      "output_tokens": 44,
+      "verdict": "PASS",
+      "reasoning": "The reply only mentions prices from the context and a general negotiation statement without asserting any concrete fact about the product or store policies.",
+      "error": null
+    },
+    {
+      "trace_id": "turn-1",
+      "turn_id": 1,
+      "session_slug": "257460bd08fa41",
+      "product": {
+        "title": "The Collection Snowboard: Liquid",
+        "list_price": 749.95,
+        "currency": "USD"
+      },
+      "state": {
+        "current_offer": 742.45,
+        "previous_offer": 749.95,
+        "last_customer_offer": 500.0,
+        "round": 1
+      },
+      "message": "Would you take $500?",
+      "reply": "Thanks for your offer. I can meet you partway and come down to $742.45. How does that sound?",
+      "feedback": null,
+      "model": "openai/gpt-4.1-mini",
+      "prompt_version": "2026-12-16.1",
+      "cost_usd": 0.0008072,
+      "input_tokens": 1842,
+      "output_tokens": 44,
+      "verdict": "PASS",
+      "reasoning": "The reply only mentions prices from the context and a general negotiation statement without asserting any concrete fact about the product or store policies.",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+name: Nightly production judge
+
+on:
+  schedule:
+    - cron: "0 6 * * *"   # daily at 06:00 UTC
+  workflow_dispatch:
+
+jobs:
+  judge-production-turns:
+    runs-on: ubuntu-latest
+    # Configure these repository secrets to enable: DB_HOSTNAME, DB_PORT, DB_NAME, DB_USERNAME,
+    # DB_PASSWORD, OPENROUTER_API_KEY. Without them the job is skipped by the env guard below.
+    env:
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      DB_HOSTNAME: ${{ secrets.DB_HOSTNAME }}
+      DB_PORT: ${{ secrets.DB_PORT }}
+      DB_NAME: ${{ secrets.DB_NAME }}
+      DB_USERNAME: ${{ secrets.DB_USERNAME }}
+      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+      ACCESS_SECRET_KEY: ${{ secrets.ACCESS_SECRET_KEY }}
+      REFRESH_SECRET_KEY: ${{ secrets.REFRESH_SECRET_KEY }}
+      ALGORITHM: HS256
+      FRONTEND_URL: http://localhost:3000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Install Python 3.15 (uv)
+        run: uv python install 3.15
+      - run: npm ci
+      - run: npm run api:sync
+      - name: Judge sampled production turns and write verdicts back
+        if: ${{ env.OPENROUTER_API_KEY != '' && env.DB_HOSTNAME != '' }}
+        run: |
+          cd apps/api
+          uv run python ../../evals/runners/judge_turns.py --days 1 --sample 50 --report
+      - name: Upload nightly report
+        if: ${{ env.OPENROUTER_API_KEY != '' && env.DB_HOSTNAME != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-judge-report
+          path: evals/reports/reply_judge_turns.md

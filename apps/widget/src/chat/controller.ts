@@ -40,6 +40,10 @@ export interface ChatMessage {
     timestamp?: string;
     /** Assistant reply still being streamed (ai_chunk). */
     streaming?: boolean;
+    /** Server turn id (ai_response_complete), used for feedback. */
+    turnId?: number | null;
+    /** Shopper feedback on this reply. */
+    feedback?: 'up' | 'down' | null;
 }
 
 export interface Product {
@@ -621,12 +625,14 @@ export class ChatController {
             const messages = this.state.messages.slice();
             const last = messages[messages.length - 1];
             const content = typeof data?.message === 'string' ? data.message : '';
+            const turnId = typeof data?.turnId === 'number' ? data.turnId : null;
             if (last && last.role === 'assistant' && last.streaming) {
                 // the complete message is authoritative over the streamed chunks
                 messages[messages.length - 1] = {
                     ...last,
                     content: content || last.content,
                     streaming: false,
+                    turnId: turnId ?? last.turnId ?? null,
                 };
             } else if (content) {
                 messages.push({
@@ -634,6 +640,7 @@ export class ChatController {
                     role: 'assistant',
                     content,
                     timestamp: new Date().toISOString(),
+                    turnId,
                 });
             }
             const status: SessionStatus = data?.status ?? this.state.status;
@@ -699,6 +706,25 @@ export class ChatController {
             });
             this.emit({ type: 'error', sessionId: this.state.sessionId, error });
         });
+    }
+
+    /** Send thumbs up/down for one assistant reply (Socket.IO only). */
+    sendFeedback(messageId: string, rating: 'up' | 'down'): boolean {
+        const { sessionId } = this.state;
+        const message = this.state.messages.find((m) => m.id === messageId);
+        if (!sessionId || !message || message.role !== 'assistant' || message.turnId == null) return false;
+        if (this.state.mode !== 'socket' || !this.socket?.connected) return false;
+        this.socketEmit('bargain:feedback', {
+            sessionId,
+            turnId: message.turnId,
+            rating,
+        });
+        this.set({
+            messages: this.state.messages.map((m) =>
+                m.id === messageId ? { ...m, feedback: rating } : m
+            ),
+        });
+        return true;
     }
 
     /** Terminal status: agreed -> checkout; failed / cancelled -> forget the session. */

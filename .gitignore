@@ -40,3 +40,6 @@ venv/
 !.vscode/extensions.json
 .DS_Store
 *.log
+
+# Generated eval working file (human review candidates)
+evals/datasets/production_candidates.jsonl

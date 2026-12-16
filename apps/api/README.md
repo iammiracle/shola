@@ -1,7 +1,7 @@
 # Bargain API
 
 FastAPI backend for Bargain: users, stores, pricing rules, bargain sessions, and **Bargain AI**, the AI
-sales agent. Checkout goes through a provider interface (`mock` by default; the optional Shopify adapter
+sales agent powered by OpenRouter. Checkout goes through a provider interface (`mock` by default; the optional Shopify adapter
 lives in `src/integrations/shopify`). Python 3.15, SQLAlchemy 2.1 on Postgres.
 
 ## Run locally
@@ -9,21 +9,20 @@ lives in `src/integrations/shopify`). Python 3.15, SQLAlchemy 2.1 on Postgres.
 ```bash
 cd apps/api
 uv sync                         # creates .venv from pyproject.toml + uv.lock
-cp .env.example .env            # fill in DB_*, the two secrets, an LLM key
+cp .env.example .env            # fill in DB_*, the two secrets, OPENROUTER_API_KEY
 cd src && uv run uvicorn main:app --reload
 ```
 
 - REST docs: `http://localhost:8000/docs`. Health: `GET /health`.
 - Socket.IO chat: same origin, path `/socket.io`.
-- No LLM key? Set `LLM_PROVIDER=fake` for an offline, deterministic agent.
 - Try the chat: `examples/socket_client.py` (CLI) or open `examples/widget-client.html?api=http://localhost:8000&store=<slug>&product=<id>`.
 
-Whole flow with the widget, checkout included, no LLM key and no Shopify store:
+Whole flow with the widget and mock checkout (needs `OPENROUTER_API_KEY`, no Shopify store):
 
 ```bash
 docker run -d --rm --name bargain-pg -e POSTGRES_USER=bargain -e POSTGRES_PASSWORD=bargain -p 5432:5432 postgres:17
 cd apps/api/src
-uv run python ../examples/run_demo.py          # API on :8471, fake LLM + mock checkout
+uv run python ../examples/run_demo.py          # API on :8471, OpenRouter + mock checkout
 uv run python ../examples/seed_demo.py         # in another shell: store + rule
 cd ../../widget && npm run dev                 # then open http://localhost:8081/?api=http://127.0.0.1:8471&debug=1
 ```
@@ -32,7 +31,7 @@ cd ../../widget && npm run dev                 # then open http://localhost:8081
 widget's `dev/index.html`. The mock checkout provider returns a local `GET /demo/checkout` page on the API,
 so the deal flow works end to end with no external service.
 
-Tests (no database, no LLM; the HTTP tests use fakes for the database):
+Tests (no database, no LLM; the HTTP tests use test doubles for the database):
 
 ```bash
 uv run pytest tests
@@ -48,13 +47,12 @@ All variables are in `.env.example`. New with Bargain AI:
 
 | Variable | Default | |
 |---|---|---|
-| `LLM_PROVIDER` | `openrouter` | `openrouter`, `openai`, `anthropic`, `google`, or `fake` (offline, keyword analysis + templated replies) |
-| `LLM_MODEL` | `openai/gpt-4.1-mini` (OpenRouter) / `gpt-4.1-mini` / `claude-haiku-4-5` / `gemini-2.5-flash` | reply model. On OpenRouter, any model ID from `openrouter.ai/models`, e.g. `anthropic/claude-haiku-4.5` |
+| `LLM_MODEL` | `openai/gpt-4.1-mini` | OpenRouter reply model. Any model ID from `openrouter.ai/models`, e.g. `anthropic/claude-haiku-4.5` |
 | `LLM_ANALYSIS_MODEL` | `LLM_MODEL` | analysis model (always temperature 0) |
 | `LLM_TEMPERATURE` | `0.7` | reply temperature |
 | `LLM_MAX_TOKENS` | `500` | reply length cap |
 | `OPENROUTER_BASE_URL` | `https://openrouter.ai/api/v1` | optional OpenRouter API base override |
-| `OPENROUTER_API_KEY`, `OPENAI_SECRET_KEY` (or `OPENAI_API_KEY`), `ANTHROPIC_API_KEY`, `GOOGLE_API_KEY` | | key for the chosen provider |
+| `OPENROUTER_API_KEY` | | OpenRouter API key (required to call the model) |
 | `DEFAULT_CURRENCY` | `USD` | for stores with no currency on record |
 | `SOCKET_CORS_ORIGINS` | `*` | comma-separated origins allowed to open the chat socket |
 | `CHECKOUT_PROVIDER` | `mock` | `mock` (local `/demo/checkout` page) or `shopify` (optional adapter) |
@@ -63,9 +61,9 @@ All variables are in `.env.example`. New with Bargain AI:
 | `SHOPIFY_ENABLED` | unset | `true` mounts `/api/v1/store/shopify/*`; unset enables it only when both Shopify keys are set |
 | `SHOPIFY_API_VERSION` | `2026-10` | Admin API version used by the optional Shopify integration |
 
-LLM clients are created on first use, so the API starts without a key. With the default OpenRouter
-provider, switching models is just `LLM_MODEL=<provider/model>` (and optionally a different
-`LLM_ANALYSIS_MODEL`); restart the API to pick up the change.
+The OpenRouter client is created on first use, so the API starts without a key. Switching models is just
+`LLM_MODEL=<provider/model>` (and optionally a different `LLM_ANALYSIS_MODEL`); restart the API to pick
+up the change.
 
 ## The negotiation engine (`src/negotiator`)
 
@@ -84,7 +82,7 @@ shopper message
 | `strategy.py` | Deterministic pricing |
 | `prompt.py` | Bargain AI persona, analysis prompt, reply prompt (4 example negotiations), fixed messages, price formatting in the store's money format |
 | `price_guard.py` | Streams the reply and replaces any price-like number that the strategy did not decide |
-| `llm.py` | Provider selection (`LLM_PROVIDER`) over LangChain chat models, plus the offline `fake` provider |
+| `llm.py` | OpenRouter client over LangChain chat models, model chosen by `LLM_MODEL` |
 | `engine.py` | `run_turn`, `confirm_deal`, `reject_deal`, `cancel` |
 
 **Who decides the price.** Only `strategy.py`. The agreed price (`final_price`, copied to `truce` for
@@ -117,8 +115,8 @@ to a currency marker, or within half the floor to 1.5x the list price and not fo
 is replaced with the current offer as it streams, so the streamed text equals the stored reply. A reply
 that never states the offer gets "My current offer is X." appended. The floor is never sent to the LLM.
 
-**Failures.** If the analysis call fails, keyword analysis is used. If the reply call fails before any
-text, a fixed reply stating the offer is used. A turn always completes with a code-decided price.
+**Failures.** LLM errors are surfaced to the caller (chat error / HTTP error); there is no keyword-analysis
+or template fallback.
 
 **Why no LangGraph runtime.** The three nodes are a straight line and run as functions in order; the
 state is persisted on the session row. That avoids a graph runtime and checkpointer, and keeps token
@@ -177,6 +175,27 @@ checkout provider (`session/checkout.py`): `mock` returns a local demo checkout 
 discount and checkout in the optional adapter. It answers `409` for a session without an agreed deal, `400`
 for another variant, and returns the same checkout when called again (stored in `checkout_url`) instead of
 creating a second checkout.
+
+## Turn telemetry (`turns` table)
+
+Each shopper turn (message or Deal/No deal/Cancel button) is also logged as one row in `turns`
+(`src/observability/models.py`, written by `src/observability/turns.py` from the Socket.IO and REST
+flows). `sessions` stays the business record; `turns` is append-only engineering telemetry:
+session/turn ids, event, message, reply, status/offer before and after, analysis JSON,
+`price_violations`, model, prompt version, per-step latency, `in_bounds`, and any LLM error.
+Logging never fails the conversation (errors are swallowed and logged). Each row also stores token
+usage per LLM step (`analysis_input_tokens`, `analysis_output_tokens`, `reply_input_tokens`,
+`reply_output_tokens`) and an estimated `cost_usd` from `src/observability/cost.py` (rates are USD per
+1M tokens; override with `LLM_PRICE_INPUT_PER_M` / `LLM_PRICE_OUTPUT_PER_M`; unknown models get NULL).
+Feedback (`feedback`, `feedback_at`) and reply-judge results (`judge_verdict`, `judge_reasoning`,
+`judge_model`, `judged_at`) live on the same row. The table is created by `Base.metadata.create_all`
+on startup.
+
+Summarize recent traces:
+
+```bash
+cd apps/api/src && uv run python scripts/report_turns.py --days 7
+```
 
 ## REST sessions
 
