@@ -11,12 +11,6 @@ for _key, _value in {
     "REFRESH_SECRET_KEY": "test-refresh-secret-0123456789abcdefghijklmno",
     "ALGORITHM": "HS256",
     "FRONTEND_URL": "http://localhost:3000",
-    "MAIL_USERNAME": "test",
-    "MAIL_PASSWORD": "test",
-    "MAIL_FROM": "noreply@example.com",
-    "MAIL_PORT": "587",
-    "MAIL_SERVER": "localhost",
-    "MAIL_FROM_NAME": "Bargain",
     "LLM_PROVIDER": "fake",
 }.items():
     os.environ.setdefault(_key, _value)

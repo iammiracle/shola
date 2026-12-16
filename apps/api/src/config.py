@@ -2,7 +2,7 @@ import os
 from typing import Optional
 from dotenv import load_dotenv
 from functools import lru_cache
-from pydantic import EmailStr, model_validator
+from pydantic import model_validator
 from utils.schema import AbstractSettings
 
 MIN_SECRET_LENGTH = 32
@@ -53,26 +53,10 @@ class AuthSettings(AbstractSettings):
         return self
 
 
-class MailSettings(AbstractSettings):
-    """Mail Settings
-
-    Args:
-        AbstractSettings (_type_): inherits Core settings.
-    """
-
-    mail_username: str = os.getenv('MAIL_USERNAME')
-    mail_password: str = os.getenv('MAIL_PASSWORD')
-    mail_from: EmailStr
-    mail_port: int = os.getenv('MAIL_PORT')
-    mail_server: str = os.getenv('MAIL_SERVER')
-    mail_from_name: str = os.getenv('MAIL_FROM_NAME')
-
-
 class TestSettings(AbstractSettings):
     should_test: Optional[bool]
 
 
 db_settings = DBSettings()
 auth_settings = AuthSettings()
-mail_settings = MailSettings()
 # test_status = TestSettings()

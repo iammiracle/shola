@@ -33,9 +33,9 @@ class Stores(AbstractModel):
 # Create new user
 class UserCreate(AbstractModel):
     first_name: str
-    last_name: Optional[str] = False
+    last_name: Optional[str] = None
     email: EmailStr
-    # password: Optional[str] = False
+    password: Optional[str] = None
     is_verified: bool = False
 
 

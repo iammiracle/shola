@@ -17,7 +17,6 @@ import { Route as AppStoreidBargainsRouteImport } from './routes/_app/$storeid/b
 import { Route as AppStoreidOverviewRouteImport } from './routes/_app/$storeid/overview'
 import { Route as AppStoreidSettingsRouteImport } from './routes/_app/$storeid/settings'
 import { Route as AppAuthIndexRouteImport } from './routes/_app/auth/index'
-import { Route as AppAuthForgotPasswordRouteImport } from './routes/_app/auth/forgot-password'
 import { Route as AppAuthLoginRouteImport } from './routes/_app/auth/login'
 import { Route as AppAuthSignupRouteImport } from './routes/_app/auth/signup'
 import { Route as AppStoreidRulesIndexRouteImport } from './routes/_app/$storeid/rules/index'
@@ -62,11 +61,6 @@ const AppAuthIndexRoute = AppAuthIndexRouteImport.update({
   path: '/auth/',
   getParentRoute: () => AppRoute,
 } as any)
-const AppAuthForgotPasswordRoute = AppAuthForgotPasswordRouteImport.update({
-  id: '/auth/forgot-password',
-  path: '/auth/forgot-password',
-  getParentRoute: () => AppRoute,
-} as any)
 const AppAuthLoginRoute = AppAuthLoginRouteImport.update({
   id: '/auth/login',
   path: '/auth/login',
@@ -94,7 +88,6 @@ export interface FileRoutesByFullPath {
   '/$storeid/bargains': typeof AppStoreidBargainsRoute
   '/$storeid/overview': typeof AppStoreidOverviewRoute
   '/$storeid/settings': typeof AppStoreidSettingsRoute
-  '/auth/forgot-password': typeof AppAuthForgotPasswordRoute
   '/auth/login': typeof AppAuthLoginRoute
   '/auth/signup': typeof AppAuthSignupRoute
   '/$storeid/': typeof AppStoreidIndexRoute
@@ -107,7 +100,6 @@ export interface FileRoutesByTo {
   '/$storeid/bargains': typeof AppStoreidBargainsRoute
   '/$storeid/overview': typeof AppStoreidOverviewRoute
   '/$storeid/settings': typeof AppStoreidSettingsRoute
-  '/auth/forgot-password': typeof AppAuthForgotPasswordRoute
   '/auth/login': typeof AppAuthLoginRoute
   '/auth/signup': typeof AppAuthSignupRoute
   '/$storeid': typeof AppStoreidIndexRoute
@@ -123,7 +115,6 @@ export interface FileRoutesById {
   '/_app/$storeid/bargains': typeof AppStoreidBargainsRoute
   '/_app/$storeid/overview': typeof AppStoreidOverviewRoute
   '/_app/$storeid/settings': typeof AppStoreidSettingsRoute
-  '/_app/auth/forgot-password': typeof AppAuthForgotPasswordRoute
   '/_app/auth/login': typeof AppAuthLoginRoute
   '/_app/auth/signup': typeof AppAuthSignupRoute
   '/_app/$storeid/': typeof AppStoreidIndexRoute
@@ -139,7 +130,6 @@ export interface FileRouteTypes {
     | '/$storeid/bargains'
     | '/$storeid/overview'
     | '/$storeid/settings'
-    | '/auth/forgot-password'
     | '/auth/login'
     | '/auth/signup'
     | '/$storeid/'
@@ -152,7 +142,6 @@ export interface FileRouteTypes {
     | '/$storeid/bargains'
     | '/$storeid/overview'
     | '/$storeid/settings'
-    | '/auth/forgot-password'
     | '/auth/login'
     | '/auth/signup'
     | '/$storeid'
@@ -167,7 +156,6 @@ export interface FileRouteTypes {
     | '/_app/$storeid/bargains'
     | '/_app/$storeid/overview'
     | '/_app/$storeid/settings'
-    | '/_app/auth/forgot-password'
     | '/_app/auth/login'
     | '/_app/auth/signup'
     | '/_app/$storeid/'
@@ -238,13 +226,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAuthIndexRouteImport
       parentRoute: typeof AppRoute
     }
-    '/_app/auth/forgot-password': {
-      id: '/_app/auth/forgot-password'
-      path: '/auth/forgot-password'
-      fullPath: '/auth/forgot-password'
-      preLoaderRoute: typeof AppAuthForgotPasswordRouteImport
-      parentRoute: typeof AppRoute
-    }
     '/_app/auth/login': {
       id: '/_app/auth/login'
       path: '/auth/login'
@@ -301,7 +282,6 @@ const AppStoreidRouteRouteWithChildren = AppStoreidRouteRoute._addFileChildren(
 interface AppRouteChildren {
   AppStoreidRouteRoute: typeof AppStoreidRouteRouteWithChildren
   AppIndexRoute: typeof AppIndexRoute
-  AppAuthForgotPasswordRoute: typeof AppAuthForgotPasswordRoute
   AppAuthLoginRoute: typeof AppAuthLoginRoute
   AppAuthSignupRoute: typeof AppAuthSignupRoute
   AppAuthIndexRoute: typeof AppAuthIndexRoute
@@ -310,7 +290,6 @@ interface AppRouteChildren {
 const AppRouteChildren: AppRouteChildren = {
   AppStoreidRouteRoute: AppStoreidRouteRouteWithChildren,
   AppIndexRoute: AppIndexRoute,
-  AppAuthForgotPasswordRoute: AppAuthForgotPasswordRoute,
   AppAuthLoginRoute: AppAuthLoginRoute,
   AppAuthSignupRoute: AppAuthSignupRoute,
   AppAuthIndexRoute: AppAuthIndexRoute,

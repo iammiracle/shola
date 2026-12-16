@@ -48,8 +48,7 @@ function Signup() {
     registerUser(body)
       .then(() => {
         notification({
-          message:
-            "Account created successfully. An activation link has been sent to your email.",
+          message: "Account created successfully. You can log in now.",
           status: "success",
         })
         // reset form

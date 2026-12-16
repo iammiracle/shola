@@ -26,19 +26,6 @@ type AuthState = {
   registerUser: (
     user_data: RegisterData
   ) => Promise<{ success: boolean; data: unknown } | undefined>
-  activateAccount: (
-    token: string | undefined
-  ) => Promise<{ success: boolean; data: unknown } | undefined>
-  resendActivationEmail: (
-    email: string
-  ) => Promise<{ success: boolean; data: unknown } | undefined>
-  requestPasswordReset: (
-    email: string
-  ) => Promise<{ success: boolean; data?: unknown } | undefined>
-  completeResetPassword: (
-    token: string | undefined,
-    new_password: string
-  ) => Promise<{ success: boolean; data: unknown } | undefined>
   editProfile: (
     user_data: Pick<User, "first_name" | "last_name" | "email">
   ) => Promise<{ success: boolean; data: unknown } | undefined>
@@ -123,82 +110,6 @@ export const useAuthStore: UseBoundStore<StoreApi<AuthState>> =
               return {
                 success: true,
                 data: res?.data?.data,
-              }
-            }
-          } catch (error) {
-            throw new Error(apiErrorMessage(error))
-          }
-        },
-
-        activateAccount: async (token) => {
-          try {
-            // endpoint: /api/auth/account-verification/token
-            const res = await axios.post(
-              `${env.apiUrl}auth/account-verification/${token}/`
-            )
-            if (res?.data) {
-              return {
-                success: true,
-                data: res?.data,
-              }
-            }
-          } catch (error) {
-            throw new Error(apiErrorMessage(error))
-          }
-        },
-
-        resendActivationEmail: async (email) => {
-          try {
-            // endpoint: /api/auth/resend-account-verification
-            // fields: email
-            const res = await axios.post(
-              `${env.apiUrl}auth/resend-account-verification/`,
-              {
-                email: email,
-              }
-            )
-            if (res?.data) {
-              return {
-                success: true,
-                data: res?.data,
-              }
-            }
-          } catch (error) {
-            throw new Error(apiErrorMessage(error))
-          }
-        },
-
-        requestPasswordReset: async (email) => {
-          try {
-            // endpoint: /api/auth/reset-password
-            // fields: email
-            const res = await axios.post(`${env.apiUrl}auth/reset-password/`, {
-              email: email,
-            })
-            if (res?.status === 200) {
-              return {
-                success: true,
-              }
-            }
-          } catch (error) {
-            throw new Error(apiErrorMessage(error))
-          }
-        },
-
-        completeResetPassword: async (token, new_password) => {
-          try {
-            // endpoint: /api/auth/password-reset/complete/token
-            // fields: password
-            const res = await axios.post(
-              `${env.apiUrl}auth/password-reset/complete/${token}/`,
-              {
-                password: new_password,
-              }
-            )
-            if (res?.data) {
-              return {
-                success: true,
-                data: res?.data,
               }
             }
           } catch (error) {

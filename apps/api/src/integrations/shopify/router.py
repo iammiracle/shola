@@ -12,7 +12,7 @@ from utils.slugger import slug_gen
 import json
 import uuid
 from typing import Optional, List, Union
-from fastapi import APIRouter, Depends, status, Request, HTTPException, BackgroundTasks
+from fastapi import APIRouter, Depends, status, Request, HTTPException
 
 # application imports
 from auth.models import User
@@ -182,7 +182,7 @@ async def register_uninstall_webhooks(shop_url, access_token):
 
 @shopify_router.get("/callback/", status_code=status.HTTP_200_OK)
 async def connect_shopify_store_callback(
-    request: Request, background_tasks: BackgroundTasks, db: Session = Depends(get_db)
+    request: Request, db: Session = Depends(get_db)
 ):
     query_params = dict(request.query_params)
         
@@ -203,7 +203,7 @@ async def connect_shopify_store_callback(
             await register_uninstall_webhooks(query_params.get('shop'), access_token)
                     
             if shop_details := get_shop_info(query_params.get('shop'), access_token):
-                if user := await get_or_create_user(shop_details=shop_details, db=db, background_tasks=background_tasks):
+                if user := await get_or_create_user(shop_details=shop_details, db=db):
                     await get_or_create_store(shop_details, db, user, access_token)
                     
                 magic_token =  user_service(db).generate_magic_link_token(shop_details.get('email'))
@@ -211,7 +211,7 @@ async def connect_shopify_store_callback(
                 return RedirectResponse(url=redirect_url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
                                         
         
-async def get_or_create_user(shop_details, db, background_tasks):
+async def get_or_create_user(shop_details, db):
     shop_owner = shop_details.get('shop_owner', '').split(' ')
     first_name = shop_owner[0] if shop_owner else ''
     last_name = ' '.join(shop_owner[1:]) if len(shop_owner) > 1 else ''
@@ -226,7 +226,7 @@ async def get_or_create_user(shop_details, db, background_tasks):
             'is_verified': True
         }
         user_create = UserSchema.UserCreate.parse_raw(json.dumps(user_data))                  
-        user = await user_service(db).register(user_create, background_tasks)
+        user = user_service(db).register(user_create)
     return user
 
 async def get_or_create_store(shop_details, db, user, access_token):

@@ -9,7 +9,7 @@ lives in `src/integrations/shopify`). Python 3.15, SQLAlchemy 2.1 on Postgres.
 ```bash
 cd apps/api
 uv sync                         # creates .venv from pyproject.toml + uv.lock
-cp .env.example .env            # fill in DB_*, the two secrets, MAIL_*, an LLM key
+cp .env.example .env            # fill in DB_*, the two secrets, an LLM key
 cd src && uv run uvicorn main:app --reload
 ```
 

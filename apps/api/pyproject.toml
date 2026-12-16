@@ -15,7 +15,6 @@ dependencies = [
     "python-jose",
     "python-multipart",
     "bcrypt",
-    "fastapi-mail",
     "itsdangerous",
     "requests",
     "pytz",

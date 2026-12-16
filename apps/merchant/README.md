@@ -16,7 +16,6 @@ The Bargain merchant app, served on its own domain: login, store picker, and the
 | `/` | `src/routes/_app/index.tsx` | Store picker. `?token=` is a passwordless login (Shopify install/login lands here) and goes straight into the first store |
 | `/auth/login` | `src/routes/_app/auth/login.tsx` | `?token=` activates an account |
 | `/auth/signup` | `src/routes/_app/auth/signup.tsx` | |
-| `/auth/forgot-password` | `src/routes/_app/auth/forgot-password.tsx` | `?token=` sets the new password |
 | `/$storeid` | `src/routes/_app/$storeid/index.tsx` | Redirects to `/$storeid/overview` |
 | `/$storeid/overview` | `src/routes/_app/$storeid/overview.tsx` | |
 | `/$storeid/bargains` | `src/routes/_app/$storeid/bargains.tsx` | Sessions and transcripts |
@@ -51,7 +50,7 @@ The rule page shows copy-paste code for the widget's generic embed (`window.Barg
 
 ### The api's `FRONTEND_URL`
 
-The api sends merchants to `{FRONTEND_URL}/?token=…` after a Shopify install or login, and puts `{FRONTEND_URL}/auth/forgot-password?token=…` in password reset emails. Set the api's `FRONTEND_URL` to this app's root URL, with no trailing slash and no path: your deployed merchant app origin in production, `http://localhost:3000` locally.
+The api sends merchants to `{FRONTEND_URL}/?token=…` after a Shopify install or magic-link login. Set the api's `FRONTEND_URL` to this app's root URL, with no trailing slash and no path: your deployed merchant app origin in production, `http://localhost:3000` locally.
 
 ## Run
 

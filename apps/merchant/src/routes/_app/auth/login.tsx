@@ -13,23 +13,19 @@ import {
 import { Input } from "@workspace/ui/components/input"
 import { Spinner } from "@workspace/ui/components/spinner"
 import notification from "@/features/merchant/components/notification"
-import { tokenSearch } from "@/features/merchant/search"
 import { useAuthStore } from "@/features/merchant/store/auth.store"
 import { useRulesStore } from "@/features/merchant/store/rules.store"
 import { useStoreStore } from "@/features/merchant/store/store.store"
 
 export const Route = createFileRoute("/_app/auth/login")({
-  validateSearch: tokenSearch,
   head: () => ({ meta: [{ title: "Bargain / Login" }] }),
   component: Login,
 })
 
 function Login() {
-  const { token } = Route.useSearch()
   const navigate = useNavigate()
 
   const authenticateUser = useAuthStore((state) => state.authenticateUser)
-  const activateAccount = useAuthStore((state) => state.activateAccount)
   const resetAuth = useAuthStore((state) => state.resetAuth)
   const resetStore = useStoreStore((state) => state.resetStore)
   const resetRules = useRulesStore((state) => state.resetRules)
@@ -94,31 +90,6 @@ function Login() {
   }
 
   useEffect(() => {
-    if (!token) return
-    activateAccount(token)
-      .then((res) => {
-        if (res?.success) {
-          notification({
-            message: "Account activated successfully. Please login.",
-            status: "success",
-          })
-        } else {
-          notification({
-            message: "Error activating account. Please try again.",
-            status: "error",
-          })
-        }
-      })
-      .catch((error: Error) => {
-        notification({
-          message:
-            error?.message ?? "Error activating account. Please try again.",
-          status: "error",
-        })
-      })
-  }, [token])
-
-  useEffect(() => {
     if (user_data) {
       void navigate({ to: "/", replace: true })
     }
@@ -165,18 +136,7 @@ function Login() {
               </Field>
 
               <Field>
-                <div className="flex items-center justify-between">
-                  <FieldLabel htmlFor="password">Password</FieldLabel>
-                  <Button
-                    variant="link"
-                    size="sm"
-                    className="px-0"
-                    nativeButton={false}
-                    render={<Link to="/auth/forgot-password" />}
-                  >
-                    Forgot Password?
-                  </Button>
-                </div>
+                <FieldLabel htmlFor="password">Password</FieldLabel>
                 <Input
                   onChange={(e) => setPassword(e.target.value)}
                   type="password"
