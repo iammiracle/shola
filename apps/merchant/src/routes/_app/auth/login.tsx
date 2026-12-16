@@ -33,43 +33,12 @@ function Login() {
   const resetAuth = useAuthStore((state) => state.resetAuth)
   const resetStore = useStoreStore((state) => state.resetStore)
   const resetRules = useRulesStore((state) => state.resetRules)
-  const subscribeToPlan = useStoreStore((state) => state.subscribeToPlan)
   const user_data = useAuthStore((state) => state.user_data)
 
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [rememberMe, setRememberMe] = useState(false)
   const [loading, setLoading] = useState(false)
-  const [loadingChargeURL, setLoadingChargeURL] = useState(false)
-
-  const getBillingLink = (slug: string) => {
-    setLoadingChargeURL(true)
-    subscribeToPlan(slug)
-      .then((res) => {
-        if (res?.success) {
-          window.location.href = res?.data?.billing_url as string
-          resetAuth()
-          resetStore()
-          resetRules()
-          void navigate({ to: "/auth/login", replace: true })
-        } else {
-          notification({
-            message: "Error getting billing info. Please try again.",
-            status: "error",
-          })
-        }
-      })
-      .catch((error: Error) => {
-        notification({
-          message:
-            error?.message ?? "Error getting billing info. Please try again.",
-          status: "error",
-        })
-      })
-      .finally(() => {
-        setLoadingChargeURL(false)
-      })
-  }
 
   const authenticate = (ev: React.MouseEvent) => {
     ev.preventDefault()
@@ -92,10 +61,13 @@ function Login() {
           // check if active
           if (!res?.data?.active) {
             notification({
-              message: "Store not activated. Redirecting...",
+              message: "Store is not activated.",
               status: "error",
             })
-            getBillingLink(res?.data?.slug)
+            resetAuth()
+            resetStore()
+            resetRules()
+            void navigate({ to: "/auth/login", replace: true })
             return
           }
           notification({
@@ -147,10 +119,10 @@ function Login() {
   }, [token])
 
   useEffect(() => {
-    if (user_data && !loadingChargeURL) {
+    if (user_data) {
       void navigate({ to: "/", replace: true })
     }
-  }, [user_data, loadingChargeURL, navigate])
+  }, [user_data, navigate])
 
   return (
     <section className="bg-background py-8 sm:py-10 lg:py-12">

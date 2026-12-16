@@ -25,7 +25,7 @@ import { useAuthStore } from "@/features/merchant/store/auth.store"
 import { useStoreStore } from "@/features/merchant/store/store.store"
 import { useStoreGuard } from "@/features/merchant/use-store-guard"
 
-const TABS = ["profile", "store", "password", "team", "plan"] as const
+const TABS = ["profile", "store", "password", "team"] as const
 type SettingsTab = (typeof TABS)[number]
 
 export const Route = createFileRoute("/_app/$storeid/settings")({
@@ -275,7 +275,6 @@ function Settings() {
 
           <TabsContent value="password" />
           <TabsContent value="team" />
-          <TabsContent value="plan" />
         </Tabs>
       </div>
     </div>

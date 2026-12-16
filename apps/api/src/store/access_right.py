@@ -21,9 +21,3 @@ def check_admin_right(store_slug: str, current_user: dict = Depends(get_current_
 def member_of_store(store_slug: str, current_user: dict = Depends(get_current_user),db:Session = Depends(get_db)):
     store_perms(db).store_member_check(current_user, store_slug)
     return current_user
-
-
-# Check logged in user is a member of a store.
-def member_of_store_for_billing(store_slug: str, current_user: dict = Depends(get_current_user),db:Session = Depends(get_db)):
-    store_perms(db).store_member_check_for_billing(current_user, store_slug)
-    return current_user

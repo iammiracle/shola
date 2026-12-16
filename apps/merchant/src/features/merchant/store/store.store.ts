@@ -3,7 +3,6 @@ import type { StoreApi, UseBoundStore } from "zustand"
 import { persist } from "zustand/middleware"
 import axios from "axios"
 import { useAuthStore } from "./auth.store"
-import { apiErrorMessage } from "./types"
 import type { ApiError, Store } from "./types"
 import { env } from "@/lib/env"
 
@@ -20,12 +19,6 @@ type StoreState = {
     shopify_store_url: string
   ) => Promise<{ success: boolean; data: unknown } | undefined>
   resetStore: () => void
-  subscribeToPlan: (
-    store_slug: string
-  ) => Promise<{ success: boolean; data: { billing_url?: string } } | undefined>
-  confirmPlan: (
-    charge_id: string
-  ) => Promise<{ success: boolean; data: unknown } | undefined>
   setStore: (store: Array<Store> | null | undefined) => void
 }
 
@@ -160,54 +153,6 @@ export const useStoreStore: UseBoundStore<StoreApi<StoreState>> =
           set(() => {
             return { storeDetails: null }
           })
-        },
-        subscribeToPlan: async (store_slug) => {
-          try {
-            // endpoint: GET /api/v1/store/shopify/{store_slug}/billing/
-            const res = await axios.get(
-              `${env.apiUrl}store/shopify/${store_slug}/billing/`,
-              {
-                headers: {
-                  Authorization: `Bearer ${
-                    useAuthStore.getState().user_data?.access_token
-                  }`,
-                },
-              }
-            )
-            if (res?.data) {
-              return {
-                success: true,
-                data: res?.data,
-              }
-            }
-          } catch (error) {
-            throw new Error(apiErrorMessage(error))
-          }
-        },
-        confirmPlan: async (charge_id) => {
-          try {
-            // endpoint: GET /api/v1/store/shopify/{store_slug}/charge/confirm?charge_id={charge_id}
-            const res = await axios.get(
-              `${env.apiUrl}store/shopify/${
-                (useStoreStore.getState().storeDetails as Array<Store>)[0]?.slug
-              }/charge/confirm?charge_id=${charge_id}`,
-              {
-                headers: {
-                  Authorization: `Bearer ${
-                    useAuthStore.getState().user_data?.access_token
-                  }`,
-                },
-              }
-            )
-            if (res?.data) {
-              return {
-                success: true,
-                data: res?.data,
-              }
-            }
-          } catch (error) {
-            throw new Error(apiErrorMessage(error))
-          }
         },
         setStore: (store) => {
           set(() => {

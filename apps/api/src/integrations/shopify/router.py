@@ -204,11 +204,7 @@ async def connect_shopify_store_callback(
                     
             if shop_details := get_shop_info(query_params.get('shop'), access_token):
                 if user := await get_or_create_user(shop_details=shop_details, db=db, background_tasks=background_tasks):
-                    store = await get_or_create_store(shop_details, db, user, access_token)
-                    
-                    if store and not store['active']:
-                        billing_url = initiate_billing(store, query_params.get('shop'), access_token, store['slug'])
-                        return RedirectResponse(url=billing_url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
+                    await get_or_create_store(shop_details, db, user, access_token)
                     
                 magic_token =  user_service(db).generate_magic_link_token(shop_details.get('email'))
                 redirect_url = f"{auth_settings.frontend_url}/?token={magic_token}"
@@ -242,12 +238,15 @@ async def get_or_create_store(shop_details, db, user, access_token):
         'access_token': access_token,
         'timezone': shop_details.get('iana_timezone'),
         'currency': shop_details.get('currency'),
-        'money_format': shop_details.get('money_format')
+        'money_format': shop_details.get('money_format'),
+        'active': True,
     }                        
     store = store_service(db).get_store_by_platform_id(str(shop_details.get('id')))
     
     if not store:
         store = store_service(db).create_store_record(user.id, shopify_store_vals) 
+    elif not store['active']:
+        store = store_service(db).activate_store(store['slug'], schemas.ActivateStore(active=True))
         
     return store
         
@@ -264,146 +263,6 @@ def get_shop_info(shop_url, access_token):
     else:
         raise Exception(f"Failed to fetch shop information: {response.status_code}, {response.text}")
     
-
-def get_shop_billing_info(shop_url, access_token):
-    headers = {
-        "Content-Type": "application/json",
-        "X-Shopify-Access-Token": access_token,
-    }
-
-    response = requests.get(
-        f"https://{shop_url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/application_charges.json",
-        headers=headers
-    )
-                
-    if response.status_code == 200:
-        return response.json()  # Contains the charge details
-    else:
-        return None
-    
-
-def initiate_billing(store, shopify_url, access_token, store_slug):    
-    headers = {
-        "Content-Type": "application/json",
-        "X-Shopify-Access-Token": access_token
-    }
-    
-    return_url = f"{os.getenv('APP_URL', 'http://127.0.0.1:8000')}/api/v1/store/shopify/{store_slug}/charge/confirm" 
-        
-    # Define the details of the charge
-    charge_details = {
-        "application_charge": {
-            "name": os.getenv('BARGAIN_PLAN_NAME'),
-            "price": os.getenv('BARGAIN_PLAN_PRICE'),
-            "return_url": return_url,
-            "test": os.getenv('BARGAIN_TEST_CHARGE')  
-        }
-    }
-    
-    try:    
-        # Create the charge
-        url = f"https://{shopify_url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/application_charges.json"
-        response = requests.post(
-            url,
-            json=charge_details,
-            headers=headers
-        )
-                        
-        # Handle the response
-        if response.status_code == 201:
-            charge = response.json()['application_charge']
-            billing_url = charge['confirmation_url']
-            return billing_url
-        else:
-            detail = response.json().get('errors', 'Unknown error')
-            raise HTTPException(
-                detail=f"Shopify billing error: {detail}",
-                status_code=status.HTTP_400_BAD_REQUEST,
-            )  
-    except requests.RequestException as e:
-        print(e)
-        raise HTTPException(
-            detail=f"HTTP request failed: {e}",
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-        )        
-
-@shopify_router.get(
-    "/{store_slug}/billing/",
-    status_code=status.HTTP_200_OK,
-)
-def shopify_billing(
-    store_slug: str,
-    request: Request,
-    current_user: User = Depends(access_right.member_of_store_for_billing),
-    db: Session = Depends(get_db)
-):
-    store = store_service(db).get_inactive_store(store_slug)  
-        
-    billing_url = initiate_billing(store, store['data']['url'], store['data']['access_token'], store['data']['slug'])
-    return {
-        "message": "Billing URL",
-        "billing_url": billing_url,
-        "status": status.HTTP_201_CREATED,
-    }
-    # return RedirectResponse(url=billing_url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
-    
-@shopify_router.get(
-    "/{store_slug}/charge/confirm",
-    status_code=status.HTTP_200_OK,
-)
-def confirm_shopify_billing(
-    store_slug: str,
-    request: Request,
-    charge_id: str,
-    # current_user: User = Depends(access_right.member_of_store),
-    db: Session = Depends(get_db)
-):
-    store = store_service(db).get_inactive_store(store_slug)  
-            
-    if not store:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Store not found."
-        )
-        
-    shop_url = store['data']['url']
-    access_token = store['data']['access_token']
-            
-    charge_details = get_charge_details(shop_url, access_token, charge_id)
-        
-    if charge_details and charge_details['application_charge']:
-        charge_info = charge_details['application_charge']
-        if charge_info['status'] == 'active':
-            magic_token =  user_service(db).generate_magic_link_token(store['data']['creator'].email)
-            redirect_url = f"{auth_settings.frontend_url}/?token={magic_token}"
-                
-            update_store = schemas.ActivateStore.parse_raw(json.dumps({'active': True}))
-            store_service(db).activate_store(store_slug, update_store)
-                        
-        return RedirectResponse(url=redirect_url, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
-    else:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Invalid Charge ID."
-        )
-        
-    
-def get_charge_details(shop_url, access_token, charge_id):
-    headers = {
-        "Content-Type": "application/json",
-        "X-Shopify-Access-Token": access_token,
-    }
-
-    response = requests.get(
-        f"https://{shop_url}/admin/api/{os.getenv('SHOPIFY_API_VERSION')}/application_charges/{charge_id}.json",
-        headers=headers
-    )
-            
-    if response.status_code == 200:
-        return response.json()  # Contains the charge details
-    else:
-        return None
-
 
 @shopify_router.get(
     "/{store_slug}/products/",

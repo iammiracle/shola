@@ -1,4 +1,4 @@
-"""Optional Shopify adapter: OAuth, billing, product sync, theme-extension rule lookup and checkout.
+"""Optional Shopify adapter: OAuth, product sync, theme-extension rule lookup and checkout.
 
 The core API does not import Shopify code by default. Enable this integration with
 `SHOPIFY_ENABLED=true` (or by setting both `SHOPIFY_API_KEY` and `SHOPIFY_SECRET_KEY`), and use
