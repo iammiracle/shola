@@ -48,12 +48,13 @@ All variables are in `.env.example`. New with Bargain AI:
 
 | Variable | Default | |
 |---|---|---|
-| `LLM_PROVIDER` | `openai` | `openai`, `anthropic`, `google`, or `fake` (offline, keyword analysis + templated replies) |
-| `LLM_MODEL` | `gpt-4.1-mini` / `claude-haiku-4-5` / `gemini-2.5-flash` | reply model |
+| `LLM_PROVIDER` | `openrouter` | `openrouter`, `openai`, `anthropic`, `google`, or `fake` (offline, keyword analysis + templated replies) |
+| `LLM_MODEL` | `openai/gpt-4.1-mini` (OpenRouter) / `gpt-4.1-mini` / `claude-haiku-4-5` / `gemini-2.5-flash` | reply model. On OpenRouter, any model ID from `openrouter.ai/models`, e.g. `anthropic/claude-haiku-4.5` |
 | `LLM_ANALYSIS_MODEL` | `LLM_MODEL` | analysis model (always temperature 0) |
 | `LLM_TEMPERATURE` | `0.7` | reply temperature |
 | `LLM_MAX_TOKENS` | `500` | reply length cap |
-| `OPENAI_SECRET_KEY` (or `OPENAI_API_KEY`), `ANTHROPIC_API_KEY`, `GOOGLE_API_KEY` | | key for the chosen provider |
+| `OPENROUTER_BASE_URL` | `https://openrouter.ai/api/v1` | optional OpenRouter API base override |
+| `OPENROUTER_API_KEY`, `OPENAI_SECRET_KEY` (or `OPENAI_API_KEY`), `ANTHROPIC_API_KEY`, `GOOGLE_API_KEY` | | key for the chosen provider |
 | `DEFAULT_CURRENCY` | `USD` | for stores with no currency on record |
 | `SOCKET_CORS_ORIGINS` | `*` | comma-separated origins allowed to open the chat socket |
 | `CHECKOUT_PROVIDER` | `mock` | `mock` (local `/demo/checkout` page) or `shopify` (optional adapter) |
@@ -62,7 +63,9 @@ All variables are in `.env.example`. New with Bargain AI:
 | `SHOPIFY_ENABLED` | unset | `true` mounts `/api/v1/store/shopify/*`; unset enables it only when both Shopify keys are set |
 | `SHOPIFY_API_VERSION` | `2026-10` | Admin API version used by the optional Shopify integration |
 
-LLM clients are created on first use, so the API starts without a key.
+LLM clients are created on first use, so the API starts without a key. With the default OpenRouter
+provider, switching models is just `LLM_MODEL=<provider/model>` (and optionally a different
+`LLM_ANALYSIS_MODEL`); restart the API to pick up the change.
 
 ## The negotiation engine (`src/negotiator`)
 

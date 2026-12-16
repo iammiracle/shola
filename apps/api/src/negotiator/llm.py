@@ -1,12 +1,14 @@
 """LLM providers for Bargain AI.
 
 The provider is picked by env:
-  LLM_PROVIDER         openai (default) | anthropic | google | fake
-  LLM_MODEL            reply model (default per provider, below)
+  LLM_PROVIDER         openrouter (default) | openai | anthropic | google | fake
+  LLM_MODEL            reply model (default per provider, below). On OpenRouter this is any
+                       model ID from openrouter.ai/models, e.g. anthropic/claude-haiku-4.5.
   LLM_ANALYSIS_MODEL   analysis model (default: LLM_MODEL)
   LLM_TEMPERATURE      reply temperature (default 0.7; analysis always uses 0)
   LLM_MAX_TOKENS       reply length cap (default 500)
-Keys: OPENAI_SECRET_KEY (or OPENAI_API_KEY), ANTHROPIC_API_KEY, GOOGLE_API_KEY.
+  OPENROUTER_BASE_URL  optional OpenRouter API base override (default https://openrouter.ai/api/v1)
+Keys: OPENROUTER_API_KEY, OPENAI_SECRET_KEY (or OPENAI_API_KEY), ANTHROPIC_API_KEY, GOOGLE_API_KEY.
 
 `fake` is a deterministic offline provider (keyword/number analysis and templated replies) for local
 development and tests. It never calls a network API.
@@ -29,11 +31,13 @@ from negotiator.state import Analysis
 logger = logging.getLogger(__name__)
 
 DEFAULT_MODELS = {
+    "openrouter": "openai/gpt-4.1-mini",
     "openai": "gpt-4.1-mini",
     "anthropic": "claude-haiku-4-5",
     "google": "gemini-2.5-flash",
 }
 PROVIDERS = (*DEFAULT_MODELS, "fake")
+OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 
 
 @dataclass
@@ -145,6 +149,15 @@ class LangChainNegotiatorLLM:
 
     def _build(self, model: str, temperature: float, max_tokens: int):
         # Provider SDKs load lazily so only the selected provider is imported.
+        if self.provider == "openrouter":
+            from langchain_openai import ChatOpenAI
+
+            return ChatOpenAI(
+                model=model, temperature=temperature, max_tokens=max_tokens,
+                api_key=os.getenv("OPENROUTER_API_KEY"),
+                base_url=os.getenv("OPENROUTER_BASE_URL") or OPENROUTER_BASE_URL,
+                default_headers={"X-Title": "Bargain"},
+            )
         if self.provider == "openai":
             from langchain_openai import ChatOpenAI
 
@@ -208,7 +221,7 @@ def get_llm() -> NegotiatorLLM:
     global _cached, _cached_key
     if _override is not None:
         return _override
-    provider = (os.getenv("LLM_PROVIDER") or "openai").strip().lower()
+    provider = (os.getenv("LLM_PROVIDER") or "openrouter").strip().lower()
     if provider not in PROVIDERS:
         raise ValueError(f"LLM_PROVIDER must be one of {', '.join(PROVIDERS)} (got {provider!r})")
     model = os.getenv("LLM_MODEL") or DEFAULT_MODELS.get(provider, "")
