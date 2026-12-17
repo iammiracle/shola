@@ -1,6 +1,6 @@
 # Shola
 
-AI price negotiation for online stores. A shopper chats with a widget on a product page, and Shola haggles with them. It never goes below the floor price the merchant set. When both sides agree, the shopper gets that price at checkout.
+Shola is an AI sales agent that negotiates prices for online stores. A shopper chats with a widget on a product page, and Shola haggles with them. It never goes below the floor price the merchant set. When both sides agree, the shopper gets that price at checkout.
 
 ## History
 
@@ -11,7 +11,7 @@ Shola is built by Miracle Ayodele and Liplan Lekipising. It started as separate 
 ```
 shopper ── widget ── Socket.IO chat ──┐
                      (REST fallback)  ▼
-merchant ── merchant app ──────────► api ──► LLM: OpenRouter, OpenAI, Anthropic or Google
+merchant ── merchant app ──────────► api ──► LLM: OpenRouter
                                       ▲   (negotiation engine)
 Shopify store ── integrations/shopify ┘   (optional adapter, parked)
 
