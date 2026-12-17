@@ -10,7 +10,7 @@ from auth.models import User
 class StorePerms:
     def __init__(self, db) -> None:
         # intializing organization repos
-        self.db =db
+        self.db = db
         self.repo = store_action(self.db)
         self.member_repo = store_member_action(self.db)
 
@@ -28,14 +28,16 @@ class StorePerms:
     # checks if a user is a Memeber of an Store
     def store_member_check(self, current_user: User, store_slug: str):
         store = self.store_check(store_slug)
-        store_member = self.member_repo.get_store_member_by_user_id(store.id, current_user.id)
+        store_member = self.member_repo.get_store_member_by_user_id(
+            store.id, current_user.id
+        )
         if not store_member:
             raise HTTPException(
                 detail="Logged in User is not a member of this Store",
                 status_code=status.HTTP_404_NOT_FOUND,
             )
         return store_member
-    
+
     # Checks if a user is an Admin
     def admin_right(self, current_user: User, store_slug: str):
         store_member = self.store_member_check(current_user, store_slug)

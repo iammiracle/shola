@@ -39,5 +39,9 @@ def test_collections_catalog_matches_the_demo_store():
     resp = client.get("/api/v1/store/demo-store/collections/")
     assert resp.status_code == 200, resp.text
     data = resp.json()["data"]
-    assert [collection["handle"] for collection in data] == ["snowboards", "apparel", "accessories"]
+    assert [collection["handle"] for collection in data] == [
+        "snowboards",
+        "apparel",
+        "accessories",
+    ]
     assert data[0]["title"] == "Snowboards"

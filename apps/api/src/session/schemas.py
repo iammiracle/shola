@@ -8,11 +8,12 @@ from rule.schemas import RuleResponse, Items
 def current_utc_timestamp():
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S%z")
 
+
 class ChatMessage(AbstractModel):
     role: str
     content: str
     # timestamp: str = Field(default_factory=current_utc_timestamp)
-    
+
 
 class Item(AbstractModel):
     item_name: str
@@ -47,7 +48,7 @@ class NegotiationFields(AbstractModel):
     current_offer: Optional[float] = None
     negotiation_round: Optional[int] = None
     final_price: Optional[float] = None
-    currency: Optional[str] = None   # the store's currency, else DEFAULT_CURRENCY
+    currency: Optional[str] = None  # the store's currency, else DEFAULT_CURRENCY
 
 
 class SessionCreate(AbstractModel):
@@ -57,11 +58,13 @@ class SessionCreate(AbstractModel):
     variant_id: Optional[str] = None
     # item: Optional[Item]
     # store_id: int
-    
+
+
 class Store(AbstractModel):
     name: str
     slug: str
-    
+
+
 class Rule(AbstractModel):
     # id: int
     name: str
@@ -78,49 +81,56 @@ class PublicRule(AbstractModel):
     scope: str
     items: Optional[List[Items]]
 
+
 # Session Response (public: the widget reads it)
 class SessionResponse(NegotiationFields):
     id: int
     slug: str
-    truce: Optional[float] = None    
+    truce: Optional[float] = None
     store: Store
     chats: Optional[List[PublicChatMessage]]
     rule: PublicRule
     item: Optional[PublicItem]
-    
+
+
 # Session Response (merchant: store members only)
 class GetAllSessionResponse(NegotiationFields):
     id: int
     slug: str
-    truce: Optional[float] = None    
+    truce: Optional[float] = None
     store: Store
     chats: Optional[List[ChatMessage]]
     date_created: datetime
     rule: Rule
     item: Optional[Item]
-    
+
+
 # Session Response DTO
 class MessageSessionResp(ResponseModel):
     data: SessionResponse
+
 
 # All Session Response DTO
 class MessageListSessionResp(ResponseModel):
     data: List[GetAllSessionResponse]
 
+
 # Session Update
 class SessionUpdate(AbstractModel):
     # truce: Optional[float] = None
     chats: Optional[List[ChatMessage]] = None
-    
+
+
 class SessionUpdateDiscountCode(AbstractModel):
     discount_code: str
     active: bool
     checkout_token: str
     checkout_url: Optional[str] = None
-        
+
+
 class ChatSession(AbstractModel):
     chats: Optional[List[ChatMessage]]
 
-    
+
 class SessionCheckout(AbstractModel):
     variant_id: Optional[str] = None

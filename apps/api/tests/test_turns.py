@@ -20,7 +20,9 @@ class FakeSession:
     negotiation = {"analysis": None, "log": []}
 
 
-PRODUCT = Product(id="p1", title="Trail Shoe", list_price=100.0, minimum_price=80.0, currency="USD")
+PRODUCT = Product(
+    id="p1", title="Trail Shoe", list_price=100.0, minimum_price=80.0, currency="USD"
+)
 
 
 def test_record_turn_sets_fields_and_increments_turn_index():
@@ -34,19 +36,33 @@ def test_record_turn_sets_fields_and_increments_turn_index():
     state.last_customer_offer = 82.0
 
     record_turn(
-        db, session, event="message", state=state, product=PRODUCT,
-        state_before_status="negotiating", state_before_offer=100.0,
-        message="Would you take $82?", reply="I can come down to $94.60.",
+        db,
+        session,
+        event="message",
+        state=state,
+        product=PRODUCT,
+        state_before_status="negotiating",
+        state_before_offer=100.0,
+        message="Would you take $82?",
+        reply="I can come down to $94.60.",
         analysis={"intent": "negotiate", "price_requested": 82, "sentiment": "neutral"},
-        price_violations=[], model="openai/gpt-4.1-mini", prompt_version="2026-12-16.1",
-        latency_ms=800.0, analysis_latency_ms=300.0, reply_latency_ms=500.0,
+        price_violations=[],
+        model="openai/gpt-4.1-mini",
+        prompt_version="2026-12-16.1",
+        latency_ms=800.0,
+        analysis_latency_ms=300.0,
+        reply_latency_ms=500.0,
     )
-    record_turn(db, session, event="message", state=state, product=PRODUCT, message="next")
+    record_turn(
+        db, session, event="message", state=state, product=PRODUCT, message="next"
+    )
 
     assert len(db.added) == 2 and all(isinstance(t, Turn) for t in db.added)
     first = db.added[0]
     assert first.turn_index == 1 and db.added[1].turn_index == 2
-    assert first.session_id == 7 and first.session_slug == "sess-1" and first.store_id == 3
+    assert (
+        first.session_id == 7 and first.session_slug == "sess-1" and first.store_id == 3
+    )
     assert first.offer_before == 100.0 and first.offer_after == 94.6
     assert first.in_bounds is True
     assert first.analysis["intent"] == "negotiate"
@@ -70,10 +86,16 @@ def test_turn_cost_is_estimated_from_tokens():
     session = FakeSession()
     state = NegotiationState.start(100, 80)
     record_turn(
-        db, session, event="message", state=state, product=PRODUCT,
+        db,
+        session,
+        event="message",
+        state=state,
+        product=PRODUCT,
         model="openai/gpt-4.1-mini",
-        analysis_input_tokens=1000, analysis_output_tokens=20,
-        reply_input_tokens=500, reply_output_tokens=30,
+        analysis_input_tokens=1000,
+        analysis_output_tokens=20,
+        reply_input_tokens=500,
+        reply_output_tokens=30,
     )
     turn = db.added[0]
     assert turn.analysis_input_tokens == 1000 and turn.reply_output_tokens == 30

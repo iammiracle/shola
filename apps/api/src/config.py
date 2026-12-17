@@ -9,18 +9,20 @@ MIN_SECRET_LENGTH = 32
 
 load_dotenv()
 
+
 class DBSettings(AbstractSettings):
     """Database Settings
 
     Args:
         AbstractSettings (_type_): inherits Core settings.
     """
-    
-    db_name: str = os.getenv('DB_NAME', '')
-    db_username: str = os.getenv('DB_USERNAME', '')
-    db_password: str = os.getenv('DB_PASSWORD', '')
-    db_hostname: str = os.getenv('DB_HOSTNAME', '')
-    db_port: int = int(os.getenv('DB_PORT', 5432))
+
+    db_name: str = os.getenv("DB_NAME", "")
+    db_username: str = os.getenv("DB_USERNAME", "")
+    db_password: str = os.getenv("DB_PASSWORD", "")
+    db_hostname: str = os.getenv("DB_HOSTNAME", "")
+    db_port: int = int(os.getenv("DB_PORT", 5432))
+
 
 class AuthSettings(AbstractSettings):
     """Authentication Settings
@@ -34,10 +36,10 @@ class AuthSettings(AbstractSettings):
     # The secrets have no default on purpose: the app must not start without them.
     access_secret_key: str
     refresh_secret_key: str
-    access_time_exp: int = 10000   # minutes
-    refresh_time_exp: int = 3600   # minutes
-    algorithm: str = os.getenv('ALGORITHM')
-    frontend_url: str = os.getenv('FRONTEND_URL')
+    access_time_exp: int = 10000  # minutes
+    refresh_time_exp: int = 3600  # minutes
+    algorithm: str = os.getenv("ALGORITHM")
+    frontend_url: str = os.getenv("FRONTEND_URL")
 
     @model_validator(mode="after")
     def _require_strong_secrets(self):
@@ -45,11 +47,17 @@ class AuthSettings(AbstractSettings):
         for name in ("access_secret_key", "refresh_secret_key"):
             value = getattr(self, name)
             if len(value) < MIN_SECRET_LENGTH:
-                raise ValueError(f"{name.upper()} must be a random string of at least {MIN_SECRET_LENGTH} characters ({hint})")
+                raise ValueError(
+                    f"{name.upper()} must be a random string of at least {MIN_SECRET_LENGTH} characters ({hint})"
+                )
             if value == self.frontend_url:
-                raise ValueError(f"{name.upper()} must not be the frontend URL ({hint})")
+                raise ValueError(
+                    f"{name.upper()} must not be the frontend URL ({hint})"
+                )
         if self.access_secret_key == self.refresh_secret_key:
-            raise ValueError(f"ACCESS_SECRET_KEY and REFRESH_SECRET_KEY must be different ({hint})")
+            raise ValueError(
+                f"ACCESS_SECRET_KEY and REFRESH_SECRET_KEY must be different ({hint})"
+            )
         return self
 
 

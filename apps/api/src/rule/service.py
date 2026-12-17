@@ -14,12 +14,12 @@ from store.actions import store_action, store_member_action
 
 
 class RuleService:
-    def __init__(self,db):
+    def __init__(self, db):
         # intializing repository
         self.db = db
         self.rule_action = rule_action(self.db)
         self.store_action = store_action(self.db)
-        
+
     def orm_call(self, rule: Rule):
         rule_ = rule.__dict__
         rule_["creator"] = rule.creator
@@ -44,7 +44,7 @@ class RuleService:
 
         # create store
         rule = self.rule_action.create_rule(rule_dict)
-        
+
         resp = {
             "message": "Rule Created Successfully",
             "data": rule,
@@ -52,7 +52,7 @@ class RuleService:
         }
 
         return resp
-    
+
     def update_rule(
         self, slug: str, rule_slug: str, update_rule: schemas.RuleUpdate
     ) -> schemas.MessageRuleResp:
@@ -63,25 +63,27 @@ class RuleService:
                 detail="Store does not exists",
                 status_code=status.HTTP_404_NOT_FOUND,
             )
-            
+
         rule = self.rule_action.get_rule(rule_slug, store.id)
         if not rule:
             raise HTTPException(
                 detail="Rule does not exists",
                 status_code=status.HTTP_404_NOT_FOUND,
             )
-            
+
         # update rule
-        rule_update_ = update_rule.model_dump(exclude={'items'}, exclude_unset=True)
+        rule_update_ = update_rule.model_dump(exclude={"items"}, exclude_unset=True)
         # update store
         for key, value in rule_update_.items():
             setattr(rule, key, value)
-            
+
         # Replace existing 'items' with new items
         if update_rule.items is not None:  # Check if there are items to update
             rule.items = [item.model_dump() for item in update_rule.items]
-            flag_modified(rule, "items")  # Notify SQLAlchemy that 'items' has been "mutated"
-            
+            flag_modified(
+                rule, "items"
+            )  # Notify SQLAlchemy that 'items' has been "mutated"
+
         rule = self.rule_action.update_rule(rule)
         # orm call
         rule_ = self.orm_call(rule)
@@ -91,14 +93,16 @@ class RuleService:
             "status": status.HTTP_200_OK,
         }
         return resp
-    
-    def get_store_rules(self, user_id: int, store_slug: str) -> schemas.MessageListRuleResp:
+
+    def get_store_rules(
+        self, user_id: int, store_slug: str
+    ) -> schemas.MessageListRuleResp:
         store_check = self.store_action.get_store(store_slug)
         if not store_check:
             raise HTTPException(
                 detail="Store does not exist", status_code=status.HTTP_409_CONFLICT
             )
-            
+
         # all rules that belong to a store
         store_rules, _ = self.rule_action.store_rule_count_data(user_id, store_check.id)
 
@@ -106,22 +110,26 @@ class RuleService:
         rules = []
         for store_rule in store_rules:
             rules.append(self.orm_call(store_rule))
-            
+
         resp = {
             "message": "Store Rules Retrieved Successfully",
             "data": rules,
             "status": status.HTTP_200_OK,
         }
         return resp
-    
-    def get_store_rules_based_on_product(self, platform_store_id: str, product_id: str, variant_id: str) -> schemas.MessageListRuleResp:
+
+    def get_store_rules_based_on_product(
+        self, platform_store_id: str, product_id: str, variant_id: str
+    ) -> schemas.MessageListRuleResp:
         store_check = self.store_action.get_by_platform_id(platform_store_id)
         if not store_check:
             raise HTTPException(
                 detail="Store does not exist", status_code=status.HTTP_404_NOT_FOUND
             )
 
-        rule = self.rule_action.get_rule_by_product(product_id, variant_id, store_check.id)
+        rule = self.rule_action.get_rule_by_product(
+            product_id, variant_id, store_check.id
+        )
         if not rule:
             raise HTTPException(
                 detail="Rule does not exists",
@@ -133,7 +141,7 @@ class RuleService:
             "data": rule[0] if rule else [],
             "status": status.HTTP_200_OK,
         }
-    
+
     def get_rule(self, store_slug: str, rule_slug: int) -> schemas.MessageRuleResp:
         # chek for store
         store = self.store_action.get_store(store_slug)
@@ -142,7 +150,7 @@ class RuleService:
                 detail="Store does not exists",
                 status_code=status.HTTP_404_NOT_FOUND,
             )
-            
+
         rule = self.rule_action.get_rule(rule_slug, store.id)
         if not rule:
             raise HTTPException(
@@ -158,11 +166,11 @@ class RuleService:
             "status": status.HTTP_200_OK,
         }
         return resp
-    
+
     def delete_rule(self, slug: str, rule_slug: str):
         # check store
         store = self.store_action.get_store(slug)
-        
+
         if not store:
             raise HTTPException(
                 detail="Store does not exists",
@@ -175,8 +183,9 @@ class RuleService:
                 detail="Rule does not exists",
                 status_code=status.HTTP_404_NOT_FOUND,
             )
-            
+
         # delete rule
         self.rule_action.delete_rule(rule)
-    
+
+
 rule_service = RuleService

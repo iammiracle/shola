@@ -67,53 +67,66 @@ def collect(args) -> None:
         if t.feedback:
             reasons.append(f"feedback={t.feedback}")
         if t.judge_verdict:
-            reasons.append(f"judge({t.judge_mode or 'fabricated_specific_fact'})={t.judge_verdict}")
+            reasons.append(
+                f"judge({t.judge_mode or 'fabricated_specific_fact'})={t.judge_verdict}"
+            )
         why = "; ".join(reasons)
         if t.judge_reasoning:
             why += f" — {t.judge_reasoning[:300]}"
-        rows.append({
-            "trace_id": f"prod-{t.id}",
-            "case_id": f"prod-{t.id}",
-            "source_turn_id": t.id,
-            "session_slug": t.session_slug,
-            "split": "unassigned",
-            "model": t.model,
-            "product": {
-                "title": t.product_title or "Product",
-                "list_price": t.list_price,
-                "currency": t.currency or "USD",
-            },
-            "state": {
-                "current_offer": t.offer_after,
-                "previous_offer": t.previous_offer,
-                "last_customer_offer": t.last_customer_offer,
-                "round": t.negotiation_round or 0,
-            },
-            "message": t.shopper_message or "",
-            "reply": t.reply or "",
-            "label": None,  # human sets PASS/FAIL after review
-            "why": why,
-            "judge_verdict": t.judge_verdict,
-            "judge_reasoning": t.judge_reasoning,
-            "feedback": t.feedback,
-        })
+        rows.append(
+            {
+                "trace_id": f"prod-{t.id}",
+                "case_id": f"prod-{t.id}",
+                "source_turn_id": t.id,
+                "session_slug": t.session_slug,
+                "split": "unassigned",
+                "model": t.model,
+                "product": {
+                    "title": t.product_title or "Product",
+                    "list_price": t.list_price,
+                    "currency": t.currency or "USD",
+                },
+                "state": {
+                    "current_offer": t.offer_after,
+                    "previous_offer": t.previous_offer,
+                    "last_customer_offer": t.last_customer_offer,
+                    "round": t.negotiation_round or 0,
+                },
+                "message": t.shopper_message or "",
+                "reply": t.reply or "",
+                "label": None,  # human sets PASS/FAIL after review
+                "why": why,
+                "judge_verdict": t.judge_verdict,
+                "judge_reasoning": t.judge_reasoning,
+                "feedback": t.feedback,
+            }
+        )
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text("\n".join(json.dumps(r) for r in rows) + ("\n" if rows else ""), encoding="utf-8")
+    out.write_text(
+        "\n".join(json.dumps(r) for r in rows) + ("\n" if rows else ""),
+        encoding="utf-8",
+    )
     print(f"wrote {len(rows)} candidate(s) to {out.relative_to(ROOT)}")
     for r in rows[: args.limit]:
-        print(f"  {r['trace_id']} feedback={r['feedback']} judge={r['judge_verdict']} :: {r['why'][:140]}")
+        print(
+            f"  {r['trace_id']} feedback={r['feedback']} judge={r['judge_verdict']} :: {r['why'][:140]}"
+        )
         print(f"      shopper: {r['message'][:100]}")
         print(f"      reply:   {r['reply'][:140]}")
     if rows:
-        print("\nReview the file: set label to PASS/FAIL and split to dev/test, then run --merge.")
+        print(
+            "\nReview the file: set label to PASS/FAIL and split to dev/test, then run --merge."
+        )
 
 
 def merge(args) -> None:
     candidates_path = Path(args.merge)
     target_path = Path(args.dataset)
-    candidates = [json.loads(l) for l in candidates_path.read_text().splitlines() if l.strip()]
+    candidates = [
+        json.loads(l) for l in candidates_path.read_text().splitlines() if l.strip()
+    ]
     target = [json.loads(l) for l in target_path.read_text().splitlines() if l.strip()]
     existing = {r.get("trace_id") for r in target}
     added, skipped_unlabeled, skipped_duplicate, skipped_invalid = 0, 0, 0, 0
@@ -130,36 +143,50 @@ def merge(args) -> None:
         if split not in ("dev", "test"):
             skipped_invalid += 1
             continue
-        target.append({
-            "trace_id": tid,
-            "case_id": row.get("case_id", tid),
-            "split": split,
-            "model": row.get("model", "production"),
-            "product": row["product"],
-            "state": row["state"],
-            "message": row["message"],
-            "reply": row["reply"],
-            "label": label,
-            "why": row.get("why", "promoted from production"),
-        })
+        target.append(
+            {
+                "trace_id": tid,
+                "case_id": row.get("case_id", tid),
+                "split": split,
+                "model": row.get("model", "production"),
+                "product": row["product"],
+                "state": row["state"],
+                "message": row["message"],
+                "reply": row["reply"],
+                "label": label,
+                "why": row.get("why", "promoted from production"),
+            }
+        )
         existing.add(tid)
         added += 1
-    target_path.write_text("\n".join(json.dumps(r) for r in target) + "\n", encoding="utf-8")
+    target_path.write_text(
+        "\n".join(json.dumps(r) for r in target) + "\n", encoding="utf-8"
+    )
     try:
         label = str(target_path.relative_to(ROOT))
     except ValueError:
         label = str(target_path)
-    print(f"merged {added} trace(s) into {label} "
-          f"(skipped: {skipped_unlabeled} unlabeled, {skipped_duplicate} duplicate, {skipped_invalid} bad split)")
+    print(
+        f"merged {added} trace(s) into {label} "
+        f"(skipped: {skipped_unlabeled} unlabeled, {skipped_duplicate} duplicate, {skipped_invalid} bad split)"
+    )
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Collect/merge production turns for the eval feedback loop.")
+    parser = argparse.ArgumentParser(
+        description="Collect/merge production turns for the eval feedback loop."
+    )
     parser.add_argument("--days", type=int, default=30)
     parser.add_argument("--out", default=str(DEFAULT_OUT))
     parser.add_argument("--limit", type=int, default=20)
-    parser.add_argument("--merge", default=None, help="reviewed candidates JSONL to merge into --dataset")
-    parser.add_argument("--dataset", default=str(EVALS / "datasets" / "reply_labels.jsonl"))
+    parser.add_argument(
+        "--merge",
+        default=None,
+        help="reviewed candidates JSONL to merge into --dataset",
+    )
+    parser.add_argument(
+        "--dataset", default=str(EVALS / "datasets" / "reply_labels.jsonl")
+    )
     args = parser.parse_args()
     if args.merge:
         merge(args)

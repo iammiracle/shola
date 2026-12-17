@@ -23,84 +23,129 @@ DEMO_COLLECTIONS = [
 ]
 
 DEMO_RULES = [
-    {"slug": "2664ac42bba148", "name": "Everyday deals", "threshold": 10.0,
-     "note": "Negotiable — up to 10% off"},
-    {"slug": "demo-new-stock", "name": "New stock", "threshold": 3.0,
-     "note": "New arrivals — limited discounts (up to 3% off)"},
-    {"slug": "demo-last-chance", "name": "Last chance", "threshold": 25.0,
-     "note": "Clearance — up to 25% off"},
+    {
+        "slug": "2664ac42bba148",
+        "name": "Everyday deals",
+        "threshold": 10.0,
+        "note": "Negotiable — up to 10% off",
+    },
+    {
+        "slug": "demo-new-stock",
+        "name": "New stock",
+        "threshold": 3.0,
+        "note": "New arrivals — limited discounts (up to 3% off)",
+    },
+    {
+        "slug": "demo-last-chance",
+        "name": "Last chance",
+        "threshold": 25.0,
+        "note": "Clearance — up to 25% off",
+    },
 ]
 
 DEMO_PRODUCTS = [
     {
-        "id": "8941757595961", "variantId": "47526031294777",
+        "id": "8941757595961",
+        "variantId": "47526031294777",
         "handle": "the-collection-snowboard-hydrogen",
         "title": "The Collection Snowboard: Hydrogen",
-        "price": 600.0, "collection": "snowboards", "ruleSlug": "2664ac42bba148",
-    },
-    {
-        "id": "8941757989177", "variantId": "47526031950137",
-        "handle": "the-collection-snowboard-liquid",
-        "title": "The Collection Snowboard: Liquid",
-        "price": 749.95, "collection": "snowboards", "ruleSlug": "2664ac42bba148",
-    },
-    {
-        "id": "demo-powder-ridge", "variantId": "demo-powder-ridge-158",
-        "handle": "powder-ridge-158",
-        "title": "Powder Ridge 158",
-        "price": 520.0, "collection": "snowboards", "ruleSlug": "demo-new-stock",
-    },
-    {
-        "id": "demo-park-series", "variantId": "demo-park-series-152",
-        "handle": "park-series-152",
-        "title": "Park Series 152",
-        "price": 480.0, "compareAtPrice": 560.0, "collection": "snowboards",
-        "ruleSlug": "demo-last-chance",
-    },
-    {
-        "id": "demo-hoodie", "variantId": "demo-hoodie-m",
-        "handle": "alpine-hoodie",
-        "title": "Alpine Hoodie",
-        "price": 96.0, "compareAtPrice": 120.0, "collection": "apparel",
+        "price": 600.0,
+        "collection": "snowboards",
         "ruleSlug": "2664ac42bba148",
     },
     {
-        "id": "demo-cap", "variantId": "demo-cap-one",
+        "id": "8941757989177",
+        "variantId": "47526031950137",
+        "handle": "the-collection-snowboard-liquid",
+        "title": "The Collection Snowboard: Liquid",
+        "price": 749.95,
+        "collection": "snowboards",
+        "ruleSlug": "2664ac42bba148",
+    },
+    {
+        "id": "demo-powder-ridge",
+        "variantId": "demo-powder-ridge-158",
+        "handle": "powder-ridge-158",
+        "title": "Powder Ridge 158",
+        "price": 520.0,
+        "collection": "snowboards",
+        "ruleSlug": "demo-new-stock",
+    },
+    {
+        "id": "demo-park-series",
+        "variantId": "demo-park-series-152",
+        "handle": "park-series-152",
+        "title": "Park Series 152",
+        "price": 480.0,
+        "compareAtPrice": 560.0,
+        "collection": "snowboards",
+        "ruleSlug": "demo-last-chance",
+    },
+    {
+        "id": "demo-hoodie",
+        "variantId": "demo-hoodie-m",
+        "handle": "alpine-hoodie",
+        "title": "Alpine Hoodie",
+        "price": 96.0,
+        "compareAtPrice": 120.0,
+        "collection": "apparel",
+        "ruleSlug": "2664ac42bba148",
+    },
+    {
+        "id": "demo-cap",
+        "variantId": "demo-cap-one",
         "handle": "trail-cap",
         "title": "Trail Cap",
-        "price": 35.0, "collection": "apparel", "ruleSlug": "2664ac42bba148",
+        "price": 35.0,
+        "collection": "apparel",
+        "ruleSlug": "2664ac42bba148",
     },
     {
-        "id": "demo-base-layer", "variantId": "demo-base-layer-m",
+        "id": "demo-base-layer",
+        "variantId": "demo-base-layer-m",
         "handle": "merino-base-layer",
         "title": "Merino Base Layer",
-        "price": 85.0, "collection": "apparel", "ruleSlug": "demo-new-stock",
+        "price": 85.0,
+        "collection": "apparel",
+        "ruleSlug": "demo-new-stock",
     },
     {
-        "id": "demo-summit-fleece", "variantId": "demo-summit-fleece-m",
+        "id": "demo-summit-fleece",
+        "variantId": "demo-summit-fleece-m",
         "handle": "summit-fleece",
         "title": "Summit Fleece",
-        "price": 140.0, "compareAtPrice": 175.0, "collection": "apparel",
+        "price": 140.0,
+        "compareAtPrice": 175.0,
+        "collection": "apparel",
         "ruleSlug": "demo-last-chance",
     },
     {
-        "id": "demo-wax-kit", "variantId": "demo-wax-kit-one",
+        "id": "demo-wax-kit",
+        "variantId": "demo-wax-kit-one",
         "handle": "board-wax-kit",
         "title": "Board Wax Kit",
-        "price": 25.0, "collection": "accessories", "ruleSlug": "2664ac42bba148",
+        "price": 25.0,
+        "collection": "accessories",
+        "ruleSlug": "2664ac42bba148",
     },
     {
-        "id": "demo-goggles", "variantId": "demo-goggles-one",
+        "id": "demo-goggles",
+        "variantId": "demo-goggles-one",
         "handle": "snow-goggles",
         "title": "Snow Goggles",
-        "price": 180.0, "compareAtPrice": 220.0, "collection": "accessories",
+        "price": 180.0,
+        "compareAtPrice": 220.0,
+        "collection": "accessories",
         "ruleSlug": "demo-last-chance",
     },
     {
-        "id": "demo-bottle", "variantId": "demo-bottle-one",
+        "id": "demo-bottle",
+        "variantId": "demo-bottle-one",
         "handle": "insulated-bottle",
         "title": "Insulated Bottle",
-        "price": 38.0, "collection": "accessories", "ruleSlug": "demo-new-stock",
+        "price": 38.0,
+        "collection": "accessories",
+        "ruleSlug": "demo-new-stock",
     },
 ]
 
@@ -121,8 +166,11 @@ DEMO_PRODUCT_IMAGES = {
 
 
 class CatalogProvider(Protocol):
-    def products(self, store_slug: str) -> list: ...
-    def collections(self, store_slug: str) -> list: ...
+    def products(self, store_slug: str) -> list:
+        ...
+
+    def collections(self, store_slug: str) -> list:
+        ...
 
 
 class DemoCatalogProvider:

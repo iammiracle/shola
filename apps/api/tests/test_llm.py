@@ -41,7 +41,9 @@ def test_openrouter_model_switch_uses_env_and_shared_base_url(monkeypatch):
 def test_openrouter_base_url_can_be_overridden(monkeypatch):
     monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
     monkeypatch.setenv("OPENROUTER_BASE_URL", "https://proxy.example/api/v1")
-    client = llm.OpenRouterNegotiatorLLM("openai/gpt-4.1-mini", "openai/gpt-4.1-mini", 0.7, 500)
+    client = llm.OpenRouterNegotiatorLLM(
+        "openai/gpt-4.1-mini", "openai/gpt-4.1-mini", 0.7, 500
+    )
 
     built = client._build(client.model, 0.7, 500)
 
@@ -50,7 +52,9 @@ def test_openrouter_base_url_can_be_overridden(monkeypatch):
 
 def test_missing_openrouter_key_is_reported(monkeypatch):
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
-    client = llm.OpenRouterNegotiatorLLM("openai/gpt-4.1-mini", "openai/gpt-4.1-mini", 0.7, 500)
+    client = llm.OpenRouterNegotiatorLLM(
+        "openai/gpt-4.1-mini", "openai/gpt-4.1-mini", 0.7, 500
+    )
 
     try:
         client._build(client.model, 0.7, 500)

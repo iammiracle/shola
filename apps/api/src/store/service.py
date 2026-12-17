@@ -15,8 +15,9 @@ import enum
 import json
 from scripts.redis import RedisClient
 
+
 class StoreService:
-    def __init__(self,db):
+    def __init__(self, db):
         # intializing repository
         self.db = db
         self.store_action = store_action(self.db)
@@ -39,7 +40,7 @@ class StoreService:
     def create_store_record(self, user_id: int, store_create) -> dict:
         """Create a store and its admin membership; return the formatted store dict."""
         if isinstance(store_create, dict):
-            store_check = self.store_action.check_store(store_create.get('name'))
+            store_check = self.store_action.check_store(store_create.get("name"))
         else:
             store_check = self.store_action.check_store(store_create.name)
         if store_check:
@@ -47,17 +48,23 @@ class StoreService:
                 detail="Store exist", status_code=status.HTTP_409_CONFLICT
             )
 
-        store_dict = store_create if isinstance(store_create, dict) else store_create.model_dump()
+        store_dict = (
+            store_create
+            if isinstance(store_create, dict)
+            else store_create.model_dump()
+        )
         store_dict = dict(store_dict)
         store_dict["slug"] = slug_gen()[:14]
         store_dict["created_by"] = user_id
 
         store = self.store_action.create_store(store_dict)
-        self.store_member_action.create_store_member({
-            "store_id": store.id,
-            "member_id": user_id,
-            "role": RoleOptions.admin.value,
-        })
+        self.store_member_action.create_store_member(
+            {
+                "store_id": store.id,
+                "member_id": user_id,
+                "role": RoleOptions.admin.value,
+            }
+        )
         return self.orm_call(store)
 
     def create_store(
@@ -87,7 +94,7 @@ class StoreService:
             "status": status.HTTP_200_OK,
         }
         return resp
-    
+
     def get_inactive_store(self, slug: str) -> schemas.MessageStoreResp:
         # chek for store
         store = self.store_action.get_inactive_store(slug)
@@ -106,8 +113,9 @@ class StoreService:
         }
         return resp
 
-
-    def get_store_by_platform_id(self, platform_store_id: str) -> schemas.MessageStoreResp:
+    def get_store_by_platform_id(
+        self, platform_store_id: str
+    ) -> schemas.MessageStoreResp:
         store = self.store_action.get_by_platform_id(platform_store_id)
         if store:
             return self.orm_call(store)
@@ -118,7 +126,6 @@ class StoreService:
         if store:
             return self.orm_call(store)
         return False
-
 
     def get_user_store(self, user_id: int) -> schemas.MessageListStoreResp:
         # all stores a user belongs too
@@ -142,17 +149,21 @@ class StoreService:
                 store_data = user_store.__dict__.copy()  # Make a copy of the dictionary
                 for key, value in store_data.items():
                     if isinstance(value, enum.Enum):
-                        store_data[key] = value.value  # enum value, e.g. "custom" not "StoreType.CUSTOM"
+                        store_data[
+                            key
+                        ] = (
+                            value.value
+                        )  # enum value, e.g. "custom" not "StoreType.CUSTOM"
                     elif not isinstance(value, str):
                         store_data[key] = str(value)
 
                 # Remove unnecessary attributes or manipulate them if needed
-                store_data.pop('_sa_instance_state', None)  # Remove SQLAlchemy state
+                store_data.pop("_sa_instance_state", None)  # Remove SQLAlchemy state
                 stores.append(store_data)
 
             stores_json = json.dumps(stores)
             redis.set_data(redis_key, stores_json)
-            
+
         resp = {
             "message": "User Stores retrieved successfully",
             "data": stores,
@@ -160,10 +171,9 @@ class StoreService:
         }
         return resp
 
-     
-
-
-    def activate_store(self, slug: str, update_store: schemas.ActivateStore) -> schemas.MessageStoreResp:
+    def activate_store(
+        self, slug: str, update_store: schemas.ActivateStore
+    ) -> schemas.MessageStoreResp:
         # check store
         store = self.store_action.get_inactive_store(slug)
         if not store:
@@ -179,7 +189,6 @@ class StoreService:
         store = self.store_action.update_store(store)
         # orm call
         return self.orm_call(store)
-        
 
     def update_store(
         self, slug: str, update_store: schemas.StoreUpdate
@@ -218,7 +227,7 @@ class StoreService:
             )
         # delete store
         self.store_action.delete_store(store)
-    
+
     def delete_store_by_platform_id(self, platform_store_id: str):
         store = self.store_action.get_by_platform_id(platform_store_id)
         if not store:
@@ -228,9 +237,11 @@ class StoreService:
             )
         self.store_action.delete_store(store)
 
-
     # raise HTTPException if not store
-    def store_check(self, workspace, ):
+    def store_check(
+        self,
+        workspace,
+    ):
         if not workspace:
             raise HTTPException(
                 detail="Store does not exist", status_code=status.HTTP_404_NOT_FOUND
@@ -357,7 +368,9 @@ class StoreService:
 
         return resp
 
-    def get_store_member(self, id: int, store_slug: str) -> schemas.MessageStoreMembResp:
+    def get_store_member(
+        self, id: int, store_slug: str
+    ) -> schemas.MessageStoreMembResp:
         # get Store
         store = self.store_action.get_store(store_slug)
         self.store_check(store)
@@ -435,7 +448,9 @@ class StoreService:
         store = self.store_action.get_store(store_slug)
         self.store_check(store)
         # check for store_member innstance
-        store_member = self.store_member_action.get_store_member_by_user_id(store.id, user_id)
+        store_member = self.store_member_action.get_store_member_by_user_id(
+            store.id, user_id
+        )
         self.store_member_check(store_member)
         # deleting the instance
         self.store_member_action.delete_store_member(store_member)

@@ -17,15 +17,56 @@ NUMBER_RE = re.compile(r"\d+(?:[.,]\d+)*")
 LOOKAHEAD = 8
 LOOKBEHIND = 4
 _UNITS = (
-    "%", "percent", "x ", "year", "yr", "month", "week", "day", "hour", "hr", "min", "sec",
-    "-year", "-month", "-week", "-day", "-hour", "-inch", "-pack", "-piece",
-    "gb", "tb", "mb", "mm", "cm", "km", "kg", "ml", "mah", "hz", "inch", "\"", "pcs", "piece",
-    "item", "unit", "star", "people", "person", "colo", "size", "pack", "w ", "g ", "l ",
+    "%",
+    "percent",
+    "x ",
+    "year",
+    "yr",
+    "month",
+    "week",
+    "day",
+    "hour",
+    "hr",
+    "min",
+    "sec",
+    "-year",
+    "-month",
+    "-week",
+    "-day",
+    "-hour",
+    "-inch",
+    "-pack",
+    "-piece",
+    "gb",
+    "tb",
+    "mb",
+    "mm",
+    "cm",
+    "km",
+    "kg",
+    "ml",
+    "mah",
+    "hz",
+    "inch",
+    '"',
+    "pcs",
+    "piece",
+    "item",
+    "unit",
+    "star",
+    "people",
+    "person",
+    "colo",
+    "size",
+    "pack",
+    "w ",
+    "g ",
+    "l ",
 )
 
 
 def parse_number(token: str) -> Optional[float]:
-    """"1,234.50" / "1.234,50" / "95,50" / "95" -> float."""
+    """ "1,234.50" / "1.234,50" / "95,50" / "95" -> float."""
     if "," in token and "." in token:
         if token.rfind(",") > token.rfind("."):
             token = token.replace(".", "").replace(",", ".")
@@ -61,12 +102,18 @@ class PriceGuard:
         reminder: Optional[str] = None,
     ):
         self.current_offer = round(float(current_offer), 2)
-        self.allowed = {round(float(a), 2) for a in allowed if a is not None} | {self.current_offer}
+        self.allowed = {round(float(a), 2) for a in allowed if a is not None} | {
+            self.current_offer
+        }
         self.floor = floor
         self.list_price = list_price
         self.markers = [m.lower() for m in markers if m]
         self.require_offer = require_offer
-        self.reminder = reminder if reminder is not None else f" My current offer is {format_amount(current_offer)}."
+        self.reminder = (
+            reminder
+            if reminder is not None
+            else f" My current offer is {format_amount(current_offer)}."
+        )
         self.low = 0.5 * min(floor, current_offer)
         self.high = 1.5 * max(list_price, current_offer)
 
@@ -78,20 +125,20 @@ class PriceGuard:
 
     # -- classification --------------------------------------------------------------------
     def _has_marker_before(self, text: str, start: int) -> bool:
-        before = text[max(0, start - LOOKBEHIND):start].rstrip().lower()
+        before = text[max(0, start - LOOKBEHIND) : start].rstrip().lower()
         return any(before.endswith(m) for m in self.markers)
 
     def _has_marker_after(self, text: str, end: int) -> bool:
-        after = text[end:end + LOOKAHEAD].lstrip().lower()
+        after = text[end : end + LOOKAHEAD].lstrip().lower()
         for m in self.markers:
             if after.startswith(m):
-                rest = after[len(m):len(m) + 1]
+                rest = after[len(m) : len(m) + 1]
                 if not m.isalpha() or not rest.isalpha():
                     return True
         return False
 
     def _has_unit_after(self, text: str, end: int) -> bool:
-        after = text[end:end + LOOKAHEAD].lower()
+        after = text[end : end + LOOKAHEAD].lower()
         stripped = after.lstrip()
         return any(stripped.startswith(u) for u in _UNITS) or after.startswith("%")
 
@@ -122,7 +169,7 @@ class PriceGuard:
                 if record:
                     self.violations.append(value)
                     self._offer_seen = True
-            out.append(text[pos:m.start()])
+            out.append(text[pos : m.start()])
             out.append(replacement)
             pos = m.end()
         out.append(text[pos:upto])
@@ -142,7 +189,7 @@ class PriceGuard:
         self._raw += chunk
         cut = self._safe_cut()
         repaired = self._repair(self._raw, cut, record=False)
-        out = repaired[len(self._emitted):]
+        out = repaired[len(self._emitted) :]
         self._emitted = repaired
         return out
 
@@ -152,7 +199,7 @@ class PriceGuard:
             return ""
         self._finished = True
         repaired = self._repair(self._raw, len(self._raw), record=True)
-        out = repaired[len(self._emitted):]
+        out = repaired[len(self._emitted) :]
         self._emitted = repaired
         if self.require_offer and not self._offer_seen:
             reminder = self.reminder.strip()

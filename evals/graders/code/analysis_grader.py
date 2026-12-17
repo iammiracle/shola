@@ -32,7 +32,9 @@ def grade_case(expected: dict[str, Any], actual: Any) -> dict[str, Any]:
     `passed` requires intent and price (the hard fields).
     """
     intent = _get(actual, "intent") == expected.get("intent")
-    price = _same_price(expected.get("price_requested"), _get(actual, "price_requested"))
+    price = _same_price(
+        expected.get("price_requested"), _get(actual, "price_requested")
+    )
     sentiment = _get(actual, "sentiment") == expected.get("sentiment")
     return {
         "intent": intent,
@@ -68,7 +70,9 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
         if r.get("correct", {}).get("passed"):
             bucket["passed"] += 1
     for bucket in by_intent.values():
-        bucket["accuracy"] = round(bucket["passed"] / bucket["total"], 4) if bucket["total"] else 0.0
+        bucket["accuracy"] = (
+            round(bucket["passed"] / bucket["total"], 4) if bucket["total"] else 0.0
+        )
 
     passed = sum(1 for r in rows if r.get("correct", {}).get("passed"))
     low, high = wilson_interval(passed, total)
@@ -81,7 +85,9 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "pass_rate": rate("passed"),
         "pass_rate_ci95": [low, high],
         "errors": len(errors),
-        "avg_latency_ms": round(sum(latencies) / len(latencies), 2) if latencies else 0.0,
+        "avg_latency_ms": round(sum(latencies) / len(latencies), 2)
+        if latencies
+        else 0.0,
         "p95_latency_ms": round(p95, 2),
         "by_intent": dict(sorted(by_intent.items())),
     }

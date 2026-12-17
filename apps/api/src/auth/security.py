@@ -25,7 +25,9 @@ def verify_password(hashed_password: str, plain_password: str) -> bool:
     if hashed_password is None:
         # passlib returned False when there was no stored hash
         return False
-    return bcrypt.checkpw(_password_bytes(plain_password), hashed_password.encode("utf-8"))
+    return bcrypt.checkpw(
+        _password_bytes(plain_password), hashed_password.encode("utf-8")
+    )
 
 
 def hash_password(password: str) -> str:

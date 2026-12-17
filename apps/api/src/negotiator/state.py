@@ -20,8 +20,19 @@ TERMINAL_STATUSES = frozenset({AGREED, FAILED, CANCELLED})
 
 SENTIMENTS = ("positive", "neutral", "negative")
 # Negotiation intents. The analysis may also say "offer", which means the same as "negotiate".
-INTENTS = ("negotiate", "accept", "reject_offer", "reject_negotiation", "inquire", "clarify")
-_INTENT_ALIASES = {"offer": "negotiate", "counter_offer": "negotiate", "counteroffer": "negotiate"}
+INTENTS = (
+    "negotiate",
+    "accept",
+    "reject_offer",
+    "reject_negotiation",
+    "inquire",
+    "clarify",
+)
+_INTENT_ALIASES = {
+    "offer": "negotiate",
+    "counter_offer": "negotiate",
+    "counteroffer": "negotiate",
+}
 
 
 def _to_price(value) -> Optional[float]:
@@ -70,7 +81,11 @@ class Analysis:
         return cls(sentiment=sentiment, intent=intent, price_requested=price)
 
     def to_dict(self) -> dict:
-        return {"sentiment": self.sentiment, "intent": self.intent, "priceRequested": self.price_requested}
+        return {
+            "sentiment": self.sentiment,
+            "intent": self.intent,
+            "priceRequested": self.price_requested,
+        }
 
 
 @dataclass
@@ -105,7 +120,9 @@ class NegotiationState:
     def start(cls, list_price: float, minimum_price: float) -> "NegotiationState":
         list_price = round(float(list_price), 2)
         minimum_price = round(min(float(minimum_price), list_price), 2)
-        return cls(list_price=list_price, minimum_price=minimum_price, current_offer=list_price)
+        return cls(
+            list_price=list_price, minimum_price=minimum_price, current_offer=list_price
+        )
 
     @property
     def is_open(self) -> bool:

@@ -3,12 +3,13 @@ from store.models import Store, StoreMember
 from sqlalchemy.orm import Session
 from fastapi import HTTPException, status
 
-class StoreAction():
+
+class StoreAction:
     # store base query
 
-    def __init__(self, db:Session ) -> None:
+    def __init__(self, db: Session) -> None:
         self.db = db
-        
+
     def base_query(self):
         return self.db.query(Store)
 
@@ -20,16 +21,23 @@ class StoreAction():
     def get_store(self, slug: str):
         store = self.base_query().filter(Store.slug == slug).first()
         if store is None:
-            raise HTTPException(detail="Store does not exist", status_code=status.HTTP_404_NOT_FOUND)
+            raise HTTPException(
+                detail="Store does not exist", status_code=status.HTTP_404_NOT_FOUND
+            )
         if not store.active:
-            raise HTTPException(detail="Store Subscription is not Activated", status_code=status.HTTP_402_PAYMENT_REQUIRED,)
+            raise HTTPException(
+                detail="Store Subscription is not Activated",
+                status_code=status.HTTP_402_PAYMENT_REQUIRED,
+            )
         return store
-    
+
     def get_inactive_store(self, slug: str):
         return self.base_query().filter(Store.slug == slug).first()
-    
+
     def get_by_platform_id(self, platform_store_id: str):
-        return self.base_query().filter(Store.store_id == str(platform_store_id)).first()
+        return (
+            self.base_query().filter(Store.store_id == str(platform_store_id)).first()
+        )
 
     def get_by_url(self, store_url: str):
         return self.base_query().filter(Store.url == store_url).first()
@@ -37,9 +45,7 @@ class StoreAction():
     # get stores  that user is a member of.
     def get_user_stores(self, user_id: int):
         return (
-            self.base_query()
-            .filter(Store.store_member.member_id.has(id=user_id))
-            .all()
+            self.base_query().filter(Store.store_member.member_id.has(id=user_id)).all()
         )
 
     # all stores created by a user
@@ -49,14 +55,10 @@ class StoreAction():
     # return store_count and data
     def user_store_count_data(self, user_id: int):
         user_store = (
-            self.base_query()
-            .filter(Store.store_member.any(member_id=user_id))
-            .all()
+            self.base_query().filter(Store.store_member.any(member_id=user_id)).all()
         )
         store_count = (
-            self.base_query()
-            .filter(Store.store_member.any(member_id=user_id))
-            .count()
+            self.base_query().filter(Store.store_member.any(member_id=user_id)).count()
         )
         return user_store, store_count
 
@@ -78,12 +80,12 @@ class StoreAction():
     def delete_store(self, store: Store):
         self.db.delete(store)
         self.db.commit()
-        
 
-class StoreMemberAction():
 
-    def __init__(self, db:Session) -> None:
+class StoreMemberAction:
+    def __init__(self, db: Session) -> None:
         self.db = db
+
     # base query
     def base_query(self):
         return self.db.query(StoreMember)

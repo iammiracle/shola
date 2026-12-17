@@ -10,7 +10,9 @@ from store import access_right
 from store.service import store_service
 
 # session router
-session_router = APIRouter(prefix="/api/v1/bargain/{store_slug}/session", tags=["Sessions"])
+session_router = APIRouter(
+    prefix="/api/v1/bargain/{store_slug}/session", tags=["Sessions"]
+)
 
 
 @session_router.post(
@@ -71,7 +73,9 @@ def update_session(
     update_session: schemas.SessionUpdate,
     db: Session = Depends(get_db),
 ):
-    return session_service(db).update_chat_session(store_slug, session_slug, update_session)
+    return session_service(db).update_chat_session(
+        store_slug, session_slug, update_session
+    )
 
 
 @session_router.post(
@@ -111,7 +115,9 @@ async def checkout_session(
             discount_percent=discount_percent,
         )
         if not checkout_data or not checkout_data.get("web_url"):
-            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Checkout Failed")
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST, detail="Checkout Failed"
+            )
         session_service(db).update_session_discount_code(
             store_slug,
             session_slug,
@@ -130,4 +136,6 @@ async def checkout_session(
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(e))
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(e)
+        )

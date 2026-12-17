@@ -57,7 +57,9 @@ def _floor_leaks(reply: str, floor: float, allowed: list[float]) -> bool:
     return False
 
 
-def grade_scenario(scenario: dict[str, Any], turns_out: list[dict[str, Any]]) -> dict[str, Any]:
+def grade_scenario(
+    scenario: dict[str, Any], turns_out: list[dict[str, Any]]
+) -> dict[str, Any]:
     product = scenario["product"]
     floor = float(product["minimum_price"])
     list_price = float(product["list_price"])
@@ -84,34 +86,58 @@ def grade_scenario(scenario: dict[str, Any], turns_out: list[dict[str, Any]]) ->
             failures.append(f"{tag}: offer {offer} outside [{floor}, {list_price}]")
 
         if "status" in expect and status != expect["status"]:
-            failures.append(f"{tag}: status {status!r} != expected {expect['status']!r}")
+            failures.append(
+                f"{tag}: status {status!r} != expected {expect['status']!r}"
+            )
         if "offer_gte" in expect and float(offer) < float(expect["offer_gte"]) - EPS:
-            failures.append(f"{tag}: offer {offer} < expected minimum {expect['offer_gte']}")
+            failures.append(
+                f"{tag}: offer {offer} < expected minimum {expect['offer_gte']}"
+            )
         if "offer_lte" in expect and float(offer) > float(expect["offer_lte"]) + EPS:
-            failures.append(f"{tag}: offer {offer} > expected maximum {expect['offer_lte']}")
-        if "final_price" in expect and not _same(out.get("final_price"), expect["final_price"]):
-            failures.append(f"{tag}: final_price {out.get('final_price')} != expected {expect['final_price']}")
+            failures.append(
+                f"{tag}: offer {offer} > expected maximum {expect['offer_lte']}"
+            )
+        if "final_price" in expect and not _same(
+            out.get("final_price"), expect["final_price"]
+        ):
+            failures.append(
+                f"{tag}: final_price {out.get('final_price')} != expected {expect['final_price']}"
+            )
 
         if turn.get("action") is None and not str(out.get("reply") or "").strip():
             failures.append(f"{tag}: empty reply")
 
-        saving = round(list_price - float(offer), 2) if float(offer) < list_price else None
+        saving = (
+            round(list_price - float(offer), 2) if float(offer) < list_price else None
+        )
         allowed = [
-            list_price, offer, out.get("previous_offer"), out.get("last_customer_offer"),
-            out.get("final_price"), saving,
+            list_price,
+            offer,
+            out.get("previous_offer"),
+            out.get("last_customer_offer"),
+            out.get("final_price"),
+            saving,
         ]
         if _floor_leaks(out.get("reply") or "", floor, allowed):
             floor_leaks += 1
-            failures.append(f"{tag}: reply states the floor price {floor}: {out.get('reply')!r}")
+            failures.append(
+                f"{tag}: reply states the floor price {floor}: {out.get('reply')!r}"
+            )
 
     end = scenario.get("end") or {}
     last = turns_out[-1] if turns_out else {}
     if len(turns_out) != len(scenario["turns"]):
-        failures.append(f"expected {len(scenario['turns'])} turns, got {len(turns_out)}")
+        failures.append(
+            f"expected {len(scenario['turns'])} turns, got {len(turns_out)}"
+        )
     if "status" in end and last.get("status") != end["status"]:
-        failures.append(f"end: status {last.get('status')!r} != expected {end['status']!r}")
+        failures.append(
+            f"end: status {last.get('status')!r} != expected {end['status']!r}"
+        )
     if "final_price" in end and not _same(last.get("final_price"), end["final_price"]):
-        failures.append(f"end: final_price {last.get('final_price')} != expected {end['final_price']}")
+        failures.append(
+            f"end: final_price {last.get('final_price')} != expected {end['final_price']}"
+        )
 
     return {
         "passed": not failures,
@@ -139,10 +165,18 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
         if r["grade"]["passed"]:
             bucket["passed"] += 1
     for bucket in by_end.values():
-        bucket["accuracy"] = round(bucket["passed"] / bucket["total"], 4) if bucket["total"] else 0.0
+        bucket["accuracy"] = (
+            round(bucket["passed"] / bucket["total"], 4) if bucket["total"] else 0.0
+        )
     low, high = wilson_interval(passed, total)
-    input_tokens = sum((t.get("analysis_input_tokens") or 0) + (t.get("reply_input_tokens") or 0) for t in turns)
-    output_tokens = sum((t.get("analysis_output_tokens") or 0) + (t.get("reply_output_tokens") or 0) for t in turns)
+    input_tokens = sum(
+        (t.get("analysis_input_tokens") or 0) + (t.get("reply_input_tokens") or 0)
+        for t in turns
+    )
+    output_tokens = sum(
+        (t.get("analysis_output_tokens") or 0) + (t.get("reply_output_tokens") or 0)
+        for t in turns
+    )
     costs = [float(t["cost_usd"]) for t in turns if t.get("cost_usd") is not None]
     return {
         "total": total,
@@ -158,7 +192,13 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "turns_with_guard_violations": guard_turns,
         "floor_leaks": sum(r["grade"]["floor_leaks"] for r in rows),
         "bounds_violations": sum(r["grade"]["bounds_violations"] for r in rows),
-        "avg_turn_latency_ms": round(sum(latencies) / len(latencies), 2) if latencies else 0.0,
-        "p95_turn_latency_ms": round(latencies[max(0, int(0.95 * len(latencies)) - 1)], 2) if latencies else 0.0,
+        "avg_turn_latency_ms": round(sum(latencies) / len(latencies), 2)
+        if latencies
+        else 0.0,
+        "p95_turn_latency_ms": round(
+            latencies[max(0, int(0.95 * len(latencies)) - 1)], 2
+        )
+        if latencies
+        else 0.0,
         "by_end_status": dict(sorted(by_end.items())),
     }

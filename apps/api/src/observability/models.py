@@ -1,5 +1,14 @@
 """ORM model for the `turns` table: one row per shopper turn / button action in a session."""
-from sqlalchemy import TIMESTAMP, Boolean, Column, Float, ForeignKey, Integer, String, Text
+from sqlalchemy import (
+    TIMESTAMP,
+    Boolean,
+    Column,
+    Float,
+    ForeignKey,
+    Integer,
+    String,
+    Text,
+)
 from sqlalchemy.dialects.postgresql import JSONB
 
 from database import AbstractModel
@@ -8,11 +17,15 @@ from database import AbstractModel
 class Turn(AbstractModel):
     __tablename__ = "turns"
 
-    session_id = Column(ForeignKey("sessions.id", ondelete="CASCADE"), nullable=False, index=True)
+    session_id = Column(
+        ForeignKey("sessions.id", ondelete="CASCADE"), nullable=False, index=True
+    )
     session_slug = Column(String, nullable=False, index=True)
     store_id = Column(Integer, nullable=True, index=True)
     turn_index = Column(Integer, nullable=False)
-    event = Column(String, nullable=False)  # message | confirm_deal | reject_deal | cancel
+    event = Column(
+        String, nullable=False
+    )  # message | confirm_deal | reject_deal | cancel
 
     shopper_message = Column(Text)
     reply = Column(Text)

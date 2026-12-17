@@ -66,7 +66,10 @@ def sha256_file(path: Path) -> str:
 def git_sha() -> str:
     try:
         return subprocess.check_output(
-            ["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL
+            ["git", "rev-parse", "--short", "HEAD"],
+            cwd=ROOT,
+            text=True,
+            stderr=subprocess.DEVNULL,
         ).strip()
     except Exception:
         return "unknown"
@@ -91,7 +94,9 @@ async def run(dataset_path: Path, model: str | None = None) -> dict[str, Any]:
         actual = None
         usage = Usage()
         try:
-            analysis = await llm.analyze(case["message"], case.get("last_ai_message"), usage)
+            analysis = await llm.analyze(
+                case["message"], case.get("last_ai_message"), usage
+            )
             actual = {
                 "intent": analysis.intent,
                 "price_requested": analysis.price_requested,
@@ -100,32 +105,45 @@ async def run(dataset_path: Path, model: str | None = None) -> dict[str, Any]:
         except Exception as exc:  # provider down / bad key: record it, keep going
             error = f"{type(exc).__name__}: {exc}"
         latency_ms = round((time.perf_counter() - started) * 1000, 2)
-        correct = grade_case(expected, actual) if actual is not None else {
-            "intent": False, "price": False, "sentiment": False, "passed": False,
-        }
-        rows.append({
-            "id": case["id"],
-            "message": case["message"],
-            "last_ai_message": case.get("last_ai_message"),
-            "expected": expected,
-            "actual": actual,
-            "correct": correct,
-            "latency_ms": latency_ms,
-            "input_tokens": usage.input_tokens,
-            "output_tokens": usage.output_tokens,
-            "cost_usd": estimate_cost_usd(model_name, usage.input_tokens, usage.output_tokens),
-            "error": error,
-        })
+        correct = (
+            grade_case(expected, actual)
+            if actual is not None
+            else {
+                "intent": False,
+                "price": False,
+                "sentiment": False,
+                "passed": False,
+            }
+        )
+        rows.append(
+            {
+                "id": case["id"],
+                "message": case["message"],
+                "last_ai_message": case.get("last_ai_message"),
+                "expected": expected,
+                "actual": actual,
+                "correct": correct,
+                "latency_ms": latency_ms,
+                "input_tokens": usage.input_tokens,
+                "output_tokens": usage.output_tokens,
+                "cost_usd": estimate_cost_usd(
+                    model_name, usage.input_tokens, usage.output_tokens
+                ),
+                "error": error,
+            }
+        )
 
     metrics = summarize(rows)
     costs = [r["cost_usd"] for r in rows if r["cost_usd"] is not None]
-    metrics.update({
-        "input_tokens": sum(r["input_tokens"] for r in rows),
-        "output_tokens": sum(r["output_tokens"] for r in rows),
-        "cost_usd_total": round(sum(costs), 6),
-        "avg_cost_usd": round(sum(costs) / len(rows), 8) if rows else 0.0,
-        "cost_unknown_cases": sum(1 for r in rows if r["cost_usd"] is None),
-    })
+    metrics.update(
+        {
+            "input_tokens": sum(r["input_tokens"] for r in rows),
+            "output_tokens": sum(r["output_tokens"] for r in rows),
+            "cost_usd_total": round(sum(costs), 6),
+            "avg_cost_usd": round(sum(costs) / len(rows), 8) if rows else 0.0,
+            "cost_unknown_cases": sum(1 for r in rows if r["cost_usd"] is None),
+        }
+    )
     record = {
         "run_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "git_sha": git_sha(),
@@ -177,7 +195,9 @@ def write_report(record: dict[str, Any], path: Path) -> None:
         "|---|---|---|",
     ]
     for intent, bucket in metrics["by_intent"].items():
-        lines.append(f"| {intent} | {bucket['passed']}/{bucket['total']} | {bucket['accuracy'] * 100:.1f}% |")
+        lines.append(
+            f"| {intent} | {bucket['passed']}/{bucket['total']} | {bucket['accuracy'] * 100:.1f}% |"
+        )
 
     failures = [r for r in record["cases"] if not r["correct"]["passed"]]
     lines += ["", f"## Failures ({len(failures)})", ""]
@@ -190,7 +210,9 @@ def write_report(record: dict[str, Any], path: Path) -> None:
         ]
         for row in failures:
             exp, act = row["expected"], row["actual"] or {}
-            wrong = ", ".join(k for k in ("intent", "price", "sentiment") if not row["correct"][k])
+            wrong = ", ".join(
+                k for k in ("intent", "price", "sentiment") if not row["correct"][k]
+            )
             msg = row["message"].replace("|", "\\|")
             lines.append(
                 f"| {row['id']} | {msg} | {exp['intent']}, {exp['price_requested']} | "
@@ -207,10 +229,18 @@ def write_report(record: dict[str, Any], path: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run the analysis eval dataset.")
-    parser.add_argument("--model", default=None, help="LLM_MODEL override (e.g. anthropic/claude-haiku-4.5)")
+    parser.add_argument(
+        "--model",
+        default=None,
+        help="LLM_MODEL override (e.g. anthropic/claude-haiku-4.5)",
+    )
     parser.add_argument("--dataset", default=str(DEFAULT_DATASET))
-    parser.add_argument("--report", action="store_true", help="write evals/reports/latest.md")
-    parser.add_argument("--no-save", action="store_true", help="do not write a result JSON")
+    parser.add_argument(
+        "--report", action="store_true", help="write evals/reports/latest.md"
+    )
+    parser.add_argument(
+        "--no-save", action="store_true", help="do not write a result JSON"
+    )
     args = parser.parse_args()
 
     dataset_path = Path(args.dataset).resolve()
@@ -225,13 +255,24 @@ def main() -> None:
         write_report(record, REPORT_PATH)
 
     m = record["metrics"]
-    print(f"provider={record['provider']} model={record['model']} dataset={len(record['cases'])} cases")
-    print(f"pass (intent+price): {m['passed']}/{m['total']} ({m['pass_rate'] * 100:.1f}%)")
-    print(f"intent={m['intent_accuracy'] * 100:.1f}%  price={m['price_accuracy'] * 100:.1f}%  "
-          f"sentiment={m['sentiment_accuracy'] * 100:.1f}%  errors={m['errors']}")
+    print(
+        f"provider={record['provider']} model={record['model']} dataset={len(record['cases'])} cases"
+    )
+    print(
+        f"pass (intent+price): {m['passed']}/{m['total']} ({m['pass_rate'] * 100:.1f}%)"
+    )
+    print(
+        f"intent={m['intent_accuracy'] * 100:.1f}%  price={m['price_accuracy'] * 100:.1f}%  "
+        f"sentiment={m['sentiment_accuracy'] * 100:.1f}%  errors={m['errors']}"
+    )
     print(f"avg/p95 latency: {m['avg_latency_ms']} ms / {m['p95_latency_ms']} ms")
-    print(f"tokens in/out: {m.get('input_tokens', 0)}/{m.get('output_tokens', 0)}  cost: ${m.get('cost_usd_total', 0):.6f}")
-    print("by intent:", ", ".join(f"{k} {v['passed']}/{v['total']}" for k, v in m["by_intent"].items()))
+    print(
+        f"tokens in/out: {m.get('input_tokens', 0)}/{m.get('output_tokens', 0)}  cost: ${m.get('cost_usd_total', 0):.6f}"
+    )
+    print(
+        "by intent:",
+        ", ".join(f"{k} {v['passed']}/{v['total']}" for k, v in m["by_intent"].items()),
+    )
     if out:
         print(f"wrote {out.relative_to(ROOT)}")
     if args.report:
@@ -244,9 +285,13 @@ def main() -> None:
             exp, act = row["expected"], row["actual"] or {}
             wrong = ", ".join(k for k in ("intent", "price") if not row["correct"][k])
             print(f"  {row['id']} [{wrong}] {row['message']!r}")
-            print(f"      expected: intent={exp['intent']!r} price={exp['price_requested']!r}")
-            print(f"      actual:   intent={act.get('intent')!r} price={act.get('price_requested')!r}"
-                  + (f" error={row['error']}" if row.get("error") else ""))
+            print(
+                f"      expected: intent={exp['intent']!r} price={exp['price_requested']!r}"
+            )
+            print(
+                f"      actual:   intent={act.get('intent')!r} price={act.get('price_requested')!r}"
+                + (f" error={row['error']}" if row.get("error") else "")
+            )
 
 
 if __name__ == "__main__":

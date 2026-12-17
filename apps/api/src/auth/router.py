@@ -12,12 +12,15 @@ from database import get_db
 # API Router
 user_router = APIRouter(prefix="/api/v1/auth", tags=["User Authentication"])
 
+
 @user_router.post(
     "/login/",
     status_code=status.HTTP_200_OK,
     response_model=schemas.MessageLoginResponse,
 )
-def login(login_user: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
+def login(
+    login_user: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)
+):
     user_login = user_service(db).login(login_user)
     return user_login
 
@@ -35,6 +38,7 @@ def register(user: schemas.UserCreate, db: Session = Depends(get_db)):
         },
         "status": status.HTTP_201_CREATED,
     }
+
 
 @user_router.get(
     "/passwordless-login/{token}/",
@@ -59,7 +63,9 @@ def logged_in_user(current_user: dict = Depends(get_current_user)):
     response_model=schemas.MessageUserResponse,
 )
 def update_user(
-    update_user: schemas.UserUpdate, current_user: dict = Depends(get_current_user),db:Session = Depends(get_db)
+    update_user: schemas.UserUpdate,
+    current_user: dict = Depends(get_current_user),
+    db: Session = Depends(get_db),
 ):
     update_user = user_service(db).update_user(update_user, current_user)
 
@@ -69,8 +75,11 @@ def update_user(
         "status": status.HTTP_200_OK,
     }
 
+
 @user_router.delete("/delete/", status_code=status.HTTP_204_NO_CONTENT)
-def delete_user(current_user: dict = Depends(get_current_user),db:Session = Depends(get_db)):
+def delete_user(
+    current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)
+):
     user_service(db).delete(current_user)
     return {"status": status.HTTP_204_NO_CONTENT}
 
@@ -92,7 +101,7 @@ def get_new_token(new_access_token: str = Depends(verify_refresh_token)):
 def change_password(
     password_data: schemas.ChangePassword,
     current_user: dict = Depends(get_current_user),
-    db:Session = Depends(get_db)    
+    db: Session = Depends(get_db),
 ):
     resp = user_service(db).change_password(current_user, password_data)
     return resp

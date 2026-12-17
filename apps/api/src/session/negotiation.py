@@ -28,12 +28,14 @@ from negotiator.state import (
     Product,
 )
 
-HIDDEN_PREFIX = 3   # chats[0:3] are hidden (the old widget renders chats.slice(3))
+HIDDEN_PREFIX = 3  # chats[0:3] are hidden (the old widget renders chats.slice(3))
 TURN_LOG_LIMIT = 100
 
 
 def now_iso() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    return (
+        datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    )
 
 
 def chat(role: str, content: str, timestamp: Optional[str] = None) -> dict:
@@ -61,9 +63,17 @@ def initial_chats(product: Product) -> List[dict]:
     """Hidden preamble (no prices) + the welcome message."""
     ts = now_iso()
     return [
-        chat("system", f"Shola negotiates the price of {product.title}. "
-                       "Prices are decided by Shola's pricing strategy, not by the language model.", ts),
-        chat("user", f"I'm interested in the {product.title}. Can we discuss the price?", ts),
+        chat(
+            "system",
+            f"Shola negotiates the price of {product.title}. "
+            "Prices are decided by Shola's pricing strategy, not by the language model.",
+            ts,
+        ),
+        chat(
+            "user",
+            f"I'm interested in the {product.title}. Can we discuss the price?",
+            ts,
+        ),
         chat("assistant", "Of course! Let's find a price that works for you.", ts),
         chat("assistant", prompts.welcome_message(product), ts),
     ]
@@ -87,13 +97,19 @@ def load_state(session) -> NegotiationState:
         # Session created before the engine (old prompt flow): start from the list price.
         state = NegotiationState.start(product.list_price, product.minimum_price)
         if session.truce and session.truce > 0:
-            state.status, state.final_price, state.current_offer = AGREED, session.truce, session.truce
+            state.status, state.final_price, state.current_offer = (
+                AGREED,
+                session.truce,
+                session.truce,
+            )
         return state
     raw_analysis = (session.negotiation or {}).get("analysis")
     return NegotiationState(
         list_price=product.list_price,
         minimum_price=min(product.minimum_price, product.list_price),
-        current_offer=session.current_offer if session.current_offer is not None else product.list_price,
+        current_offer=session.current_offer
+        if session.current_offer is not None
+        else product.list_price,
         previous_offer=session.previous_offer,
         last_customer_offer=session.last_customer_offer,
         round=session.negotiation_round or 0,
@@ -122,10 +138,16 @@ def apply_state(session, state: NegotiationState, event: Optional[str] = None) -
     data = dict(session.negotiation or {})
     log = list(data.get("log") or [])
     if event:
-        log.append({
-            "at": now_iso(), "event": event, "round": state.round, "status": state.status,
-            "offer": state.current_offer, "analysis": state.analysis.to_dict() if event == "message" else None,
-        })
+        log.append(
+            {
+                "at": now_iso(),
+                "event": event,
+                "round": state.round,
+                "status": state.status,
+                "offer": state.current_offer,
+                "analysis": state.analysis.to_dict() if event == "message" else None,
+            }
+        )
     data["analysis"] = state.analysis.to_dict()
     data["log"] = log[-TURN_LOG_LIMIT:]
     session.negotiation = data
@@ -142,12 +164,20 @@ def visible_messages(session) -> List[dict]:
     out = []
     for entry in (session.chats or [])[HIDDEN_PREFIX:]:
         if entry.get("role") in ("user", "assistant"):
-            out.append({"role": entry["role"], "content": entry.get("content", ""), "timestamp": entry.get("timestamp")})
+            out.append(
+                {
+                    "role": entry["role"],
+                    "content": entry.get("content", ""),
+                    "timestamp": entry.get("timestamp"),
+                }
+            )
     return out
 
 
 def llm_history(session) -> List[dict]:
-    return [{"role": m["role"], "content": m["content"]} for m in visible_messages(session)]
+    return [
+        {"role": m["role"], "content": m["content"]} for m in visible_messages(session)
+    ]
 
 
 @dataclass
@@ -182,6 +212,20 @@ def run_async(fn, *args, **kwargs):
         return asyncio.run(call())
 
 
-__all__ = ["NEGOTIATING", "HIDDEN_PREFIX", "Snapshot", "snapshot", "load_state", "apply_state", "append_chats",
-           "initial_chats", "initial_columns", "product_for", "visible_messages", "llm_history", "chat", "now_iso",
-           "run_async"]
+__all__ = [
+    "NEGOTIATING",
+    "HIDDEN_PREFIX",
+    "Snapshot",
+    "snapshot",
+    "load_state",
+    "apply_state",
+    "append_chats",
+    "initial_chats",
+    "initial_columns",
+    "product_for",
+    "visible_messages",
+    "llm_history",
+    "chat",
+    "now_iso",
+    "run_async",
+]

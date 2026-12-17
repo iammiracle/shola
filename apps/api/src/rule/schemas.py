@@ -2,6 +2,7 @@ from typing import Optional, List, Union
 from utils.schema import AbstractModel, ResponseModel
 from auth.schemas import User
 
+
 class Items(AbstractModel):
     product_id: Optional[str] = None
     variant_id: Optional[str] = None
@@ -10,6 +11,7 @@ class Items(AbstractModel):
     url: Optional[str] = None
     handle: Optional[str] = None
 
+
 class RuleCreate(AbstractModel):
     name: str
     objective: Optional[str]
@@ -17,17 +19,19 @@ class RuleCreate(AbstractModel):
     threshold: float
     items: Optional[List[Items]]
     # store_id: int
-    
+
+
 class Store(AbstractModel):
     name: str
     slug: str
     store_id: str
 
+
 # Rule Response
 class RuleResponse(RuleCreate):
     id: int
     creator: User
-    name: str    
+    name: str
     store: Store
     created_by: int
     objective: Optional[str] = None
@@ -35,7 +39,7 @@ class RuleResponse(RuleCreate):
     scope: str
     threshold: float
     active: Optional[bool] = False
-    
+
 
 # Rule Response DTO
 class MessageRuleResp(ResponseModel):
@@ -57,9 +61,11 @@ class PublicRuleResponse(AbstractModel):
 class MessagePublicRuleResp(ResponseModel):
     data: PublicRuleResponse
 
+
 # All Rules Response DTO
 class MessageListRuleResp(ResponseModel):
     data: List[RuleResponse]
+
 
 # Rule Update
 class RuleUpdate(AbstractModel):
@@ -69,5 +75,6 @@ class RuleUpdate(AbstractModel):
     threshold: Optional[float] = None
     items: Optional[List[Items]] = None
     active: Optional[bool] = False
+
 
 # ccf5d9a047d840 10

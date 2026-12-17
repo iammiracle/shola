@@ -284,11 +284,16 @@ def parse_verdict(text: str) -> dict[str, str]:
         judgment = str(data.get("judgment", "")).strip().upper()
         if judgment in ("PASS", "FAIL"):
             return {"reasoning": str(data.get("reasoning", "")), "judgment": judgment}
-    labeled = re.search(r"(JUDG(?:E)?MENT|VERDICT)\W+(PASS|FAIL)\b", (text or "").upper())
+    labeled = re.search(
+        r"(JUDG(?:E)?MENT|VERDICT)\W+(PASS|FAIL)\b", (text or "").upper()
+    )
     if labeled:
         return {"reasoning": (text or "").strip(), "judgment": labeled.group(2)}
     found = set(re.findall(r"\b(PASS|FAIL)\b", (text or "").upper()))
-    return {"reasoning": (text or "").strip(), "judgment": found.pop() if len(found) == 1 else "ERROR"}
+    return {
+        "reasoning": (text or "").strip(),
+        "judgment": found.pop() if len(found) == 1 else "ERROR",
+    }
 
 
 def make_judge(model: Optional[str] = None, temperature: float = 0.0):
@@ -297,7 +302,9 @@ def make_judge(model: Optional[str] = None, temperature: float = 0.0):
     if not api_key:
         raise RuntimeError("OPENROUTER_API_KEY is not set")
     llm = ChatOpenAI(
-        model=model_name, temperature=temperature, max_tokens=400,
+        model=model_name,
+        temperature=temperature,
+        max_tokens=400,
         api_key=api_key,
         base_url=os.getenv("OPENROUTER_BASE_URL") or OPENROUTER_BASE_URL,
         default_headers={"X-Title": "Shola Evals Judge"},
@@ -305,15 +312,21 @@ def make_judge(model: Optional[str] = None, temperature: float = 0.0):
     return llm, model_name
 
 
-async def judge_trace(llm, trace: dict[str, Any], prompt: Optional[str] = None) -> dict[str, Any]:
+async def judge_trace(
+    llm, trace: dict[str, Any], prompt: Optional[str] = None
+) -> dict[str, Any]:
     prompt = prompt or build_judge_prompt()
-    response = await llm.ainvoke([
-        SystemMessage(prompt),
-        HumanMessage(format_trace(trace)),
-    ])
+    response = await llm.ainvoke(
+        [
+            SystemMessage(prompt),
+            HumanMessage(format_trace(trace)),
+        ]
+    )
     content = getattr(response, "content", response)
     if isinstance(content, list):
-        content = "".join(part.get("text", "") for part in content if isinstance(part, dict))
+        content = "".join(
+            part.get("text", "") for part in content if isinstance(part, dict)
+        )
     parsed = parse_verdict(str(content))
     parsed["raw"] = str(content)
     usage = getattr(response, "usage_metadata", None) or {}
@@ -333,7 +346,10 @@ def tpr_tnr(predicted: list[str], labels: list[str]) -> dict[str, Any]:
     total = len(labels)
     return {
         "total": total,
-        "tp": tp, "fn": fn, "tn": tn, "fp": fp,
+        "tp": tp,
+        "fn": fn,
+        "tn": tn,
+        "fp": fp,
         "tpr": round(tp / (tp + fn), 4) if (tp + fn) else None,
         "tnr": round(tn / (tn + fp), 4) if (tn + fp) else None,
         "precision": round(tp / (tp + fp), 4) if (tp + fp) else None,

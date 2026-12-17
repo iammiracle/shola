@@ -52,7 +52,15 @@ class StubShopify:
             return Resp(201, {"discount_code": {"code": json["discount_code"]["code"]}})
         if url.endswith("/checkouts.json"):
             n = len([c for c in self.calls if c[1].endswith("/checkouts.json")])
-            return Resp(201, {"checkout": {"token": f"tok{n}", "web_url": f"https://shop.example/checkouts/tok{n}"}})
+            return Resp(
+                201,
+                {
+                    "checkout": {
+                        "token": f"tok{n}",
+                        "web_url": f"https://shop.example/checkouts/tok{n}",
+                    }
+                },
+            )
         return Resp(404, {})
 
 
@@ -65,7 +73,11 @@ def shop(monkeypatch):
     monkeypatch.setenv("CHECKOUT_PROVIDER", "shopify")
     monkeypatch.setattr(shopify_checkout, "requests", stub)
     monkeypatch.setattr(StoreAction, "get_store", lambda self, slug: store)
-    monkeypatch.setattr(SessionAction, "get_session", lambda self, slug, store_id: session if slug == session.slug else None)
+    monkeypatch.setattr(
+        SessionAction,
+        "get_session",
+        lambda self, slug, store_id: session if slug == session.slug else None,
+    )
     monkeypatch.setattr(SessionAction, "update_session", lambda self, s: s)
     return {"session": session, "shopify": stub, "client": TestClient(make_app())}
 
@@ -91,9 +103,16 @@ def test_checkout_discount_matches_the_agreed_price(shop):
     resp = shop["client"].post(URL, json={"variant_id": "v1"})
     assert resp.status_code == 200, resp.text
     assert resp.json()["data"]["web_url"] == "https://shop.example/checkouts/tok1"
-    price_rule = next(c[2] for c in shop["shopify"].calls if c[1].endswith("/price_rules.json"))["price_rule"]
-    assert price_rule["value"] == pytest.approx(-(LIST_PRICE - AGREED_PRICE) / LIST_PRICE * 100)
-    assert shop["session"].active is False and shop["session"].checkout_url == "https://shop.example/checkouts/tok1"
+    price_rule = next(
+        c[2] for c in shop["shopify"].calls if c[1].endswith("/price_rules.json")
+    )["price_rule"]
+    assert price_rule["value"] == pytest.approx(
+        -(LIST_PRICE - AGREED_PRICE) / LIST_PRICE * 100
+    )
+    assert (
+        shop["session"].active is False
+        and shop["session"].checkout_url == "https://shop.example/checkouts/tok1"
+    )
 
 
 def test_checkout_without_a_variant_uses_the_session_variant(shop):
@@ -107,7 +126,9 @@ def test_repeated_checkout_returns_the_same_checkout(shop):
     agree(shop["session"])
     first = shop["client"].post(URL, json={"variant_id": "v1"})
     calls = len(shop["shopify"].calls)
-    again = shop["client"].post(URL, json={"variant_id": "v1"})   # e.g. after a page reload
+    again = shop["client"].post(
+        URL, json={"variant_id": "v1"}
+    )  # e.g. after a page reload
     assert again.status_code == 200, again.text
     assert again.json()["data"]["web_url"] == first.json()["data"]["web_url"]
     assert len(shop["shopify"].calls) == calls  # no second discount code
@@ -150,10 +171,15 @@ def test_demo_checkout_page_renders_without_auth_and_escapes_values():
     app = FastAPI()
     app.include_router(mock_checkout_router)
     client = TestClient(app)
-    resp = client.get("/demo/checkout", params={"session": "s1", "price": "102.00", "code": "SHOLA-TEST"})
+    resp = client.get(
+        "/demo/checkout",
+        params={"session": "s1", "price": "102.00", "code": "SHOLA-TEST"},
+    )
     assert resp.status_code == 200
     assert "Shola demo checkout" in resp.text
     assert "$102.00" in resp.text and "SHOLA-TEST" in resp.text
 
-    escaped = client.get("/demo/checkout", params={"session": "<script>", "price": "1", "code": "x"})
+    escaped = client.get(
+        "/demo/checkout", params={"session": "<script>", "price": "1", "code": "x"}
+    )
     assert "<script>" not in escaped.text

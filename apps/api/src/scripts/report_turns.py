@@ -48,39 +48,56 @@ def main() -> None:
         latencies = [float(t.latency_ms) for t in turns if t.latency_ms is not None]
         costs = [float(t.cost_usd) for t in turns if t.cost_usd is not None]
         missing_cost = sum(1 for t in turns if t.cost_usd is None)
-        tokens_in = sum((t.analysis_input_tokens or 0) + (t.reply_input_tokens or 0) for t in turns)
-        tokens_out = sum((t.analysis_output_tokens or 0) + (t.reply_output_tokens or 0) for t in turns)
+        tokens_in = sum(
+            (t.analysis_input_tokens or 0) + (t.reply_input_tokens or 0) for t in turns
+        )
+        tokens_out = sum(
+            (t.analysis_output_tokens or 0) + (t.reply_output_tokens or 0)
+            for t in turns
+        )
         errors = [t for t in turns if t.error]
         violations = [t for t in turns if t.price_violations]
         out_of_bounds = [t for t in turns if t.in_bounds is False]
-        flagged = [t for t in turns if t.error or t.price_violations or t.in_bounds is False]
+        flagged = [
+            t for t in turns if t.error or t.price_violations or t.in_bounds is False
+        ]
 
         session_ids = {t.session_id for t in turns}
         sessions = db.query(RuleSession).filter(RuleSession.id.in_(session_ids)).all()
         statuses = Counter(s.negotiation_status for s in sessions)
 
-        print(f"Turns (last {args.days}d): {len(turns)} across {len(session_ids)} sessions")
+        print(
+            f"Turns (last {args.days}d): {len(turns)} across {len(session_ids)} sessions"
+        )
         print("By event:", dict(Counter(t.event for t in turns)))
         print("By model:", dict(Counter(t.model or "none" for t in turns)))
         print("Session outcomes:", dict(statuses))
-        print(f"Errors: {len(errors)} · PriceGuard violation turns: {len(violations)} · "
-              f"Out-of-bounds turns: {len(out_of_bounds)}")
+        print(
+            f"Errors: {len(errors)} · PriceGuard violation turns: {len(violations)} · "
+            f"Out-of-bounds turns: {len(out_of_bounds)}"
+        )
         print(f"Feedback: {dict(Counter(t.feedback for t in turns if t.feedback))}")
         if costs:
-            print(f"Cost: total=${sum(costs):.4f} · avg/turn=${sum(costs) / len(costs):.5f} · "
-                  f"tokens in={tokens_in} out={tokens_out}" +
-                  (f" · missing price for {missing_cost} turns" if missing_cost else ""))
+            print(
+                f"Cost: total=${sum(costs):.4f} · avg/turn=${sum(costs) / len(costs):.5f} · "
+                f"tokens in={tokens_in} out={tokens_out}"
+                + (f" · missing price for {missing_cost} turns" if missing_cost else "")
+            )
         judged = [t for t in turns if t.judge_verdict]
         if judged:
             verdicts = Counter(t.judge_verdict for t in judged)
             print(f"Judge verdicts: {dict(verdicts)}")
         if latencies:
-            print(f"Turn latency: avg={sum(latencies) / len(latencies):.0f} ms · p95={p95(latencies):.0f} ms")
+            print(
+                f"Turn latency: avg={sum(latencies) / len(latencies):.0f} ms · p95={p95(latencies):.0f} ms"
+            )
         if flagged:
             print(f"\nFlagged turns (showing up to {args.limit_failures}):")
-            for t in flagged[:args.limit_failures]:
-                print(f"  turn={t.id} #{t.turn_index} session={t.session_slug} "
-                      f"event={t.event} error={t.error} violations={t.price_violations} in_bounds={t.in_bounds}")
+            for t in flagged[: args.limit_failures]:
+                print(
+                    f"  turn={t.id} #{t.turn_index} session={t.session_slug} "
+                    f"event={t.event} error={t.error} violations={t.price_violations} in_bounds={t.in_bounds}"
+                )
                 if t.shopper_message:
                     print(f"      shopper: {t.shopper_message[:120]}")
                 if t.reply:

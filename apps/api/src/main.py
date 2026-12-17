@@ -21,7 +21,7 @@ Base.metadata.create_all(bind=engine)
 app = FastAPI()
 
 # CORS Middleware
-origins: List = ['*']
+origins: List = ["*"]
 
 app.add_middleware(
     CORSMiddleware,
@@ -61,5 +61,8 @@ def health():
         with engine.connect() as conn:
             conn.execute(text("SELECT 1"))
     except Exception:
-        return JSONResponse(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, content={"status": "error", "database": "unavailable"})
+        return JSONResponse(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            content={"status": "error", "database": "unavailable"},
+        )
     return {"status": "ok", "database": "ok", "llmProvider": provider_name()}

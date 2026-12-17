@@ -1,6 +1,7 @@
-from  fastapi import WebSocket
+from fastapi import WebSocket
 from typing import List
 import json
+
 
 class ConnectionManager:
     def __init__(self):
@@ -16,7 +17,7 @@ class ConnectionManager:
     async def send_personal_message(self, message: str, websocket: WebSocket):
         await websocket.send_text(json.dumps({"status": "sent", **message}))
         return {"status": "sent", **message}
-        
+
     async def broadcast(self, message: str):
         serialized_message = json.dumps({"status": "broadcasted", **message})
         for websocket, active in list(self.active_connections.items()):
@@ -28,4 +29,3 @@ class ConnectionManager:
                     print(f"Error broadcasting to a connection: {e}")
                     self.active_connections.pop(websocket, None)
                     # Handle the exception, remove the connection from active_connections if necessary
-        

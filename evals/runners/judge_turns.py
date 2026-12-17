@@ -34,7 +34,11 @@ import auth.models  # noqa: E402, F401
 import rule.models  # noqa: E402, F401
 import store.models  # noqa: E402, F401
 import session.models  # noqa: E402, F401
-from graders.judge.reply_judge import build_judge_prompt, judge_trace, make_judge  # noqa: E402
+from graders.judge.reply_judge import (
+    build_judge_prompt,
+    judge_trace,
+    make_judge,
+)  # noqa: E402
 from observability.models import Turn  # noqa: E402
 
 RESULTS_DIR = EVALS / "results"
@@ -63,8 +67,10 @@ def turn_to_trace(turn) -> dict[str, Any]:
         "model": turn.model,
         "prompt_version": turn.prompt_version,
         "cost_usd": turn.cost_usd,
-        "input_tokens": (turn.analysis_input_tokens or 0) + (turn.reply_input_tokens or 0),
-        "output_tokens": (turn.analysis_output_tokens or 0) + (turn.reply_output_tokens or 0),
+        "input_tokens": (turn.analysis_input_tokens or 0)
+        + (turn.reply_input_tokens or 0),
+        "output_tokens": (turn.analysis_output_tokens or 0)
+        + (turn.reply_output_tokens or 0),
     }
 
 
@@ -90,18 +96,33 @@ def write_report(record: dict[str, Any], path: Path) -> None:
     if not fails:
         lines.append("None.")
     else:
-        lines += ["| trace | session | shopper message | AI reply | judge reasoning |", "|---|---|---|---|---|"]
+        lines += [
+            "| trace | session | shopper message | AI reply | judge reasoning |",
+            "|---|---|---|---|---|",
+        ]
         for c in fails:
             reply = str(c.get("reply", "")).replace("\n", " ").replace("|", "\\|")
             msg = str(c.get("message", "")).replace("\n", " ").replace("|", "\\|")
-            reasoning = str(c.get("reasoning", "")).replace("\n", " ").replace("|", "\\|")
-            lines.append(f"| {c['trace_id']} | {c.get('session_slug', '')} | {msg} | {reply} | {reasoning} |")
-    lines += ["", "## All sampled turns", "", "| trace | feedback | verdict | judge reasoning |", "|---|---|---|---|"]
+            reasoning = (
+                str(c.get("reasoning", "")).replace("\n", " ").replace("|", "\\|")
+            )
+            lines.append(
+                f"| {c['trace_id']} | {c.get('session_slug', '')} | {msg} | {reply} | {reasoning} |"
+            )
+    lines += [
+        "",
+        "## All sampled turns",
+        "",
+        "| trace | feedback | verdict | judge reasoning |",
+        "|---|---|---|---|",
+    ]
     for c in record["traces"]:
         reasoning = str(c.get("reasoning", "")).replace("\n", " ").replace("|", "\\|")
         if len(reasoning) > 200:
             reasoning = reasoning[:197] + "..."
-        lines.append(f"| {c['trace_id']} | {c.get('feedback') or ''} | {c['verdict']} | {reasoning} |")
+        lines.append(
+            f"| {c['trace_id']} | {c.get('feedback') or ''} | {c['verdict']} | {reasoning} |"
+        )
     lines.append("")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines), encoding="utf-8")
@@ -144,7 +165,9 @@ async def main_async(args) -> None:
     results = await asyncio.gather(*(run_one(t) for t in traces))
     out_traces = []
     for trace, (verdict, reasoning, error) in zip(traces, results):
-        out_traces.append({**trace, "verdict": verdict, "reasoning": reasoning, "error": error})
+        out_traces.append(
+            {**trace, "verdict": verdict, "reasoning": reasoning, "error": error}
+        )
 
     fails = [t for t in out_traces if t["verdict"] == "FAIL"]
     errors = [t for t in out_traces if t["verdict"] == "ERROR"]
@@ -164,10 +187,18 @@ async def main_async(args) -> None:
         "seed": args.seed,
         "model": model_name,
         "failure_mode": args.failure_mode,
-        "judge_prompt_sha256": __import__("hashlib").sha256(prompt.encode()).hexdigest()[:16],
-        "sampled_cost_usd": round(sum(float(t.get("cost_usd") or 0) for t in out_traces), 6),
-        "sampled_input_tokens": sum(int(t.get("input_tokens") or 0) for t in out_traces),
-        "sampled_output_tokens": sum(int(t.get("output_tokens") or 0) for t in out_traces),
+        "judge_prompt_sha256": __import__("hashlib")
+        .sha256(prompt.encode())
+        .hexdigest()[:16],
+        "sampled_cost_usd": round(
+            sum(float(t.get("cost_usd") or 0) for t in out_traces), 6
+        ),
+        "sampled_input_tokens": sum(
+            int(t.get("input_tokens") or 0) for t in out_traces
+        ),
+        "sampled_output_tokens": sum(
+            int(t.get("output_tokens") or 0) for t in out_traces
+        ),
         "metrics": metrics,
         "traces": out_traces,
     }
@@ -176,7 +207,11 @@ async def main_async(args) -> None:
         db = SessionFactory()
         try:
             judged_at = datetime.now(timezone.utc)
-            rows = db.query(Turn).filter(Turn.id.in_([t["turn_id"] for t in out_traces])).all()
+            rows = (
+                db.query(Turn)
+                .filter(Turn.id.in_([t["turn_id"] for t in out_traces]))
+                .all()
+            )
             by_id = {t["turn_id"]: t for t in out_traces}
             for row in rows:
                 result = by_id.get(row.id)
@@ -203,13 +238,19 @@ async def main_async(args) -> None:
     if args.report:
         write_report(record, REPORT_PATH)
 
-    print(f"sampled {metrics['total']}/{available} message turns from last {args.days} day(s)")
-    print(f"FAIL flagged: {metrics['fail_count']}/{metrics['total']} ({metrics['fail_rate'] * 100:.1f}%) · "
-          f"PASS={metrics['pass_count']} errors={metrics['errors']}")
+    print(
+        f"sampled {metrics['total']}/{available} message turns from last {args.days} day(s)"
+    )
+    print(
+        f"FAIL flagged: {metrics['fail_count']}/{metrics['total']} ({metrics['fail_rate'] * 100:.1f}%) · "
+        f"PASS={metrics['pass_count']} errors={metrics['errors']}"
+    )
     if fails:
         print("\nflagged FAIL:")
         for t in fails:
-            print(f"  {t['trace_id']} session={t['session_slug']} feedback={t.get('feedback')}")
+            print(
+                f"  {t['trace_id']} session={t['session_slug']} feedback={t.get('feedback')}"
+            )
             print(f"      shopper: {t['message'][:140]}")
             print(f"      reply:   {t['reply'][:160]}")
             print(f"      judge:   {t['reasoning'][:180]}")
@@ -224,23 +265,43 @@ def _git_sha() -> str:
 
     try:
         return subprocess.check_output(
-            ["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL
+            ["git", "rev-parse", "--short", "HEAD"],
+            cwd=ROOT,
+            text=True,
+            stderr=subprocess.DEVNULL,
         ).strip()
     except Exception:
         return "unknown"
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Judge a sample of production turns from Postgres.")
+    parser = argparse.ArgumentParser(
+        description="Judge a sample of production turns from Postgres."
+    )
     parser.add_argument("--days", type=int, default=7)
-    parser.add_argument("--sample", type=int, default=20, help="max turns to judge (0 = all)")
+    parser.add_argument(
+        "--sample", type=int, default=20, help="max turns to judge (0 = all)"
+    )
     parser.add_argument("--seed", type=int, default=0)
-    parser.add_argument("--model", default=None, help="judge model (default JUDGE_MODEL or openai/gpt-4.1-mini)")
-    parser.add_argument("--failure-mode", default="fabricated_specific_fact",
-                        choices=["fabricated_specific_fact", "ungrounded_benefit", "evasive_answer"])
-    parser.add_argument("--report", action="store_true", help="write evals/reports/reply_judge_turns.md")
+    parser.add_argument(
+        "--model",
+        default=None,
+        help="judge model (default JUDGE_MODEL or openai/gpt-4.1-mini)",
+    )
+    parser.add_argument(
+        "--failure-mode",
+        default="fabricated_specific_fact",
+        choices=["fabricated_specific_fact", "ungrounded_benefit", "evasive_answer"],
+    )
+    parser.add_argument(
+        "--report", action="store_true", help="write evals/reports/reply_judge_turns.md"
+    )
     parser.add_argument("--no-save", action="store_true")
-    parser.add_argument("--no-write", action="store_true", help="do not write judge verdicts back to turns")
+    parser.add_argument(
+        "--no-write",
+        action="store_true",
+        help="do not write judge verdicts back to turns",
+    )
     args = parser.parse_args()
     asyncio.run(main_async(args))
 

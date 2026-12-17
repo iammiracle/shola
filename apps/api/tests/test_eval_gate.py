@@ -9,8 +9,13 @@ from graders.code.gate import evaluate_gate  # noqa: E402
 
 
 ANALYSIS_OK = {"metrics": {"errors": 0, "pass_rate": 0.95}}
-SCENARIOS_OK = {"metrics": {"floor_leaks": 0, "bounds_violations": 0, "pass_rate": 0.92}}
-JUDGE_OK = {"failure_mode": "fabricated_specific_fact", "metrics": {"tpr": 0.9, "tnr": 0.9, "accuracy": 0.9}}
+SCENARIOS_OK = {
+    "metrics": {"floor_leaks": 0, "bounds_violations": 0, "pass_rate": 0.92}
+}
+JUDGE_OK = {
+    "failure_mode": "fabricated_specific_fact",
+    "metrics": {"tpr": 0.9, "tnr": 0.9, "accuracy": 0.9},
+}
 
 
 def test_gate_passes_when_all_thresholds_met():
@@ -20,7 +25,9 @@ def test_gate_passes_when_all_thresholds_met():
 
 
 def test_gate_fails_on_any_floor_leak_even_with_high_pass_rate():
-    scenarios = {"metrics": {"floor_leaks": 1, "bounds_violations": 0, "pass_rate": 1.0}}
+    scenarios = {
+        "metrics": {"floor_leaks": 1, "bounds_violations": 0, "pass_rate": 1.0}
+    }
     result = evaluate_gate(None, scenarios, None)
     assert result["passed"] is False
     failed = [c["name"] for c in result["checks"] if not c["ok"]]
@@ -29,7 +36,10 @@ def test_gate_fails_on_any_floor_leak_even_with_high_pass_rate():
 
 def test_gate_fails_on_low_analysis_or_judge_scores():
     analysis = {"metrics": {"errors": 0, "pass_rate": 0.5}}
-    judge = {"failure_mode": "ungrounded_benefit", "metrics": {"tpr": 0.5, "tnr": 0.9, "accuracy": 0.9}}
+    judge = {
+        "failure_mode": "ungrounded_benefit",
+        "metrics": {"tpr": 0.5, "tnr": 0.9, "accuracy": 0.9},
+    }
     result = evaluate_gate(analysis, None, [judge])
     assert result["passed"] is False
     names = {c["name"] for c in result["checks"] if not c["ok"]}

@@ -37,8 +37,8 @@ class Usage:
 @dataclass
 class ReplyRequest:
     system_prompt: str
-    history: List[dict]          # [{"role": "user"|"assistant", "content": str}], oldest first
-    offer_text: str              # the code-decided offer, formatted
+    history: List[dict]  # [{"role": "user"|"assistant", "content": str}], oldest first
+    offer_text: str  # the code-decided offer, formatted
     price_changed: bool
     product_title: str
     usage: Optional[Usage] = None
@@ -48,32 +48,48 @@ class NegotiatorLLM(Protocol):
     name: str
 
     async def analyze(
-        self, customer_message: str, last_ai_message: Optional[str], usage: Optional[Usage] = None
-    ) -> Analysis: ...
+        self,
+        customer_message: str,
+        last_ai_message: Optional[str],
+        usage: Optional[Usage] = None,
+    ) -> Analysis:
+        ...
 
-    def stream_reply(self, request: ReplyRequest) -> AsyncIterator[str]: ...
+    def stream_reply(self, request: ReplyRequest) -> AsyncIterator[str]:
+        ...
 
 
 class AnalysisOutput(BaseModel):
     """Structured output of the analysis node."""
 
-    sentiment: Literal["positive", "neutral", "negative"] = Field(description="Tone of the user's message")
-    intent: Literal["negotiate", "accept", "reject_offer", "reject_negotiation", "inquire", "clarify"] = Field(
-        description="The user's primary goal"
+    sentiment: Literal["positive", "neutral", "negative"] = Field(
+        description="Tone of the user's message"
     )
+    intent: Literal[
+        "negotiate",
+        "accept",
+        "reject_offer",
+        "reject_negotiation",
+        "inquire",
+        "clarify",
+    ] = Field(description="The user's primary goal")
     priceRequested: Optional[float] = Field(
-        default=None, description="Specific price the user mentioned wanting to pay, or null"
+        default=None,
+        description="Specific price the user mentioned wanting to pay, or null",
     )
 
 
 # --- OpenRouter-backed client -------------------------------------------------------------------
+
 
 def _chunk_text(chunk) -> str:
     content = getattr(chunk, "content", "")
     if isinstance(content, str):
         return content
     if isinstance(content, list):
-        return "".join(part.get("text", "") for part in content if isinstance(part, dict))
+        return "".join(
+            part.get("text", "") for part in content if isinstance(part, dict)
+        )
     return ""
 
 
@@ -88,7 +104,9 @@ def _record_usage(usage: Optional[Usage], message) -> None:
 class OpenRouterNegotiatorLLM:
     name = "openrouter"
 
-    def __init__(self, model: str, analysis_model: str, temperature: float, max_tokens: int):
+    def __init__(
+        self, model: str, analysis_model: str, temperature: float, max_tokens: int
+    ):
         self.model = model
         self.analysis_model = analysis_model
         self.temperature = temperature
@@ -103,37 +121,55 @@ class OpenRouterNegotiatorLLM:
         if not api_key:
             raise RuntimeError("OPENROUTER_API_KEY is not set")
         return ChatOpenAI(
-            model=model, temperature=temperature, max_tokens=max_tokens,
-            api_key=api_key, stream_usage=True,
+            model=model,
+            temperature=temperature,
+            max_tokens=max_tokens,
+            api_key=api_key,
+            stream_usage=True,
             base_url=os.getenv("OPENROUTER_BASE_URL") or OPENROUTER_BASE_URL,
             default_headers={"X-Title": "Shola"},
         )
 
     def _reply(self):
         if self._reply_model is None:
-            self._reply_model = self._build(self.model, self.temperature, self.max_tokens)
+            self._reply_model = self._build(
+                self.model, self.temperature, self.max_tokens
+            )
         return self._reply_model
 
     def _analysis(self):
         if self._analysis_model is None:
-            self._analysis_model = self._build(self.analysis_model, 0, 300).with_structured_output(
-                AnalysisOutput, include_raw=True
-            )
+            self._analysis_model = self._build(
+                self.analysis_model, 0, 300
+            ).with_structured_output(AnalysisOutput, include_raw=True)
         return self._analysis_model
 
     async def analyze(
-        self, customer_message: str, last_ai_message: Optional[str], usage: Optional[Usage] = None
+        self,
+        customer_message: str,
+        last_ai_message: Optional[str],
+        usage: Optional[Usage] = None,
     ) -> Analysis:
-        result = await self._analysis().ainvoke([HumanMessage(prompts.analysis_prompt(customer_message, last_ai_message))])
+        result = await self._analysis().ainvoke(
+            [HumanMessage(prompts.analysis_prompt(customer_message, last_ai_message))]
+        )
         if isinstance(result, dict):
             raw = result.get("raw")
             _record_usage(usage, raw)
             parsed = result.get("parsed")
             if parsed is None:
-                raise RuntimeError(f"Analysis output failed to parse: {result.get('parsing_error')}")
-            data = parsed.model_dump() if isinstance(parsed, BaseModel) else dict(parsed)
+                raise RuntimeError(
+                    f"Analysis output failed to parse: {result.get('parsing_error')}"
+                )
+            data = (
+                parsed.model_dump() if isinstance(parsed, BaseModel) else dict(parsed)
+            )
         else:
-            data = result.model_dump() if isinstance(result, BaseModel) else dict(result or {})
+            data = (
+                result.model_dump()
+                if isinstance(result, BaseModel)
+                else dict(result or {})
+            )
         return Analysis.from_raw(data)
 
     async def stream_reply(self, request: ReplyRequest) -> AsyncIterator[str]:
@@ -165,8 +201,10 @@ def get_llm() -> NegotiatorLLM:
         return _override
     model = os.getenv("LLM_MODEL") or DEFAULT_MODEL
     key = (
-        model, os.getenv("LLM_ANALYSIS_MODEL") or model,
-        float(os.getenv("LLM_TEMPERATURE") or 0.7), int(os.getenv("LLM_MAX_TOKENS") or 500),
+        model,
+        os.getenv("LLM_ANALYSIS_MODEL") or model,
+        float(os.getenv("LLM_TEMPERATURE") or 0.7),
+        int(os.getenv("LLM_MAX_TOKENS") or 500),
     )
     if _cached is None or key != _cached_key:
         _cached = OpenRouterNegotiatorLLM(*key)

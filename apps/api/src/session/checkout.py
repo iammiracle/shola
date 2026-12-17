@@ -31,10 +31,18 @@ def calculate_truce(session, variant_id: Optional[str]) -> float:
     """Discount in percent off the variant's list price that brings it down to the agreed price."""
     variant_id = str(variant_id or session.variant_id or "")
     if variant_id and session.variant_id and str(session.variant_id) != variant_id:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="This variant is not part of the deal")
-    items = [x for x in (session.rule.items or []) if str(x.get("variant_id")) == variant_id]
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="This variant is not part of the deal",
+        )
+    items = [
+        x for x in (session.rule.items or []) if str(x.get("variant_id")) == variant_id
+    ]
     if not items or not items[-1].get("price"):
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="This variant is not part of the deal")
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="This variant is not part of the deal",
+        )
     price = items[-1].get("price")
     return ((price - session.truce) / price) * 100
 
@@ -42,9 +50,15 @@ def calculate_truce(session, variant_id: Optional[str]) -> float:
 class MockCheckoutProvider:
     """Local stand-in for a real checkout: returns a URL to the API's demo checkout page."""
 
-    async def create_checkout(self, *, session, store: dict, variant_id, discount_percent: float) -> dict:
+    async def create_checkout(
+        self, *, session, store: dict, variant_id, discount_percent: float
+    ) -> dict:
         code = f"SHOLA-{slug_gen()[:8].upper()}"
-        base = (os.getenv("PUBLIC_API_URL") or os.getenv("APP_URL") or "http://localhost:8000").rstrip("/")
+        base = (
+            os.getenv("PUBLIC_API_URL")
+            or os.getenv("APP_URL")
+            or "http://localhost:8000"
+        ).rstrip("/")
         url = f"{base}/demo/checkout?session={session.slug}&price={float(session.truce):.2f}&code={code}"
         return {"web_url": url, "token": f"mock-{session.slug}", "discount_code": code}
 

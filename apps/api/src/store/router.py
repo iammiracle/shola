@@ -20,7 +20,9 @@ store_router = APIRouter(prefix="/api/v1/store", tags=["Store and Store Users"])
     status_code=status.HTTP_200_OK,
     response_model=schemas.MessageListStoreResp,
 )
-def get_store(current_user: User = Depends(get_current_user),db:Session = Depends(get_db)):
+def get_store(
+    current_user: User = Depends(get_current_user), db: Session = Depends(get_db)
+):
     """Get Stores
 
     Args:
@@ -33,13 +35,16 @@ def get_store(current_user: User = Depends(get_current_user),db:Session = Depend
     return JSONResponse(resp)
 
 
-
 @store_router.get(
     "/{store_slug}/",
     status_code=status.HTTP_200_OK,
     response_model=schemas.MessageStoreResp,
 )
-def get_store(store_slug: str, current_user: User = Depends(access_right.member_of_store), db:Session = Depends(get_db)):
+def get_store(
+    store_slug: str,
+    current_user: User = Depends(access_right.member_of_store),
+    db: Session = Depends(get_db),
+):
     """Get Store
 
     Args:
@@ -83,7 +88,11 @@ def get_store(store_slug: str, current_user: User = Depends(access_right.member_
     "/{store_slug}/delete/",
     status_code=status.HTTP_204_NO_CONTENT,
 )
-def store_delete(store_slug: str, current_user: User = Depends(access_right.check_admin_right),db:Session = Depends(get_db)):
+def store_delete(
+    store_slug: str,
+    current_user: User = Depends(access_right.check_admin_right),
+    db: Session = Depends(get_db),
+):
     """Delete Storeanization
 
     Args:
@@ -109,7 +118,7 @@ def store_delete(store_slug: str, current_user: User = Depends(access_right.chec
 #     request: Request,
 #     current_user: User = Depends(access_right.check_admin_right),db:Session = Depends(get_db)
 # ):
-    
+
 #     """GENERATE Store LINK
 
 #     Args:
@@ -277,4 +286,3 @@ def store_delete(store_slug: str, current_user: User = Depends(access_right.chec
 #     store_service(db).leave_store(store_slug, current_user)
 
 #     return {"status": status.HTTP_200_OK, "message": "Logged In User left Store."}
-

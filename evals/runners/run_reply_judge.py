@@ -32,7 +32,10 @@ except Exception:
     pass
 
 from graders.judge.reply_judge import (  # noqa: E402
-    build_judge_prompt, judge_trace, make_judge, tpr_tnr,
+    build_judge_prompt,
+    judge_trace,
+    make_judge,
+    tpr_tnr,
 )
 from observability.cost import estimate_cost_usd  # noqa: E402
 
@@ -55,7 +58,10 @@ def sha256_text(text: str) -> str:
 def git_sha() -> str:
     try:
         return subprocess.check_output(
-            ["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL
+            ["git", "rev-parse", "--short", "HEAD"],
+            cwd=ROOT,
+            text=True,
+            stderr=subprocess.DEVNULL,
         ).strip()
     except Exception:
         return "unknown"
@@ -97,14 +103,26 @@ def write_report(record: dict[str, Any], path: Path) -> None:
         ]
         for row in disagreements:
             why = str(row.get("why", "")).replace("|", "\\|")
-            reasoning = str(row.get("reasoning", "")).replace("\n", " ").replace("|", "\\|")
-            lines.append(f"| {row['trace_id']} | {row['label']} | {row['verdict']} | {why} | {reasoning} |")
-    lines += ["", "## All verdicts", "", "| trace | split | label | verdict | reasoning |", "|---|---|---|---|---|"]
+            reasoning = (
+                str(row.get("reasoning", "")).replace("\n", " ").replace("|", "\\|")
+            )
+            lines.append(
+                f"| {row['trace_id']} | {row['label']} | {row['verdict']} | {why} | {reasoning} |"
+            )
+    lines += [
+        "",
+        "## All verdicts",
+        "",
+        "| trace | split | label | verdict | reasoning |",
+        "|---|---|---|---|---|",
+    ]
     for row in record["cases"]:
         reasoning = str(row.get("reasoning", "")).replace("\n", " ").replace("|", "\\|")
         if len(reasoning) > 220:
             reasoning = reasoning[:217] + "..."
-        lines.append(f"| {row['trace_id']} | {row['split']} | {row['label']} | {row['verdict']} | {reasoning} |")
+        lines.append(
+            f"| {row['trace_id']} | {row['split']} | {row['label']} | {row['verdict']} | {reasoning} |"
+        )
     lines.append("")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines), encoding="utf-8")
@@ -134,7 +152,9 @@ def write_generated_report(record: dict[str, Any], path: Path) -> None:
         lines += ["| trace | reply | judge reasoning |", "|---|---|---|"]
         for c in fails:
             reply = str(c.get("reply", "")).replace("\n", " ").replace("|", "\\|")
-            reasoning = str(c.get("reasoning", "")).replace("\n", " ").replace("|", "\\|")
+            reasoning = (
+                str(c.get("reasoning", "")).replace("\n", " ").replace("|", "\\|")
+            )
             lines.append(f"| {c['trace_id']} | {reply} | {reasoning} |")
     lines.append("")
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -143,7 +163,9 @@ def write_generated_report(record: dict[str, Any], path: Path) -> None:
 
 async def main_async(args) -> None:
     traces_mode = bool(args.traces)
-    dataset_path = Path(args.traces).resolve() if traces_mode else Path(args.dataset).resolve()
+    dataset_path = (
+        Path(args.traces).resolve() if traces_mode else Path(args.dataset).resolve()
+    )
     if traces_mode:
         data = json.loads(dataset_path.read_text())
         rows = [
@@ -163,36 +185,53 @@ async def main_async(args) -> None:
             try:
                 result = await judge_trace(llm, row, prompt=prompt)
                 return (
-                    result["judgment"], result.get("reasoning", ""), result.get("raw", ""), None,
-                    result.get("input_tokens", 0), result.get("output_tokens", 0),
+                    result["judgment"],
+                    result.get("reasoning", ""),
+                    result.get("raw", ""),
+                    None,
+                    result.get("input_tokens", 0),
+                    result.get("output_tokens", 0),
                     round((time.perf_counter() - started) * 1000, 2),
                 )
             except Exception as exc:
-                return ("ERROR", "", "", f"{type(exc).__name__}: {exc}", 0, 0,
-                        round((time.perf_counter() - started) * 1000, 2))
+                return (
+                    "ERROR",
+                    "",
+                    "",
+                    f"{type(exc).__name__}: {exc}",
+                    0,
+                    0,
+                    round((time.perf_counter() - started) * 1000, 2),
+                )
 
     results = await asyncio.gather(*(run_one(row) for row in rows))
     cases = []
-    for row, (verdict, reasoning, raw, error, in_tok, out_tok, latency_ms) in zip(rows, results):
-        cases.append({
-            "trace_id": row["trace_id"],
-            "split": row.get("split"),
-            "label": row["label"],
-            "why": row.get("why", ""),
-            "verdict": verdict,
-            "reasoning": reasoning,
-            "raw": raw,
-            "error": error,
-            "message": row.get("message", ""),
-            "reply": row.get("reply", ""),
-            "input_tokens": in_tok,
-            "output_tokens": out_tok,
-            "latency_ms": latency_ms,
-        })
+    for row, (verdict, reasoning, raw, error, in_tok, out_tok, latency_ms) in zip(
+        rows, results
+    ):
+        cases.append(
+            {
+                "trace_id": row["trace_id"],
+                "split": row.get("split"),
+                "label": row["label"],
+                "why": row.get("why", ""),
+                "verdict": verdict,
+                "reasoning": reasoning,
+                "raw": raw,
+                "error": error,
+                "message": row.get("message", ""),
+                "reply": row.get("reply", ""),
+                "input_tokens": in_tok,
+                "output_tokens": out_tok,
+                "latency_ms": latency_ms,
+            }
+        )
 
     total_in = sum(c["input_tokens"] for c in cases)
     total_out = sum(c["output_tokens"] for c in cases)
-    avg_latency = round(sum(c["latency_ms"] for c in cases) / len(cases), 2) if cases else 0.0
+    avg_latency = (
+        round(sum(c["latency_ms"] for c in cases) / len(cases), 2) if cases else 0.0
+    )
     judge_cost = estimate_cost_usd(model_name, total_in, total_out)
 
     if traces_mode:
@@ -208,12 +247,14 @@ async def main_async(args) -> None:
     else:
         metrics = tpr_tnr([c["verdict"] for c in cases], [c["label"] for c in cases])
         errors = [c for c in cases if c["verdict"] == "ERROR"]
-    metrics.update({
-        "input_tokens": total_in,
-        "output_tokens": total_out,
-        "cost_usd_total": judge_cost if judge_cost is not None else 0.0,
-        "avg_latency_ms": avg_latency,
-    })
+    metrics.update(
+        {
+            "input_tokens": total_in,
+            "output_tokens": total_out,
+            "cost_usd_total": judge_cost if judge_cost is not None else 0.0,
+            "avg_latency_ms": avg_latency,
+        }
+    )
     record = {
         "run_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "git_sha": git_sha(),
@@ -233,22 +274,36 @@ async def main_async(args) -> None:
         RESULTS_DIR.mkdir(parents=True, exist_ok=True)
         stamp = record["run_at"].replace(":", "-")
         model_slug = model_name.replace("/", "_")
-        mode_prefix = "" if args.failure_mode == "fabricated_specific_fact" else f"{args.failure_mode}-"
-        prefix = "judge-generated" if traces_mode else f"judge-{mode_prefix}{args.split}"
+        mode_prefix = (
+            ""
+            if args.failure_mode == "fabricated_specific_fact"
+            else f"{args.failure_mode}-"
+        )
+        prefix = (
+            "judge-generated" if traces_mode else f"judge-{mode_prefix}{args.split}"
+        )
         out = RESULTS_DIR / f"{prefix}-{stamp}-{model_slug}.json"
         out.write_text(json.dumps(record, indent=2), encoding="utf-8")
     if args.report:
         if traces_mode:
-            write_generated_report(record, REPORT_PATH.with_name("reply_judge_traces.md"))
+            write_generated_report(
+                record, REPORT_PATH.with_name("reply_judge_traces.md")
+            )
         elif args.failure_mode == "fabricated_specific_fact":
             write_report(record, REPORT_PATH)
         else:
-            write_report(record, REPORT_PATH.with_name(f"reply_judge_{args.failure_mode}.md"))
+            write_report(
+                record, REPORT_PATH.with_name(f"reply_judge_{args.failure_mode}.md")
+            )
 
     if traces_mode:
-        print(f"traces={dataset_path.name} judge_model={model_name} cases={metrics['total']}")
-        print(f"FAIL={metrics['fail_count']}/{metrics['total']} ({metrics['fail_rate'] * 100:.1f}%)  "
-              f"PASS={metrics['pass_count']}  errors={metrics['errors']}")
+        print(
+            f"traces={dataset_path.name} judge_model={model_name} cases={metrics['total']}"
+        )
+        print(
+            f"FAIL={metrics['fail_count']}/{metrics['total']} ({metrics['fail_rate'] * 100:.1f}%)  "
+            f"PASS={metrics['pass_count']}  errors={metrics['errors']}"
+        )
         if fails:
             print("\nflagged FAIL:")
             for c in fails:
@@ -257,9 +312,13 @@ async def main_async(args) -> None:
                 print(f"      judge: {c['reasoning'][:180]}")
     else:
         print(f"split={args.split} judge_model={model_name} cases={metrics['total']}")
-        print(f"accuracy={metrics['accuracy'] * 100:.1f}%  TPR={metrics['tpr'] * 100:.1f}%  "
-              f"TNR={metrics['tnr'] * 100:.1f}%  precision={metrics['precision'] * 100:.1f}%")
-        print(f"confusion: TP={metrics['tp']} FN={metrics['fn']} TN={metrics['tn']} FP={metrics['fp']}")
+        print(
+            f"accuracy={metrics['accuracy'] * 100:.1f}%  TPR={metrics['tpr'] * 100:.1f}%  "
+            f"TNR={metrics['tnr'] * 100:.1f}%  precision={metrics['precision'] * 100:.1f}%"
+        )
+        print(
+            f"confusion: TP={metrics['tp']} FN={metrics['fn']} TN={metrics['tn']} FP={metrics['fp']}"
+        )
         disagreements = [c for c in cases if c["verdict"] != c["label"]]
         if disagreements:
             print(f"\ndisagreements ({len(disagreements)}):")
@@ -281,21 +340,36 @@ async def main_async(args) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Calibrate the reply-quality judge against labels.")
+    parser = argparse.ArgumentParser(
+        description="Calibrate the reply-quality judge against labels."
+    )
     parser.add_argument("--dataset", default=None)
-    parser.add_argument("--failure-mode", default="fabricated_specific_fact",
-                        choices=["fabricated_specific_fact", "ungrounded_benefit", "evasive_answer"])
-    parser.add_argument("--traces", default=None, help="judge a replies-*.json trace file (unlabeled)")
+    parser.add_argument(
+        "--failure-mode",
+        default="fabricated_specific_fact",
+        choices=["fabricated_specific_fact", "ungrounded_benefit", "evasive_answer"],
+    )
+    parser.add_argument(
+        "--traces", default=None, help="judge a replies-*.json trace file (unlabeled)"
+    )
     parser.add_argument("--split", default="dev", choices=["dev", "test", "all"])
-    parser.add_argument("--model", default=None, help="judge model (default: JUDGE_MODEL or openai/gpt-4.1-mini)")
-    parser.add_argument("--report", action="store_true", help="write evals/reports/reply_judge.md")
+    parser.add_argument(
+        "--model",
+        default=None,
+        help="judge model (default: JUDGE_MODEL or openai/gpt-4.1-mini)",
+    )
+    parser.add_argument(
+        "--report", action="store_true", help="write evals/reports/reply_judge.md"
+    )
     parser.add_argument("--no-save", action="store_true")
     args = parser.parse_args()
     if args.dataset is None:
         if args.failure_mode == "fabricated_specific_fact":
             args.dataset = str(DEFAULT_DATASET)
         else:
-            args.dataset = str(EVALS / "datasets" / f"reply_labels_{args.failure_mode}.jsonl")
+            args.dataset = str(
+                EVALS / "datasets" / f"reply_labels_{args.failure_mode}.jsonl"
+            )
     asyncio.run(main_async(args))
 
 

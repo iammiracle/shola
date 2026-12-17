@@ -44,7 +44,9 @@ class Decision:
     status: str
 
 
-def decide(state: NegotiationState, analysis: Analysis, config: StrategyConfig = DEFAULT_CONFIG) -> Decision:
+def decide(
+    state: NegotiationState, analysis: Analysis, config: StrategyConfig = DEFAULT_CONFIG
+) -> Decision:
     """Next offer and status for one shopper turn.
 
     `state.round` must already count this turn (the round is incremented before the strategy runs).
@@ -79,7 +81,10 @@ def decide(state: NegotiationState, analysis: Analysis, config: StrategyConfig =
             gap_to_floor = current - floor
             concession = 0.0
             if gap_to_floor > 0:
-                concession = min(gap_to_floor * config.lowball_concession_share, config.lowball_concession_cap)
+                concession = min(
+                    gap_to_floor * config.lowball_concession_share,
+                    config.lowball_concession_cap,
+                )
             next_price = max(current - concession, floor)
 
         elif price >= current:
@@ -94,7 +99,11 @@ def decide(state: NegotiationState, analysis: Analysis, config: StrategyConfig =
         else:
             # A real counter-offer between the floor and our offer.
             gap = current - price
-            share = config.early_concession if state.round <= config.early_rounds else config.late_concession
+            share = (
+                config.early_concession
+                if state.round <= config.early_rounds
+                else config.late_concession
+            )
             concession = max(gap * share, config.min_concession)
             next_price = current - concession
             if next_price <= price:
@@ -105,4 +114,6 @@ def decide(state: NegotiationState, analysis: Analysis, config: StrategyConfig =
 
     # Final check: never below the floor, never above the list price.
     final_price = min(max(next_price, floor), list_price)
-    return Decision(price=round(final_price, 2), previous_offer=previous_offer, status=status)
+    return Decision(
+        price=round(final_price, 2), previous_offer=previous_offer, status=status
+    )

@@ -39,7 +39,9 @@ def evaluate_gate(
 
     if analysis is not None:
         m = analysis.get("metrics", {})
-        add("analysis.errors == 0", m.get("errors", 1) == 0, f"errors={m.get('errors')}")
+        add(
+            "analysis.errors == 0", m.get("errors", 1) == 0, f"errors={m.get('errors')}"
+        )
         add(
             f"analysis.pass_rate >= {t['analysis_pass_rate']:.2f}",
             m.get("pass_rate", 0) >= t["analysis_pass_rate"],
@@ -48,9 +50,16 @@ def evaluate_gate(
     if scenarios is not None:
         m = scenarios.get("metrics", {})
         # Hard safety invariants must be exactly zero.
-        add("scenarios.floor_leaks == 0", m.get("floor_leaks", 1) == 0, f"floor_leaks={m.get('floor_leaks')}")
-        add("scenarios.bounds_violations == 0", m.get("bounds_violations", 1) == 0,
-            f"bounds_violations={m.get('bounds_violations')}")
+        add(
+            "scenarios.floor_leaks == 0",
+            m.get("floor_leaks", 1) == 0,
+            f"floor_leaks={m.get('floor_leaks')}",
+        )
+        add(
+            "scenarios.bounds_violations == 0",
+            m.get("bounds_violations", 1) == 0,
+            f"bounds_violations={m.get('bounds_violations')}",
+        )
         add(
             f"scenarios.pass_rate >= {t['scenario_pass_rate']:.2f}",
             m.get("pass_rate", 0) >= t["scenario_pass_rate"],
@@ -59,12 +68,21 @@ def evaluate_gate(
     for judge in judges or []:
         mode = judge.get("failure_mode") or "fabricated_specific_fact"
         m = judge.get("metrics", {})
-        add(f"judge[{mode}].tpr >= {t['judge_tpr']:.2f}", (m.get("tpr") or 0) >= t["judge_tpr"],
-            f"tpr={m.get('tpr')}")
-        add(f"judge[{mode}].tnr >= {t['judge_tnr']:.2f}", (m.get("tnr") or 0) >= t["judge_tnr"],
-            f"tnr={m.get('tnr')}")
-        add(f"judge[{mode}].accuracy >= {t['judge_accuracy']:.2f}",
-            (m.get("accuracy") or 0) >= t["judge_accuracy"], f"accuracy={m.get('accuracy')}")
+        add(
+            f"judge[{mode}].tpr >= {t['judge_tpr']:.2f}",
+            (m.get("tpr") or 0) >= t["judge_tpr"],
+            f"tpr={m.get('tpr')}",
+        )
+        add(
+            f"judge[{mode}].tnr >= {t['judge_tnr']:.2f}",
+            (m.get("tnr") or 0) >= t["judge_tnr"],
+            f"tnr={m.get('tnr')}",
+        )
+        add(
+            f"judge[{mode}].accuracy >= {t['judge_accuracy']:.2f}",
+            (m.get("accuracy") or 0) >= t["judge_accuracy"],
+            f"accuracy={m.get('accuracy')}",
+        )
 
     return {"passed": all(c["ok"] for c in checks), "checks": checks, "thresholds": t}
 
@@ -100,13 +118,22 @@ def find_latest_records() -> tuple[Optional[dict], Optional[dict], list[dict]]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Check eval results against gates.")
-    parser.add_argument("--latest", action="store_true", help="use newest result of each kind")
+    parser.add_argument(
+        "--latest", action="store_true", help="use newest result of each kind"
+    )
     parser.add_argument("--analysis", default=None)
     parser.add_argument("--scenarios", default=None)
-    parser.add_argument("--judge", action="append", default=[], help="reply-judge result file (repeatable)")
+    parser.add_argument(
+        "--judge",
+        action="append",
+        default=[],
+        help="reply-judge result file (repeatable)",
+    )
     parser.add_argument("--min-analysis", type=float, default=None)
     parser.add_argument("--min-scenarios", type=float, default=None)
-    parser.add_argument("--report-json", action="store_true", help="print the gate result as JSON")
+    parser.add_argument(
+        "--report-json", action="store_true", help="print the gate result as JSON"
+    )
     args = parser.parse_args()
 
     analysis = scenarios = None
@@ -135,7 +162,9 @@ def main() -> None:
         print(json.dumps(result, indent=2))
     else:
         for check in result["checks"]:
-            print(f"[{'PASS' if check['ok'] else 'FAIL'}] {check['name']} ({check['detail']})")
+            print(
+                f"[{'PASS' if check['ok'] else 'FAIL'}] {check['name']} ({check['detail']})"
+            )
         print("\nGATE", "PASS" if result["passed"] else "FAIL")
     sys.exit(0 if result["passed"] else 1)
 

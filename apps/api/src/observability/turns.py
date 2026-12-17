@@ -49,7 +49,9 @@ def record_turn(
     """Add a Turn row to `db` (caller commits). Swallows its own failures so logging never breaks chat."""
     try:
         offer = getattr(state, "current_offer", None)
-        list_price = getattr(product, "list_price", None) if product is not None else None
+        list_price = (
+            getattr(product, "list_price", None) if product is not None else None
+        )
         violations = list(price_violations or [])
         in_bounds = None
         if offer is not None and list_price is not None:
@@ -73,9 +75,13 @@ def record_turn(
             last_customer_offer=getattr(state, "last_customer_offer", None),
             final_price=getattr(state, "final_price", None),
             negotiation_round=getattr(state, "round", None),
-            product_title=getattr(product, "title", None) if product is not None else None,
+            product_title=getattr(product, "title", None)
+            if product is not None
+            else None,
             list_price=list_price,
-            currency=getattr(product, "currency", None) if product is not None else None,
+            currency=getattr(product, "currency", None)
+            if product is not None
+            else None,
             analysis=analysis,
             price_violations=violations,
             model=model,

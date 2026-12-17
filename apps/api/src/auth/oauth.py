@@ -66,7 +66,9 @@ def refresh_exception():
     )
 
 
-def verify_refresh_token(refresh_tok: str = Header(),db:Session = Depends(get_db)) -> str:
+def verify_refresh_token(
+    refresh_tok: str = Header(), db: Session = Depends(get_db)
+) -> str:
     # Verify Refresh Token
     try:
         decoded_data = jwt.decode(refresh_tok, refresh_secret_key, algorithms=Algorithm)
@@ -88,7 +90,9 @@ def verify_refresh_token(refresh_tok: str = Header(),db:Session = Depends(get_db
     return create_access_token(decoded_data)
 
 
-def get_current_user(token: str = Depends(oauth_schemes), db:Session = Depends(get_db)):
+def get_current_user(
+    token: str = Depends(oauth_schemes), db: Session = Depends(get_db)
+):
     # Verify Access token and return User
     try:
         decode_data = jwt.decode(token, access_secret_key, algorithms=Algorithm)
@@ -107,9 +111,12 @@ def get_current_user(token: str = Depends(oauth_schemes), db:Session = Depends(g
 
     return user_check
 
+
 def create_magic_link_token(data: dict) -> str:
     to_encode = data.copy()
-    expire = datetime.now(timezone.utc) + timedelta(minutes=MAGIC_LINK_EXPIRATION_MINUTES)
+    expire = datetime.now(timezone.utc) + timedelta(
+        minutes=MAGIC_LINK_EXPIRATION_MINUTES
+    )
     to_encode.update({"exp": expire})
     encoded_jwt = jwt.encode(to_encode, access_secret_key, algorithm=Algorithm)
     return encoded_jwt

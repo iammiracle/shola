@@ -5,10 +5,25 @@ import pytest
 
 from negotiator import engine
 from negotiator.state import (
-    AGREED, CANCELLED, DEAL_REJECTED, FAILED, NEGOTIATING, PENDING_CONFIRMATION, Analysis, NegotiationState, Product,
+    AGREED,
+    CANCELLED,
+    DEAL_REJECTED,
+    FAILED,
+    NEGOTIATING,
+    PENDING_CONFIRMATION,
+    Analysis,
+    NegotiationState,
+    Product,
 )
 
-PRODUCT = Product(id="p1", title="Trail Shoe", list_price=100.0, minimum_price=80.0, currency="USD", money_format="${{amount}}")
+PRODUCT = Product(
+    id="p1",
+    title="Trail Shoe",
+    list_price=100.0,
+    minimum_price=80.0,
+    currency="USD",
+    money_format="${{amount}}",
+)
 
 
 class StubLLM:
@@ -27,7 +42,7 @@ class StubLLM:
     async def stream_reply(self, request):
         self.requests.append(request)
         for i in range(0, len(self.reply), 4):
-            yield self.reply[i:i + 4]
+            yield self.reply[i : i + 4]
 
 
 class BrokenLLM:
@@ -47,20 +62,27 @@ def turn(state, message, llm, history=None):
     async def on_chunk(c):
         chunks.append(c)
 
-    result = asyncio.run(engine.run_turn(state, PRODUCT, message, history or [], on_chunk=on_chunk, llm=llm))
+    result = asyncio.run(
+        engine.run_turn(
+            state, PRODUCT, message, history or [], on_chunk=on_chunk, llm=llm
+        )
+    )
     return result, "".join(chunks)
 
 
 def test_price_comes_from_strategy_and_wrong_price_is_corrected():
     state = NegotiationState.start(100, 80)
-    llm = StubLLM(Analysis(intent="negotiate", price_requested=82), "Tell you what, I can do $85 for you. Deal?")
+    llm = StubLLM(
+        Analysis(intent="negotiate", price_requested=82),
+        "Tell you what, I can do $85 for you. Deal?",
+    )
     result, streamed = turn(state, "How about 82?", llm)
 
     assert state.round == 1 and state.last_customer_offer == 82
-    assert state.current_offer == 94.6            # strategy: 100 - 0.3 * (100 - 82)
+    assert state.current_offer == 94.6  # strategy: 100 - 0.3 * (100 - 82)
     assert state.status == NEGOTIATING
     assert result.reply == "Tell you what, I can do $94.60 for you. Deal?"
-    assert streamed == result.reply                # the shopper never saw $85
+    assert streamed == result.reply  # the shopper never saw $85
     assert result.price_violations == [85.0]
     # The reply model was told the code-decided price, and never the floor.
     prompt = llm.requests[0].system_prompt
@@ -69,7 +91,10 @@ def test_price_comes_from_strategy_and_wrong_price_is_corrected():
 
 def test_reply_without_price_gets_the_offer_appended():
     state = NegotiationState.start(100, 80)
-    llm = StubLLM(Analysis(intent="inquire"), "It's a great shoe for long runs. What do you think?")
+    llm = StubLLM(
+        Analysis(intent="inquire"),
+        "It's a great shoe for long runs. What do you think?",
+    )
     result, streamed = turn(state, "Is it comfortable?", llm)
     assert result.reply.endswith("My current offer is $100.00.")
     assert streamed == result.reply and state.current_offer == 100
@@ -78,14 +103,25 @@ def test_reply_without_price_gets_the_offer_appended():
 def test_pending_confirmation_then_typed_accept_agrees():
     state = NegotiationState.start(100, 80)
     state.current_offer, state.round = 92.0, 3
-    result, _ = turn(state, "92 works", StubLLM(Analysis(intent="negotiate", price_requested=92), "unused"))
+    result, _ = turn(
+        state,
+        "92 works",
+        StubLLM(Analysis(intent="negotiate", price_requested=92), "unused"),
+    )
     assert state.status == PENDING_CONFIRMATION and state.current_offer == 92.0
-    assert result.reply == "Great! I think we have a deal at $92.00. Are you ready to proceed with this price?"
+    assert (
+        result.reply
+        == "Great! I think we have a deal at $92.00. Are you ready to proceed with this price?"
+    )
 
     result, _ = turn(state, "yes!", StubLLM(Analysis(intent="accept"), "unused"))
     assert state.status == AGREED and state.final_price == 92.0
     with pytest.raises(engine.NegotiationClosed):
-        turn(state, "can I get it cheaper?", StubLLM(Analysis(intent="negotiate", price_requested=50), "x"))
+        turn(
+            state,
+            "can I get it cheaper?",
+            StubLLM(Analysis(intent="negotiate", price_requested=50), "x"),
+        )
 
 
 def test_buttons_confirm_reject_cancel():
@@ -109,7 +145,11 @@ def test_buttons_confirm_reject_cancel():
 
 def test_reject_negotiation_fails():
     state = NegotiationState.start(100, 80)
-    result, _ = turn(state, "no thanks, not interested", StubLLM(Analysis(intent="reject_negotiation"), "unused"))
+    result, _ = turn(
+        state,
+        "no thanks, not interested",
+        StubLLM(Analysis(intent="reject_negotiation"), "unused"),
+    )
     assert state.status == FAILED and "Thanks for considering" in result.reply
 
 

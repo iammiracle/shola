@@ -26,11 +26,15 @@ def price_for(model: Optional[str]) -> Optional[Tuple[float, float]]:
     return PRICE_PER_MILLION.get(model)
 
 
-def estimate_cost_usd(model: Optional[str], input_tokens: int, output_tokens: int) -> Optional[float]:
+def estimate_cost_usd(
+    model: Optional[str], input_tokens: int, output_tokens: int
+) -> Optional[float]:
     if input_tokens == 0 and output_tokens == 0:
         return 0.0
     rates = price_for(model)
     if rates is None:
         return None
     input_rate, output_rate = rates
-    return round((input_tokens * input_rate + output_tokens * output_rate) / 1_000_000, 8)
+    return round(
+        (input_tokens * input_rate + output_tokens * output_rate) / 1_000_000, 8
+    )

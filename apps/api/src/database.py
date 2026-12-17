@@ -19,7 +19,13 @@ SQLALCHEMY_DATABASE_URL = URL.create(
 )
 
 # Creating DB engine
-engine = create_engine(SQLALCHEMY_DATABASE_URL, pool_size=10, max_overflow=20, pool_recycle=3600, pool_pre_ping=True)
+engine = create_engine(
+    SQLALCHEMY_DATABASE_URL,
+    pool_size=10,
+    max_overflow=20,
+    pool_recycle=3600,
+    pool_pre_ping=True,
+)
 
 # Creating and Managing session.
 SessionFactory = sessionmaker(autocommit=False, autoflush=False, bind=engine)

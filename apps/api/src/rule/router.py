@@ -29,10 +29,10 @@ def create_rule(
     store_slug: str,
     create_rule: schemas.RuleCreate,
     current_user: User = Depends(access_right.member_of_store),
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
 ):
     resp = rule_service(db).create_rule(store_slug, current_user.id, create_rule)
-    
+
     return resp
 
 
@@ -44,8 +44,8 @@ def create_rule(
 def get_rules(
     store_slug: str,
     current_user: User = Depends(access_right.member_of_store),
-    db:Session = Depends(get_db)
-    ):
+    db: Session = Depends(get_db),
+):
     """Get Store Rules
 
     Args:
@@ -58,6 +58,7 @@ def get_rules(
 
     return resp
 
+
 @rule_router.get(
     "/{rule_slug}/",
     status_code=status.HTTP_200_OK,
@@ -67,7 +68,7 @@ def get_rule(
     store_slug: str,
     rule_slug: str,
     current_user: User = Depends(access_right.member_of_store),
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
 ):
     """Get Store
 
@@ -82,6 +83,7 @@ def get_rule(
 
     return resp
 
+
 @rule_router.patch(
     "/{rule_slug}/update/",
     status_code=status.HTTP_200_OK,
@@ -92,7 +94,7 @@ def update_rule(
     rule_slug: str,
     update_rule: schemas.RuleUpdate,
     current_user: User = Depends(access_right.member_of_store),
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
 ):
     resp = rule_service(db).update_rule(store_slug, rule_slug, update_rule)
 
@@ -103,7 +105,12 @@ def update_rule(
     "/{rule_slug}/delete/",
     status_code=status.HTTP_204_NO_CONTENT,
 )
-def rule_delete(store_slug: str, rule_slug: str, current_user: User = Depends(access_right.check_admin_right),db:Session = Depends(get_db)):
+def rule_delete(
+    store_slug: str,
+    rule_slug: str,
+    current_user: User = Depends(access_right.check_admin_right),
+    db: Session = Depends(get_db),
+):
     """Delete Storeanization
 
     Args:

@@ -18,6 +18,7 @@ def default_currency() -> str:
     """Currency for stores without one on record (DEFAULT_CURRENCY, default USD)."""
     return os.getenv("DEFAULT_CURRENCY") or "USD"
 
+
 _TAG_RE = re.compile(r"<[^>]+>")
 _PLACEHOLDER_RE = re.compile(r"\{\{\s*(\w+)\s*\}\}")
 
@@ -30,7 +31,7 @@ def format_number(amount: float) -> str:
 
 def _amount_variants(amount: float) -> dict:
     whole = amount == int(amount)
-    dot = f"{amount:,.2f}"                                   # 1,234.50
+    dot = f"{amount:,.2f}"  # 1,234.50
     comma = dot.replace(",", " ").replace(".", ",").replace(" ", ".")  # 1.234,50
     if whole:
         no_dec, no_dec_comma = f"{amount:,.0f}", f"{amount:,.0f}".replace(",", ".")
@@ -48,20 +49,41 @@ def _amount_variants(amount: float) -> dict:
     }
 
 
-def format_price(amount: float, currency: Optional[str] = None, money_format: Optional[str] = None) -> str:
+def format_price(
+    amount: float, currency: Optional[str] = None, money_format: Optional[str] = None
+) -> str:
     """Format a price the way the store shows it (the store's `money_format`), else "95.50 USD"."""
     amount = round(float(amount), 2)
     if money_format and "{{" in money_format:
         variants = _amount_variants(amount)
         text = _TAG_RE.sub("", money_format)
-        text = _PLACEHOLDER_RE.sub(lambda m: variants.get(m.group(1), variants["amount"]), text)
+        text = _PLACEHOLDER_RE.sub(
+            lambda m: variants.get(m.group(1), variants["amount"]), text
+        )
         return text.strip()
     return f"{format_number(amount)} {currency or default_currency()}"
 
 
 def currency_markers(product: Product) -> list:
     """Strings that mark a number as a price in the store's currency (used by the price guard)."""
-    markers = {"$", "€", "£", "¥", "₦", "₹", "kr", "sek", "nok", "dkk", "usd", "eur", "gbp", "ngn", "cad", "aud"}
+    markers = {
+        "$",
+        "€",
+        "£",
+        "¥",
+        "₦",
+        "₹",
+        "kr",
+        "sek",
+        "nok",
+        "dkk",
+        "usd",
+        "eur",
+        "gbp",
+        "ngn",
+        "cad",
+        "aud",
+    }
     if product.currency:
         markers.add(product.currency.lower())
     if product.money_format:
@@ -77,6 +99,7 @@ def price(product: Product, amount: float) -> str:
 
 
 # --- Fixed messages (no LLM) ------------------------------------------------------------------
+
 
 def welcome_message(product: Product) -> str:
     return (
@@ -102,7 +125,9 @@ DEAL_REJECTED_MESSAGE = (
     "or would you like me to propose something different?"
 )
 # Reply to the "No deal" button.
-REJECT_BUTTON_MESSAGE = "No problem! Let's continue negotiating. What would work better for you?"
+REJECT_BUTTON_MESSAGE = (
+    "No problem! Let's continue negotiating. What would work better for you?"
+)
 
 
 def offer_reminder(product: Product, amount: float) -> str:
@@ -189,10 +214,13 @@ Output: {{"sentiment":"neutral","intent":"negotiate","priceRequested":70}}
 
 
 def analysis_prompt(customer_input: str, last_ai_message: Optional[str]) -> str:
-    return ANALYSIS_PROMPT.format(customer_input=customer_input, last_ai_message=last_ai_message or "")
+    return ANALYSIS_PROMPT.format(
+        customer_input=customer_input, last_ai_message=last_ai_message or ""
+    )
 
 
 # --- Response prompt --------------------------------------------------------------------------
+
 
 def negotiation_system_prompt(
     product: Product,

@@ -2,7 +2,12 @@
 import pytest
 
 from negotiator.state import (
-    DEAL_REJECTED, FAILED, NEGOTIATING, PENDING_CONFIRMATION, Analysis, NegotiationState,
+    DEAL_REJECTED,
+    FAILED,
+    NEGOTIATING,
+    PENDING_CONFIRMATION,
+    Analysis,
+    NegotiationState,
 )
 from negotiator.strategy import decide
 
@@ -22,14 +27,20 @@ def a(intent, price=None):
     "current, round_, analysis, expected_price, expected_status",
     [
         # Counter-offers between the floor and our offer: 30% of the gap in rounds 1-2, 50% later, at least 5.
-        (100, 1, a("negotiate", 90), 95.0, NEGOTIATING),       # gap 10 -> 3, raised to the minimum 5
-        (100, 1, a("negotiate", 82), 94.6, NEGOTIATING),       # gap 18 -> 5.4
-        (100, 2, a("negotiate", 80), 94.0, NEGOTIATING),       # gap 20 -> 6
-        (100, 3, a("negotiate", 82), 91.0, NEGOTIATING),       # later round: gap 18 -> 9
-        (90, 5, a("negotiate", 84), 85.0, NEGOTIATING),        # gap 6 -> 3, min 5 -> 85
+        (
+            100,
+            1,
+            a("negotiate", 90),
+            95.0,
+            NEGOTIATING,
+        ),  # gap 10 -> 3, raised to the minimum 5
+        (100, 1, a("negotiate", 82), 94.6, NEGOTIATING),  # gap 18 -> 5.4
+        (100, 2, a("negotiate", 80), 94.0, NEGOTIATING),  # gap 20 -> 6
+        (100, 3, a("negotiate", 82), 91.0, NEGOTIATING),  # later round: gap 18 -> 9
+        (90, 5, a("negotiate", 84), 85.0, NEGOTIATING),  # gap 6 -> 3, min 5 -> 85
         # Offers below the floor: 10% of the margin to the floor, at most 10; never below the floor.
-        (100, 1, a("negotiate", 50), 98.0, NEGOTIATING),       # margin 20 -> 2
-        (80, 4, a("negotiate", 50), 80.0, NEGOTIATING),        # already at the floor
+        (100, 1, a("negotiate", 50), 98.0, NEGOTIATING),  # margin 20 -> 2
+        (80, 4, a("negotiate", 50), 80.0, NEGOTIATING),  # already at the floor
         # Offer >= our current offer: pending confirmation at their price.
         (95, 2, a("negotiate", 95), 95.0, PENDING_CONFIRMATION),
         (95, 2, a("negotiate", 98), 98.0, PENDING_CONFIRMATION),
@@ -87,8 +98,8 @@ def test_repeated_lowballs_converge_to_floor_not_below():
 
 def test_concessions_per_round():
     # Same gap, early vs late round.
-    early = decide(state(100, 2), a("negotiate", 70 + 10))   # gap 20 * 0.3 = 6
-    late = decide(state(100, 3), a("negotiate", 80))         # gap 20 * 0.5 = 10
+    early = decide(state(100, 2), a("negotiate", 70 + 10))  # gap 20 * 0.3 = 6
+    late = decide(state(100, 3), a("negotiate", 80))  # gap 20 * 0.5 = 10
     assert early.price == 94.0
     assert late.price == 90.0
 

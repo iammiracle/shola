@@ -19,6 +19,7 @@ class RoleOptions(Enum):
 class StoreCreate(AbstractModel):
     name: str
 
+
 # Store Member
 class StoreMember(AbstractModel):
     role: str
@@ -54,8 +55,10 @@ class MessageListStoreResp(ResponseModel):
 class StoreUpdate(AbstractModel):
     name: Optional[str] = None
 
+
 class ActivateStore(AbstractModel):
     active: Optional[bool] = False
+
 
 # Update Role
 class UpdateRole(AbstractModel):

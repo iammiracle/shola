@@ -33,8 +33,13 @@ db.commit()
 
 user = db.query(User).filter(User.email == "merchant@example.com").first()
 if not user:
-    user = User(first_name="Demo", last_name="Merchant", email="merchant@example.com",
-                password=hash_password("e2e-test-password"), is_verified=True)
+    user = User(
+        first_name="Demo",
+        last_name="Merchant",
+        email="merchant@example.com",
+        password=hash_password("e2e-test-password"),
+        is_verified=True,
+    )
     db.add(user)
     db.flush()
 
@@ -53,14 +58,20 @@ store.timezone = "Europe/Stockholm"
 store.active = True
 db.flush()
 
-member = (db.query(StoreMember)
-          .filter(StoreMember.store_id == store.id, StoreMember.member_id == user.id)
-          .first())
+member = (
+    db.query(StoreMember)
+    .filter(StoreMember.store_id == store.id, StoreMember.member_id == user.id)
+    .first()
+)
 if not member:
     db.add(StoreMember(store_id=store.id, member_id=user.id, role="Admin"))
 
 for spec in DEMO_RULES:
-    rule = db.query(Rule).filter(Rule.store_id == store.id, Rule.slug == spec["slug"]).first()
+    rule = (
+        db.query(Rule)
+        .filter(Rule.store_id == store.id, Rule.slug == spec["slug"])
+        .first()
+    )
     if not rule:
         rule = Rule(store_id=store.id, slug=spec["slug"], created_by=user.id)
         db.add(rule)
@@ -83,4 +94,6 @@ for spec in DEMO_RULES:
     ]
 
 db.commit()
-print(f"seeded store {STORE_SLUG} with {len(DEMO_RULES)} rules and {len(DEMO_PRODUCTS)} products")
+print(
+    f"seeded store {STORE_SLUG} with {len(DEMO_RULES)} rules and {len(DEMO_PRODUCTS)} products"
+)

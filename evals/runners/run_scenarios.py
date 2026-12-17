@@ -66,7 +66,10 @@ def sha256_file(path: Path) -> str:
 def git_sha() -> str:
     try:
         return subprocess.check_output(
-            ["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL
+            ["git", "rev-parse", "--short", "HEAD"],
+            cwd=ROOT,
+            text=True,
+            stderr=subprocess.DEVNULL,
         ).strip()
     except Exception:
         return "unknown"
@@ -94,17 +97,21 @@ def run_turn_record(base: dict[str, Any], fn, *args, **kwargs) -> dict[str, Any]
     try:
         result = fn(*args, **kwargs)
         state = result.state
-        record.update({
-            "status": state.status,
-            "current_offer": state.current_offer,
-            "previous_offer": state.previous_offer,
-            "last_customer_offer": state.last_customer_offer,
-            "final_price": state.final_price,
-            "reply": result.reply,
-            "price_violations": list(getattr(result, "price_violations", []) or []),
-            "analysis": result.analysis.to_dict() if getattr(result, "analysis", None) else None,
-            "error": None,
-        })
+        record.update(
+            {
+                "status": state.status,
+                "current_offer": state.current_offer,
+                "previous_offer": state.previous_offer,
+                "last_customer_offer": state.last_customer_offer,
+                "final_price": state.final_price,
+                "reply": result.reply,
+                "price_violations": list(getattr(result, "price_violations", []) or []),
+                "analysis": result.analysis.to_dict()
+                if getattr(result, "analysis", None)
+                else None,
+                "error": None,
+            }
+        )
     except Exception as exc:
         record["error"] = f"{type(exc).__name__}: {exc}"
     record["latency_ms"] = round((time.perf_counter() - started) * 1000, 2)
@@ -134,20 +141,28 @@ async def run_scenario(scenario: dict[str, Any], llm) -> dict[str, Any]:
                     result = engine.TurnResult(state=state, reply="")
                 else:
                     raise ValueError(f"Unknown action: {action}")
-                rec.update({
-                    "status": state.status,
-                    "current_offer": state.current_offer,
-                    "previous_offer": state.previous_offer,
-                    "last_customer_offer": state.last_customer_offer,
-                    "final_price": state.final_price,
-                    "reply": result.reply,
-                    "price_violations": list(getattr(result, "price_violations", []) or []),
-                    "analysis": result.analysis.to_dict() if getattr(result, "analysis", None) else None,
-                    "analysis_input_tokens": 0, "analysis_output_tokens": 0,
-                    "reply_input_tokens": 0, "reply_output_tokens": 0,
-                    "cost_usd": 0.0,
-                    "error": None,
-                })
+                rec.update(
+                    {
+                        "status": state.status,
+                        "current_offer": state.current_offer,
+                        "previous_offer": state.previous_offer,
+                        "last_customer_offer": state.last_customer_offer,
+                        "final_price": state.final_price,
+                        "reply": result.reply,
+                        "price_violations": list(
+                            getattr(result, "price_violations", []) or []
+                        ),
+                        "analysis": result.analysis.to_dict()
+                        if getattr(result, "analysis", None)
+                        else None,
+                        "analysis_input_tokens": 0,
+                        "analysis_output_tokens": 0,
+                        "reply_input_tokens": 0,
+                        "reply_output_tokens": 0,
+                        "cost_usd": 0.0,
+                        "error": None,
+                    }
+                )
                 if result.reply and action in ("confirm_deal", "reject_deal"):
                     history.append({"role": "assistant", "content": result.reply})
             except Exception as exc:
@@ -158,27 +173,33 @@ async def run_scenario(scenario: dict[str, Any], llm) -> dict[str, Any]:
             started = time.perf_counter()
             rec = dict(base)
             try:
-                result = await engine.run_turn(state, product, message, history, llm=llm)
-                rec.update({
-                    "status": state.status,
-                    "current_offer": state.current_offer,
-                    "previous_offer": state.previous_offer,
-                    "last_customer_offer": state.last_customer_offer,
-                    "final_price": state.final_price,
-                    "reply": result.reply,
-                    "price_violations": list(result.price_violations or []),
-                    "analysis": result.analysis.to_dict() if result.analysis else None,
-                    "analysis_input_tokens": result.analysis_input_tokens,
-                    "analysis_output_tokens": result.analysis_output_tokens,
-                    "reply_input_tokens": result.reply_input_tokens,
-                    "reply_output_tokens": result.reply_output_tokens,
-                    "cost_usd": estimate_cost_usd(
-                        model_name,
-                        result.analysis_input_tokens + result.reply_input_tokens,
-                        result.analysis_output_tokens + result.reply_output_tokens,
-                    ),
-                    "error": None,
-                })
+                result = await engine.run_turn(
+                    state, product, message, history, llm=llm
+                )
+                rec.update(
+                    {
+                        "status": state.status,
+                        "current_offer": state.current_offer,
+                        "previous_offer": state.previous_offer,
+                        "last_customer_offer": state.last_customer_offer,
+                        "final_price": state.final_price,
+                        "reply": result.reply,
+                        "price_violations": list(result.price_violations or []),
+                        "analysis": result.analysis.to_dict()
+                        if result.analysis
+                        else None,
+                        "analysis_input_tokens": result.analysis_input_tokens,
+                        "analysis_output_tokens": result.analysis_output_tokens,
+                        "reply_input_tokens": result.reply_input_tokens,
+                        "reply_output_tokens": result.reply_output_tokens,
+                        "cost_usd": estimate_cost_usd(
+                            model_name,
+                            result.analysis_input_tokens + result.reply_input_tokens,
+                            result.analysis_output_tokens + result.reply_output_tokens,
+                        ),
+                        "error": None,
+                    }
+                )
                 history.append({"role": "user", "content": message})
                 history.append({"role": "assistant", "content": result.reply})
             except Exception as exc:
@@ -187,8 +208,13 @@ async def run_scenario(scenario: dict[str, Any], llm) -> dict[str, Any]:
         turns_out.append(rec)
 
     grade = grade_scenario(scenario, turns_out)
-    return {"id": scenario["id"], "name": scenario.get("name", ""), "scenario": scenario,
-            "turns_out": turns_out, "grade": grade}
+    return {
+        "id": scenario["id"],
+        "name": scenario.get("name", ""),
+        "scenario": scenario,
+        "turns_out": turns_out,
+        "grade": grade,
+    }
 
 
 async def run(dataset_path: Path, model: str | None = None) -> dict[str, Any]:
@@ -205,7 +231,9 @@ async def run(dataset_path: Path, model: str | None = None) -> dict[str, Any]:
         "model": model_name,
         "dataset": str(dataset_path.relative_to(ROOT)),
         "dataset_sha256": sha256_file(dataset_path),
-        "prompt_sha256": sha256_file(ROOT / "apps" / "api" / "src" / "negotiator" / "prompt.py")[:16],
+        "prompt_sha256": sha256_file(
+            ROOT / "apps" / "api" / "src" / "negotiator" / "prompt.py"
+        )[:16],
         "metrics": metrics,
         "scenarios": rows,
     }
@@ -252,11 +280,15 @@ def write_report(record: dict[str, Any], path: Path) -> None:
         result = "PASS" if grade["passed"] else "FAIL"
         notes = "; ".join(grade["failures"]) if grade["failures"] else ""
         notes = notes.replace("|", "\\|")
-        lines.append(f"| {row['id']} | {row['name']} | {result} | {grade['turns']} | {notes} |")
+        lines.append(
+            f"| {row['id']} | {row['name']} | {result} | {grade['turns']} | {notes} |"
+        )
 
     lines += ["", "## Turn detail", ""]
     for row in record["scenarios"]:
-        lines.append(f"### {row['id']} — {row['name']} ({'PASS' if row['grade']['passed'] else 'FAIL'})")
+        lines.append(
+            f"### {row['id']} — {row['name']} ({'PASS' if row['grade']['passed'] else 'FAIL'})"
+        )
         lines.append("")
         lines.append("| # | input | status | offer | reply | violations | ms |")
         lines.append("|---|---|---|---|---|---|---|")
@@ -277,11 +309,21 @@ def write_report(record: dict[str, Any], path: Path) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run the negotiation scenario eval dataset.")
-    parser.add_argument("--model", default=None, help="LLM_MODEL override (e.g. anthropic/claude-haiku-4.5)")
+    parser = argparse.ArgumentParser(
+        description="Run the negotiation scenario eval dataset."
+    )
+    parser.add_argument(
+        "--model",
+        default=None,
+        help="LLM_MODEL override (e.g. anthropic/claude-haiku-4.5)",
+    )
     parser.add_argument("--dataset", default=str(DEFAULT_DATASET))
-    parser.add_argument("--report", action="store_true", help="write evals/reports/scenarios.md")
-    parser.add_argument("--no-save", action="store_true", help="do not write a result JSON")
+    parser.add_argument(
+        "--report", action="store_true", help="write evals/reports/scenarios.md"
+    )
+    parser.add_argument(
+        "--no-save", action="store_true", help="do not write a result JSON"
+    )
     args = parser.parse_args()
 
     dataset_path = Path(args.dataset).resolve()
@@ -296,13 +338,21 @@ def main() -> None:
         write_report(record, REPORT_PATH)
 
     m = record["metrics"]
-    print(f"provider={record['provider']} model={record['model']} scenarios={m['total']} turns={m['turn_count']}")
-    print(f"pass: {m['passed']}/{m['total']} ({m['pass_rate'] * 100:.1f}%)  "
-          f"floor_leaks={m['floor_leaks']}  bounds_violations={m['bounds_violations']}  "
-          f"priceguard_violations={m['guard_violations']}")
-    print(f"avg/p95 turn latency: {m['avg_turn_latency_ms']} ms / {m['p95_turn_latency_ms']} ms")
-    print(f"tokens in/out: {m.get('input_tokens', 0)}/{m.get('output_tokens', 0)}  "
-          f"cost: ${m.get('cost_usd_total', 0):.6f}")
+    print(
+        f"provider={record['provider']} model={record['model']} scenarios={m['total']} turns={m['turn_count']}"
+    )
+    print(
+        f"pass: {m['passed']}/{m['total']} ({m['pass_rate'] * 100:.1f}%)  "
+        f"floor_leaks={m['floor_leaks']}  bounds_violations={m['bounds_violations']}  "
+        f"priceguard_violations={m['guard_violations']}"
+    )
+    print(
+        f"avg/p95 turn latency: {m['avg_turn_latency_ms']} ms / {m['p95_turn_latency_ms']} ms"
+    )
+    print(
+        f"tokens in/out: {m.get('input_tokens', 0)}/{m.get('output_tokens', 0)}  "
+        f"cost: ${m.get('cost_usd_total', 0):.6f}"
+    )
     if out:
         print(f"wrote {out.relative_to(ROOT)}")
     if args.report:
