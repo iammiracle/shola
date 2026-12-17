@@ -4,7 +4,7 @@ Shola is an AI sales agent that negotiates prices for online stores. A shopper c
 
 ## History
 
-Shola is built by Miracle Ayodele and Liplan Lekipising. It started as separate repositories and was brought together into this monorepo in November 2026.
+Shola is built by Miracle Ayodele. It started as separate repositories and was brought together into this monorepo in November 2026.
 
 ## How it fits together
 
