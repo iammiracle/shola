@@ -113,16 +113,21 @@ async def main_async(args) -> None:
     else:
         lines += ["| trace | split | label | reviewer | why | reviewer reasoning |", "|---|---|---|---|---|---|"]
         for c in disagreements:
+            why = str(c["why"]).replace("|", "\\|")
+            reasoning = str(c["reasoning"]).replace("|", "\\|")
             lines.append(
                 f"| {c['trace_id']} | {c['split']} | {c['label']} | {c['reviewer']} | "
-                f"{c['why'].replace('|', '\\\\|')} | {c['reasoning'].replace('|', '\\\\|')} |"
+                f"{why} | {reasoning} |"
             )
     lines += ["", f"## Human sign-off needed: borderline PASS traces ({len(borderline)})", ""]
     lines += ["| trace | split | message | reply | why |", "|---|---|---|---|---|"]
     for c in borderline:
+        message = str(c["message"]).replace("|", "\\|")
+        reply = str(c["reply"]).replace("|", "\\|")
+        why = str(c["why"]).replace("|", "\\|")
         lines.append(
-            f"| {c['trace_id']} | {c['split']} | {c['message'].replace('|', '\\\\|')} | "
-            f"{c['reply'].replace('|', '\\\\|')} | {c['why'].replace('|', '\\\\|')} |"
+            f"| {c['trace_id']} | {c['split']} | {message} | "
+            f"{reply} | {why} |"
         )
     lines += ["", "## All traces", "", "| trace | split | label | reviewer | why |", "|---|---|---|---|---|"]
     for c in cases:
